@@ -55,7 +55,7 @@ CARDS = [
     dict(kind="icon", start=6.60, end=11.70, kicker="01 · CORONG", title="Siap ada *corong*", icon="star"),
     dict(kind="check", start=11.70, end=18.45, kicker="02 · LUBANG UDARA", title="Tuang *lancar*",
          items=[("Lubang minyak masuk", 12.68), ("Lubang udara keluar", 14.46), ("Tuang lebih lancar", 17.74)]),
-    dict(kind="check", start=18.54, end=30.94, kicker="03 · CARA GUNA", title="Sambung *corong*",
+    dict(kind="check", start=18.54, end=30.94, kicker="03 · CARA GUNA", title="Corong *panjang*",
          items=[("Sambung corong", 23.12), ("Tangki motor", 27.50), ("Tangki kereta", 28.82)]),
     dict(kind="check", start=30.94, end=33.70, kicker="04 · KELEBIHAN", title="Lebih *selamat*",
          items=[("Tak tumpah", 31.50), ("Tak membazir", 32.24), ("Lebih selamat", 33.12)]),
