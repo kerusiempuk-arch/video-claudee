@@ -1,83 +1,88 @@
 # Cecair pencuci pinggan / Dishwashing liquid (Drive 1hM6yFcmqUJRttHOmXkOjspYVqq_9At8j)
 REMOVE = [
     (5.05, 9.57),    # bunyi kecil + "Sekarang" pertama (diulang)
-    (18.90, 19.76),  # "Okay, aa"
+    (11.70, 13.10),  # "Dishwashing" pertama (ulangan)
+    (16.75, 17.03),  # "Haa"
+    (18.90, 19.97),  # "Okay, aa"
     (22.92, 27.08),  # "Cepat bro" + bunyi
     (28.98, 30.40),  # "kita picit" kedua (ulangan)
     (32.28, 35.02),  # "Haa tengok. Aku tekan saja" (ulangan)
     (39.00, 39.80),  # "Okay,"
+    (43.00, 43.46),  # "Okay,"
+    (44.64, 45.08),  # "Haa"
     (45.90, 48.90),  # "Kesan minyak. Sangat senang." (diulang lepas ni)
     (50.97, 59.95),  # "okay. Haa nak menggunakan. Haa tengok kesan minyak terus hilang okay" (ulangan)
     (59.95, 60.15),  # "Haa"
     (61.75, 63.05),  # "Jadinya jimat." (ayat penuh lepas ni)
+    (69.20, 69.62),  # "Okay,"
     (72.05, 76.08),  # "Haa kita tengok" (ulangan)
     (77.65, 79.84),  # "Haa haa"
     (81.36, 90.57),  # "Okay kita tengok. Haa tengok kesan minyak. Haa" (ulangan)
     (93.75, 95.85),  # "okay" + senyap
 ]
-SRC_END = 101.4
-TAIL = 0.7
+SRC_END = 101.85
+TAIL = 1.2
 # --- overlay, masa ikut video SELEPAS dipotong
-END = 52.35
+END = 49.84
 CAPTION_Y = 655
 
 CAPTIONS = [
     (1.68, [("Menggunakan", 0.01, ""), ("sabun", 0.88, "box"), ("biasa", 1.28, "")]),
     (3.61, [("dengan", 1.68, ""), ("kekotoran", 2.16, "serif"), ("macam ni,", 2.88, "")]),
     (4.85, [("dia", 3.61, ""), ("susah", 3.78, "box"), ("nak", 4.06, ""), ("tanggal.", 4.23, "")]),
-    (6.98, [("Sekarang", 4.91, ""), ("aku", 5.28, ""), ("dah", 5.63, ""), ("miliki", 5.78, "")]),
-    (7.34, [("benda ni,", 6.24, "")]),
-    (9.40, [("dishwashing", 6.98, "box"), ("liquid.", 8.07, "serif")]),
-    (10.60, [("Aku", 9.40, ""), ("nak", 9.65, ""), ("cuci", 9.96, ""), ("kuali", 10.16, "box")]),
-    (11.43, [("di", 10.60, ""), ("rumah", 10.68, ""), ("aku,", 11.06, "")]),
-    (12.92, [("isteri", 11.43, ""), ("aku", 11.91, ""), ("baru", 12.13, ""), ("lepas", 12.50, "")]),
-    (13.75, [("masak", 12.92, "serif"), ("tadi.", 13.19, "")]),
-    (14.54, [("Kita", 13.75, ""), ("tengok,", 14.12, "")]),
-    (16.00, [("berkesan", 14.54, "box"), ("ke,", 15.16, ""), ("berkesan.", 15.32, "serif")]),
-    (17.64, [("Nak", 16.00, ""), ("guna", 16.52, ""), ("senang", 16.63, "box"), ("saja.", 17.20, "")]),
-    (19.20, [("Ini", 17.64, ""), ("kita", 17.90, ""), ("tekan", 18.25, "serif"), ("saja.", 18.68, "")]),
-    (20.91, [("Tengok,", 19.20, ""), ("masukkan", 19.72, ""), ("cecair", 20.42, "box")]),
-    (21.78, [("pencuci", 20.91, ""), ("ni", 21.46, ""), ("ke", 21.63, "")]),
-    (23.02, [("dalam", 21.78, ""), ("kuali", 22.21, "serif"), ("ni.", 22.64, "")]),
-    (24.88, [("Tengok", 23.02, ""), ("aku", 23.57, ""), ("menggunakan", 23.84, "")]),
-    (25.67, [("span,", 24.88, "box")]),
-    (26.96, [("tengok", 25.67, ""), ("aku", 25.95, ""), ("cuci.", 26.20, "")]),
-    (28.46, [("Sangat", 26.96, ""), ("senang.", 27.53, "serif")]),
-    (30.60, [("Kesan minyak", 28.46, "box"), ("terus", 29.21, ""), ("hilang.", 29.85, "serif")]),
-    (31.88, [("Sangat", 30.60, ""), ("cepat", 31.07, "box"), ("nak", 31.34, ""), ("buat", 31.56, "")]),
-    (32.48, [("kerja.", 31.88, "")]),
-    (34.43, [("Jadinya", 32.48, ""), ("masa", 33.30, ""), ("lebih", 33.76, "")]),
-    (35.00, [("jimat.", 34.43, "serif")]),
-    (36.68, [("Cuci", 35.00, ""), ("bahagian", 35.57, ""), ("belakang", 36.04, "box")]),
-    (37.88, [("kuali,", 36.68, ""), ("aku", 37.08, ""), ("cuci.", 37.34, "")]),
-    (38.76, [("Sekarang", 37.88, ""), ("aku", 38.52, "")]),
-    (39.96, [("bilas", 38.76, "box"), ("dengan", 39.08, ""), ("air,", 39.72, "")]),
-    (41.00, [("kita", 39.96, ""), ("tengok", 40.28, "")]),
-    (42.00, [("hasil", 41.00, "serif"), ("dia.", 41.66, "")]),
-    (43.29, [("Senang", 42.00, "box"), ("saja", 42.52, ""), ("nak", 42.76, ""), ("buat.", 43.07, "")]),
-    (44.63, [("Tengok,", 43.29, ""), ("kotoran", 44.00, "box")]),
-    (45.81, [("kesan minyak", 44.63, ""), ("sudah", 45.37, "")]),
-    (46.75, [("tak", 45.81, ""), ("ada.", 46.07, "serif")]),
-    (47.86, [("Memang", 46.75, ""), ("puas", 47.01, "box"), ("hati", 47.26, ""), ("aku", 47.60, "")]),
-    (49.67, [("menggunakan", 47.86, ""), ("pencuci", 48.90, "serif"), ("ni.", 49.33, "")]),
-    (50.98, [("Berminat", 49.67, ""), ("dapatkan", 50.28, "")]),
-    (51.31, [("di", 50.98, "")]),
-    (52.35, [("beg kuning", 51.31, "serif")]),
+    (5.84, [("Sekarang", 4.91, ""), ("aku", 5.28, ""), ("dah", 5.63, "")]),
+    (6.80, [("miliki", 5.84, ""), ("benda ni.", 6.31, "")]),
+    (8.17, [("Dishwashing", 6.80, "box"), ("liquid.", 7.54, "serif")]),
+    (9.14, [("Aku", 8.17, ""), ("nak", 8.36, ""), ("cuci", 8.59, ""), ("kuali", 8.82, "box")]),
+    (10.00, [("di", 9.14, ""), ("rumah", 9.31, ""), ("aku,", 9.61, "")]),
+    (11.26, [("isteri", 10.00, ""), ("aku", 10.32, ""), ("baru", 10.55, ""), ("lepas", 10.87, "")]),
+    (12.13, [("masak", 11.26, "serif"), ("tadi.", 11.71, "")]),
+    (12.64, [("Kita", 12.13, ""), ("tengok,", 12.31, "")]),
+    (14.20, [("berkesan", 12.64, "box"), ("ke,", 13.26, ""), ("berkesan.", 13.44, "serif")]),
+    (15.99, [("Nak", 14.20, ""), ("guna", 14.45, ""), ("senang", 14.92, "box"), ("saja.", 15.40, "")]),
+    (17.40, [("Ini", 15.99, ""), ("kita", 16.20, ""), ("tekan", 16.54, "serif"), ("saja.", 16.92, "")]),
+    (18.93, [("Tengok,", 17.40, ""), ("masukkan", 17.92, ""), ("cecair", 18.53, "box")]),
+    (19.83, [("pencuci", 18.93, ""), ("ni", 19.49, ""), ("ke", 19.66, "")]),
+    (21.22, [("dalam", 19.83, ""), ("kuali", 20.22, "serif"), ("ni.", 20.62, "")]),
+    (22.99, [("Tengok,", 21.22, ""), ("aku", 21.84, ""), ("menggunakan", 22.09, "")]),
+    (23.71, [("span.", 22.99, "box")]),
+    (24.92, [("Tengok", 23.71, ""), ("aku", 24.19, ""), ("cuci.", 24.35, "")]),
+    (26.13, [("Sangat", 24.92, ""), ("senang.", 25.41, "serif")]),
+    (28.25, [("Kesan minyak", 26.13, "box"), ("terus", 26.87, ""), ("hilang.", 27.28, "serif")]),
+    (29.14, [("Sangat", 28.25, ""), ("cepat", 28.52, "box"), ("nak", 28.84, ""), ("buat", 28.93, "")]),
+    (29.61, [("kerja.", 29.14, "")]),
+    (32.00, [("Jadinya", 29.61, ""), ("masa", 30.68, ""), ("lebih", 31.23, "")]),
+    (33.20, [("jimat.", 32.00, "serif")]),
+    (34.76, [("Cuci", 33.20, ""), ("bahagian", 33.76, ""), ("belakang", 34.23, "box")]),
+    (35.72, [("kuali,", 34.76, ""), ("aku", 34.99, ""), ("cuci.", 35.20, "")]),
+    (36.53, [("Sekarang", 35.72, ""), ("aku", 36.31, "")]),
+    (37.57, [("bilas", 36.53, "box"), ("dengan", 36.92, ""), ("air,", 37.42, "")]),
+    (38.32, [("kita", 37.57, ""), ("tengok", 37.92, "")]),
+    (39.20, [("hasil", 38.32, "serif"), ("dia.", 38.66, "")]),
+    (40.49, [("Senang", 39.20, "box"), ("saja", 39.77, ""), ("nak", 39.96, ""), ("buat.", 40.23, "")]),
+    (41.90, [("Tengok,", 40.49, ""), ("kotoran", 41.20, "box")]),
+    (42.82, [("kesan minyak", 41.90, "")]),
+    (44.20, [("sudah", 42.82, ""), ("tak ada.", 43.42, "serif")]),
+    (45.41, [("Memang", 44.20, ""), ("puas", 44.66, "box"), ("hati", 44.88, ""), ("aku", 45.18, "")]),
+    (47.20, [("menggunakan", 45.41, ""), ("pencuci", 46.26, "serif"), ("ni.", 46.85, "")]),
+    (48.44, [("Berminat", 47.20, ""), ("dapatkan", 47.83, "")]),
+    (48.60, [("di", 48.44, "")]),
+    (49.84, [("beg kuning", 48.60, "serif")]),
 ]
 
 HOOK = dict(start=0.15, end=3.0, text="review **dishwashing liquid**", x=350, y=860)
 
 CARDS = [
-    dict(kind="vs", start=0.88, end=9.40, kicker="KESAN MINYAK", old="Sabun", new="Dishwashing", new_at=6.98),
-    dict(kind="check", start=16.00, end=23.02, kicker="01 · MUDAH", title="Senang *guna*",
-         items=[("Tekan saja", 18.25), ("Terus ke kuali", 21.78)]),
-    dict(kind="check", start=23.02, end=30.60, kicker="02 · BERKESAN", title="Minyak *hilang*",
-         items=[("Cuci dengan span", 24.88), ("Sangat senang", 26.96), ("Kesan minyak hilang", 29.85)]),
-    dict(kind="icon", start=30.60, end=35.00, kicker="03 · CEPAT", title="Masa lebih *jimat*", icon="bolt"),
-    dict(kind="check", start=35.00, end=46.75, kicker="04 · HASIL", title="Kotoran *tak ada*",
-         items=[("Belakang kuali", 36.04), ("Bilas dengan air", 38.76), ("Kesan minyak hilang", 45.37)]),
-    dict(kind="icon", start=46.75, end=49.67, kicker="PUAS HATI", title="Memang *puas hati*", icon="heart"),
+    dict(kind="vs", start=0.88, end=8.17, kicker="KESAN MINYAK", old="Sabun", new="Dishwashing", new_at=6.80),
+    dict(kind="check", start=14.20, end=21.22, kicker="01 · MUDAH", title="Senang *guna*",
+         items=[("Tekan saja", 16.54), ("Terus ke kuali", 19.83)]),
+    dict(kind="check", start=21.22, end=28.25, kicker="02 · BERKESAN", title="Minyak *hilang*",
+         items=[("Cuci dengan span", 22.99), ("Sangat senang", 24.92), ("Kesan minyak hilang", 27.28)]),
+    dict(kind="icon", start=28.25, end=33.20, kicker="03 · CEPAT", title="Masa lebih *jimat*", icon="bolt"),
+    dict(kind="check", start=33.20, end=44.20, kicker="04 · HASIL", title="Kotoran *tak ada*",
+         items=[("Belakang kuali", 34.23), ("Bilas dengan air", 36.53), ("Kesan minyak hilang", 42.82)]),
+    dict(kind="icon", start=44.20, end=47.20, kicker="PUAS HATI", title="Memang *puas hati*", icon="heart"),
 ]
-RAIL = dict(start=16.00, end=46.75, steps=[(16.00, "Mudah"), (23.02, "Berkesan"), (30.60, "Jimat"), (35.00, "Hasil")])
-CTA = dict(start=49.67, button_at=50.28, button="Tekan *beg kuning*",
+RAIL = dict(start=14.20, end=44.20, steps=[(14.20, "Mudah"), (21.22, "Berkesan"), (28.25, "Jimat"), (33.20, "Hasil")])
+CTA = dict(start=46.95, button_at=47.83, button="Tekan *beg kuning*",
            items=["Kesan minyak terus hilang", "Senang guna – tekan saja", "Jimat masa", "Memang puas hati"])
