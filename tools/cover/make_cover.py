@@ -11,7 +11,7 @@ Gaya (sama dengan grafik dalam video):
              --title = 1 perkataan untuk tajuk besar (titik ditambah auto); --name = nama produk dalam kad (default --title).
   --style 2  Review: kad putih bucu bulat, kicker JetBrains Mono biru #2F6BFF, tajuk Inter 700 hitam dengan *satu perkataan*
              serif italik biru (Playfair Display), chip kelabu (--pills), pil hook putih "✳ review **produk**" di atas kad.
-             Semua teks di TENGAH kad; blok sedikit di bawah tengah gambar (default --pos center → --y 1180, pilihan owner) supaya tak tutup produk paras dada.
+             Semua teks di TENGAH kad; blok di TENGAH gambar (default --pos center, pilihan owner).
   --style 3  Tajuk atas/bawah: label kecil berjarak + tajuk besar Plus Jakarta Sans 800 bertitik, pil (pertama kuning),
              gradien gelap.
 - Pilih frame: produk jelas & penuh, muka pandang kamera, tak kabur (bandingkan beberapa masa berdekatan dulu).
@@ -33,8 +33,6 @@ e = html.escape
 pills = [p.strip() for p in o.pills.split(",") if p.strip()]
 if o.pos is None:
     o.pos = "center" if o.style == "2" else "bottom"
-if o.style == "2" and o.pos == "center" and o.y is None:
-    o.y = 1180   # style 2: blok sedikit bawah tengah supaya tak tutup produk dipegang paras dada (owner, mesin rambut)
 bottom = o.pos != "top"
 
 FONTS = """
