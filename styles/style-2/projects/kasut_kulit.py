@@ -52,7 +52,7 @@ CAPTIONS = [
 HOOK = dict(start=0.15, end=4.2, text="review **kasut lelaki**", x=350, y=860)
 
 CARDS = [
-    dict(kind="vs", start=7.20, end=12.68, kicker="PERGI MAJLIS", old="Slipper", new="Kasut", new_at=10.28),
+    dict(kind="vs", start=7.20, end=12.68, kicker="SNEAKERS", old="Slipper", new="Kasut", new_at=10.28),
     dict(kind="icon", start=12.68, end=14.16, kicker="01 · DESIGN", title="Sangat *menarik*", icon="star"),
     dict(kind="icon", start=14.16, end=15.92, kicker="02 · TAPAK", title="Tapak *anti-slip*", icon="shield"),
     dict(kind="icon", start=15.92, end=17.08, kicker="03 · SAIZ", title="Pelbagai *size*", icon="tag"),
