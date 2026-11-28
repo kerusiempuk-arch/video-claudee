@@ -19,7 +19,7 @@ TAIL = 0.7
 # --- overlay, masa ikut video SELEPAS dipotong
 END = 28.87
 CAPTION_Y = 655
-CARD_TOP = 1500
+CARD_TOP = 1350   # dinaikkan supaya kasut di kaki nampak
 
 CAPTIONS = [
     (1.59, [("Biasa", 0.08, ""), ("orang", 0.40, ""), ("laki", 0.89, ""), ("pergi", 1.13, "")]),
