@@ -23,6 +23,10 @@ CAPTIONS = [  # (tamat_kumpulan, [(perkataan, mula, gaya)]) — gaya "" / "box" 
 ]
 HOOK = dict(start=0.15, end=3.0, text="review **<produk>**", x=350, y=860)
 CARDS = [
+    # Pembuka situasi (contoh projects/beg_guni.py): kelebihan 01 sebagai "check" yang tanda apa yang dibawa
+    # dict(kind="check", start=, end=, kicker="01 · BALIK KAMPUNG", title="Bawa *banyak*", items=[("Barang banyak", <t>), ("Pakaian banyak", <t>)]),
+    # Kegunaan lain selepas kad penutup (LASAK/KUAT), sebelum CTA – tanpa nombor:
+    # dict(kind="check", start=, end=, kicker="LAGI", title="Kemas *rumah*", items=[("Mengemas rumah", <t>), ("Simpan barang", <t>)]),
     # Pembuka (pilihan): kad "check" untuk apa yang dapat sebelum kelebihan 01, ganti "vs" bila tiada perbandingan, cth
     # dict(kind="check", start=, end=, kicker="DAPAT 2 SET", title="10 pieces *satu box*", items=[("Bermagnetic", <t>), ...]),
     # Atau kad "PILIHAN" bila produk sebut warna/saiz (contoh projects/kasut.py) – hanya apa yang disebut
