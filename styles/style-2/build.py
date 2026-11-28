@@ -32,6 +32,7 @@ MIN_SIL = C.get("MIN_SILENCE", 0.30)
 PAD = C.get("PAD", 0.06)
 PUNCH = C.get("PUNCH", 1.07)
 TAIL = C.get("TAIL", 0.0)
+AUDIO_END = C.get("AUDIO_END")  # masa ASAL: suara dibisukan selepas ni (bunyi lepas perkataan terakhir), video/CTA kekal
 CAPTION_Y = C.get("CAPTION_Y", 655)
 CARD_TOP = C.get("CARD_TOP", 1500)
 DENOISE = C.get("DENOISE", True)
@@ -387,8 +388,12 @@ def build_index(keep, end, hosts, sfx_dur):
         cls = "clip seg punch" if i % 2 == 1 and PUNCH != 1.0 else "clip seg"
         segs.append(f'      <video id="seg{i}" class="{cls}" src="src.mp4" muted playsinline data-start="{f2(at)}" '
                     f'data-media-start="{a}" data-duration="{d}" data-track-index="0"></video>')
-        auds.append(f'      <audio id="vo{i}" src="voice.m4a" data-start="{f2(at)}" data-media-start="{a}" data-duration="{d}" data-volume="1" '
-                    f'data-fade-in="0.015" data-fade-out="{0.4 if i == len(keep) - 1 else 0.015}" data-track-index="1"></audio>')
+        ad, fo = d, (0.4 if i == len(keep) - 1 else 0.015)
+        if AUDIO_END is not None and b > AUDIO_END:
+            ad, fo = round(AUDIO_END - a, 3), 0.06
+        if ad > 0:
+            auds.append(f'      <audio id="vo{i}" src="voice.m4a" data-start="{f2(at)}" data-media-start="{a}" data-duration="{ad}" data-volume="1" '
+                        f'data-fade-in="0.015" data-fade-out="{fo}" data-track-index="1"></audio>')
         at += d
     sfx, lanes = [], []
     for k, (t, name, vol) in enumerate(sorted(e for e in SFX + [tuple(x) for x in C.get("EXTRA_SFX", [])] if e[0] < end)):
