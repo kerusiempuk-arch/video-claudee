@@ -16,7 +16,7 @@ TAIL = 0.7            # hujung tak dipotong senyap — masa baca CTA
 # --- overlay (build.py), masa ikut video SELEPAS dipotong (transkripsi cut.wav dari --cut-audio)
 END = 0.0             # dari --plan
 CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai CTA (top 760). boxer guna 545
-# CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360)
+# CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
 CAPTIONS = [  # (tamat_kumpulan, [(perkataan, mula, gaya)]) — gaya "" / "box" (kotak putih) / "serif" (serif italik). Max ~4 perkataan
     # (1.64, [("Zaman", 0.03, ""), ("sekarang", 0.26, "")]),
