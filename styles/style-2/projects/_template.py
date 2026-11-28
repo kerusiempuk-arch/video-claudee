@@ -7,7 +7,7 @@ REMOVE = [
 ]
 SRC_END = 99.0        # potong selepas ni (orang keluar frame / kamera jatuh). Biar ~0.6 s selepas perkataan terakhir
                       # supaya CTA kekal >= 2 s di skrin (TAIL sahaja tak panjangkan END) – semak hyperframes check (line_unread)
-TAIL = 0.7            # hujung tak dipotong senyap — masa baca CTA
+TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya senarai CTA >= 2 s)
 # AUDIO_END = 32.62   # masa ASAL: bisukan suara selepas perkataan terakhir ("aduh", "ni"…) – video & CTA kekal (contoh projects/gergaji.py)
 # PUNCH = 1.07        # punch-in pada segmen selang-seli (origin atas, kepala tak terpotong)
 # BRIGHTEN = "auto"   # video gelap (YAVG < 105) dicerahkan auto; atau {"exposure": 0.4, "shadows": 0.25, "blacks": 0.08}; None = matikan
