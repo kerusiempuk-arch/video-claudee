@@ -8,6 +8,7 @@ REMOVE = [
 SRC_END = 99.0        # potong selepas ni (orang keluar frame / kamera jatuh). Biar ~0.6 s selepas perkataan terakhir
                       # supaya CTA kekal >= 2 s di skrin (TAIL sahaja tak panjangkan END) – semak hyperframes check (line_unread)
 TAIL = 0.7            # hujung tak dipotong senyap — masa baca CTA
+# AUDIO_END = 32.62   # masa ASAL: bisukan suara selepas perkataan terakhir ("aduh", "ni"…) – video & CTA kekal (contoh projects/gergaji.py)
 # PUNCH = 1.07        # punch-in pada segmen selang-seli (origin atas, kepala tak terpotong)
 # BRIGHTEN = "auto"   # video gelap (YAVG < 105) dicerahkan auto; atau {"exposure": 0.4, "shadows": 0.25, "blacks": 0.08}; None = matikan
 # DENOISE = True      # buang bunyi latar, kekalkan suara utama sahaja
@@ -15,13 +16,17 @@ TAIL = 0.7            # hujung tak dipotong senyap — masa baca CTA
 # --- overlay (build.py), masa ikut video SELEPAS dipotong (transkripsi cut.wav dari --cut-audio)
 END = 0.0             # dari --plan
 CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai CTA (top 760). boxer guna 545
-# CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360)
+# CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
 CAPTIONS = [  # (tamat_kumpulan, [(perkataan, mula, gaya)]) — gaya "" / "box" (kotak putih) / "serif" (serif italik). Max ~4 perkataan
     # (1.64, [("Zaman", 0.03, ""), ("sekarang", 0.26, "")]),
 ]
 HOOK = dict(start=0.15, end=3.0, text="review **<produk>**", x=350, y=860)
 CARDS = [
+    # Pembuka situasi (contoh projects/beg_guni.py): kelebihan 01 sebagai "check" yang tanda apa yang dibawa
+    # dict(kind="check", start=, end=, kicker="01 · BALIK KAMPUNG", title="Bawa *banyak*", items=[("Barang banyak", <t>), ("Pakaian banyak", <t>)]),
+    # Kegunaan lain selepas kad penutup (LASAK/KUAT), sebelum CTA – tanpa nombor:
+    # dict(kind="check", start=, end=, kicker="LAGI", title="Kemas *rumah*", items=[("Mengemas rumah", <t>), ("Simpan barang", <t>)]),
     # Pembuka (pilihan): kad "check" untuk apa yang dapat sebelum kelebihan 01, ganti "vs" bila tiada perbandingan, cth
     # dict(kind="check", start=, end=, kicker="DAPAT 2 SET", title="10 pieces *satu box*", items=[("Bermagnetic", <t>), ...]),
     # Atau kad "PILIHAN" bila produk sebut warna/saiz (contoh projects/kasut.py) – hanya apa yang disebut
