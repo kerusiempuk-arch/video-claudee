@@ -7,6 +7,8 @@ REMOVE = [
     (24.42, 29.84), # "mata dia lain pada lain, okay" (ulangan) + "emm, bermina" (ulangan)
 ]
 SRC_END = 33.3
+# Bunyi "aduh/ni" selepas "beg kuning" (sumber 32.65–32.8) dibisukan: selepas build, dalam hf/index.html
+# audio vo7 data-duration 2.42 -> 1.75, data-fade-out 0.06 (video & CTA kekal hingga 19.0 s)
 TAIL = 0.7
 # --- overlay, masa ikut video SELEPAS dipotong
 END = 19.00
