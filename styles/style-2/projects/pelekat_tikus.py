@@ -1,4 +1,5 @@
 # Pelekat tikus / perangkap tikus (Drive 1bsnwtcVPV-fZCMcflWjUK9bCKvgFKAaR)
+# Cover: python3 -I tools/cover/make_cover.py <raw> 32.5 cover.png --style 2 --kicker "tanpa racun · getah kuat" --title "Pelekat tikus *murah*" --pills "Tanpa bahan kimia,Getah sangat kuat,Banyak pieces"
 REMOVE = [
     (1.34, 1.86),    # "aa"
     (7.48, 7.82),    # "aa"
