@@ -1,4 +1,4 @@
-# Pencakar kecil / penggembur tanah (Drive 17UunrScUAnRi4fIa31gAJHZNLTmhmppr)
+# Pencakar mini / penggembur tanah (Drive 17UunrScUAnRi4fIa31gAJHZNLTmhmppr)
 REMOVE = [
     (0.0, 0.49),     # "Haa,"
     (2.70, 3.71),    # "Okay, aa,"
@@ -13,11 +13,12 @@ REMOVE = [
     (35.45, 36.07),  # "aa,"
     (36.82, 38.50),  # "okay."
     (39.62, 44.62),  # "Sesuai tu nak gembur pokok bunga, pokok-pokok sayur." – diulang, simpan ayat kedua
+    (46.05, 46.31),  # "aa," sebelum "tanah"
 ]
 SRC_END = 51.97
 TAIL = 0.7
 # --- overlay, masa ikut video SELEPAS dipotong
-END = 34.36
+END = 34.10
 CAPTION_Y = 655
 
 CAPTIONS = [
@@ -39,21 +40,21 @@ CAPTIONS = [
     (18.00, [("Aku", 17.00, ""), ("buat", 17.13, ""), ("macam", 17.33, ""), ("tu", 17.51, ""), ("saja.", 17.59, "serif")]),
     (19.07, [("Bahagian", 18.00, ""), ("atas", 18.57, "box"), ("ni", 18.97, "")]),
     (20.42, [("untuk", 19.07, ""), ("nak", 19.54, ""), ("pecahkan", 19.74, "serif")]),
-    (22.00, [("batu-batu", 20.42, "box"), ("ayam", 21.16, ""), ("kecil.", 21.48, "")]),
+    (22.00, [("batu-batu", 20.42, "box"), ("yang", 21.16, ""), ("kecil.", 21.48, "")]),
     (23.59, [("Kita", 22.00, ""), ("ketuk", 22.33, "box"), ("macam", 22.49, ""), ("tu", 22.83, ""), ("saja.", 23.00, "")]),
     (25.00, [("Batu-batu", 23.59, ""), ("yang", 24.25, ""), ("besar", 24.56, "box")]),
     (26.00, [("ataupun", 25.00, ""), ("tanah", 25.17, ""), ("yang", 25.46, ""), ("mengeras,", 25.74, "serif")]),
     (26.89, [("dia", 26.00, ""), ("akan", 26.14, ""), ("jadi", 26.33, ""), ("hancur.", 26.52, "box")]),
     (27.49, [("Agak", 26.89, ""), ("sangat", 26.95, ""), ("murah.", 27.18, "serif")]),
     (28.54, [("Sesuai", 27.49, ""), ("untuk", 27.77, ""), ("nak", 28.04, ""), ("gemburkan", 28.15, "box")]),
-    (29.93, [("pokok,", 28.54, ""), ("tanah", 29.40, "")]),
-    (31.28, [("sekitar", 29.93, ""), ("pokok-pokok", 30.18, ""), ("bunga,", 30.85, "serif")]),
-    (32.20, [("pokok", 31.28, ""), ("sayur.", 31.59, "box")]),
-    (33.16, [("Berminat,", 32.20, ""), ("dapatkan", 32.60, "")]),
-    (34.36, [("di", 33.16, ""), ("beg kuning", 33.21, "serif")]),
+    (29.67, [("pokok,", 28.54, ""), ("tanah", 29.14, "")]),
+    (31.02, [("sekitar", 29.67, ""), ("pokok-pokok", 29.92, ""), ("bunga,", 30.59, "serif")]),
+    (31.94, [("pokok", 31.02, ""), ("sayur.", 31.33, "box")]),
+    (32.90, [("Berminat,", 31.94, ""), ("dapatkan", 32.34, "")]),
+    (34.10, [("di", 32.90, ""), ("beg kuning", 32.95, "serif")]),
 ]
 
-HOOK = dict(start=0.15, end=3.0, text="review **pencakar kecil**", x=350, y=860)
+HOOK = dict(start=0.15, end=3.0, text="review **pencakar mini**", x=350, y=860)
 
 CARDS = [
     dict(kind="icon", start=0.37, end=2.25, kicker="01 · SAIZ", title="Saiz *kecil*", icon="star"),
@@ -66,10 +67,10 @@ CARDS = [
     dict(kind="icon", start=12.00, end=18.00, kicker="05 · CARA GUNA", title="Gembur *tanah*", icon="bolt"),
     dict(kind="check", start=18.00, end=27.49, kicker="06 · BAHAGIAN ATAS", title="Pecah *batu*",
          items=[("Batu-batu kecil", 20.42), ("Batu besar & tanah keras", 24.56), ("Jadi hancur", 26.52)]),
-    dict(kind="check", start=27.49, end=31.50, kicker="07 · SESUAI", title="Bunga & *sayur*",
-         items=[("Gembur tanah", 28.15), ("Pokok bunga", 30.85), ("Pokok sayur", 31.59)]),
+    dict(kind="check", start=27.49, end=31.24, kicker="07 · SESUAI", title="Bunga & *sayur*",
+         items=[("Gembur tanah", 28.15), ("Pokok bunga", 30.59), ("Pokok sayur", 31.33)]),
 ]
-RAIL = dict(start=0.37, end=31.50, steps=[(0.37, "Saiz"), (2.25, "Pemegang"), (4.74, "Dua fungsi"), (8.05, "Pokok"),
+RAIL = dict(start=0.37, end=31.24, steps=[(0.37, "Saiz"), (2.25, "Pemegang"), (4.74, "Dua fungsi"), (8.05, "Pokok"),
                                           (12.00, "Cara guna"), (18.00, "Pecah batu"), (27.49, "Bunga & sayur")])
-CTA = dict(start=31.50, button_at=32.60, button="Tekan *beg kuning*",
+CTA = dict(start=31.24, button_at=32.34, button="Tekan *beg kuning*",
            items=["Pemegang selesa, anti slip", "Atas & bawah – bawah tajam", "Pecah batu & tanah keras", "Agak sangat murah"])
