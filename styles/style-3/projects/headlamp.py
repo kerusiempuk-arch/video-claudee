@@ -35,3 +35,5 @@ HEADS = [
 ]
 IMAGES = []   # tiada gambar produk diberi
 CTA = dict(start=26.55, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 22.0 work/v1/cover.png --style 3 --title "Lampu Kepala LED." \
+#   --kicker "Sangat terang · Boleh zoom" --pills "Indikator bateri,Tali lembut,Lampu tepi merah" --pos bottom --y 600   # produk di pinggang
