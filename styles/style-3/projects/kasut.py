@@ -1,6 +1,6 @@
 # Kasut kanvas EVA (Drive 1CXR4s91Dm0aCr7abdPUjYUUEbSed9mOu) — Style 3, TANPA SUARA (video asal tiada pitch)
 # Bina: python3 -I styles/style-3/build.py work/v1/raw.mp4 styles/style-3/projects/kasut.py work/v1/hf
-# Fakta dari listing + owner: kasut sneaker man casual, senang sarung, saiz 39–44 (kaki lebar → pilih 1 saiz besar), hitam & biru gelap,
+# Fakta dari listing + owner: kasut sneaker man casual, senang sarung, saiz 39–44 (kaki lebar → pilih 1 saiz besar), hitam, biru, coklat,
 # Ship Today, Ready Stock. Suara video dibisukan selepas build (hf/voice.m4a → senyap): tiada suara utama.
 
 SILENCE_DB = -200     # tiada suara → jangan potong "senyap" automatik
@@ -16,7 +16,7 @@ POSITION = "bottom"
 END = 18.3
 HEADS = [
     dict(start=0.0, end=3.4, kicker="Man casual", title="Kasut sneaker.", pills=[(1.2, "Ready stock")]),
-    dict(start=3.4, end=6.8, kicker="Warna", title="2 pilihan.", pills=[(3.9, "Hitam"), (4.8, "Biru gelap")]),
+    dict(start=3.4, end=6.8, kicker="Warna", title="3 pilihan.", pills=[(3.8, "Hitam"), (4.5, "Biru"), (5.2, "Coklat")]),
     dict(start=6.8, end=10.2, kicker="Design", title="Senang sarung.", pills=[(7.5, "Tapak putih")]),
     dict(start=10.2, end=13.6, kicker="Saiz · dari", big=[(10.6, "39"), (11.6, "44")],
          sub="kaki lebar? ambil 1 saiz besar."),
