@@ -24,3 +24,5 @@ IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
     dict(src="work/v1/img/p2.jpg", start=8.70, end=11.30),  # "nak welding ... semua" – pelbagai aktiviti kimpalan
 ]
 CTA = dict(start=12.36, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 8.2 work/v1/cover.png --style 3 --title "Welding Rod." \
+#   --kicker "100 pieces · Siap bekas" --pills "Lebih kemas,Lebih tersusun,Sangat murah" --pos bottom --y 760
