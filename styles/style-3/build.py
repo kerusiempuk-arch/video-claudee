@@ -12,6 +12,8 @@ Automatik:
   1. Potongan: senyap > MIN_SILENCE + REMOVE (aaa/okay/ulangan/gagap) + SRC_END. Satu <video> setiap segmen;
      segmen selang-seli punch-in PUNCH (origin atas). Masa overlay = masa SELEPAS potong.
   2. Suara utama sahaja: highpass + RNNoise (arnndn) + lowpass, −14 LUFS. Video dibisukan.
+     NO_VOICE = True (video tanpa pitch): tiada potong-senyap, tiada audio video — SFX sahaja; owner tambah lagu
+     dari TikTok Commercial Music Library masa upload (lagu komersial tak ditanam: hak cipta).
   3. Video gelap (YAVG < DARK_Y) dicerahkan melalui `hyperframes media-treatment`.
   4. Overlay Style 3: gradien gelap di atas, HEADS (label + tajuk / nombor besar + pil), IMAGES (kad gambar
      produk, latar blur + gelap), CTA (pil kuning + anak panah), sound effect.
@@ -42,6 +44,7 @@ IMG_W = C.get("IMG_W", 1000)         # lebar kad gambar produk
 DENOISE = C.get("DENOISE", True)
 DARK_Y = C.get("DARK_Y", 105)
 BRIGHTEN = C.get("BRIGHTEN", "auto")
+NO_VOICE = C.get("NO_VOICE", False)  # video tanpa pitch: tiada potong-senyap, audio video dibuang (lagu ditambah di TikTok)
 esc = html.escape
 
 
@@ -81,6 +84,8 @@ def plan_cuts():
                 sil.append((start + PAD, t - PAD))
             start = None
     sil = [(a, min(b, src_end - TAIL)) for a, b in sil if a < src_end - TAIL]
+    if NO_VOICE:
+        sil = []
     cuts = sorted([(a, b) for a, b in sil if b > a] + [tuple(r) for r in REMOVE] + [(src_end, 1e9)])
     merged = []
     for a, b in cuts:
@@ -294,8 +299,9 @@ def build_index(keep, end, hosts, sfx_dur):
         cls = "clip seg punch" if i % 2 == 1 and PUNCH != 1.0 else "clip seg"
         segs.append(f'      <video id="seg{i}" class="{cls}" src="src.mp4" muted playsinline data-start="{f2(at)}" '
                     f'data-media-start="{a}" data-duration="{d}" data-track-index="0"></video>')
-        auds.append(f'      <audio id="vo{i}" src="voice.m4a" data-start="{f2(at)}" data-media-start="{a}" data-duration="{d}" data-volume="1" '
-                    f'data-fade-in="0.015" data-fade-out="{0.4 if i == len(keep) - 1 else 0.015}" data-track-index="1"></audio>')
+        if not NO_VOICE:
+            auds.append(f'      <audio id="vo{i}" src="voice.m4a" data-start="{f2(at)}" data-media-start="{a}" data-duration="{d}" data-volume="1" '
+                        f'data-fade-in="0.015" data-fade-out="{0.4 if i == len(keep) - 1 else 0.015}" data-track-index="1"></audio>')
         at += d
     sfx, lanes = [], []
     for k, (t, name, vol) in enumerate(sorted(e for e in SFX + [tuple(x) for x in C.get("EXTRA_SFX", [])] if e[0] < end)):
@@ -355,7 +361,10 @@ def main():
     if "--plan" in sys.argv:
         return
     voice = os.path.join(W, "voice.m4a")
-    clean_voice(voice)
+    if NO_VOICE and "--cut-audio" not in sys.argv:
+        print("# NO_VOICE: tiada suara – audio video dibuang, SFX sahaja")
+    else:
+        clean_voice(voice)
     if "--cut-audio" in sys.argv:
         out = sys.argv[sys.argv.index("--cut-audio") + 1]
         cut_audio(voice, keep, out)

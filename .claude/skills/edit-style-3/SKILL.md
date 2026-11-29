@@ -16,6 +16,7 @@ reference video). Template: `projects/_template.py`. Design notes: `styles/style
 3. **Keep only the main voice** — automatic (RNNoise, −14 LUFS; video muted).
 4. **Brighten dark footage** — automatic (mean luma < 105). Check stills; override with `BRIGHTEN`.
 5. Sound effects — automatic (whoosh title / pop pill / click number / sparkle image / ping CTA).
+   **Video with no pitch voice** (only wind/background, whisper finds no sentences): set `NO_VOICE = True` — no silence cutting, video audio dropped, SFX only. Take facts from the listing screenshots + owner. Don't embed commercial music (copyright); tell the owner to add a trending song from TikTok's Commercial Music Library on upload. Example `projects/kasut.py`.
 6. **No bottom subtitles** in Style 3 (owner's choice). Text = headlines + pills only.
 7. Send **draft frames first**, then a **draft preview video**; final `-q high` render only after approval.
 8. Never invent product facts (sizes, colours, prices, combo count). Only what is said, or what the owner confirms.

@@ -31,6 +31,7 @@ Hook (masalah/situasi + pil) → masalah → **Penyelesaian** (nama produk + kad
 - **Potong senyap** > 0.3 s; bahagian dalam `REMOVE` (aaa / emm / okay / ulangan / gagap) dibuang.
 - **Punch-in** 1.07 pada setiap jump cut (selang-seli, kepala tak terpotong).
 - **Suara utama sahaja** (highpass + RNNoise + lowpass), −14 LUFS.
+- **`NO_VOICE = True`** (video tanpa suara pitch): tiada potong-senyap, audio video dibuang, SFX sahaja; lagu ditambah di TikTok (Commercial Music Library). Contoh `projects/kasut.py`.
 - **Video gelap dicerahkan** (purata luma < 105 → `hyperframes media-treatment`).
 - **Sound effect**: whoosh (tajuk baru), pop (pil), click (nombor bertukar), sparkle (kad gambar), ping (CTA).
 
