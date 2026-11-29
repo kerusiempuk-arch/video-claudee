@@ -36,6 +36,7 @@ AUDIO_END = C.get("AUDIO_END")  # masa ASAL: suara dibisukan selepas ni (bunyi l
 CAPTION_Y = C.get("CAPTION_Y", 655)
 CARD_TOP = C.get("CARD_TOP", 1500)
 DENOISE = C.get("DENOISE", True)
+VOICE_BOOST = C.get("VOICE_BOOST", [])  # masa ASAL: [(mula, tamat, dB), ...] kuatkan perkataan yang disebut perlahan
 DARK_Y = C.get("DARK_Y", 105)
 BRIGHTEN = C.get("BRIGHTEN", "auto")
 esc = html.escape
@@ -100,7 +101,10 @@ def clean_voice(out):
             os.makedirs(os.path.dirname(RNN), exist_ok=True)
             sh(["curl", "-sSL", "-o", RNN, RNN_URL])
         chain = f"highpass=f=80,arnndn=m={RNN},lowpass=f=12000"
-    sh(["ffmpeg", "-v", "error", "-y", "-i", RAW, "-vn", "-af", chain + ",loudnorm=I=-14:TP=-2",
+    chain += ",loudnorm=I=-14:TP=-2"
+    if VOICE_BOOST:
+        chain += "".join(f",volume={db}dB:enable='between(t,{a},{b})'" for a, b, db in VOICE_BOOST) + ",alimiter=limit=0.8"
+    sh(["ffmpeg", "-v", "error", "-y", "-i", RAW, "-vn", "-af", chain,
         "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k", out])
 
 

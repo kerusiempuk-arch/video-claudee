@@ -9,6 +9,7 @@ REMOVE = [
 ]
 SRC_END = 31.21
 TAIL = 1.2
+VOICE_BOOST = [(15.22, 16.06, 10)]  # "sangat kuat" disebut perlahan
 # --- overlay, masa ikut video SELEPAS dipotong
 END = 23.15
 CAPTION_Y = 655
@@ -54,6 +55,4 @@ RAIL = dict(start=1.37, end=19.12, steps=[(1.37, "Tahan"), (6.59, "Cangkuk"), (9
 CTA = dict(start=19.12, button_at=20.68, button="Tekan *beg kuning*",
            items=["Tak berkarat, salutan plastik", "Cangkuk karabiner", "Sangat kuat, susah putus", "Panjang 15 meter"])
 
-# NOTA video ini: "sangat kuat" (sumber 15.22–16.06) disebut perlahan — selepas build.py, kuatkan dalam hf/voice.m4a:
-#   ffmpeg -i voice_orig.m4a -af "volume=10dB:enable='between(t,15.22,16.06)',alimiter=limit=0.8" -c:a aac -b:a 192k hf/voice.m4a
 # COVER: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 29.0 work/v1/cover.png --style 2 --kicker "tak berkarat · 15 meter" --title "Wire *rope*" --pills "Salutan plastik,Karabiner,Susah putus" --y 1250
