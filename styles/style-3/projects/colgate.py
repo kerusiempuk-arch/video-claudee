@@ -31,3 +31,6 @@ IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
     dict(src="work/v3/img/p4.jpg", start=16.50, end=18.40),  # peppermint flavor
 ]
 CTA = dict(start=20.48, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v3/raw.mp4 12.5 work/v3/cover.png --style 3 --title "Colgate Harry Potter." \
+#   --kicker "Edisi terhad · Peppermint" --pills "Sekali dengan berus gigi,Warna oren,Harga murah" --pos bottom --y 1100
+#   (y 1100: teks di bawah produk supaya tiub + berus nampak jelas)
