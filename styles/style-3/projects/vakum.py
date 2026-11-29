@@ -39,3 +39,6 @@ IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
     dict(src="work/v1/img/p4.jpg", start=34.8, end=37.9),   # filter
 ]
 CTA = dict(start=37.98, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 5.5 work/v1/cover.png --style 3 --title "Vakum Kereta." \
+#   --kicker "Tanpa wayar · Sedutan kuat" --pills "Ada berus,Tempat sempit,Ada filter" --pos bottom --y 1100
+#   (vakum dipegang paras dada; y 760 tutup produk → turunkan ke 1100 supaya produk jelas)
