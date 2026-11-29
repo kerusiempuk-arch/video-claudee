@@ -33,6 +33,7 @@ IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
     dict(src="work/v1/img/p3.jpg", start=0.90, end=3.00),    # gulung + beg bertali
     dict(src="work/v1/img/p1.jpg", start=10.80, end=12.60),  # tebal
     dict(src="work/v1/img/p4.jpg", start=12.70, end=14.60),  # tahan tarik — susah koyak/bocor
-    dict(src="work/v1/img/p2.jpg", start=15.20, end=17.60),  # tali / no leakage
 ]
 CTA = dict(start=25.28, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 1.8 work/v1/cover.png --style 3 --title "Beg Sampah." \
+#   --kicker "Bertali · Tebal" --pills "4 gulung,Susah koyak,Tak payah ikat" --pos bottom --y 600   # pek dipegang paras pinggang
