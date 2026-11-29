@@ -22,3 +22,5 @@ HEADS = [
 ]
 IMAGES = []   # tiada gambar produk diberi
 CTA = dict(start=14.32, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 0.8 work/v1/cover.png --style 3 --title "Kuali Tak Melekat." \
+#   --kicker "Siap ada penutup" --pills "Pemegang selesa,Penutup lutsinar,Tak kemek" --pos bottom --y 600   # kuali di paras pinggang
