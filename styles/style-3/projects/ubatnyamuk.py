@@ -31,9 +31,14 @@ HEADS = [  # masa SELEPAS potong
     dict(start=10.0, end=14.0, kicker="Stand dia", title="4 kaki.", pills=[(12.45, "Lebih stabil")]),
     dict(start=14.0, end=16.9, kicker="Yang biasa", title="Tegang ke atas.", pills=[(14.9, "Itu saja")]),
     dict(start=16.9, end=20.35, kicker="Beli ni", title="Siap bagi.", pills=[(18.9, "Sangat banyak")]),
-    dict(start=20.35, end=22.3, kicker="Dapat", big=[(20.4, "20")], sub="lingkaran coil."),
-    dict(start=22.3, end=25.2, kicker="Selain nyamuk", title="Serangga lain.",
-         pills=[(23.7, "Cegah serangga terbang")]),
+    dict(start=20.35, end=22.3, kicker="Satu pek", big=[(20.4, "20")], sub="lingkaran coil."),
+    dict(start=22.3, end=24.8, kicker="Selain nyamuk", title="Serangga lain.",
+         pills=[(23.4, "Cegah serangga terbang")]),
 ]
-IMAGES = []   # tiada gambar produk diberi
-CTA = dict(start=25.2, text="Beli di beg kuning")
+IMAGES = [  # screenshot listing dari owner (crop-listing.py)
+    dict(src="work/v1/img/p1.jpg", start=4.75, end=6.4),    # pek + gegelung
+    dict(src="work/v1/img/p2.jpg", start=12.4, end=14.0),   # tahan jatuh, pemegang
+    dict(src="work/v1/img/p3.jpg", start=19.0, end=22.3),   # set lengkap, 20 keping
+    dict(src="work/v1/img/p4.jpg", start=23.5, end=24.8),   # nyamuk, lalat, serangga terbang
+]
+CTA = dict(start=24.8, text="Beli di beg kuning")
