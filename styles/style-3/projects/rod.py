@@ -19,5 +19,8 @@ HEADS = [
     dict(start=8.7, end=11.3, kicker="Nak welding", title="Beli ini saja."),
     dict(start=11.3, end=12.36, kicker="Harga", title="Sangat murah."),
 ]
-IMAGES = []   # tiada gambar produk diberi
+IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
+    dict(src="work/v1/img/p1.jpg", start=0.40, end=2.55),   # set kimpalan + rod
+    dict(src="work/v1/img/p2.jpg", start=8.70, end=11.30),  # "nak welding ... semua" – pelbagai aktiviti kimpalan
+]
 CTA = dict(start=12.36, text="Beli di beg kuning")
