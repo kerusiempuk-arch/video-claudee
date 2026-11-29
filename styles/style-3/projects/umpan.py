@@ -27,3 +27,5 @@ HEADS = [
 ]
 IMAGES = []   # tiada gambar produk diberi
 CTA = dict(start=9.20, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/vid1/raw.mp4 19.6 work/vid1/cover.png --style 3 --title "Umpan Tikus." \
+#   --kicker "Senang guna · Berkesan" --pills "Tabur je,Macam biji beras,Sangat berkesan" --pos bottom --y 1420   # teks di bawah paket, tak tutup muka
