@@ -39,3 +39,5 @@ IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
     dict(src="work/v3new/img/p2.jpg", start=20.10, end=24.50),  # sarung / bekas
 ]
 CTA = dict(start=24.61, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v3new/raw.mp4 38.5 work/v3new/cover.png --style 3 --title "Screwdriver Magnet." \
+#   --kicker "10 pcs · Mata bermagnet" --pills "Kepala bunga,Skru tak jatuh,Ada bekas simpan" --pos bottom --y 760   # produk di dada → teks di tengah
