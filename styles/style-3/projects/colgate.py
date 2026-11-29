@@ -24,5 +24,10 @@ HEADS = [
          pills=[(12.69, "Sangat murah"), (14.54, "Selesa diguna")]),
     dict(start=16.12, end=20.48, kicker="Rasa dia", title="Peppermint.", pills=[(18.51, "Berminat?")]),
 ]
-IMAGES = []   # tiada gambar produk diberi
+IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
+    dict(src="work/v3/img/p1.jpg", start=1.20, end=3.30),    # listing utama Harry Potter
+    dict(src="work/v3/img/p3.jpg", start=8.00, end=10.20),   # ubat gigi warna oren
+    dict(src="work/v3/img/p2.jpg", start=10.30, end=12.25),  # tiub + kotak
+    dict(src="work/v3/img/p4.jpg", start=16.50, end=18.40),  # peppermint flavor
+]
 CTA = dict(start=20.48, text="Beli di beg kuning")
