@@ -29,5 +29,10 @@ HEADS = [
          pills=[(19.84, "Tak payah simpul")]),
     dict(start=21.08, end=25.28, kicker="Just", title="Tarik tali.", pills=[(23.18, "Tutup sendiri")]),
 ]
-IMAGES = []
+IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
+    dict(src="work/v1/img/p3.jpg", start=0.90, end=3.00),    # gulung + beg bertali
+    dict(src="work/v1/img/p1.jpg", start=10.80, end=12.60),  # tebal
+    dict(src="work/v1/img/p4.jpg", start=12.70, end=14.60),  # tahan tarik — susah koyak/bocor
+    dict(src="work/v1/img/p2.jpg", start=15.20, end=17.60),  # tali / no leakage
+]
 CTA = dict(start=25.28, text="Beli di beg kuning")
