@@ -10,13 +10,13 @@ REMOVE = [
     (13.81, 14.33),  # "okey"
     (15.72, 18.44),  # "nak, nak" (ulang)
 ]
-SRC_END = 23.2
-TAIL = 1.9
+SRC_END = 22.25     # owner: tamat terus selepas "klik beg kuning ni"
+TAIL = 0.1
 
 # Kepala di atas frame (y ~5–30 %) → tajuk, CTA & gradien di BAWAH.
 POSITION = "bottom"
 
-END = 13.27
+END = 12.32
 HEADS = [
     dict(start=0.0, end=2.23, kicker="Nak rumah", title="Bebas tikus."),
     dict(start=2.23, end=3.56, kicker="Ini dia", title="Umpan tikus."),
