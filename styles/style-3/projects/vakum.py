@@ -31,5 +31,11 @@ HEADS = [
     dict(start=34.5, end=38.0, kicker="Dalam dia", title="Ada filter.",
          pills=[(36.56, "Tempat angin keluar")]),
 ]
-IMAGES = []
+IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
+    dict(src="work/v1/img/p1.jpg", start=0.5, end=3.6),     # Cordless Mini Car Vacuum
+    dict(src="work/v1/img/p3.jpg", start=7.5, end=9.4),     # muncung berus
+    dict(src="work/v1/img/p7.jpg", start=12.3, end=15.3),   # tempat sempit (masa demo)
+    dict(src="work/v1/img/p5.jpg", start=24.0, end=26.6),   # sedutan kuat
+    dict(src="work/v1/img/p4.jpg", start=34.8, end=37.9),   # filter
+]
 CTA = dict(start=37.98, text="Beli di beg kuning")
