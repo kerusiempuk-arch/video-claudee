@@ -53,3 +53,6 @@ CARDS = [
 RAIL = dict(start=1.37, end=19.12, steps=[(1.37, "Tahan"), (6.59, "Cangkuk"), (9.64, "Sesuai"), (12.33, "Kuat"), (14.94, "Saiz")])
 CTA = dict(start=19.12, button_at=20.68, button="Tekan *beg kuning*",
            items=["Tak berkarat, salutan plastik", "Cangkuk karabiner", "Sangat kuat, susah putus", "Panjang 15 meter"])
+
+# NOTA video ini: "sangat kuat" (sumber 15.22–16.06) disebut perlahan — selepas build.py, kuatkan dalam hf/voice.m4a:
+#   ffmpeg -i voice_orig.m4a -af "volume=10dB:enable='between(t,15.22,16.06)',alimiter=limit=0.8" -c:a aac -b:a 192k hf/voice.m4a
