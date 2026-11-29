@@ -22,15 +22,20 @@ POSITION = "bottom"
 END = 30.07
 HEADS = [
     dict(start=0.0, end=2.1, kicker="Set Big", title="Screwdriver Magnet."),
-    dict(start=2.1, end=6.35, kicker="Dalam satu set", big=[(3.65, "10")], sub="pisau semua sekali."),
+    dict(start=2.1, end=6.35, kicker="Dalam satu set", big=[(3.65, "10 pcs")], sub="semua dalam satu set."),
     dict(start=6.35, end=9.75, kicker="Sangat sesuai", title="Nak drill.",
          pills=[(7.3, "Plate besi"), (8.25, "Zink")]),
     dict(start=9.75, end=16.06, kicker="Mata dia", title="Magnet.",
-         pills=[(11.35, "Kepala bunga · Philips"), (14.3, "Semua kepala magnet")]),
+         pills=[(11.35, "Kepala bunga · Philips"), (14.3, "Mata bermagnet")]),
     dict(start=16.06, end=19.86, kicker="Tempat sempit", title="Skru tak jatuh.",
          pills=[(18.2, "Senang nak skru")]),
     dict(start=19.86, end=24.61, kicker="Ada bekas", title="Lagi kemas.",
          pills=[(22.11, "Senang simpan"), (23.66, "Lagi tersusun")]),
 ]
-IMAGES = []   # tiada gambar produk diberi (tanya owner)
+IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
+    dict(src="work/v3new/img/p1.jpg", start=2.30, end=6.20),    # set 10 pcs dalam kotak
+    dict(src="work/v3new/img/p6.jpg", start=6.50, end=9.60),    # pelbagai fungsi / mata gerudi
+    dict(src="work/v3new/img/p4.jpg", start=16.20, end=19.80),  # magnet kuat, skru tak jatuh
+    dict(src="work/v3new/img/p2.jpg", start=20.10, end=24.50),  # sarung / bekas
+]
 CTA = dict(start=24.61, text="Beli di beg kuning")
