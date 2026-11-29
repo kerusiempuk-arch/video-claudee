@@ -30,3 +30,5 @@ IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
     dict(src="work/v1/img/p4.jpg", start=9.80, end=11.70),  # size chart / tahan lasak
 ]
 CTA = dict(start=15.30, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 28.5 work/v1/cover.png --style 3 --title "Seluar Kargo." \
+#   --kicker "Banyak poket · Kain tebal" --pills "Tahan lasak,Heavy duty,Sesuai aktiviti lasak" --pos bottom --y 760   # teks di dada, bawah muka
