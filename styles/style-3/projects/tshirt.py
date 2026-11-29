@@ -30,3 +30,5 @@ IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
     dict(src="work/v1/img/p2.jpg", start=8.9, end=10.5),   # carta saiz M–4XL
 ]
 CTA = dict(start=12.3, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 12.2 work/v1/cover.png --style 3 --title "T-Shirt Hitam." \
+#   --kicker "Kain lembut · Tak panas" --pills "Selesa dipakai,Sesuai santai,Saiz M – 4XL" --pos bottom --y 760
