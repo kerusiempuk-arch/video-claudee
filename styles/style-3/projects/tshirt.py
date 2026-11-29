@@ -8,13 +8,13 @@ REMOVE = [
     (11.45, 12.12),  # "okay"
     (13.30, 21.86),  # "method dia" (tak jelas) + "okay baju ni / okay baju ni tak ada" (ulangan) — simpan "baju ni sangat selesa"
 ]
-SRC_END = 28.45
+SRC_END = 28.04   # tamat sejurus selepas "beg kuning" (owner: buang "ni" di hujung)
 TAIL = 0.3
 
 # Kepala di bahagian atas frame (y ~15–30 %) → tajuk, CTA & gradien di BAWAH.
 POSITION = "bottom"
 
-END = 16.02
+END = 15.61
 HEADS = [
     dict(start=0.0, end=3.25, kicker="Kain dia", title="Sangat lembut.", pills=[(1.75, "Pakai tak panas")]),
     dict(start=3.25, end=7.25, kicker="Sesuai untuk", title="Santai-santai.",
