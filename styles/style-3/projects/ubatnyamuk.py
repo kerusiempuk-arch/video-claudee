@@ -42,3 +42,5 @@ IMAGES = [  # screenshot listing dari owner (crop-listing.py)
     dict(src="work/v1/img/p4.jpg", start=23.5, end=24.8),   # nyamuk, lalat, serangga terbang
 ]
 CTA = dict(start=24.8, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 1.0 work/v1/cover.png --style 3 --title "Mosquito Coils." \
+#   --kicker "Stand 4 kaki · Lebih stabil" --pills "20 coil satu pek,Melengkung ke bawah,Cegah serangga terbang" --pos bottom --y 760
