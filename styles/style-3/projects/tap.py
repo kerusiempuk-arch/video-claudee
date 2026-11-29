@@ -1,0 +1,26 @@
+# Set tap / drat M6–M12 (Drive 1reAPMDcgSXuzKfqkLtB4eIJgNkIxbAJn) — Style 3
+# Bina: python3 -I styles/style-3/build.py work/v1/raw.mp4 styles/style-3/projects/tap.py work/v1/hf
+
+REMOVE = [
+    (0.0, 5.74),     # ambil pertama "tengok, size daripada M6 sampai M12" (diulang 20.5 s)
+    (16.24, 16.44),  # "aa"
+    (19.68, 20.48),  # "okey"
+]
+SRC_END = 33.27
+TAIL = 1.9
+
+# Kepala di bahagian atas frame → tajuk, CTA & gradien di BAWAH.
+POSITION = "bottom"
+
+END = 23.72
+HEADS = [
+    dict(start=0.0, end=5.9, kicker="Guna untuk", title="Buat drat.",
+         pills=[(2.6, "Buka nat"), (3.95, "Skru patah dalam lubang")]),
+    dict(start=5.9, end=12.0, kicker="Masalah", title="Skru lus.",
+         pills=[(8.3, "Drat dah lus"), (10.43, "Boleh buat balik")]),
+    dict(start=12.0, end=15.6, kicker="Saiz · dari", big=[(14.1, "M6"), (14.75, "M12")], sub="pelbagai saiz."),
+    dict(start=15.6, end=19.6, kicker="Siap ada", title="Pemegang.", pills=[(17.6, "Tak payah alat lain")]),
+    dict(start=19.6, end=21.5, kicker="Satu set", title="Dah lengkap."),
+]
+IMAGES = []   # tiada gambar produk diberi
+CTA = dict(start=21.5, text="Beli di beg kuning")
