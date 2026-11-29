@@ -1,5 +1,5 @@
 # Set tap / drat M6–M12 (Drive 1reAPMDcgSXuzKfqkLtB4eIJgNkIxbAJn) — Style 3
-# Bina: python3 -I styles/style-3/build.py work/v1/raw.mp4 styles/style-3/projects/tap.py work/v1/hf
+# Bina: python3 -I styles/style-3/build.py work/v1/raw_blur.mp4 styles/style-3/projects/tap.py work/v1/hf
 
 REMOVE = [
     (0.0, 5.74),     # ambil pertama "tengok, size daripada M6 sampai M12" (diulang 20.5 s)
