@@ -1,9 +1,9 @@
 # Kasut kanvas EVA (Drive 1CXR4s91Dm0aCr7abdPUjYUUEbSed9mOu) — Style 3, TANPA SUARA (video asal tiada pitch)
 # Bina: python3 -I styles/style-3/build.py work/v1/raw.mp4 styles/style-3/projects/kasut.py work/v1/hf
 # Fakta dari listing + owner: kasut sneaker man casual, senang sarung, saiz 39–44 (kaki lebar → pilih 1 saiz besar), hitam, biru, coklat,
-# Ship Today, Ready Stock. Suara video dibisukan selepas build (hf/voice.m4a → senyap): tiada suara utama.
+# Ship Today, Ready Stock. Tiada suara utama → NO_VOICE.
 
-SILENCE_DB = -200     # tiada suara → jangan potong "senyap" automatik
+NO_VOICE = True       # tiada suara pitch → tiada potong-senyap, audio video dibuang (SFX sahaja)
 REMOVE = [
     (1.0, 4.6),       # dia berpaling ke tepi
 ]
