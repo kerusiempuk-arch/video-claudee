@@ -28,3 +28,6 @@ IMAGES = [
     dict(src="work/v1/img/p2.jpg", start=10.4, end=13.6),
 ]
 CTA = dict(start=15.6, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 7.0 work/v1/cover.png --style 3 --title "Kasut Sneaker." \
+#   --kicker "Man casual · Senang sarung" --pills "3 warna,Saiz 39–44,Ready stock" --pos bottom --y 760   # teks di tengah (owner)
+# Muzik: tiada dalam video — owner tambah lagu dari TikTok Commercial Music Library masa upload.
