@@ -5,8 +5,8 @@
 REMOVE = [
     # (mula, tamat),  # "aaa" / "emm" / "okay" / ulangan pertama / gagap / ayat tak habis
 ]
-SRC_END = 99.0        # ~0.6 s+ selepas perkataan terakhir supaya CTA >= 2 s di skrin; potong SEBELUM orang jalan keluar frame
-TAIL = 1.9            # hujung tak dipotong senyap — masa baca CTA
+SRC_END = 99.0        # 0.1–0.3 s selepas perkataan CTA terakhir ("…beg kuning ni") — tamat terus (owner); potong SEBELUM orang jalan keluar frame
+TAIL = 0.1            # tamat terus selepas ayat CTA (owner); CTA tetap >= 2 s sebab mula pada "tekan beg kuning"
 # PUNCH = 1.07        # punch-in segmen selang-seli
 # BRIGHTEN = "auto"   # atau {"exposure": 0.4, "shadows": 0.25, "blacks": 0.08}; None = matikan
 # DENOISE = True
