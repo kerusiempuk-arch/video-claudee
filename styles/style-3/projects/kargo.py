@@ -23,5 +23,10 @@ HEADS = [
     dict(start=12.00, end=15.30, kicker="Sesuai untuk", title="Aktiviti lasak.",
          pills=[(12.14, "Camping"), (13.08, "Memancing"), (13.75, "Naik motor")]),
 ]
-IMAGES = []   # tiada gambar produk diberi
+IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
+    dict(src="work/v1/img/p1.jpg", start=0.60, end=2.40),   # Men's cargo pants, warna
+    dict(src="work/v1/img/p2.jpg", start=3.00, end=4.80),   # 6 pocket cargo pants
+    dict(src="work/v1/img/p3.jpg", start=5.60, end=7.80),   # detail poket
+    dict(src="work/v1/img/p4.jpg", start=9.80, end=11.70),  # size chart / tahan lasak
+]
 CTA = dict(start=15.30, text="Beli di beg kuning")
