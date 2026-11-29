@@ -38,3 +38,5 @@ IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
     dict(src="work/v1/img/p4.jpg", start=21.00, end=25.60),   # satu kain banyak guna (pinggan, mangkuk, dapur)
 ]
 CTA = dict(start=29.80, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 69.8 work/v1/cover.png --style 3 --title "Kain Lap Dapur." \
+#   --kicker "Tanpa sabun · Senang dicuci" --pills "Susah koyak,Pinggan · Mangkuk · Dapur,Macam baru" --pos bottom --y 760
