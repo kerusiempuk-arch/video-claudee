@@ -56,3 +56,4 @@ CTA = dict(start=19.12, button_at=20.68, button="Tekan *beg kuning*",
 
 # NOTA video ini: "sangat kuat" (sumber 15.22–16.06) disebut perlahan — selepas build.py, kuatkan dalam hf/voice.m4a:
 #   ffmpeg -i voice_orig.m4a -af "volume=10dB:enable='between(t,15.22,16.06)',alimiter=limit=0.8" -c:a aac -b:a 192k hf/voice.m4a
+# COVER: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 29.0 work/v1/cover.png --style 2 --kicker "tak berkarat · 15 meter" --title "Wire *rope*" --pills "Salutan plastik,Karabiner,Susah putus" --y 1250
