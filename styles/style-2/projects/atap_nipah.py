@@ -48,3 +48,6 @@ CARDS = [
 RAIL = dict(start=2.09, end=18.21, steps=[(2.09, "Saiz"), (7.18, "Hiasan"), (15.51, "Lasak")])
 CTA = dict(start=18.21, button_at=19.99, button="Tekan *beg kuning*",
            items=["Panjang 3 meter", "Hiasan rumah & pengantin", "Tahan & lasak", "Susah mereput"])
+
+# Cover (final): python3 -I tools/cover/make_cover.py <raw.mp4> 25.0 cover.png --style 2 --kicker "3 meter · lasak" \
+#   --title "Atap *nipah*" --pills "Hiasan rumah,Hiasan pengantin,Susah mereput"   (pilihan 2: --y 1350, teks bawah produk)
