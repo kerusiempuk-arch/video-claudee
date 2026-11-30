@@ -5,7 +5,7 @@ Guna (dari root repo):
     -> <out_dir>/cover.png (cover pertama), cover2.png, cover3.png …
 
 Config projek – susun atur LALAI (owner, video puzzle matematik): nama produk di TENGAH
-  COVERS = [dict(at=5.6, name="Puzzle Matematik",   # name: 1–3 perkataan → satu perkataan sebaris
+  COVERS = [dict(at=5.6, name="Puzzle Matematik",   # name: 1–3 perkataan → satu perkataan sebaris; 4+ → 2 baris (atau lines=[...])
                  points=["sambil belajar", "nombor & lambang", "operasi asas"])]   # 2–3 point (dari apa yang DISEBUT)
       fon tajuk Style 1 (InterDisplay Bold) putih + bayang + titik merah, 150px (auto kecil kalau panjang),
       gambar penuh tanpa gradient putih; TIADA sticker condong, TIADA pil hitam, TIADA kicker.
@@ -80,6 +80,9 @@ for n, cv in enumerate(covers, 1):
     mfs, pfs = 150, 40
     if cv.get("name") or cv.get("lines"):                     # susun atur lalai: nama produk di tengah
         lines = cv.get("lines") or cv["name"].split()
+        if not cv.get("lines") and len(lines) >= 4:            # nama panjang (4+ perkataan) -> 2 baris seimbang, tak tutup muka
+            k = min(range(1, len(lines)), key=lambda i: max(len(" ".join(lines[:i])), len(" ".join(lines[i:]))))
+            lines = [" ".join(lines[:k]), " ".join(lines[k:])]
         mfs = min(150, int(960 / (0.56 * max(len(l) for l in lines))))
         P = cv.get("points") or []
         if P:   # muat sebaris: lebar ≈ 0.55·fs per huruf + padding/jarak 56px setiap kotak
