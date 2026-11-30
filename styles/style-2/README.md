@@ -12,7 +12,7 @@ Contoh yang diluluskan: `projects/boxer.py` (review boxer lelaki). Templat: `pro
 | Format | Menegak 1080×1920, 30 fps |
 | Caption | Satu baris di **dada** (bawah dagu), Inter 700 56 px putih atas jalur gelap lut sinar; perkataan muncul satu-satu ikut suara (karaoke). Kata kunci: **kotak putih** (`box`) atau *serif italik* (`serif`, Playfair Display) |
 | Hook | Pil putih "✳ review **topik**" dalam 3 saat pertama |
-| Kad | Kad putih bucu bulat di bahagian **bawah** (atas kaki, tak tutup muka/produk): `vs` (lama ~~dipangkah~~ → baru ✓), `icon` (tajuk + ikon), `check` (senarai ✓ ditanda ikut percakapan), `chips` (saiz & bulatan warna). Label kecil biru monospace (`01 · SELESA`), tajuk tebal + satu perkataan serif italik biru |
+| Kad | Kad putih bucu bulat di bahagian **bawah** (atas kaki, tak tutup muka/produk): `vs` (lama ~~dipangkah~~ → baru ✓), `icon` (tajuk + ikon), `check` (senarai ✓ ditanda ikut percakapan), `chips` (saiz & bulatan warna). Label kecil biru monospace (`01 · SELESA`), tajuk tebal + satu perkataan serif italik biru. Tiada perbandingan / barang dapat / warna-saiz / "tanpa" → terus buka dengan kelebihan `01`. Ringkasan umum sebelum CTA (cth. "lasak, heavy duty") → kad `icon` penutup **tanpa nombor** (`LASAK` · Heavy *duty*) selepas rail tamat (contoh `projects/beg_kanvas.py`); kelebihan penting diulang sebelum CTA (cth. "tak berkarat") → kad penutup `TAHAN` · Tak *berkarat* (contoh `projects/gergaji.py`). Bunyi selepas perkataan terakhir ("aduh", "ni") → `AUDIO_END` (masa asal) bisukan suara, video & CTA kekal Buka dengan situasi + apa yang dibawa → `check` `01 · BALIK KAMPUNG` · Bawa *banyak*; kegunaan lain disebut selepas kad penutup → kad `check` `LAGI` · Kemas *rumah* tanpa nombor sebelum CTA (contoh `projects/beg_guni.py`) |
 | Garis progress | Garis biru menegak di kiri + label pil biru (`01 Selesa`, `02 Udara`…) turun setiap langkah |
 | CTA | Footage digelapkan biru tua, ringkasan ✓ semua kelebihan, butang kuning **"Tekan *beg kuning*"** |
 | Warna | Biru `#2F6BFF`, kuning `#FFC93C`, oren `#D97757`, putih, biru tua `rgba(14,22,52,.62)` |
@@ -33,3 +33,6 @@ Gambar frame draf → preview video draf → render akhir selepas diluluskan.
 - `sfx/` — sound effect (pustaka terbina HyperFrames).
 - `scripts/download-drive.sh` — muat turun dari Google Drive.
 - `scripts/find-fillers.sh`, `scripts/energy.py` — cari "aaa/okay", jeda dan titik potong.
+
+- **Perkataan disebut perlahan** → `VOICE_BOOST = [(mula, tamat, dB)]` (masa asal) dalam projek; suara dikuatkan selepas loudnorm + limiter (contoh `projects/wire_rope.py`).
+- **Cover**: produk dipegang di paras dada (gulungan kecil, cth. wire rope) → alih kotak cover ke paras kaki dengan `--y 1250` supaya tak tutup produk.

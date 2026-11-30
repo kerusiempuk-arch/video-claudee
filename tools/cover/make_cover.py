@@ -2,7 +2,7 @@
 
 Guna (dari root repo):
   python3 -I tools/cover/make_cover.py <video> <masa_s> <output.png> --style 1|2|3 --title "<Nama produk>" \
-      [--kicker "..."] [--pills "a,b,c"] [--pos bottom|top] [--y PX] [--bright 0.06]
+      [--kicker "..."] [--pills "a,b,c"] [--pos bottom|top|center] [--y PX] [--bright 0.06]
 
 Gaya (sama dengan grafik dalam video):
   --style 1  Product Explainer: kicker Inter 500 hitam + tajuk besar Inter Display Bold hitam dengan TITIK MERAH segi empat,
@@ -11,10 +11,11 @@ Gaya (sama dengan grafik dalam video):
              --title = 1 perkataan untuk tajuk besar (titik ditambah auto); --name = nama produk dalam kad (default --title).
   --style 2  Review: kad putih bucu bulat, kicker JetBrains Mono biru #2F6BFF, tajuk Inter 700 hitam dengan *satu perkataan*
              serif italik biru (Playfair Display), chip kelabu (--pills), pil hook putih "✳ review **produk**" di atas kad.
+             Semua teks di TENGAH kad; blok di TENGAH gambar (default --pos center, pilihan owner).
   --style 3  Tajuk atas/bawah: label kecil berjarak + tajuk besar Plus Jakarta Sans 800 bertitik, pil (pertama kuning),
              gradien gelap.
 - Pilih frame: produk jelas & penuh, muka pandang kamera, tak kabur (bandingkan beberapa masa berdekatan dulu).
-- --pos bottom (default) = blok teks di bawah produk; top = di atas. --y = atas blok (kekal dalam 240–1680 px, cover dipotong 3:4).
+- --pos bottom (default style 1/3; style 2 default center) = blok teks di bawah produk; top = di atas; center = tengah gambar. --y = atas blok (kekal dalam 240–1680 px, cover dipotong 3:4).
 - JANGAN reka fakta: hanya yang disebut dalam video / disahkan owner.
 """
 import argparse, html, os, re, shutil, subprocess, tempfile
@@ -25,12 +26,14 @@ a.add_argument("video"); a.add_argument("t", type=float); a.add_argument("out")
 a.add_argument("--style", required=True, choices=["1", "2", "3"])
 a.add_argument("--title", required=True); a.add_argument("--name", default="")
 a.add_argument("--kicker", default=""); a.add_argument("--pills", default="")
-a.add_argument("--pos", default="bottom", choices=["bottom", "top"]); a.add_argument("--y", type=int)
+a.add_argument("--pos", default=None, choices=["bottom", "top", "center"]); a.add_argument("--y", type=int)
 a.add_argument("--bright", type=float, default=0.06)
 o = a.parse_args()
 e = html.escape
 pills = [p.strip() for p in o.pills.split(",") if p.strip()]
-bottom = o.pos == "bottom"
+if o.pos is None:
+    o.pos = "center" if o.style == "2" else "bottom"
+bottom = o.pos != "top"
 
 FONTS = """
 @font-face{font-family:J;font-weight:200 800;src:url(fonts/PlusJakartaSans.ttf)}
@@ -97,21 +100,22 @@ def style1():
 
 
 def style2():
-    y = o.y if o.y is not None else (1300 if bottom else 300)
+    y = o.y if o.y is not None else (1300 if o.pos == "bottom" else 300)
+    pos = f"top:{y}px" if (o.y is not None or o.pos != "center") else "top:50%;transform:translateY(-50%)"
     t = e(o.title)
     t = re.sub(r"\*(.+?)\*", r'<span class="acc">\1</span>', t)
     name = o.name or re.sub(r"\*", "", o.title)
     css = f"""
 .sh{{{grad("14,22,52", .55, .25)}}}
-.box{{position:absolute;left:90px;top:{y}px;width:900px}}
+.box{{position:absolute;left:90px;{pos};width:900px;text-align:center}}
 .hk{{display:inline-flex;height:80px;padding:0 34px;border-radius:40px;background:#fff;align-items:center;gap:16px;
  box-shadow:0 10px 30px rgba(0,0,0,.25);font:500 34px "S1 Inter";color:#444;white-space:nowrap}}
 .hk b{{font-weight:700;color:#111}} .hk svg{{width:36px;height:36px}}
-.card{{margin-top:22px;border-radius:30px;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.30);padding:34px 42px 38px}}
+.card{{margin-top:22px;text-align:center;border-radius:30px;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.30);padding:34px 42px 38px}}
 .kick{{font:500 30px "S1 Mono";color:#2F6BFF;letter-spacing:2px}}
 .ttl{{margin-top:8px;font:700 70px/1.1 "S1 Inter";color:#111}}
 .acc{{font:italic 400 80px/1 "Playfair",serif;color:#2F6BFF}}
-.row{{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px}}
+.row{{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}}
 .chip{{height:60px;padding:0 22px;border-radius:16px;border:2px solid #D5DAE3;background:#F6F7FA;display:flex;align-items:center;
  font:700 32px "S1 Inter";color:#222}}"""
     star = ('<svg viewBox="0 0 24 24" fill="#D97757"><path d="M12 1.5l1.6 7 6.3-3.6-4.2 5.9 6.8 1.2-6.8 1.2 4.2 5.9-6.3-3.6-1.6 7-1.6-7-6.3 '
