@@ -52,4 +52,7 @@ BIG_WORDS = [(9.72, 10.42, "murah", True)]
 CTA = dict(title="murah", title_at=12.12, title_y=230, card_at=12.28, card_y=1180,
            card_label="Pelekat Tikus", name="Pelekat Tikus", tags="10 pieces · murah · berkualiti",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=15.8, name="Pelekat Tikus", points=["10 pieces", "satu harga", "berkualiti"]),
+    dict(at=5.5, name="Pelekat Tikus", points=["10 pieces", "sangat murah", "berkualiti"]),
+]
