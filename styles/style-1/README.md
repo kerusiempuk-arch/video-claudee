@@ -8,7 +8,7 @@ Contoh siap: `styles/style-1/projects/boxer.py` (boxer lelaki — versi yang dil
 ## Struktur video
 | Bahagian | Apa | Bila |
 |---|---|---|
-| **Hook** | kicker kecil (cth. "seluar dalam lelaki paling") + tajuk besar 1 perkataan bold hitam + **titik merah** (cth. "selesa."). Kad gelap gaya tetingkap macOS (titik merah/kuning/hijau + nama produk) dengan **2 atau 3 pilihan** (3 pilihan bila ayat pembuka sebut 3 perkara — cth. "kapal / superhero / gabung mainan lain", kad sampai ~7s) `01`/`02`/`03` (kad tinggi sendiri ikut bilangan pilihan) — pilihan bertukar biru tepat bila perkataan itu disebut (`select_at` ikut masa sebenar) | sepanjang ayat pembuka (~3–6s); **boleh dipanjangkan (cth. ~8s)** supaya kedua-dua pilihan sempat disebut — `HOOK.end` = hujung ayat yang sebut pilihan ke-2 |
+| **Hook** | kicker kecil (cth. "seluar dalam lelaki paling") + tajuk besar 1 perkataan bold hitam + **titik merah** (cth. "selesa."). Kad gelap gaya tetingkap macOS (titik merah/kuning/hijau + nama produk) dengan **2 atau 3 pilihan** (3 pilihan bila ayat pembuka sebut 3 perkara — cth. "kapal / superhero / gabung mainan lain", kad sampai ~7s; ayat pembuka senarai siapa yang sesuai guna → 3 pilihan sasaran pengguna, cth. "Orang tua / Sakit lutut / Ibu mengandung" dengan tajuk "keuzuran.", rujukan `projects/toilet.py`) `01`/`02`/`03` (kad tinggi sendiri ikut bilangan pilihan) — pilihan bertukar biru tepat bila perkataan itu disebut (`select_at` ikut masa sebenar) | sepanjang ayat pembuka (~3–6s); **boleh dipanjangkan (cth. ~8s)** supaya kedua-dua pilihan sempat disebut — `HOOK.end` = hujung ayat yang sebut pilihan ke-2 |
 | **Kelebihan 1/3, 2/3, 3/3** | progress bar biru nipis di atas + label monospace gelap `kelebihan 1 / 3` atau **`tip 1 / 3`** (video tip / cara guna) (nombor biru) + subtajuk pendek. Sticker putih condong sikit, bertindan ke bawah (kiri atas), keluar tepat bila disebut. Senarai pendek yang disebut berturut (cth. "tak koyak / tak bocor / tak basah ✓") → **3 tingkat** y 260 / 340 / 420, sudut berselang 2 / −1.5 / 1.5. Bulatan biru + label untuk tunjuk bahagian produk (pilihan) | ikut isi percakapan |
 | **CTA** | tajuk besar — **utamakan perkataan yang disebut di hujung video** (cth. "murah." bila dia kata "harga sangat murah"), kalau tiada baru ulang tajuk hook (cth. "selesa.") + kad gelap: nama produk, tag monospace `a · b · c` (**maks 3 tag, 1–2 perkataan setiap satu** — supaya tak terkeluar kad), butang. TikTok Shop → butang **kuning "Tekan beg kuning ↓"** (teks gelap). Lain-lain → merah "Link dekat bawah ↓" | ~2s terakhir, simpan ~1.2s hujung untuk dibaca (`TAIL = 1.2`). Nama produk panjang → font kad mengecil sendiri |
 
@@ -46,6 +46,7 @@ Contoh siap: `styles/style-1/projects/boxer.py` (boxer lelaki — versi yang dil
   (kotak huruf plate, piksel 1080×1920). Plate diikut dengan padanan templat + gerakan kamera; plate separuh di tepi frame
   → tambah `--anchor saat:x,y,w,h`. Lihat `--check check.jpg` dan semak setiap 0.2 s bila plate masuk/keluar frame.
 - Guna `raw_noplate.mp4` sebagai RAW untuk `build.py` dan `cover.py`. Rujukan: `projects/bar_ratchet.py`.
+- **Semak plate sekali lagi pada frame cover** (crop tepi kiri/kanan frame pada masa `COVERS.at`) sebelum render final — plate kecil di tepi frame (motosikal di belakang) mudah terlepas dalam contact sheet. Rujukan: `projects/toilet.py`.
 
 ## Bahagian "masalah" sebelum kelebihan (bila video banding produk biasa vs produk ni)
 - Bila pembuat video sebut masalah produk biasa (cth. lighter gas: "habis gas, buang", "angin, tangan basah, api tak hidup"),
@@ -54,7 +55,7 @@ Contoh siap: `styles/style-1/projects/boxer.py` (boxer lelaki — versi yang dil
 - Teks hanya dari apa yang disebut. Rujukan: `projects/lighter.py`.
 
 ## Visual lain
-- **Perkataan besar sekejap** di tengah video (`BIG_WORDS = [(mula, tamat, "berbuih", True)]`, `True` = titik merah): hitam bold 170px di atas (y ≈ 340), bunyi whoosh/drop automatik. Letak bila tiada sticker supaya tak bertindih (rujukan: video rak besi "store", "4 layer", "ngam.").
+- **Perkataan besar sekejap** di tengah video (`BIG_WORDS = [(mula, tamat, "berbuih", True)]`, `True` = titik merah): hitam bold 170px di atas (y ≈ 340), bunyi whoosh/drop automatik. Letak bila tiada sticker supaya tak bertindih (rujukan: video rak besi "store", "4 layer", "ngam."). **Satu perkataan pendek sahaja** (≤ ~9 huruf, cth. "duduk." bukan "tandas duduk") — dua perkataan panjang terlalu lebar dan terpotong di tepi frame.
 - **Kad hook** default `CARD_Y = 1420` (lebih rendah) supaya produk yang dipegang tak tertutup — semak stills, naikkan kalau kad tutup produk di bawah.
 - Gradient putih lembut di atas (supaya tajuk gelap jelas), zoom perlahan 4–5% sepanjang video.
 - Warna: hitam `INK`, putih, biru `BLUE (66,99,235)`, merah `RED (229,72,77)`.
