@@ -57,7 +57,7 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)])
     (30.70, W_(("matikan,", 29.34, True), ("dah", 30.04, False), ("tutup", 30.08, True))),
     (31.40, W_(("masih", 30.72, False), ("lagi", 30.82, False), ("nampak", 31.06, False))),
     (32.26, W_(("cahaya", 31.42, True), ("dia", 31.90, False))),
-    (33.28, W_(("Floroscent", 32.28, True),)),
+    (33.28, W_(("Fluoroscent", 32.28, True),)),
     (34.60, W_(("Berminat", 33.30, False), ("dengan", 33.82, False))),
     (35.74, W_(("lampu suluh", 34.20, False), ("mini", 34.98, True))),
     (36.82, W_(("dapatkan", 35.76, False), ("beg", 36.16, True), ("kuning", 36.30, True))),
@@ -68,7 +68,7 @@ SECTIONS = [  # (mula, tamat, label, "n / 4", subtajuk)
     (7.30, 13.10, "kelebihan", "1 / 4", "terang di tempat gelap"),
     (13.10, 17.52, "kelebihan", "2 / 4", "zoom kecil sampai besar"),
     (17.52, 28.10, "kelebihan", "3 / 4", "banyak mod cahaya"),
-    (28.10, 33.28, "kelebihan", "4 / 4", "badan floroscent"),
+    (28.10, 33.28, "kelebihan", "4 / 4", "badan fluoroscent"),
 ]
 STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (4.10, 7.20, "tak sampai 1 jengkal", 50, 260, 2.0),
@@ -88,10 +88,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 ]
 CIRCLES = []
 COVERS = [  # at = masa video ASAL
-    dict(at=94.0, name="Lampu Suluh Mini", points=["boleh zoom", "banyak mod cahaya", "badan floroscent"]),
+    dict(at=94.0, name="Lampu Suluh Mini", points=["boleh zoom", "banyak mod cahaya", "badan fluoroscent"]),
     dict(at=7.0, name="Lampu Suluh Mini", points=["tak sampai 1 jengkal", "terang di tempat gelap"]),
 ]
-BIG_WORDS = [(32.28, 33.28, "floroscent", True)]
+BIG_WORDS = [(32.28, 33.28, "fluoroscent", True)]
 CTA = dict(title="mini", title_at=33.30, title_y=230, card_at=33.50, card_y=1180,
-           card_label="Lampu Suluh Mini", name="Lampu Suluh Mini", tags="zoom · 4+ mod · floroscent",
+           card_label="Lampu Suluh Mini", name="Lampu Suluh Mini", tags="zoom · 4+ mod · fluoroscent",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
