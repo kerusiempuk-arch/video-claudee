@@ -27,7 +27,7 @@ Contoh siap: `styles/style-1/projects/boxer.py` (boxer lelaki — versi yang dil
   Selepas `--cut-audio`, transkrip **suara bersih** dengan `--keep`: setiap `[FILLER]` dicetak bersama `REMOVE ≈ (asal_a, asal_b)` — masukkan dalam `REMOVE`, ulang sampai tiada filler.
 - Buang **ulangan / gagap / ayat tak habis** — simpan sebutan TERAKHIR yang lengkap.
 - **Ayat penutup/CTA diulang beberapa kali** ("berminat dengan … ni" ×3, "dapatkan" tak habis) → buang SEMUA cubaan awal dengan satu `REMOVE`, simpan hanya take terakhir yang lengkap sampai "… beg/bakul kuning".
-- Setiap jump cut tukar zoom (punch-in 1.08) supaya nampak sengaja.
+- Setiap jump cut tukar zoom (punch-in 1.08) supaya nampak sengaja. Fokus ke atas (muka, `PUNCH_Y = 0.25`); **video tanpa muka (tangan + produk sahaja) → `PUNCH_Y = 0.5`** (ke tengah, produk).
 - Potong hujung bila orang keluar frame / kamera jatuh.
 
 ## Bunyi: suara utama sahaja (wajib)
@@ -73,7 +73,7 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
   (`lines=[...]` untuk pecah sendiri), putih + bayang lembut + titik merah, 150px (auto kecil kalau panjang).
 - **2–3 point penting** dalam **kotak putih**, disusun **mendatar** terus di bawah nama, tulisan lebih kecil (Inter SemiBold ≤40px, auto kecil supaya muat sebaris) — ayat dari apa yang **disebut** dalam video, jangan reka.
 - Gambar penuh (tiada gradient putih atas). **Tiada** sticker condong, **tiada** pil hitam, tiada kicker.
-- `at` = masa video ASAL, frame tajam; buat **2 pilihan** (A = produk + muka, B = close-up produk / hasil; tiada muka → produk penuh + sudut lain). Frame suram dicerahkan sendiri.
+- `at` = masa video ASAL, frame tajam; buat **2 pilihan** (A = produk + muka, B = close-up produk / hasil; tiada muka → A = produk penuh dari frame paling tajam, B = close-up sudut lain, cth. zip/detail; 3 point setiap satu). Frame suram dicerahkan sendiri.
 - **Cover A: mata mesti pandang kamera** — bandingkan beberapa frame (cth. setiap 0.5–1 s di awal video) dan elak frame mata pandang ke bawah / produk. Rujukan: `projects/ninjago_rumah.py` (2.0 s pandang bawah → guna 8.0 s).
 - Susun atur lama "atas" (kicker + tajuk + sticker + pil, cth. `projects/sabun.py`) masih jalan bila config tiada `name` – guna hanya kalau owner minta.
 

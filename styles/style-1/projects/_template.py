@@ -5,7 +5,7 @@ REMOVE = [
 ]
 SRC_END = 99.0        # potong selepas ni (orang keluar frame / kamera jatuh)
 TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2s supaya kad CTA sempat dibaca)
-PUNCH_Y = 0.25        # punch-in fokus ke atas (muka)
+PUNCH_Y = 0.25        # punch-in fokus ke atas (muka); tiada muka (tangan + produk) → 0.5
 
 # ---------- overlay (build.py) – masa ikut video SELEPAS dipotong
 END = 0.0             # tempoh selepas potongan (build.py --plan)
@@ -29,7 +29,7 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut) — x 50/80/110, y 250/320/390;
     # masalah produk biasa disebut dulu? 3 sticker "… ✗" sebelum SECTIONS, kemudian "… ✓" dalam seksyen kelebihan
 ]
 CIRCLES = []  # (mula, tamat, cx, cy, r, label, label_x, label_y)
-COVERS = [  # cover photo (tools/cover.py) – at = masa video ASAL; 2 pilihan (produk+muka, close-up/hasil; tiada muka → produk penuh + sudut lain)
+COVERS = [  # cover photo (tools/cover.py) – at = masa video ASAL; 2 pilihan (produk+muka, close-up/hasil; tiada muka → A produk penuh frame paling tajam, B close-up sudut lain; 3 point setiap satu)
     # dict(at=4.2, name="<Nama Produk>", points=["<point 1>", "<point 2>", "<point 3>"]),   # nama di tengah + 2–3 point kotak putih mendatar (lalai owner)
 ]
 BIG_WORDS = []  # (mula, tamat, perkataan, titik_merah) – perkataan besar sekejap di tengah video, cth. (11.1, 12.4, "berbuih", True)
