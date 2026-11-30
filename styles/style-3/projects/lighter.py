@@ -31,5 +31,5 @@ IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
     dict(src="work/v1/img/p6.jpg", start=20.60, end=24.50),  # udara berangin → windproof
 ]
 CTA = dict(start=24.6, text="Beli di beg kuning")
-# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 <t> work/v1/cover.png --style 3 --title "Lighter USB." \
-#   --kicker "Elektrik · Cas USB" --pills "Tolak terus menyala,Tak guna gas,Tahan angin" --pos bottom --y 760
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 0.9 work/v1/cover.png --style 3 --title "Lighter USB." \
+#   --kicker "Elektrik · Cas USB" --pills "Design terbaru,Tolak terus menyala,Tahan angin" --pos bottom --y 760   # produk paras dada → teks tengah (owner)
