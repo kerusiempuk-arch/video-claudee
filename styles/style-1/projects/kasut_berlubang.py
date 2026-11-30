@@ -7,7 +7,7 @@ REMOVE = [
     (29.45, 33.28),  # "Dekat kolar-kolar semua. Baik," (tak jelas / ayat tak habis)
     (38.12, 41.90),  # "ha… Ya? Okey… ha" masa buka insole
 ]
-SRC_END = 31.28       # buang "Sama kan?" di hujung
+SRC_END = 48.60       # buang "Sama kan?" di hujung
 TAIL = 1.2
 PUNCH_Y = 0.25
 
