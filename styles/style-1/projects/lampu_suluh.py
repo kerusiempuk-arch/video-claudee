@@ -89,7 +89,7 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 COVERS = [  # at = masa video ASAL
     dict(at=94.0, name="Lampu Suluh Mini", points=["boleh zoom", "banyak mod cahaya", "badan fluoroscent"]),
-    dict(at=7.0, name="Lampu Suluh Mini", points=["tak sampai 1 jengkal", "terang di tempat gelap"]),
+    dict(at=6.0, name="Lampu Suluh Mini", points=["tak sampai 1 jengkal", "terang di tempat gelap"]),
 ]
 BIG_WORDS = [(32.28, 33.28, "fluoroscent", True)]
 CTA = dict(title="mini", title_at=33.30, title_y=230, card_at=33.50, card_y=1180,
