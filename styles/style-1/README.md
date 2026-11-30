@@ -17,7 +17,7 @@ Contoh siap: `styles/style-1/projects/boxer.py` (boxer lelaki — versi yang dil
 - Ikut suara, **1–3 perkataan** satu masa, muncul ikut masa sebenar setiap perkataan (Whisper).
 - Putih, Inter Bold 60, bayang lembut + outline nipis gelap.
 - **Kedudukan: ATAS, paras dada, `CAPTION_Y = 680`** (pilihan user, video Tai Chi) — di bawah sticker/tajuk, tak tutup muka.
-  Semak stills: kalau masih kena dagu/mulut, turunkan sikit (700–760 — cth. orang duduk tapi muka masih tinggi: 760, video sarung telefon); kalau muka rendah dalam frame (orang duduk, kamera tinggi), turunkan ke dada `CAPTION_Y = 900` (video kain lap dapur). Projek lama (boxer, perancah) kekal 1780.
+  Semak stills: kalau masih kena dagu/mulut, turunkan sikit (700–760 — cth. orang duduk tapi muka masih tinggi: 760, video sarung telefon); kalau muka rendah dalam frame (orang duduk, kamera tinggi), turunkan ke dada `CAPTION_Y = 900` (video kain lap dapur). **Orang duduk atas produk (kerusi dll.) → terus `CAPTION_Y = 900`** (video kerusi lipat). Projek lama (boxer, perancah) kekal 1780.
 - Kata kunci diwarnakan: biru-ungu `(110,123,255)` secara default; **kuning `(255,212,59)` automatik** bila baju/latar biru di paras kapsyen (`build.py` kira piksel biru ≥ 15 %, cetak keputusannya). Paksa dengan `CAPTION_ACCENT = (…)` dalam config projek.
 
 ## Potongan (wajib setiap video)
