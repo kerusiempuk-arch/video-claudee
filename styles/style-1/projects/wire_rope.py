@@ -59,7 +59,7 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 BIG_WORDS = [(24.48, 25.40, "senang", True)]
 COVERS = [  # at = masa video ASAL
-    dict(at=6.0, name="Wire Rope Stainless Steel", points=["sangat kuat", "salutan plastik", "karabiner"]),
+    dict(at=6.5, name="Wire Rope Stainless Steel", points=["sangat kuat", "salutan plastik", "karabiner"]),
     dict(at=17.0, name="Wire Rope Stainless Steel", points=["sangat kuat", "salutan plastik", "karabiner"]),
 ]
 CTA = dict(title="senang", title_at=25.46, title_y=230, card_at=25.6, card_y=1180,
