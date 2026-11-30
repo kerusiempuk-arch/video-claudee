@@ -75,7 +75,7 @@ CIRCLES = []
 BIG_WORDS = [  # perkataan besar sekejap – tiada sticker masa ni
 ]
 COVERS = [  # at = masa video ASAL
-    dict(at=62.0, name="Acrylic Marker Pen", points=["60 warna", "tak tembus", "siap case"]),
+    dict(at=62.5, name="Acrylic Marker Pen", points=["60 warna", "tak tembus", "siap case"]),
     dict(at=6.0, name="Acrylic Marker Pen", points=["60 warna", "tak tembus", "siap case"]),
 ]
 YELLOW = (255, 200, 40, 255)
