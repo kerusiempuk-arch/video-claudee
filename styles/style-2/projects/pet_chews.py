@@ -6,12 +6,12 @@ REMOVE = [
     (16.40, 17.00), # "aa"
     (18.30, 19.15), # "Okay, aa"
     (20.28, 21.62), # "aku dah cuba dah kat" – ulangan pertama
-    (26.50, 27.22), # "Okay, aa"
+    (26.50, 27.42), # "Okay, aa, ba-"
 ]
 SRC_END = 33.4
 TAIL = 1.2
 # --- overlay, masa ikut video SELEPAS dipotong
-END = 21.15
+END = 20.95
 CAPTION_Y = 655
 
 CAPTIONS = [
@@ -28,13 +28,13 @@ CAPTIONS = [
     (12.31, [("Aku", 11.00, ""), ("dah", 11.35, ""), ("cuba", 11.44, "box"), ("dah", 11.87, "")]),
     (13.02, [("kat", 12.09, ""), ("kucing", 12.31, ""), ("aku,", 12.74, "")]),
     (14.68, [("kucing", 13.02, ""), ("pun", 13.42, ""), ("sangat", 13.62, ""), ("berselera", 14.13, "serif")]),
-    (15.68, [("makan", 14.68, ""), ("benda", 15.02, ""), ("ni.", 15.38, "")]),
-    (16.41, [("Bau", 15.68, "box"), ("saja", 15.85, ""), ("dia", 16.16, "")]),
-    (17.44, [("terus", 16.41, ""), ("datang.", 16.80, "serif")]),
-    (18.36, [("Berminat", 17.44, ""), ("dengan", 17.93, "")]),
-    (18.88, [("Pet Chews", 18.36, "box"), ("ni,", 18.77, "")]),
-    (19.46, [("dapatkan", 18.88, ""), ("di", 19.34, "")]),
-    (21.15, [("beg kuning", 19.46, "serif")]),
+    (15.48, [("makan", 14.68, ""), ("benda", 15.02, ""), ("ni.", 15.38, "")]),
+    (16.21, [("Bau", 15.48, "box"), ("saja", 15.65, ""), ("dia", 15.96, "")]),
+    (17.24, [("terus", 16.21, ""), ("datang.", 16.60, "serif")]),
+    (18.16, [("Berminat", 17.24, ""), ("dengan", 17.73, "")]),
+    (18.68, [("Pet Chews", 18.16, "box"), ("ni,", 18.57, "")]),
+    (19.26, [("dapatkan", 18.68, ""), ("di", 19.14, "")]),
+    (20.95, [("beg kuning", 19.26, "serif")]),
 ]
 
 HOOK = dict(start=0.15, end=3.0, text="review **Pet Chews**", x=350, y=860)
@@ -45,10 +45,10 @@ CARDS = [
     dict(kind="check", start=4.82, end=9.14, kicker="02 · TANDA", title="Kucing *tak sihat*",
          items=[("Asyik garu-garu", 6.20), ("Tak sihat", 7.38), ("Tak bermaya", 8.14)]),
     dict(kind="icon", start=9.14, end=11.00, kicker="03 · JAWAPAN", title="Sangat *berkesan*", icon="star"),
-    dict(kind="icon", start=11.00, end=15.68, kicker="04 · DAH CUBA", title="Kucing *berselera*", icon="heart"),
-    dict(kind="icon", start=15.68, end=17.44, kicker="05 · BAU", title="Terus *datang*", icon="wind"),
+    dict(kind="icon", start=11.00, end=15.48, kicker="04 · DAH CUBA", title="Kucing *berselera*", icon="heart"),
+    dict(kind="icon", start=15.48, end=17.24, kicker="05 · BAU", title="Terus *datang*", icon="wind"),
 ]
-RAIL = dict(start=1.07, end=17.44, steps=[(1.07, "Parasit"), (4.82, "Tanda"), (9.14, "Berkesan"),
-                                          (11.00, "Selera"), (15.68, "Bau")])
-CTA = dict(start=17.44, button_at=18.88, button="Tekan *beg kuning*",
+RAIL = dict(start=1.07, end=17.24, steps=[(1.07, "Parasit"), (4.82, "Tanda"), (9.14, "Berkesan"),
+                                          (11.00, "Selera"), (15.48, "Bau")])
+CTA = dict(start=17.24, button_at=18.68, button="Tekan *beg kuning*",
            items=["Atasi cacing, kutu, parasit", "Sangat berkesan", "Kucing berselera", "Bau saja terus datang"])
