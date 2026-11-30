@@ -64,7 +64,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 ]
 CIRCLES = []
 BIG_WORDS = [(15.46, 16.50, "perubahan", True)]
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=28.4, name="Tai Chi Wellness Patch", lines=["Tai Chi", "Wellness Patch"], points=["tampal saja", "sebelum tidur", "badan rasa ringan"]),
+    dict(at=13.0, name="Tai Chi Wellness Patch", lines=["Tai Chi", "Wellness Patch"], points=["tak payah makan", "tak payah telan", "lebih sihat"]),
+]
 CTA = dict(title="sihat", title_at=21.06, title_y=230, card_at=21.2, card_y=1460,
            card_label="Tai Chi Wellness Patch", name="Tai Chi Wellness Patch", tags="tampal saja · sebelum tidur · badan ringan",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
