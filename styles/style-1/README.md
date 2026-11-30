@@ -65,14 +65,14 @@ whoosh = tajuk & setiap seksyen (atau `SFX_WHOOSH = "drop"` → titisan air, ses
 Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di bawah suara.
 
 ## Cover photo (wajib selepas render akhir)
-`tools/cover.py` jana cover TikTok 1080×1920 PNG daripada `COVERS` dalam config projek (contoh: `projects/sabun.py`):
-- Atas putih (gradient Style 1): kicker kecil + **tajuk besar + titik merah** (cth. "senang.").
-- Gambar dari video **diturunkan** (`shift` 330px) supaya tajuk tak tutup muka; pilih frame muka + produk jelas (`at` = masa video ASAL).
-- 2 sticker putih condong di kiri (y ≈ 1060) — ayat dari apa yang **disebut** dalam video, jangan reka dakwaan.
-- Pil monospace gelap di bawah (cth. "tip 1-3 · cara cuci senang", nombor biru) — label ikut `SECTIONS`: video "kelebihan" → "kelebihan 1-3 · …", video tip → "tip 1-3 · …".
-- Pil boleh juga guna **nama produk** selepas titik: "kelebihan 1-3 · <Nama Produk>" (video mainan Ninjago).
-- Frame suram dicerahkan sendiri. Buat **2 pilihan** (cth. A = produk + muka, B = hasil) dan biar owner pilih.
-- **Video tanpa muka** (tangan pegang produk sahaja): A = produk penuh dari frame paling tajam, B = sudut/binaan lain + kicker dari ayat lain (cth. "ganti telefon & TV,"). Rujukan: `projects/ninja.py`.
+`tools/cover.py` jana cover TikTok 1080×1920 PNG daripada `COVERS` dalam config projek.
+**Susun atur lalai (owner, video puzzle matematik – `projects/puzzle_matematik.py`):**
+- `COVERS = [dict(at=5.6, name="Puzzle Matematik"), dict(at=31.5, name="Puzzle Matematik")]`
+- **Nama produk** guna fon tajuk Style 1 (InterDisplay Bold), **di tengah gambar**, satu perkataan sebaris
+  (`lines=[...]` untuk pecah sendiri), putih + bayang lembut + titik merah, 150px (auto kecil kalau panjang).
+- Gambar penuh (tiada gradient putih atas). **Tiada** sticker putih, **tiada** pil hitam, tiada kicker.
+- `at` = masa video ASAL, frame tajam; buat **2 pilihan** (A = produk + muka, B = close-up produk / hasil; tiada muka → produk penuh + sudut lain). Frame suram dicerahkan sendiri.
+- Susun atur lama "atas" (kicker + tajuk + sticker + pil, cth. `projects/sabun.py`) masih jalan bila config tiada `name` – guna hanya kalau owner minta.
 
 ## Aliran kerja
 1. Preview (render **draft**, tanpa watermark) → hantar ke user, senaraikan apa yang dipotong & teks yang perlu disemak.
