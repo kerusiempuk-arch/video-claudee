@@ -66,8 +66,8 @@ STICKERS = [
 CIRCLES = []
 BIG_WORDS = [(7.74, 8.50, "duduk", True), (25.44, 26.50, "anti-slip", True)]
 COVERS = [
-    dict(at=35.0, name="Portable Toilet", points=["mudah alih", "ada baldi", "anti-slip"]),
-    dict(at=19.0, name="Portable Toilet", points=["ada baldi", "senang cuci"]),
+    dict(at=35.6, name="Portable Toilet", points=["mudah alih", "ada baldi", "anti-slip"]),
+    dict(at=19.4, name="Portable Toilet", points=["ada baldi", "senang cuci"]),
 ]
 CTA = dict(title="berbaloi", title_at=27.76, title_y=230, card_at=28.32, card_y=1180,
            card_label="Portable Toilet", name="Portable Toilet", tags="mudah alih · senang cuci · anti-slip",
