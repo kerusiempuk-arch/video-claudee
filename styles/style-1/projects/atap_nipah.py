@@ -70,8 +70,8 @@ BIG_WORDS = [  # (mula, tamat, perkataan, titik_merah)
     (11.60, 13.10, "0.5 meter", True),
 ]
 COVERS = [  # at = masa video ASAL
-    dict(at=14.0, name="Atap Nipah", points=["tahan panas", "tahan hujan", "susah nak reput"]),
     dict(at=22.0, name="Atap Nipah", points=["tahan panas", "tahan hujan", "susah nak reput"]),
+    dict(at=27.8, name="Atap Nipah", points=["tahan panas", "tahan hujan", "susah nak reput"]),
 ]
 YELLOW = (255, 200, 40, 255)
 CTA = dict(title="cantik", title_at=21.12, title_y=490, card_at=21.60, card_y=1180,
