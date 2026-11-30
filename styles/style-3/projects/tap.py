@@ -16,8 +16,8 @@ END = 23.72
 HEADS = [
     dict(start=0.0, end=5.9, kicker="Guna untuk", title="Buat thread.",
          pills=[(2.6, "Buka nat"), (3.95, "Skru patah dalam lubang")]),
-    dict(start=5.9, end=12.0, kicker="Masalah", title="Skru lus.",
-         pills=[(8.3, "Thread dah lus"), (10.43, "Boleh buat balik")]),
+    dict(start=5.9, end=12.0, kicker="Masalah", title="Skru loose.",
+         pills=[(8.3, "Thread dah loose"), (10.43, "Boleh buat balik")]),
     dict(start=12.0, end=15.6, kicker="Saiz · dari", big=[(14.1, "M6"), (14.75, "M12")], sub="pelbagai saiz."),
     dict(start=15.6, end=19.6, kicker="Siap ada", title="Pemegang.", pills=[(17.6, "Tak payah alat lain")]),
     dict(start=19.6, end=21.5, kicker="Satu set", title="Dah lengkap."),
