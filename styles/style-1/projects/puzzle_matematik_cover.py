@@ -1,5 +1,5 @@
 """Cover khas video Puzzle Matematik (permintaan owner, video ini sahaja – Style 1 tak diubah):
-nama produk guna fon tajuk atas (InterDisplay Bold), di TENGAH gambar, lebih kecil; tiada sticker putih.
+nama produk guna fon tajuk atas (InterDisplay Bold), di TENGAH gambar, lebih kecil; tiada sticker putih, tiada pil hitam.
 Guna: python3 -I styles/style-1/projects/puzzle_matematik_cover.py <raw.mp4> <out_dir>
 """
 import os, re, shutil, subprocess, sys, tempfile, html
@@ -32,10 +32,9 @@ for n, cv in enumerate(COVERS, 1):
                     "-vf", "scale=1080:1920,eq=brightness=0.06:gamma=1.25:saturation=1.1", "-q:v", "2",
                     os.path.join(tmp, "bg.jpg")], check=True)
     lines = "".join(f'<span>{html.escape(w)}{"<b></b>" if i == len(NAME) - 1 else ""}</span>' for i, w in enumerate(NAME))
-    pill = re.sub(r"(\d+)", r"<em>\1</em>", html.escape(cv["pill"]))
     page = os.path.join(tmp, "c.html")
     open(page, "w").write(f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
-                          f'<div id="bg"></div><div id="shade"></div><div class="big">{lines}</div><div class="pill">{pill}</div></body></html>')
+                          f'<div id="bg"></div><div id="shade"></div><div class="big">{lines}</div></body></html>')
     out = os.path.join(os.path.abspath(OUT), "cover.png" if n == 1 else f"cover{n}.png")
     js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();"
           "const p=await b.newPage({viewport:{width:1080,height:1920}});"
