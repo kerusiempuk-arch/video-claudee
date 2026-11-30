@@ -75,8 +75,8 @@ BIG_WORDS = [  # perkataan besar sekejap – tiada sticker masa ni
     (12.90, 14.26, "banyak lagi", True),
 ]
 COVERS = [  # at = masa video ASAL
-    dict(at=45.5, name="Fail A4", points=["waterproof", "banyak warna", "sesuai ke sekolah"]),
-    dict(at=11.0, name="Fail A4", points=["waterproof", "banyak warna", "sesuai ke sekolah"]),
+    dict(at=46.3, name="Fail A4", points=["waterproof", "banyak warna", "sesuai ke sekolah"]),
+    dict(at=10.6, name="Fail A4", points=["waterproof", "banyak warna", "sesuai ke sekolah"]),
 ]
 YELLOW = (255, 200, 40, 255)
 CTA = dict(title="murah", title_at=29.92, title_y=230, card_at=30.20, card_y=1180,
