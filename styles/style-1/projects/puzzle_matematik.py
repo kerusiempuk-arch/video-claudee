@@ -79,8 +79,8 @@ BIG_WORDS = [  # perkataan besar sekejap – tiada sticker masa ni
     (21.25, 22.58, "+ − × ÷", False),
 ]
 COVERS = [  # at = masa video ASAL – susun atur lalai: nama produk di tengah (owner)
-    dict(at=5.6, name="Puzzle Matematik"),
-    dict(at=31.5, name="Puzzle Matematik"),
+    dict(at=5.6, name="Puzzle Matematik", points=["sambil belajar", "nombor & lambang", "operasi asas"]),
+    dict(at=31.5, name="Puzzle Matematik", points=["sambil belajar", "nombor & lambang", "operasi asas"]),
 ]
 YELLOW = (255, 200, 40, 255)
 CTA = dict(title="belajar", title_at=29.39, title_y=230, card_at=29.63, card_y=1180,

@@ -5,9 +5,11 @@ Guna (dari root repo):
     -> <out_dir>/cover.png (cover pertama), cover2.png, cover3.png …
 
 Config projek – susun atur LALAI (owner, video puzzle matematik): nama produk di TENGAH
-  COVERS = [dict(at=5.6, name="Puzzle Matematik")]   # name: 1–3 perkataan → satu perkataan sebaris
+  COVERS = [dict(at=5.6, name="Puzzle Matematik",   # name: 1–3 perkataan → satu perkataan sebaris
+                 points=["sambil belajar", "nombor & lambang", "operasi asas"])]   # 2–3 point (dari apa yang DISEBUT)
       fon tajuk Style 1 (InterDisplay Bold) putih + bayang + titik merah, 150px (auto kecil kalau panjang),
-      gambar penuh tanpa gradient putih; TIADA sticker putih, TIADA pil hitam, TIADA kicker.
+      gambar penuh tanpa gradient putih; TIADA sticker condong, TIADA pil hitam, TIADA kicker.
+      points: 2–3 kotak putih MENDATAR terus di bawah nama, tulisan Inter SemiBold ≤40px (auto kecil supaya muat sebaris).
       lines=["Puzzle", "Matematik"] untuk pecah baris sendiri.
 
 Susun atur lama ("atas", hanya bila config tiada `name`, cth. projects/sabun.py):
@@ -53,6 +55,8 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#f6
 #shade{position:absolute;left:0;top:640px;width:1080px;height:640px;background:radial-gradient(ellipse at center,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 70%)}
 .mid{position:absolute;top:0;height:1920px;width:1080px;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .mid span{position:relative;font:700 MFSpx/1.02 D;letter-spacing:-3px;color:#fff;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.5)}
+.pts{display:flex;justify-content:center;gap:16px;margin-top:34px}
+.pts div{height:68px;padding:0 20px;border-radius:10px;background:#fff;display:flex;align-items:center;font:600 PFSpx I;color:#16161a;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .mid b{position:absolute;right:-36px;bottom:.13em;width:28px;height:28px;background:#e5484d}
 """
 STK_POS = [(40, 1060, -2.0), (60, 1165, 1.5), (80, 1270, -1.5)]
@@ -73,12 +77,16 @@ for n, cv in enumerate(covers, 1):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(cv["at"]), "-i", RAW, "-frames:v", "1", "-vf", "scale=1080:1920", raw_png], check=True)
     eq = cv.get("brighten") or ("eq=brightness=0.06:gamma=1.25:saturation=1.1" if luma(raw_png) < 130 else "null")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw_png, "-vf", eq, "-q:v", "2", os.path.join(tmp, "bg.jpg")], check=True)
-    mfs = 150
+    mfs, pfs = 150, 40
     if cv.get("name") or cv.get("lines"):                     # susun atur lalai: nama produk di tengah
         lines = cv.get("lines") or cv["name"].split()
         mfs = min(150, int(960 / (0.56 * max(len(l) for l in lines))))
+        P = cv.get("points") or []
+        if P:   # muat sebaris: lebar ≈ 0.55·fs per huruf + padding/jarak 56px setiap kotak
+            pfs = min(40, int((1040 - 56 * len(P)) / (0.55 * sum(len(x) for x in P))))
+        pts = ('<div class="pts">' + "".join(f"<div>{esc(x)}</div>" for x in P) + "</div>") if P else ""
         spans = "".join(f'<span>{esc(l)}{"<b></b>" if i == len(lines) - 1 else ""}</span>' for i, l in enumerate(lines))
-        body = ['<div id="bg" style="top:0"></div><div id="shade"></div>', f'<div class="mid">{spans}</div>']
+        body = ['<div id="bg" style="top:0"></div><div id="shade"></div>', f'<div class="mid">{spans}{pts}</div>']
         fs = 230
     else:                                                      # susun atur lama "atas"
         title = cv["title"]
@@ -92,7 +100,7 @@ for n, cv in enumerate(covers, 1):
             pill = re.sub(r"(\d+)", r"<em>\1</em>", esc(cv["pill"]))
             body.append(f'<div class="pill">{pill}</div>')
     page = os.path.join(tmp, "cover.html")
-    open(page, "w").write(f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS.replace("MFS", str(mfs)).replace("FS", str(fs))}</style></head>'
+    open(page, "w").write(f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS.replace("PFS", str(pfs)).replace("MFS", str(mfs)).replace("FS", str(fs))}</style></head>'
                           f'<body>{"".join(body)}</body></html>')
     out = os.path.join(os.path.abspath(OUT), "cover.png" if n == 1 else f"cover{n}.png")
     js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();"

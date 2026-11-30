@@ -67,10 +67,11 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 ## Cover photo (wajib selepas render akhir)
 `tools/cover.py` jana cover TikTok 1080×1920 PNG daripada `COVERS` dalam config projek.
 **Susun atur lalai (owner, video puzzle matematik – `projects/puzzle_matematik.py`):**
-- `COVERS = [dict(at=5.6, name="Puzzle Matematik"), dict(at=31.5, name="Puzzle Matematik")]`
+- `COVERS = [dict(at=5.6, name="Puzzle Matematik", points=["sambil belajar", "nombor & lambang", "operasi asas"]), …]`
 - **Nama produk** guna fon tajuk Style 1 (InterDisplay Bold), **di tengah gambar**, satu perkataan sebaris
   (`lines=[...]` untuk pecah sendiri), putih + bayang lembut + titik merah, 150px (auto kecil kalau panjang).
-- Gambar penuh (tiada gradient putih atas). **Tiada** sticker putih, **tiada** pil hitam, tiada kicker.
+- **2–3 point penting** dalam **kotak putih**, disusun **mendatar** terus di bawah nama, tulisan lebih kecil (Inter SemiBold ≤40px, auto kecil supaya muat sebaris) — ayat dari apa yang **disebut** dalam video, jangan reka.
+- Gambar penuh (tiada gradient putih atas). **Tiada** sticker condong, **tiada** pil hitam, tiada kicker.
 - `at` = masa video ASAL, frame tajam; buat **2 pilihan** (A = produk + muka, B = close-up produk / hasil; tiada muka → produk penuh + sudut lain). Frame suram dicerahkan sendiri.
 - Susun atur lama "atas" (kicker + tajuk + sticker + pil, cth. `projects/sabun.py`) masih jalan bila config tiada `name` – guna hanya kalau owner minta.
 
