@@ -29,3 +29,6 @@ IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
     dict(src="work/v1/img/p1.jpg", start=19.6, end=21.5),  # set lengkap M6–M12
 ]
 CTA = dict(start=21.5, text="Beli di beg kuning")
+# Logo baju dikaburkan dulu: projects/tools_tap/track_logo.py + blur_logo.py → work/v1/raw_blur.mp4 (guna sebagai RAW)
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw_blur.mp4 8.0 work/v1/cover.png --style 3 --title "Set Tap Thread." \
+#   --kicker "M6 – M12 · Ada pemegang" --pills "Buat thread,Baiki skru loose,Satu set lengkap" --pos bottom --y 600
