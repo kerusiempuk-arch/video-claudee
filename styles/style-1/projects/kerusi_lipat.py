@@ -55,7 +55,7 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)])
     (33.05, W_(("kerusi", 31.31, False), ("lipat", 31.71, True), ("serbaguna", 32.21, True))),
     (34.44, W_(("dapatkan", 33.05, False), ("di beg", 33.45, True), ("kuning", 33.69, True))),
 ]
-HOOK = dict(end=6.30, y=100, kicker="kerusi lipat", title="serbaguna",
+HOOK = dict(end=6.30, y=100, kicker="lipat", title="serbaguna",
             options=[("Kemping", "01"), ("Memancing", "02"), ("Rumah", "03")], select_at=[2.82, 3.72, 5.30])
 SECTIONS = [  # (mula, tamat, label, "n / 3", subtajuk)
     (6.30, 14.80, "kelebihan", "1 / 3", "sangat selesa"),
