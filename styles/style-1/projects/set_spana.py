@@ -54,7 +54,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (14.66, 15.26, "tak berkarat ✓", 80, 320, -1.5),
 ]
 CIRCLES = []
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=2.6, name="Wrench Set Spanner", points=["14 pieces", "size 8–24", "tak berkarat"]),
+    dict(at=13.2, name="Wrench Set Spanner", points=["heavy duty", "siap bag", "complete set"]),
+]
 BIG_WORDS = []
 CTA = dict(title="lengkap", title_at=15.28, title_y=230, card_at=15.60, card_y=1180,
            card_label="Wrench Set Spanner", name="Wrench Set Spanner", tags="14 pcs · size 8–24 · tak berkarat",
