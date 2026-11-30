@@ -37,7 +37,7 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)])
     (17.18, W_(("spana", 16.42, True), ("ni", 16.82, False))),
     (18.33, W_(("dapatkan", 17.20, False), ("di beg", 17.58, True), ("kuning", 17.80, True))),
 ]
-HOOK = dict(end=5.80, y=100, kicker="set spana paling", title="lengkap",
+HOOK = dict(end=5.80, y=100, kicker="wrench set spanner paling", title="lengkap",
             options=[("Size 8", "01"), ("Size 24", "02"), ("14 pieces", "03")], select_at=[2.64, 3.60, 4.40])
 SECTIONS = [  # (mula, tamat, label, "n / 3", subtajuk)
     (5.80, 10.46, "kelebihan", "1 / 3", "siap dengan beg"),
@@ -57,5 +57,5 @@ CIRCLES = []
 COVERS = []
 BIG_WORDS = []
 CTA = dict(title="lengkap", title_at=15.28, title_y=230, card_at=15.60, card_y=1180,
-           card_label="Set Spana", name="Set Spana Kombinasi", tags="14 pcs · size 8–24 · tak berkarat",
+           card_label="Wrench Set Spanner", name="Wrench Set Spanner", tags="14 pcs · size 8–24 · tak berkarat",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
