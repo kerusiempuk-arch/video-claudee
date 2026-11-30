@@ -9,7 +9,7 @@ PUNCH_Y = 0.25        # punch-in fokus ke atas (muka); tiada muka (tangan + prod
 
 # ---------- overlay (build.py) – masa ikut video SELEPAS dipotong
 END = 0.0             # tempoh selepas potongan (build.py --plan)
-CAPTION_Y = 680       # atas, paras dada (pilihan user); kena muka -> 700–760 (duduk: 760); muka rendah dalam frame -> 900
+CAPTION_Y = 680       # atas, paras dada (pilihan user); kena muka -> 700–760 (duduk: 760); muka rendah dalam frame / duduk atas produk (kerusi) -> 900
 CARD_Y = 1420       # kad hook rendah supaya produk tak tertutup
 ZOOM = 0.04
 # CAPTION_ACCENT = (255, 212, 59, 255)   # paksa warna; default auto: baju/latar biru → kuning
@@ -20,7 +20,7 @@ ZOOM = 0.04
 CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)]) — 1–3 perkataan; [] = tiada kapsyen
     # (1.36, [("Zaman", 0.00, False), ("sekarang", 0.64, False)]),
 ]
-HOOK = dict(end=3.0, y=100,  # end = hujung ayat pembuka (boleh ~8s supaya 2 pilihan sempat disebut); select_at = bila setiap pilihan DISEBUT
+HOOK = dict(end=3.0, y=100,  # end = hujung ayat pembuka (boleh ~8s supaya 2 pilihan sempat disebut); select_at = bila setiap pilihan DISEBUT; produk serbaguna -> 3 tempat guna (Kemping/Memancing/Rumah)
             kicker="<produk> paling", title="<katakunci>",
             options=[("<pilihan A>", "01"), ("<pilihan B>", "02")], select_at=[1.0, 2.0])  # boleh 3 pilihan ("03")
 SECTIONS = [  # (mula, tamat, "kelebihan" atau "tip", "1 / 3", subtajuk)
@@ -32,7 +32,7 @@ CIRCLES = []  # (mula, tamat, cx, cy, r, label, label_x, label_y)
 COVERS = [  # cover photo (tools/cover.py) – at = masa video ASAL; 2 pilihan (produk+muka, close-up/hasil; tiada muka → A produk penuh frame paling tajam, B close-up sudut lain; 3 point setiap satu)
     # dict(at=4.2, name="<Nama Produk>", points=["<point 1>", "<point 2>", "<point 3>"]),   # nama di tengah + 2–3 point kotak putih mendatar (lalai owner)
 ]
-BIG_WORDS = []  # (mula, tamat, perkataan, titik_merah) – perkataan besar sekejap di tengah video, cth. (11.1, 12.4, "berbuih", True)
+BIG_WORDS = []  # (mula, tamat, perkataan, titik_merah) – perkataan besar sekejap di tengah video, cth. (11.1, 12.4, "berbuih", True); "sangat kuat" sebelum CTA -> (t, cta_title_at, "kuat", True)
 CTA = dict(title="<katakunci>",  # utamakan perkataan yang disebut di hujung (cth. "murah"), kalau tiada ulang tajuk hook
            title_at=0.0, title_y=230, card_at=0.0, card_y=1180,  # orang duduk / produk di riba-dada -> card_y=1460
           
