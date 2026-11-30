@@ -74,6 +74,7 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - **2–3 point penting** dalam **kotak putih**, disusun **mendatar** terus di bawah nama, tulisan lebih kecil (Inter SemiBold ≤40px, auto kecil supaya muat sebaris) — ayat dari apa yang **disebut** dalam video, jangan reka.
 - Gambar penuh (tiada gradient putih atas). **Tiada** sticker condong, **tiada** pil hitam, tiada kicker.
 - `at` = masa video ASAL, frame tajam; buat **2 pilihan** (A = produk + muka, B = close-up produk / hasil; tiada muka → produk penuh + sudut lain). Frame suram dicerahkan sendiri.
+- **Cover A: mata mesti pandang kamera** — bandingkan beberapa frame (cth. setiap 0.5–1 s di awal video) dan elak frame mata pandang ke bawah / produk. Rujukan: `projects/ninjago_rumah.py` (2.0 s pandang bawah → guna 8.0 s).
 - Susun atur lama "atas" (kicker + tajuk + sticker + pil, cth. `projects/sabun.py`) masih jalan bila config tiada `name` – guna hanya kalau owner minta.
 
 ## Aliran kerja
