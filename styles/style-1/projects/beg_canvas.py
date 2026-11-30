@@ -65,8 +65,8 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 BIG_WORDS = [(15.98, 16.84, "sesuai", True)]
 COVERS = [  # at = masa video ASAL
-    dict(at=24.0, name="Beg Kanvas", points=["kain tebal", "zip lancar", "heavy duty"]),
-    dict(at=31.5, name="Beg Kanvas", points=["pemegang kuat", "pelbagai saiz"]),
+    dict(at=32.3, name="Beg Kanvas", points=["kain tebal", "zip lancar", "heavy duty"]),
+    dict(at=24.0, name="Beg Kanvas", points=["zip lancar", "pemegang kuat", "pelbagai saiz"]),
 ]
 CTA = dict(title="tebal", title_at=20.80, title_y=230, card_at=21.1, card_y=1180,
            card_label="Beg Kanvas", name="Beg Kanvas", tags="kain tebal · zip lancar · heavy duty",
