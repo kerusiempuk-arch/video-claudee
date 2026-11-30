@@ -68,8 +68,8 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 BIG_WORDS = [(27.12, 27.94, "selesa", True)]
 COVERS = [  # at = masa video ASAL
-    dict(at=4.0, name="Kasut Berlubang", points=["tak panas", "anti-slip", "boleh cuci"]),
-    dict(at=31.5, name="Kasut Berlubang", points=["tapak tebal", "anti-slip", "span dalam"]),
+    dict(at=48.5, name="Kasut Berlubang", points=["tak panas", "anti-slip", "boleh cuci"]),
+    dict(at=32.0, name="Kasut Berlubang", points=["tapak tebal", "anti-slip", "span dalam"]),
 ]
 CTA = dict(title="berlubang", title_at=27.96, title_y=230, card_at=28.1, card_y=1180,
            card_label="Kasut Berlubang", name="Kasut Berlubang", tags="tak panas · anti-slip · boleh cuci",
