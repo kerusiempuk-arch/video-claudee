@@ -78,7 +78,7 @@ STICKERS = [
 ]
 CIRCLES = []
 COVERS = [
-    dict(at=2.0, name="Ninjago Block Series", points=["lebih kreatif", "lebih fokus", "kemahiran berfikir"]),
+    dict(at=8.0, name="Ninjago Block Series", points=["lebih kreatif", "lebih fokus", "kemahiran berfikir"]),
     dict(at=33.5, name="Ninjago Block Series", points=["rumah 2–3 tingkat", "macam-macam binaan"]),
 ]
 BIG_WORDS = [(12.60, 15.30, "rumah", True)]
