@@ -18,7 +18,7 @@ ZOOM = 0.04
 W_ = lambda *ws: [(w, t, h) for w, t, h in ws]
 CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)])
     (1.70, W_(("Sakit", 0.00, False), ("lutut", 0.62, True))),
-    (3.24, W_(("wanita", 1.78, True), ("yang", 2.24, False))),   # perkataan ke-3 tak jelas ("peria"?) – tanya owner
+    (3.24, W_(("wanita", 1.78, False), ("yang", 2.24, False), ("period", 2.70, True))),
     (4.50, W_(("lenguh", 3.36, False), ("bahu", 3.62, True))),
     (5.80, W_(("sakit", 4.62, False), ("pinggang", 4.82, True))),
     (7.30, W_(("Ini", 5.88, False), ("terapi", 6.24, False), ("garam", 6.60, True))),
