@@ -47,6 +47,6 @@ CARDS = [
     #      chips=[...], chips_at=, colors=["#hex", ...], colors_at=),   # JANGAN reka saiz/warna – sahkan dengan user
 ]
 RAIL = dict(start=0, end=0, steps=[])   # steps=[(bila, "Label"), ...] — label langkah sebelah kepala
-CTA = dict(start=0, button_at=0,   # button_at dihadkan auto ke END - 2.2 s
+CTA = dict(start=0, button_at=0,   # button_at dihadkan auto ke END - 2.2 s; video habis terus selepas "beg kuning" → mula CTA lebih awal (contoh detergent_diy.py)
            button="Tekan *beg kuning*", items=["...", "..."])
 # EXTRA_SFX = [(masa, "pop"|"whoosh-short"|"click"|"sparkle"|"ping", volume), ...]
