@@ -1,4 +1,5 @@
 # Lampu gantung LED boleh cas (Drive 1rISgrjxh12OBfXULaB374bJr9r9Y6MEg)
+# Cover: make_cover.py raw.mp4 3.5 cover.png --style 2 --kicker "LAMPU · BOLEH CAS" --title "Lampu *gantung*" --pills "3 mod cahaya,Cas Type C,Tak pecah" --y 1250
 REMOVE = [
     (10.14, 10.92),  # "okay?" selepas "wire kabel"
     (13.30, 17.60),  # "Mod pertama" pertama (diulang dalam gelap) + bunyi klik
