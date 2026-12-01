@@ -12,7 +12,10 @@ REMOVE = [
     (24.66, 24.86),  # "okay" sebelum "pemegang"
     (32.45, 32.67),  # "okay" selepas "sangat tajam"
     (41.25, 42.20),  # cubaan pertama "berminat dengan"
-    (44.15, 45.50),  # cubaan pertama "gergaji" (tergagap)
+    (44.15, 45.50),
+    (16.25, 17.70),  # "Gergaji tangan" (owner: buang saat 12)
+    (27.15, 28.65),  # "Dekat" (owner: buang)
+    (36.70, 37.70),  # "Selamat" (owner: buang saat 27)  # cubaan pertama "gergaji" (tergagap)
 ]
 SRC_END = 49.9        # potong selepas ni (orang keluar frame / kamera jatuh). Biar ~0.6 s selepas perkataan terakhir
                       # supaya CTA kekal >= 2 s di skrin (TAIL sahaja tak panjangkan END) – semak hyperframes check (line_unread)
@@ -24,7 +27,7 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 # DENOISE = True      # buang bunyi latar, kekalkan suara utama sahaja
 
 # --- overlay (build.py), masa ikut video SELEPAS dipotong
-END = 35.17
+END = 32.63
 CAPTION_Y = 655
 
 CAPTIONS = [
@@ -38,30 +41,27 @@ CAPTIONS = [
     (8.88, [("Dia", 8.04, ""), ("ada", 8.18, ""), ("klik.", 8.30, "")]),
     (9.58, [("Sangat", 8.88, ""), ("kuat.", 9.14, "serif")]),
     (10.50, [("Ini", 9.58, ""), ("Damascus", 9.86, "box")]),
-    (11.76, [("stainless", 10.50, ""), ("steel.", 10.88, "serif")]),
-    (12.90, [("Gergaji", 11.76, ""), ("tangan.", 12.10, "box")]),
-    (14.00, [("Nak", 12.90, ""), ("cuci", 13.04, ""), ("kebun,", 13.38, "box")]),
-    (14.82, [("nak", 14.00, ""), ("gotong-royong", 14.20, "box")]),
-    (16.40, [("sekitar", 14.82, ""), ("perumahan.", 15.20, "serif")]),
-    (17.24, [("Sangat", 16.40, ""), ("sesuai.", 16.54, "serif")]),
-    (18.70, [("Siap", 17.24, ""), ("bagi", 17.42, ""), ("sarung", 17.72, "box"), ("lagi.", 18.14, "")]),
-    (19.38, [("Pemegang", 18.70, "box"), ("pun", 19.14, "")]),
-    (20.68, [("sangat", 19.38, ""), ("selesa.", 19.82, "serif")]),
-    (21.24, [("Dekat.", 20.68, "")]),
-    (22.48, [("Tengok", 21.24, ""), ("mata", 21.58, "box"), ("dia,", 22.00, "")]),
-    (23.38, [("lain pada lain.", 22.48, "serif")]),
-    (24.54, [("Sangat", 23.38, ""), ("tajam.", 23.74, "box")]),
-    (25.34, [("Sarung", 24.54, "box"), ("ni,", 24.98, "")]),
-    (26.26, [("lepas", 25.34, ""), ("guna,", 25.68, "")]),
-    (27.70, [("kita", 26.26, ""), ("boleh", 26.42, ""), ("simpan.", 26.62, "box")]),
-    (28.20, [("Selamat.", 27.70, "serif")]),
-    (29.36, [("Siap", 28.20, ""), ("ada", 28.50, ""), ("safety lock", 28.74, "box")]),
-    (30.06, [("lagi", 29.36, ""), ("kat", 29.62, ""), ("sini.", 29.80, "")]),
-    (31.08, [("Berminat", 30.06, ""), ("dengan", 30.60, "")]),
-    (32.56, [("gergaji", 31.08, ""), ("Damascus", 31.86, "box")]),
-    (33.44, [("stainless", 32.56, ""), ("steel", 32.82, ""), ("ni,", 33.12, "")]),
-    (34.00, [("dapatkan", 33.44, ""), ("di", 33.82, "")]),
-    (35.17, [("beg kuning.", 33.92, "serif")]),
+    (11.67, [("stainless", 10.50, ""), ("steel.", 10.88, "serif")]),
+    (12.77, [("Nak", 11.67, ""), ("cuci", 11.81, ""), ("kebun,", 12.15, "box")]),
+    (13.59, [("nak", 12.77, ""), ("gotong-royong", 12.97, "box")]),
+    (15.17, [("sekitar", 13.59, ""), ("perumahan.", 13.97, "serif")]),
+    (16.01, [("Sangat", 15.17, ""), ("sesuai.", 15.31, "serif")]),
+    (17.47, [("Siap", 16.01, ""), ("bagi", 16.19, ""), ("sarung", 16.49, "box"), ("lagi.", 16.91, "")]),
+    (18.15, [("Pemegang", 17.47, "box"), ("pun", 17.91, "")]),
+    (19.46, [("sangat", 18.15, ""), ("selesa.", 18.59, "serif")]),
+    (20.70, [("Tengok", 19.46, ""), ("mata", 19.80, "box"), ("dia,", 20.22, "")]),
+    (21.60, [("lain pada lain.", 20.70, "serif")]),
+    (22.76, [("Sangat", 21.60, ""), ("tajam.", 21.96, "box")]),
+    (23.56, [("Sarung", 22.76, "box"), ("ni,", 23.20, "")]),
+    (24.48, [("lepas", 23.56, ""), ("guna,", 23.90, "")]),
+    (25.62, [("kita", 24.48, ""), ("boleh", 24.64, ""), ("simpan.", 24.84, "box")]),
+    (26.82, [("Siap", 25.66, ""), ("ada", 25.96, ""), ("safety lock", 26.20, "box")]),
+    (27.52, [("lagi", 26.82, ""), ("kat", 27.08, ""), ("sini.", 27.26, "")]),
+    (28.54, [("Berminat", 27.52, ""), ("dengan", 28.06, "")]),
+    (30.02, [("gergaji", 28.54, ""), ("Damascus", 29.32, "box")]),
+    (30.90, [("stainless", 30.02, ""), ("steel", 30.28, ""), ("ni,", 30.58, "")]),
+    (31.46, [("dapatkan", 30.90, ""), ("di", 31.28, "")]),
+    (32.63, [("beg kuning.", 31.38, "serif")]),
 ]
 
 HOOK = dict(start=0.15, end=3.0, text="review **gergaji lipat**", x=350, y=860)
@@ -69,16 +69,16 @@ HOOK = dict(start=0.15, end=3.0, text="review **gergaji lipat**", x=350, y=860)
 CARDS = [
     dict(kind="check", start=3.10, end=8.04, kicker="01 · LIPAT", title="Boleh *lipat*",
          items=[("Senang simpan", 3.74), ("Boleh lipat", 5.56), ("Pasang balik", 6.40)]),
-    dict(kind="icon", start=8.04, end=12.90, kicker="02 · DAMASCUS", title="Sangat *kuat*", icon="bolt"),
-    dict(kind="check", start=12.90, end=17.24, kicker="03 · SESUAI", title="Sangat *sesuai*",
-         items=[("Cuci kebun", 13.04), ("Gotong-royong", 14.20), ("Sekitar perumahan", 15.20)]),
-    dict(kind="icon", start=17.24, end=18.70, kicker="04 · SARUNG", title="Siap *sarung*", icon="shield"),
-    dict(kind="icon", start=18.70, end=20.68, kicker="05 · PEMEGANG", title="Pegang *selesa*", icon="heart"),
-    dict(kind="icon", start=20.68, end=24.54, kicker="06 · MATA", title="Sangat *tajam*", icon="star"),
-    dict(kind="check", start=24.54, end=30.06, kicker="07 · SELAMAT", title="Simpan *selamat*",
-         items=[("Simpan dalam sarung", 26.62), ("Safety lock", 28.74)]),
+    dict(kind="icon", start=8.04, end=11.67, kicker="02 · DAMASCUS", title="Sangat *kuat*", icon="bolt"),
+    dict(kind="check", start=11.67, end=16.01, kicker="03 · SESUAI", title="Sangat *sesuai*",
+         items=[("Cuci kebun", 11.81), ("Gotong-royong", 12.97), ("Sekitar perumahan", 13.97)]),
+    dict(kind="icon", start=16.01, end=17.47, kicker="04 · SARUNG", title="Siap *sarung*", icon="shield"),
+    dict(kind="icon", start=17.47, end=19.16, kicker="05 · PEMEGANG", title="Pegang *selesa*", icon="heart"),
+    dict(kind="icon", start=19.16, end=22.76, kicker="06 · MATA", title="Sangat *tajam*", icon="star"),
+    dict(kind="check", start=22.76, end=27.52, kicker="07 · SIMPAN", title="Safety *lock*",
+         items=[("Simpan dalam sarung", 24.84), ("Safety lock", 26.20)]),
 ]
-RAIL = dict(start=3.10, end=30.06, steps=[(3.10, "Lipat"), (8.04, "Kuat"), (12.90, "Sesuai"), (17.24, "Sarung"),
-                                         (18.70, "Pemegang"), (20.68, "Tajam"), (24.54, "Selamat")])
-CTA = dict(start=30.06, button_at=33.44, button="Tekan *beg kuning*",
+RAIL = dict(start=3.10, end=27.52, steps=[(3.10, "Lipat"), (8.04, "Kuat"), (11.67, "Sesuai"), (16.01, "Sarung"),
+                                         (17.47, "Pemegang"), (19.16, "Tajam"), (22.76, "Lock")])
+CTA = dict(start=27.52, button_at=30.90, button="Tekan *beg kuning*",
            items=["Boleh lipat, senang simpan", "Damascus, sangat tajam", "Siap sarung & safety lock", "Pemegang selesa"])
