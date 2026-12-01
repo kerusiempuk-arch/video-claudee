@@ -36,6 +36,9 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="SELAMAT", title="Tanpa *racun*", items=[("Tanpa bahan kimia", <t>), ("Tanpa racun", <t>)]),
     # dict(kind="vs", start=, end=, kicker="ZAMAN SEKARANG", old="<lama>", new="<produk>", new_at=<bila nama produk disebut>),
     #      old/new pendek (1–2 perkataan, cth "Nipis" → "Tebal") supaya tak jadi dua baris
+    # Masalah → tanda (contoh projects/pet_chews.py): 01 ATASI tanda tiap masalah, 02 TANDA tanda tiap simptom, lepas tu kad kelebihan
+    # dict(kind="check", start=, end=, kicker="01 · ATASI", title="Cacing & *kutu*", items=[("Cacing", <t>), ("Kutu", <t>), ("Parasit", <t>)]),
+    # dict(kind="check", start=, end=, kicker="02 · TANDA", title="Kucing *tak sihat*", items=[("Asyik garu-garu", <t>), ("Tak sihat", <t>), ("Tak bermaya", <t>)]),
     # Tengah video (pilihan): kad "check" untuk barang yang dapat bersama produk, cth (projects/colgate.py)
     # dict(kind="check", start=, end=, kicker="02 · DAPAT SEKALI", title="Bonus *berus gigi*", items=[("Ubat gigi Colgate", <t>), ("Berus gigi", <t>)]),
     # dict(kind="icon", start=, end=, kicker="01 · <KELEBIHAN>", title="Lebih *<kata>*", icon="heart"),  # heart wind star shield bolt tag
