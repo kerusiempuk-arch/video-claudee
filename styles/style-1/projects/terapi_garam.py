@@ -70,7 +70,7 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 BIG_WORDS = [(23.70, 24.75, "selesa", True), (30.46, 31.30, "suam", True)]
 COVERS = [  # at = masa video ASAL
-    dict(at=6.0, name="Beg Terapi Garam", points=["Set masa 30–60 minit", "9 level panas", "Sangat selesa"]),
+    dict(at=48.3, name="Beg Terapi Garam", points=["Set masa 30–60 minit", "9 level panas", "Sangat selesa"]),
     dict(at=27.0, name="Beg Terapi Garam", points=["Ada garam", "Duduk / baring", "Suam-suam"]),
 ]
 CTA = dict(title="garam", title_at=31.32, title_y=230, card_at=31.60, card_y=1460,
