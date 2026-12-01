@@ -1,57 +1,57 @@
 # Plastik restorer "Back to Black" (Drive 1VuHQEOLXws_vn4JLyH14Xl16KFI2duVi)
 REMOVE = [
-    (0.00, 0.60),   # "okay"
+    (0.00, 0.97),   # "okay" (penuh)
     (2.06, 2.62),   # "aa"
-    (4.30, 6.69),   # "okay, aa" + jeda
-    (8.96, 9.69),   # "okay, aa"
+    (4.15, 6.69),   # "okay, aa" + jeda
+    (8.86, 9.69),   # "okay, aa"
     (12.40, 12.68), # "nah"
     (15.71, 16.14), # "okay"
-    (18.52, 18.97), # "aa"
-    (20.48, 21.22), # "okey, aa"
+    (18.52, 18.98), # "aa"
+    (20.48, 21.24), # "okey, aa"
     (28.20, 28.72), # "loh"
     (31.09, 34.14), # "aa, la boss, seh weh"
 ]
 SRC_END = 38.1
 TAIL = 1.2
 # --- overlay, masa ikut video SELEPAS dipotong
-END = 27.93
+END = 27.28
 CAPTION_Y = 655
 
 CAPTIONS = [
-    (2.00, [("Tengok", 0.54, ""), ("aku", 1.08, ""), ("buat.", 1.35, "serif")]),
-    (3.22, [("Bahagian", 2.00, "box"), ("sini", 2.45, ""), ("aku", 2.68, ""), ("buat,", 2.85, "")]),
-    (4.34, [("bahagian", 3.22, ""), ("sini", 3.81, ""), ("aku", 4.12, "")]),
-    (5.50, [("belum", 4.34, "box"), ("buat", 4.72, ""), ("lagi.", 5.01, "")]),
-    (6.94, [("Nampak", 5.50, ""), ("perbezaan", 5.98, "box"), ("dia", 6.86, "")]),
-    (7.82, [("seperti", 6.94, ""), ("baru.", 7.50, "serif")]),
-    (9.40, [("Ini", 7.82, ""), ("aku", 8.10, ""), ("menggunakan", 8.38, "")]),
-    (11.12, [("plastik", 9.40, "box"), ("restorer.", 10.08, "serif")]),
-    (12.25, [("Sekarang", 11.12, ""), ("aku", 11.63, ""), ("buatkan", 11.81, "")]),
-    (13.52, [("semua", 12.25, ""), ("bahagian", 12.57, "box"), ("ini.", 13.07, "")]),
-    (15.12, [("Nampak", 13.52, ""), ("berkilat", 13.92, "box"), ("balik", 14.41, ""), ("dah.", 14.88, "")]),
-    (16.62, [("Sangat", 15.12, ""), ("senang", 15.52, "serif"), ("nak", 15.92, ""), ("buat.", 16.11, "")]),
-    (17.98, [("Dashboard", 16.62, "box"), ("kereta,", 17.34, "")]),
-    (19.12, [("bahagian", 17.98, ""), ("pintu", 18.55, "box"), ("kereta,", 18.78, "")]),
-    (20.64, [("ataupun", 19.12, ""), ("bahagian", 19.69, ""), ("motor", 20.25, "box")]),
-    (21.52, [("yang", 20.64, ""), ("plastik", 21.05, "serif"), ("itu.", 21.34, "")]),
-    (22.87, [("Yang", 21.52, ""), ("dah", 21.80, ""), ("nampak", 22.01, ""), ("pudar,", 22.44, "box")]),
-    (23.92, [("pakai", 22.87, ""), ("ini", 23.22, ""), ("saja.", 23.45, "serif")]),
-    (24.84, [("Berminat", 23.92, ""), ("dengan", 24.41, "")]),
-    (26.06, [("plastik", 24.84, "box"), ("restorer", 25.34, ""), ("ni,", 25.92, "")]),
-    (26.77, [("dapatkan", 26.06, ""), ("di", 26.63, "")]),
-    (27.93, [("beg kuning.", 26.77, "serif")]),
+    (1.63, [("Tengok", 0.02, ""), ("aku", 0.71, ""), ("buat.", 0.98, "serif")]),
+    (2.70, [("Bahagian", 1.63, "box"), ("sini", 2.08, ""), ("aku", 2.31, ""), ("buat,", 2.48, "")]),
+    (3.82, [("bahagian", 2.70, ""), ("sini", 3.29, ""), ("aku", 3.60, "")]),
+    (4.88, [("belum", 3.82, "box"), ("buat", 4.20, ""), ("lagi.", 4.49, "")]),
+    (6.32, [("Nampak", 4.88, ""), ("perbezaan", 5.36, "box"), ("dia", 6.24, "")]),
+    (7.20, [("seperti", 6.32, ""), ("baru.", 6.88, "serif")]),
+    (8.78, [("Ini", 7.20, ""), ("aku", 7.48, ""), ("menggunakan", 7.76, "")]),
+    (10.50, [("plastik", 8.78, "box"), ("restorer.", 9.46, "serif")]),
+    (11.63, [("Sekarang", 10.50, ""), ("aku", 11.01, ""), ("buatkan", 11.19, "")]),
+    (12.90, [("semua", 11.63, ""), ("bahagian", 11.95, "box"), ("ini.", 12.45, "")]),
+    (14.47, [("Nampak", 12.90, ""), ("berkilat", 13.29, "box"), ("balik", 13.78, ""), ("dah.", 14.25, "")]),
+    (15.97, [("Sangat", 14.47, ""), ("senang", 14.87, "serif"), ("nak", 15.27, ""), ("buat.", 15.46, "")]),
+    (17.33, [("Dashboard", 15.97, "box"), ("kereta,", 16.69, "")]),
+    (18.47, [("bahagian", 17.33, ""), ("pintu", 17.90, "box"), ("kereta,", 18.13, "")]),
+    (19.99, [("ataupun", 18.47, ""), ("bahagian", 19.04, ""), ("motor", 19.60, "box")]),
+    (20.87, [("yang", 19.99, ""), ("plastik", 20.40, "serif"), ("itu.", 20.69, "")]),
+    (22.22, [("Yang", 20.87, ""), ("dah", 21.15, ""), ("nampak", 21.36, ""), ("pudar,", 21.79, "box")]),
+    (23.27, [("pakai", 22.22, ""), ("ini", 22.57, ""), ("saja.", 22.80, "serif")]),
+    (24.19, [("Berminat", 23.27, ""), ("dengan", 23.76, "")]),
+    (25.41, [("plastik", 24.19, "box"), ("restorer", 24.69, ""), ("ni,", 25.27, "")]),
+    (26.12, [("dapatkan", 25.41, ""), ("di", 25.98, "")]),
+    (27.28, [("beg kuning.", 26.12, "serif")]),
 ]
 
-HOOK = dict(start=0.15, end=3.0, text="review **plastik restorer**", x=350, y=860)
+HOOK = dict(start=0.15, end=3.0, text="review **plastic restorer**", x=350, y=860)
 
 CARDS = [
-    dict(kind="vs", start=3.0, end=11.12, kicker="SEBELUM · SELEPAS", old="Pudar", new="Baru", new_at=7.50),
-    dict(kind="icon", start=11.12, end=15.12, kicker="01 · BERKILAT", title="Berkilat *balik*", icon="star"),
-    dict(kind="icon", start=15.12, end=16.62, kicker="02 · SENANG", title="Senang *buat*", icon="bolt"),
-    dict(kind="check", start=16.62, end=21.52, kicker="03 · SESUAI", title="Semua *plastik*",
-         items=[("Dashboard kereta", 16.62), ("Pintu kereta", 17.98), ("Plastik motor", 19.69)]),
-    dict(kind="icon", start=21.52, end=23.92, kicker="PUDAR", title="Pakai *ni saja*", icon="shield"),
+    dict(kind="vs", start=3.0, end=10.50, kicker="SEBELUM · SELEPAS", old="Pudar", new="Baru", new_at=6.88),
+    dict(kind="icon", start=10.50, end=14.47, kicker="01 · BERKILAT", title="Berkilat *balik*", icon="star"),
+    dict(kind="icon", start=14.47, end=15.97, kicker="02 · SENANG", title="Senang *buat*", icon="bolt"),
+    dict(kind="check", start=15.97, end=20.87, kicker="03 · SESUAI", title="Semua *plastik*",
+         items=[("Dashboard kereta", 15.97), ("Pintu kereta", 17.33), ("Plastik motor", 19.04)]),
+    dict(kind="icon", start=20.87, end=23.27, kicker="PUDAR", title="Pakai *ini saja*", icon="shield"),
 ]
-RAIL = dict(start=11.12, end=21.52, steps=[(11.12, "Berkilat"), (15.12, "Senang"), (16.62, "Sesuai")])
-CTA = dict(start=23.92, button_at=25.73, button="Tekan *beg kuning*",
+RAIL = dict(start=10.50, end=20.87, steps=[(10.50, "Berkilat"), (14.47, "Senang"), (15.97, "Sesuai")])
+CTA = dict(start=23.27, button_at=25.08, button="Tekan *beg kuning*",
            items=["Plastik pudar nampak baru", "Berkilat balik", "Senang nak buat", "Dashboard, pintu & motor"])
