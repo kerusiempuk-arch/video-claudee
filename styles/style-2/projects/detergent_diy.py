@@ -1,4 +1,7 @@
 # Laundry Detergent DIY Kit Cozy (Drive 1l4I6slVE3LAxeLgq312eKHdS1rwDfARO)
+# RAW = raw_blur.mp4: plate kereta kecil di kiri latar (26.85 s–habis) dikaburkan ikut gerakan kamera
+# (phaseCorrelate latar kiri, ref 28.0 s, plate 69,961,27,11) – blur_plate.py (templat) tersilap kesan sebab plate terlalu kecil.
+# Cover: make_cover.py raw_blur.mp4 28.0 --style 2 --kicker "DIY KIT · SABUN BASUH" --title "Laundry Detergent *DIY*" --pills "Bahan lengkap,Jimat kos" --y 460
 REMOVE = [
     (2.68, 4.12),   # bunyi/"haa" selepas "kit"
     (7.98, 8.60),   # "aa"
