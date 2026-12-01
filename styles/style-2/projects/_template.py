@@ -1,7 +1,7 @@
 # <Nama produk> (Drive <ID>) — salin fail ni, isi ikut video. Contoh lengkap: styles/style-2/projects/boxer.py
 # Bina: python3 -I styles/style-2/build.py <raw.mp4> <fail ini> <work_dir>   (--plan / --cut-audio <wav>)
 
-# --- potongan (build.py), masa ikut video ASAL. Senyap > 0.3 s dipotong automatik.
+# --- potongan (build.py), masa ikut video ASAL. Senyap > 0.3 s dipotong automatik (PAD 0.15 → jeda tinggal ~0.3 s).
 REMOVE = [
     # (mula, tamat),  # "aaa" / "emm" / "okay" / ulangan pertama / gagap / ayat tak habis
 ]

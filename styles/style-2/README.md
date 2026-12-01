@@ -18,7 +18,7 @@ Contoh yang diluluskan: `projects/boxer.py` (review boxer lelaki). Templat: `pro
 | Warna | Biru `#2F6BFF`, kuning `#FFC93C`, oren `#D97757`, putih, biru tua `rgba(14,22,52,.62)` |
 
 ## Automatik dalam `build.py`
-- **Potong senyap** > 0.3 s; bahagian dalam `REMOVE` (aaa / emm / okay / ulangan / gagap) dibuang.
+- **Potong senyap** > 0.3 s (PAD 0.15, jeda tinggal ~0.3 s supaya sambungan tak terputus); bahagian dalam `REMOVE` (aaa / emm / okay / ulangan / gagap) dibuang.
 - **Punch-in** 1.07 pada setiap jump cut (selang-seli, kepala tak terpotong).
 - **Suara utama sahaja**: bunyi latar dibuang (highpass + RNNoise + lowpass), suara −14 LUFS.
 - **Video gelap dicerahkan** (purata luma < 105 → `hyperframes media-treatment`).
@@ -38,4 +38,6 @@ Gambar frame draf → preview video draf → render akhir selepas diluluskan.
 - **Perkataan disebut perlahan** → `VOICE_BOOST = [(mula, tamat, dB)]` (masa asal) dalam projek; suara dikuatkan selepas loudnorm + limiter (contoh `projects/wire_rope.py`).
 - **Cover**: produk dipegang di paras dada (gulungan kecil, cth. wire rope) → alih kotak cover ke paras kaki dengan `--y 1250` supaya tak tutup produk Sama untuk botol kecil dipegang di tangan dengan muka pandang kamera (cth. Pet Chews).
 - **Kad masalah → tanda**: penutur sebut masalah lepas tu tanda-tandanya sebelum kenalkan produk → `01 · ATASI` + `02 · TANDA` (kad check), contoh `projects/pet_chews.py`.
+- **Perkataan pendek terputus** (cth "Nampak," antara dua jeda): PAD 0.15 (default) + `VOICE_BOOST` pada suku kata yang perlahan ("-pak", contoh `projects/kain_lap.py`).
+- **Demo tanpa suara** (bilas bawah paip, bunyi air sahaja): kekalkan ~2.5 s sebagai b-roll, buang selebihnya dalam `REMOVE` (contoh `projects/kain_lap.py`).
 - **Sebutan tak jelas**: kelantangan sama dengan ayat lain tapi sebutan kabur → buang seluruh ayat (semua take), jangan `VOICE_BOOST`.
