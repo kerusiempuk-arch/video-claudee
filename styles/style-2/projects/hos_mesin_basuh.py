@@ -6,12 +6,11 @@ REMOVE = [
     (15.40, 15.98),  # "aa"
     (18.20, 19.09),  # "okay, aa"
     (25.93, 31.10),  # "aa" + "sampai ke lubang air kat hujung, tak payah tunjuk. Sampai kat lu–" (diulang dalam ayat penuh)
-    (32.85, 33.64),  # "okay, aa"
-    (34.31, 34.80),  # "dalam" pertama (diulang)
+    (32.85, 35.62),  # "okay, aa, dengan ada ni, dalam, dalam" – owner: buang "dengan ada", buang "dalam" berulang
 ]
 SRC_END = 40.65
 TAIL = 1.2
-END = 28.89
+END = 27.40
 CAPTION_Y = 655
 
 CAPTIONS = [
@@ -33,24 +32,24 @@ CAPTIONS = [
     (20.62, [("aku", 19.65, ""), ("nak", 20.04, ""), ("sambung,", 20.19, "box")]),
     (21.50, [("sampai", 20.66, ""), ("ke", 20.95, ""), ("lubang", 21.05, "")]),
     (22.48, [("air", 21.50, ""), ("kat", 21.65, ""), ("hujung", 21.80, "serif"), ("sana.", 22.10, "")]),
-    (23.04, [("Dengan", 22.48, ""), ("ada", 22.84, ""), ("ni,", 23.04, "")]),
-    (23.96, [("dalam", 23.04, ""), ("bilik air", 23.40, "box")]),
-    (24.85, [("rumah", 23.96, ""), ("aku", 24.37, ""), ("tak", 24.63, "")]),
-    (26.19, [("akan", 24.85, ""), ("banjir", 25.18, "serif"), ("lagi.", 25.66, "")]),
-    (27.53, [("Berminat", 26.19, ""), ("dapatkan", 26.88, "")]),
-    (28.89, [("di", 27.53, ""), ("beg kuning", 27.69, "serif")]),
+    (23.10, [("Dalam", 22.45, ""), ("bilik air", 22.80, "box")]),
+    (23.89, [("rumah", 23.10, ""), ("aku", 23.40, "")]),
+    (24.62, [("tak", 23.89, ""), ("akan", 24.07, ""), ("banjir", 24.30, "serif")]),
+    (25.21, [("lagi.", 24.62, "")]),
+    (26.30, [("Berminat", 25.21, ""), ("dapatkan", 25.90, "")]),
+    (27.40, [("di", 26.30, ""), ("beg kuning", 26.53, "serif")]),
 ]
 
-HOOK = dict(start=0.15, end=3.0, text="review **saluran air**", x=350, y=860)
+HOOK = dict(start=0.15, end=3.0, text="review **hos mesin basuh**", x=350, y=860)
 
 CARDS = [
     dict(kind="vs", start=3.74, end=9.18, kicker="MESIN BASUH", old="Pendek", new="3 meter", new_at=8.50),
     dict(kind="check", start=9.18, end=13.74, kicker="01 · PENGIKAT", title="Siap *pengikat*",
          items=[("Siap pengikat", 10.50), ("Senang kemas", 13.21)]),
-    dict(kind="check", start=13.74, end=22.48, kicker="02 · SAMBUNG", title="Sampai *lubang air*",
+    dict(kind="check", start=13.74, end=22.45, kicker="02 · SAMBUNG", title="Sampai *lubang air*",
          items=[("Boleh sambung", 20.19), ("Sampai lubang air", 21.05), ("Hujung sana", 21.80)]),
-    dict(kind="icon", start=22.48, end=26.19, kicker="03 · BILIK AIR", title="Tak *banjir* lagi", icon="shield"),
+    dict(kind="icon", start=22.45, end=24.62, kicker="03 · BILIK AIR", title="Tak *banjir* lagi", icon="shield"),
 ]
-RAIL = dict(start=3.74, end=26.19, steps=[(3.74, "3 meter"), (9.18, "Pengikat"), (13.74, "Sambung"), (22.48, "Tak banjir")])
-CTA = dict(start=26.19, button_at=26.88, button="Tekan *beg kuning*",
+RAIL = dict(start=3.74, end=24.62, steps=[(3.74, "3 meter"), (9.18, "Pengikat"), (13.74, "Sambung"), (22.45, "Tak banjir")])
+CTA = dict(start=24.62, button_at=25.90, button="Tekan *beg kuning*",
            items=["Panjang 3 meter", "Siap pengikat", "Sampai ke lubang air", "Tak banjir lagi"])
