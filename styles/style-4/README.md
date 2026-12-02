@@ -57,3 +57,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Banding dengan produk lain** (lighter gas): kelemahannya sebagai senarai **✗** ("Angin ✗", "Tangan basah ✗", "Habis gas ✗"), kemudian panel "Tak ada **masalah.**" menjawabnya.
 2. **Kepala dekat atas tapi ada sedikit ruang**: `HEAD_Y≈80`, dan pil label ditamatkan sebelum senarai ✓/✗ supaya tajuk panjang tak bertindih pil.
 3. **Bunyi angin luar rumah**: jeda senyap tak dikesan auto (SILENCE_DB) → buang jeda secara manual dalam `REMOVE`; perkataan dipisah jeda panjang ("pakai … USB") disemak dengan transkrip klip pendek sebelum potong.
+
+## Pelajaran (Tester Pen – `projects/tester_pen.py`)
+1. **Berdiri, kepala di atas frame dalam shot lebar DAN close-up (punch-in / kamera dekat)**: tajuk di paras dada `HEAD_Y≈800`, kad hook kiri di dada `HOOK x=40, y≈620` – sama seperti "duduk dekat kamera". Semak snapshot setiap tajuk.
+2. **Ayat diulang dengan sambungan berbeza** ("Dia ada dua jenis. Dia lepe, dekatlah." / "Dia ada dua jenis. Dia leper dan dia bunga.") → simpan ambilan yang **lengkap**, buang yang tergantung.
+3. **Cover B untuk produk yang menyala** (lampu, LED, tester): pilih frame di mana lampu produk **betul-betul nampak menyala** – semak beberapa frame berdekatan.
