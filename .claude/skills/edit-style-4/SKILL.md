@@ -28,9 +28,9 @@ python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf --cut-audio $W/cut
 ```
 Then fill (all overlay times = CUT times):
 - `HOOK` 0–~3.5 s: kicker + one-word title with period + `sub` parts appearing when said.
-- `LABELS` per section (2 words), `HEADLINES` one line ≤ ~16 letters above the head (`HEAD_Y` 150; check stills — punch-in raises the head).
+- `LABELS` per section (2 words), `HEADLINES` one line ≤ ~16 letters above the head (`HEAD_Y` 105 default; check stills — punch-in raises the head).
 - `PANELS`: one panel for the key features/specs (~4 s), 3 items timed to speech; captions drop to 1730 automatically.
-- `CTA` at "Berminat…"; `button_at` early enough that the button is on screen ≥ 2 s.
+- `CTA` at "Berminat…"; `button_at` early enough that the button is on screen ≥ 2 s. Product photo sits chest-right (`photo_y` 680); move it with `photo_y`/`photo_right`/`photo_w`/`photo_h` if it covers the face.
 - `PHOTO` = sharp frame of the whole product (crop in 1080×1920) – used in panel + CTA.
 - `COVERS` A (looking at camera, product whole) + B (other angle / uses).
 ```bash
