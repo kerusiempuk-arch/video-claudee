@@ -58,4 +58,9 @@ PANELS = [
 CTA = dict(at=16.24, y=1150, kicker="KERJA LASAK", name=[G(("Seluar", False)), G(("Kargo", True))],
            desc=G(("Banyak poket. ", False), ("Pelbagai warna", True), (" · saiz.", False)),
            button="Tekan beg kuning", button_at=16.84)
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=9.0, label="kerja lasak", kicker="Banyak poket", name=[G(("Seluar", False)), G(("Kargo", True))],
+         points=[G(("Pelbagai ", False), ("warna & saiz", True))]),
+    dict(at=3.8, label="boleh pakai", kicker="Kerja lasak", name=[G(("Seluar", False)), G(("Kargo", True))],
+         points=[G(("Berkebun · ", False), ("camping", True)), G(("Masuk hutan · ", False), ("panjat gunung", True))]),
+]
