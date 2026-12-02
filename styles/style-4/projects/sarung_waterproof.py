@@ -9,7 +9,6 @@ REMOVE = [
     (29.18, 29.92),  # okey
     (30.28, 30.81),  # jeda
     (34.28, 41.00),  # okey + "selagi plastik, selagi plastik" (tersangkut)
-    (54.38, 54.68),  # bunyi pendek
     (44.70, 52.34),  # jeda + "berminat…" (ulang, take pertama)
 ]
 SRC_END = 56.6
@@ -17,7 +16,7 @@ TAIL = 1.0
 PUNCH_Y = 0.25
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
-END = 27.05
+END = 27.35
 HEAD_Y = 800          # kepala di atas frame → tajuk paras dada
 LABEL_Y = 46
 PHOTO = dict(at=53.0, crop=(30, 580, 660, 500))   # gambar produk (masa ASAL)
