@@ -28,11 +28,12 @@ python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf --cut-audio $W/cut
 ```
 Then fill (all overlay times = CUT times):
 - `HOOK` 0–~3.5 s: kicker + one-word title with period + `sub` parts appearing when said. Head on the left of the frame → put the card top-right (`x≈330`); check long titles don't run off screen.
-- `LABELS` per section (2 words), `HEADLINES` one line ≤ ~16 letters above the head (`HEAD_Y` 105 default; check stills — punch-in raises the head). Head at the very top of frame (no room above) → `HEAD_Y≈640` (chest), `HOOK y≈420`, `CAPTION_Y≈1640` below the held product. ✓ lists end on the last item if "Semua boleh." isn't said.
+- `LABELS` per section (2 words), `HEADLINES` one line ≤ ~16 letters above the head (`HEAD_Y` 105 default; check stills — punch-in raises the head). Head at the very top of frame (no room above) → `HEAD_Y≈640` (chest), `HOOK y≈420`, `CAPTION_Y≈1640` below the held product; sitting close to camera with punch-ins (chin ~780) → `HEAD_Y≈800`, `HOOK x=40, y≈640`. ✓ lists end on the last item if "Semua boleh." isn't said.
 - `PANELS`: one panel for the key features/specs (~4 s), 3 items timed to speech; captions drop to 1730 automatically. Short video with no activity list → one headline for the main benefit, then straight into the panel with the 3 benefits.
 - Product name = what's printed on the pack (confirm with owner), even if spoken differently; use it everywhere (captions, panel, CTA, cover).
 - `CTA` at "Berminat…"; `button_at` early enough that the button is on screen ≥ 2 s. Product photo sits chest-right (`photo_y` 680); move it with `photo_y`/`photo_right`/`photo_w`/`photo_h` if it covers the face.
-- `PHOTO` = sharp frame of the whole product (crop in 1080×1920) – used in panel + CTA.
+- `PHOTO` = sharp frame of the whole product (crop in 1080×1920) – used in panel + CTA. Crop wide (~4:3, e.g. 660×500) so the whole product fits the 500×380 card (object-fit: cover trims a tight/portrait crop).
+- "# BUNYI PENDEK?" suggestions can be the start of a word — check the word times in the ORIGINAL transcript before adding them to `REMOVE`, and re-listen to the last sentence of the preview.
 - `COVERS` A (looking at camera, product whole) + B (other angle / uses).
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf

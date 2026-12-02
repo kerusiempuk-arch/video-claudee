@@ -33,3 +33,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Kepala terlalu tinggi dalam frame (tiada ruang atas kepala)**: tajuk di paras dada `HEAD_Y≈640`, kad hook diturunkan `HOOK y≈420` (tak tutup muka), kapsyen di bawah produk `CAPTION_Y≈1640` bila produk dipegang di paras riba. Semak snapshot.
 2. **Senarai ✓ tanpa penutup**: kalau "Semua boleh." tak disebut, senarai (Robot ✓ … Menara ✓) berhenti pada item terakhir – jangan reka ayat penutup.
 3. **Nama jenama disebut dalam suara tapi tak disahkan** (cth. "Ninjago"): tajuk, CTA dan cover guna nama umum yang owner pilih ("Mainan Blok"); kapsyen kekal ikut sebutan tetapi nama jenama **tidak** diwarnakan hijau.
+
+## Pelajaran (sarung telefon waterproof – `projects/sarung_waterproof.py`)
+1. **Duduk dekat kamera + punch-in → kepala di atas frame, dagu turun sampai ~780 px**: `HEAD_Y≈800` (tajuk di dada, bawah dagu), kad hook kiri `HOOK x=40, y≈640`. `HEAD_Y 640` masih kena dagu bila punch-in – semak snapshot setiap tajuk.
+2. **Produk lutsinar (plastik) dipegang dekat muka**: crop `PHOTO` lebar (≈660×500, nisbah kad panel 500×380) supaya seluruh produk masuk – crop ketat potong hujung atas/bawah kerana `object-fit: cover`.
+3. **Amaran "BUNYI PENDEK?" dari transcribe.py bukan semestinya bunyi sampah** – boleh jadi awal perkataan (di sini ia potong "waterproof" dalam ayat CTA). Bandingkan dengan transkrip video ASAL (masa perkataan) sebelum tambah ke `REMOVE`, dan dengar semula ayat akhir dalam pratonton.
