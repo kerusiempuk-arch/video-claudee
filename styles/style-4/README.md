@@ -23,3 +23,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 ## Pelajaran (Tai Chi Wellness Patch)
 5. Orang duduk bersila / punch-in → kepala tinggi: `HEAD_Y` lalai kini 105 (dulu 150) supaya tajuk tak tutup kepala.
 6. Gambar produk CTA kini di paras dada kanan (340×255, top 680) – di kanan atas ia tutup muka. Boleh ubah per video: `CTA` `photo_y`, `photo_right`, `photo_w`, `photo_h`.
+
+## Pelajaran (underpads Company Love – `projects/diapers_companylove.py`)
+1. **Kad hook ikut posisi kepala**: kepala di kiri frame → letak kad di kanan atas (`HOOK x≈330`, bukan 40). Tajuk panjang ("Underpads.") perlu x lebih kecil supaya tak terkeluar skrin – semak snapshot.
+2. **Video pendek tanpa senarai aktiviti**: satu `HEADLINES` sahaja untuk kelebihan utama ("Kalis **bocor.**" + label "kelebihan"), kemudian terus satu `PANEL` dengan 3 kelebihan yang disebut (cth. selesa / serap air / pelbagai saiz).
+3. Nama produk ikut **tulisan pada bungkusan** (sahkan dengan owner), walaupun disebut lain dalam video ("diapers" → "Underpads") – guna nama yang sama dalam kapsyen, panel, CTA dan cover.
