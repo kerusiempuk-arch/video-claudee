@@ -52,3 +52,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Duduk atas produk, kepala di bahagian atas frame**: tajuk di paras dada `HEAD_Y≈640`, kad hook kiri di tengah `HOOK x=40, y≈880` – kad di y 1150 bertindih kapsyen (1380). Semak snapshot.
 2. **Fakta dari gambar listing yang owner hantar** (cth. "Tahan 150 kg") boleh dipakai dalam `CTA` desc dan `COVERS` points walaupun tak disebut dalam video – tajuk/kapsyen tetap ikut sebutan sahaja.
 3. **Senarai "sesuai untuk" panjang** (6 item ✓: susah bergerak / uzur / sakit lutut / tua / lepas bersalin / mengandung) tanpa "Semua boleh." → berhenti pada item terakhir, terus ke panel ciri ("Ada **baldi.**").
+
+## Pelajaran (Lighter USB – `projects/lighter_usb.py`)
+1. **Banding dengan produk lain** (lighter gas): kelemahannya sebagai senarai **✗** ("Angin ✗", "Tangan basah ✗", "Habis gas ✗"), kemudian panel "Tak ada **masalah.**" menjawabnya.
+2. **Kepala dekat atas tapi ada sedikit ruang**: `HEAD_Y≈80`, dan pil label ditamatkan sebelum senarai ✓/✗ supaya tajuk panjang tak bertindih pil.
+3. **Bunyi angin luar rumah**: jeda senyap tak dikesan auto (SILENCE_DB) → buang jeda secara manual dalam `REMOVE`; perkataan dipisah jeda panjang ("pakai … USB") disemak dengan transkrip klip pendek sebelum potong.
