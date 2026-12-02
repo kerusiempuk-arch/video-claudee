@@ -34,7 +34,7 @@ TAIL = C.get("TAIL", 0.0)
 PUNCH_Y = C.get("PUNCH_Y", 0.3)
 CAPTION_Y = C.get("CAPTION_Y", 1380)
 CAPTION_Y_PANEL = C.get("CAPTION_Y_PANEL", 1730)
-HEAD_Y = C.get("HEAD_Y", 130)
+HEAD_Y = C.get("HEAD_Y", 105)
 ZOOM = C.get("ZOOM", 0.04)
 DENOISE = C.get("DENOISE", True)
 DARK_Y = C.get("DARK_Y", 100)
@@ -262,7 +262,7 @@ def build_cta(cta, end):
     css = f"""
     .shade {{ position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,.05) 40%,
       rgba(0,0,0,.45) 62%, rgba(0,0,0,.70) 100%); }}
-    .ph {{ position: absolute; right: 50px; top: 150px; width: 400px; height: 300px; border-radius: 20px; overflow: hidden;
+    .ph {{ position: absolute; right: {cta.get('photo_right', 40)}px; top: {cta.get('photo_y', 680)}px; width: {cta.get('photo_w', 340)}px; height: {cta.get('photo_h', 255)}px; border-radius: 20px; overflow: hidden;
       border: 4px solid rgba(255,255,255,.9); box-shadow: 0 18px 40px rgba(0,0,0,.45); transform: rotate(3deg); }}
     .ph img {{ width: 100%; height: 100%; object-fit: cover; }}
     .blk {{ position: absolute; left: 60px; top: {cta.get('y', 1150)}px; width: 960px; }}

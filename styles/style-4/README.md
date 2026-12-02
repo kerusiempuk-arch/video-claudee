@@ -19,3 +19,7 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 2. Senarai aktiviti → HEADLINES satu-satu dengan ✓ + "Semua **boleh.**"
 3. Ciri utama → satu PANEL dengan 3 item.
 4. Teks dalam elemen flex: bungkus dengan `<span>` (kalau tidak, ruang antara putih/hijau hilang – sudah diurus dalam build.py/cover.py).
+
+## Pelajaran (Tai Chi Wellness Patch)
+5. Orang duduk bersila / punch-in → kepala tinggi: `HEAD_Y` lalai kini 105 (dulu 150) supaya tajuk tak tutup kepala.
+6. Gambar produk CTA kini di paras dada kanan (340×255, top 680) – di kanan atas ia tutup muka. Boleh ubah per video: `CTA` `photo_y`, `photo_right`, `photo_w`, `photo_h`.
