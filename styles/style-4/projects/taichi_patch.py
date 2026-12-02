@@ -54,8 +54,8 @@ CTA = dict(at=12.84, y=1150, kicker="TAMPAL DI BELAKANG", name=[G(("Tai Chi", F)
            desc=G(("Badan lesu. ", F), ("Sakit pinggang", T), (" · kurang tenaga.", F)),
            button="Tekan beg kuning", button_at=13.20)
 COVERS = [  # at = masa ASAL
-    dict(at=0.8, label="wellness patch", kicker="Tampal di belakang", name=[G(("Tai Chi", F)), G(("Wellness Patch", T))],
+    dict(at=0.8, label="wellness patch", kicker="Tampal di belakang", name=[G(("Tai Chi", F)), G(("Wellness", T))],
          points=[G(("Badan lesu · ", F), ("sakit pinggang", T))]),
-    dict(at=30.0, label="cara guna", kicker="Dapat melegakan", name=[G(("Tai Chi", F)), G(("Wellness Patch", T))],
+    dict(at=30.0, label="wellness patch", kicker="Dapat melegakan", name=[G(("Tai Chi", F)), G(("Wellness", T))],
          points=[G(("Badan lesu · ", F), ("sakit pinggang", T)), G(("Kurang ", F), ("tenaga", T))]),
 ]
