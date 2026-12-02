@@ -1,0 +1,32 @@
+# <Nama produk> (Drive <id>)
+# ---------- potongan (build.py) – masa ikut video ASAL
+REMOVE = [
+    # (mula, tamat),  # "aa" / "okay" / ayat ulang (simpan ayat pembuka/lengkap)
+]
+# SRC_END = 0.0      # potong selepas ni (pilihan)
+TAIL = 1.0
+PUNCH_Y = 0.25        # tiada muka (tangan + produk) → 0.5
+
+# ---------- overlay – masa ikut video SELEPAS dipotong
+END = 0.0
+HEAD_Y = 150          # tajuk atas (di atas kepala)
+LABEL_Y = 46          # pil mono kiri atas
+# CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
+PHOTO = dict(at=0.0, crop=(40, 830, 1000, 760))   # gambar produk (masa ASAL, crop dalam 1080×1920)
+G = lambda *p: list(p)   # [("teks", hijau?)]
+CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)])  – 1–3 perkataan; tiada semasa CTA (auto)
+]
+HOOK = dict(end=3.4, x=40, y=110, kicker="<kicker kecil>", title="<tajuk.>", title_at=0.3,
+            sub=[(G(("Pelbagai ", False), ("warna", True)), 1.2)])
+LABELS = [  # (mula, tamat, teks)
+]
+HEADLINES = [  # (mula, tamat, [("teks", hijau?)]) – satu baris, ≤ ~16 huruf
+]
+PANELS = [  # panel navy skrin penuh + senarai 01/02/03 + gambar produk + PiP
+    # dict(start=, end=, label="spesifikasi", title=("Panas", "5 jam"), items=[(masa, "01", "teks"), ...]),
+]
+CTA = dict(at=0.0, y=1150, kicker="<KICKER>", name=[G(("Nama", False)), G(("Produk", True))],
+           desc=G(("Ciri 1. ", False), ("Ciri 2", True), (".", False)), button="Tekan beg kuning", button_at=0.0)
+COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
+    # dict(at=, label="…", kicker="…", name=[G(("Nama", False)), G(("Produk", True))], points=[...]),
+]

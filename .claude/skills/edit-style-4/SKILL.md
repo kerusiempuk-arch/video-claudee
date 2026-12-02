@@ -1,0 +1,43 @@
+---
+name: edit-style-4
+description: Edit a vertical product video in the owner's "Style 4" (lime explainer — lime-green #8FD43A accent, Plus Jakarta Sans, translucent grey hook card top-left, mono label pills with green dot, one-line top headlines that swap as things are said (✓ list → "Semua boleh."), full-screen navy spec panel with numbered 01/02/03 list + tilted product photo + PiP footage, word-by-word captions with green keywords, CTA bottom-left with italic green kicker + 2-line name + yellow "Tekan beg kuning" button, punch-in cuts, SFX) rendered with HyperFrames via styles/style-4/build.py. Use when the user says "edit style 4", "style 4", "gaya style 4" and gives a Google Drive link.
+---
+
+# Edit Style 4 (HyperFrames)
+
+Owner writes in Malay — reply in Malay. Design + lessons: `styles/style-4/README.md`. Approved example: `styles/style-4/projects/seluar_kargo.py`.
+Cutting, voice cleaning (RNNoise, −14 LUFS) and brightness are the same as Style 1 — reuse Style 1's tools (setup, fetch, transcribe).
+
+## Standing rules
+- Cut fillers ("aa", "okay", "emm"), stutters, repeated sentences (keep the opening/complete take); pauses > 0.3 s auto.
+- Keep only the main voice; brighten dark footage (auto); cover number plates (`styles/style-1/tools/blur_plate.py`) before build.
+- Don't invent product facts; brand names only if visible AND confirmed by the owner.
+- Draft frames → preview → "okay render" → final (`-q high`) + cover photos.
+- Style 4 is protected on `main`; per-video tweaks only in `styles/style-4/projects/<name>.py`. After the final, ask whether to save changes into the style.
+
+## Steps (`W=work/<name>`, `HF="node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs"`)
+```bash
+styles/style-1/tools/setup.sh
+styles/style-1/tools/fetch_drive.sh "<drive link>" $W/raw.mp4
+ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg
+.venv-style1/bin/python styles/style-1/tools/transcribe.py $W/raw.mp4
+cp styles/style-4/projects/_template.py styles/style-4/projects/<name>.py      # fill REMOVE
+python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf --plan           # → END
+python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf --cut-audio $W/cut.wav
+.venv-style1/bin/python styles/style-1/tools/transcribe.py $W/cut.wav --keep $W/cut.wav.keep.json   # cut times; repeat until clean
+```
+Then fill (all overlay times = CUT times):
+- `HOOK` 0–~3.5 s: kicker + one-word title with period + `sub` parts appearing when said.
+- `LABELS` per section (2 words), `HEADLINES` one line ≤ ~16 letters above the head (`HEAD_Y` 150; check stills — punch-in raises the head).
+- `PANELS`: one panel for the key features/specs (~4 s), 3 items timed to speech; captions drop to 1730 automatically.
+- `CTA` at "Berminat…"; `button_at` early enough that the button is on screen ≥ 2 s.
+- `PHOTO` = sharp frame of the whole product (crop in 1080×1920) – used in panel + CTA.
+- `COVERS` A (looking at camera, product whole) + B (other angle / uses).
+```bash
+python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf
+cd $W/hf && $HF check            # 0 errors; small-text (mono label) + contrast warnings on footage are accepted
+$HF snapshot --at …              # hook, each headline, panel, CTA → send contact sheet
+$HF render -q draft -o ../preview.mp4      # after "okay render": -q high -o ../final.mp4
+python3 -I styles/style-4/tools/cover.py $W/raw.mp4 <project> $W/cover   # cover.png + cover2.png
+```
+Send final.mp4 + cover.png + cover2.png, commit the project config, push.

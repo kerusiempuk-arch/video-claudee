@@ -1,0 +1,21 @@
+# Style 4 – "lime explainer" (HyperFrames)
+
+Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Contoh diluluskan: `projects/seluar_kargo.py`.
+
+## Rupa
+- Aksen **hijau lime #8FD43A**, kuning butang **#FDD408**, panel navy `#111826 → #05090F`.
+- Fon **Plus Jakarta Sans** (800 tajuk, 700 kapsyen) + **JetBrains Mono** (label). Lesen OFL dalam `fonts/`.
+- **Hook** (0–~3.5 s): kad kelabu lut sinar kiri atas – kicker kecil, tajuk besar + garis bawah hijau, sub dengan kata hijau muncul ikut sebutan.
+- **Label pil** kiri atas: mono huruf besar, latar gelap, titik hijau ("● SELUAR NI", "● BUKA PEK").
+- **Tajuk atas** satu baris (putih + hijau) di atas kepala, bertukar ikut ayat. Senarai aktiviti/kegunaan → satu-satu dengan ✓, ditutup "Semua **boleh.**"
+- **Panel** skrin penuh navy: label "● …", tajuk 2 baris (putih / hijau), senarai `01/02/03` bergaris hijau muncul ikut sebutan, kad gambar produk condong kiri, PiP footage bucu bulat kanan bawah. Untuk ciri utama / spesifikasi.
+- **Kapsyen** perkataan demi perkataan, putih, kata kunci hijau (y 1380; 1730 semasa panel; tiada semasa CTA).
+- **CTA**: footage digelapkan di bawah, gambar produk condong kanan atas, blok kiri bawah – kicker italik hijau, nama 2 baris (putih / hijau), deskripsi, butang kuning "🛍 Tekan beg kuning" berdenyut (≥ 2 s di skrin).
+- Punch-in selang-seli pada jump cut, zoom perlahan, SFX (whoosh/pop/click/ding).
+- **Cover** (`tools/cover.py`): frame produk + gradien gelap bawah, pil label, kicker italik hijau, nama 160px 2 baris, 1–2 titik hijau; blok kiri bawah dalam zon 3:4.
+
+## Pelajaran (seluar kargo)
+1. Ayat diulang (cth. "pelbagai warna, pelbagai saiz" di awal & akhir) → buang yang kemudian, simpan ayat pembuka; benda disebut dua kali ("poket pun banyak" / "ada banyak poket") → simpan yang membawa ke ayat seterusnya.
+2. Senarai aktiviti → HEADLINES satu-satu dengan ✓ + "Semua **boleh.**"
+3. Ciri utama → satu PANEL dengan 3 item.
+4. Teks dalam elemen flex: bungkus dengan `<span>` (kalau tidak, ruang antara putih/hijau hilang – sudah diurus dalam build.py/cover.py).
