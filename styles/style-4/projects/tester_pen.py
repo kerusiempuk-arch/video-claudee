@@ -103,6 +103,6 @@ CTA = dict(at=38.92, y=1150, kicker="TAK PAYAH SENTUH DAWAI", name=[G(("Tester",
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
     dict(at=60.8, label="tester pen", kicker="Tak payah sentuh dawai", name=[G(("Tester", False)), G(("Pen", True))],
          points=[G(("Detect ", False), ("voltage", True)), G(("Skru leper & ", False), ("bunga", True))]),
-    dict(at=38.6, label="cara guna", kicker="Terus menyala", name=[G(("Tester", False)), G(("Pen", True))],
+    dict(at=36.3, label="cara guna", kicker="Terus menyala", name=[G(("Tester", False)), G(("Pen", True))],
          points=[G(("Check ", False), ("wayar putus", True))]),
 ]
