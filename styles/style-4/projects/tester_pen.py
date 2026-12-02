@@ -57,7 +57,7 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)])
     (29.48, [("dawai.", 29.14, False)]),
     (29.98, [("Dia", 29.48, False), ("ada", 29.70, False), ("dua", 29.80, True)]),
     (30.54, [("jenis,", 29.98, True)]),
-    (31.22, [("dia", 30.54, False), ("lepe", 30.64, True), ("dan", 30.94, False)]),
+    (31.22, [("dia", 30.54, False), ("leper", 30.64, True), ("dan", 30.94, False)]),
     (31.86, [("dia", 31.22, False), ("bunga.", 31.44, True)]),
     (32.48, [("Dan", 31.86, False), ("dia", 32.10, False), ("pun", 32.30, False)]),
     (33.30, [("lagi", 32.48, False), ("safety.", 32.76, True)]),
@@ -93,16 +93,16 @@ HEADLINES = [  # (mula, tamat, [("teks", hijau?)])
 ]
 PANELS = [
     dict(start=29.48, end=35.92, label="tester pen", title=("Ada dua", "jenis."),
-         items=[(30.54, "01", G(("Lepe & ", False), ("bunga", True))),
+         items=[(30.54, "01", G(("Skru leper & ", False), ("bunga", True))),
                 (32.48, "02", G(("Lebih ", False), ("safety", True))),
                 (33.30, "03", G(("Salut sampai ", False), ("hujung", True)))]),
 ]
 CTA = dict(at=38.92, y=1150, kicker="TAK PAYAH SENTUH DAWAI", name=[G(("Tester", False)), G(("Pen", True))],
-           desc=G(("Detect voltage. ", False), ("Lepe & bunga", True), (".", False)),
+           desc=G(("Detect voltage. ", False), ("Skru leper & bunga", True), (".", False)),
            button="Tekan beg kuning", button_at=39.05)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
     dict(at=60.8, label="tester pen", kicker="Tak payah sentuh dawai", name=[G(("Tester", False)), G(("Pen", True))],
-         points=[G(("Detect ", False), ("voltage", True)), G(("Lepe & ", False), ("bunga", True))]),
+         points=[G(("Detect ", False), ("voltage", True)), G(("Skru leper & ", False), ("bunga", True))]),
     dict(at=38.6, label="cara guna", kicker="Terus menyala", name=[G(("Tester", False)), G(("Pen", True))],
          points=[G(("Check ", False), ("wayar putus", True))]),
 ]
