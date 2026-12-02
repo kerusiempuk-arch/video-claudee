@@ -43,3 +43,7 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Tajuk atas bertindih pil label** (tajuk panjang cth. "Pergi mancing ✓") dan ada ruang di atas kepala → `HEAD_Y≈165` (lalai 105). Semak snapshot.
 2. **CTA diulang beberapa kali** (ambil pertama, ayat sampingan "fokuslah…", "tapi apa-apa pun…") → simpan **ambilan terakhir** yang terus ke "dapatkan di beg kuning"; buang ambilan awal.
 3. **Jenama tertulis pada produk tapi tak disebut** ("SUPER TRIBE") → tanya owner; guna nama umum pilihan owner ("Kerusi Lipat") dalam tajuk, kapsyen, panel, CTA dan cover.
+
+## Pelajaran (Magnetic Frame A4 – `projects/magnetic_frame.py`)
+1. **Kepala di bucu atas frame DAN produk dipegang di dada** (dada tertutup): tajuk di bawah produk `HEAD_Y≈1450`, kapsyen `CAPTION_Y≈1640`, kad hook kiri bawah `HOOK x=40, y≈1250`. Semak snapshot.
+2. **Video pendek, ciri sedikit**: buka panel pada ayat pujian ("Sangat **menarik.**") dan ambil 3 item dari ayat berlainan (warna gold / pelbagai saiz / pelbagai warna).
