@@ -59,8 +59,8 @@ CTA = dict(at=14.46, y=1150, kicker="8-IN-1 SOFT CHEWS", name=[G(("Multivitamin"
            desc=G(("Lebih sihat. ", False), ("Lebih ceria", True), (".", False)),
            button="Tekan beg kuning", button_at=15.40)
 COVERS = [  # at = masa ASAL
-    dict(at=25.5, label="soft chews", kicker="8-in-1 advanced", name=[G(("Multivitamin", False)), G(("Kucing", True))],
-         points=[G(("Lebih sihat · ", False), ("lebih ceria", True))]),
+    dict(at=26.2, y=1215, label="soft chews", kicker="8-in-1 advanced", name=[G(("Multivitamin", False)), G(("Kucing", True))],
+         points=[]),   # blok turun supaya balang tak tertutup
     dict(at=5.6, label="kesan dia", kicker="Untuk kucing", name=[G(("Multivitamin", False)), G(("8-in-1", True))],
          points=[G(("Lebih ", False), ("sihat", True), (" · ceria", False)), G(("Bulu gugur ", False), ("hilang", True))]),
 ]
