@@ -69,11 +69,11 @@ PANELS = [
                 (19.78, "03", G(("Ada ", False), ("penutup", True)))]),
 ]
 CTA = dict(at=29.90, y=1150, kicker="TANDAS MUDAH ALIH", name=[G(("Portable", False)), G(("Toilet", True))],
-           desc=G(("Ada baldi. ", False), ("Senang cuci", True), (" · harga murah.", False)),
+           desc=G(("Tahan ", False), ("150 kg", True), (" · ada baldi · senang cuci.", False)),
            button="Tekan beg kuning", button_at=30.60)
 COVERS = [  # at = masa video ASAL
     dict(at=46.0, label="tandas mudah alih", kicker="Sesuai untuk orang uzur", name=[G(("Portable", False)), G(("Toilet", True))],
-         points=[G(("Ada ", False), ("baldi", True)), G(("Senang ", False), ("cuci", True))]),
+         points=[G(("Tahan ", False), ("150 kg", True)), G(("Senang ", False), ("cuci", True))]),
     dict(at=5.0, label="duduk saja", kicker="Tandas mudah alih", name=[G(("Portable", False)), G(("Toilet", True))],
          points=[G(("Harga ", False), ("murah", True))]),
 ]
