@@ -28,3 +28,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Kad hook ikut posisi kepala**: kepala di kiri frame → letak kad di kanan atas (`HOOK x≈330`, bukan 40). Tajuk panjang ("Underpads.") perlu x lebih kecil supaya tak terkeluar skrin – semak snapshot.
 2. **Video pendek tanpa senarai aktiviti**: satu `HEADLINES` sahaja untuk kelebihan utama ("Kalis **bocor.**" + label "kelebihan"), kemudian terus satu `PANEL` dengan 3 kelebihan yang disebut (cth. selesa / serap air / pelbagai saiz).
 3. Nama produk ikut **tulisan pada bungkusan** (sahkan dengan owner), walaupun disebut lain dalam video ("diapers" → "Underpads") – guna nama yang sama dalam kapsyen, panel, CTA dan cover.
+
+## Pelajaran (mainan blok – `projects/ninjago_block.py`)
+1. **Kepala terlalu tinggi dalam frame (tiada ruang atas kepala)**: tajuk di paras dada `HEAD_Y≈640`, kad hook diturunkan `HOOK y≈420` (tak tutup muka), kapsyen di bawah produk `CAPTION_Y≈1640` bila produk dipegang di paras riba. Semak snapshot.
+2. **Senarai ✓ tanpa penutup**: kalau "Semua boleh." tak disebut, senarai (Robot ✓ … Menara ✓) berhenti pada item terakhir – jangan reka ayat penutup.
+3. **Nama jenama disebut dalam suara tapi tak disahkan** (cth. "Ninjago"): tajuk, CTA dan cover guna nama umum yang owner pilih ("Mainan Blok"); kapsyen kekal ikut sebutan tetapi nama jenama **tidak** diwarnakan hijau.
