@@ -38,3 +38,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Duduk dekat kamera + punch-in → kepala di atas frame, dagu turun sampai ~780 px**: `HEAD_Y≈800` (tajuk di dada, bawah dagu), kad hook kiri `HOOK x=40, y≈640`. `HEAD_Y 640` masih kena dagu bila punch-in – semak snapshot setiap tajuk.
 2. **Produk lutsinar (plastik) dipegang dekat muka**: crop `PHOTO` lebar (≈660×500, nisbah kad panel 500×380) supaya seluruh produk masuk – crop ketat potong hujung atas/bawah kerana `object-fit: cover`.
 3. **Amaran "BUNYI PENDEK?" dari transcribe.py bukan semestinya bunyi sampah** – boleh jadi awal perkataan (di sini ia potong "waterproof" dalam ayat CTA). Bandingkan dengan transkrip video ASAL (masa perkataan) sebelum tambah ke `REMOVE`, dan dengar semula ayat akhir dalam pratonton.
+
+## Pelajaran (kerusi lipat – `projects/kerusi_lipat.py`)
+1. **Tajuk atas bertindih pil label** (tajuk panjang cth. "Pergi mancing ✓") dan ada ruang di atas kepala → `HEAD_Y≈165` (lalai 105). Semak snapshot.
+2. **CTA diulang beberapa kali** (ambil pertama, ayat sampingan "fokuslah…", "tapi apa-apa pun…") → simpan **ambilan terakhir** yang terus ke "dapatkan di beg kuning"; buang ambilan awal.
+3. **Jenama tertulis pada produk tapi tak disebut** ("SUPER TRIBE") → tanya owner; guna nama umum pilihan owner ("Kerusi Lipat") dalam tajuk, kapsyen, panel, CTA dan cover.
