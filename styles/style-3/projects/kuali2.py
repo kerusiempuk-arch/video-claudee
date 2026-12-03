@@ -34,3 +34,5 @@ IMAGES = [  # screenshot listing owner (skip: bendera Jerman, "senang dicuci", "
     dict(src="work/v1/img/p4s.jpg", start=17.9, end=20.0),  # glass lid → "nampak daripada dalam"
 ]
 CTA = dict(start=25.6, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 4.0 work/v1/cover.png --style 3 --title "Kuali Wok." \
+#   --kicker "Non-stick · Tak berkarat" --pills "Tebal,Pemegang selesa,Penutup cerah" --pos bottom --y 760
