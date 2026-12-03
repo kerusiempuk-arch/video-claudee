@@ -26,5 +26,9 @@ HEADS = [  # masa SELEPAS potong
     dict(start=24.4, end=29.9, kicker="Ada kertas", title="Untuk label.",
          pills=[(26.76, "Tulis nama"), (27.96, "Apa-apa pun boleh")]),
 ]
-IMAGES = []   # tiada gambar produk diberi
+IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py). Gambar "A4" tak guna — video sebut F4.
+    dict(src="work/v3new/img/p5.jpg", start=6.6, end=10.4),    # pelbagai warna
+    dict(src="work/v3new/img/p7.jpg", start=21.6, end=24.3),   # butang
+    dict(src="work/v3new/img/p8.jpg", start=24.5, end=27.0),   # kertas label (lepas tu footage label sebenar)
+]
 CTA = dict(start=29.9, text="Beli di beg kuning")
