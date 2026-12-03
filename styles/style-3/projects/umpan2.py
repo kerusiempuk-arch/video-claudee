@@ -2,7 +2,7 @@
 # Bina: python3 -I styles/style-3/build.py work/v1/raw.mp4 styles/style-3/projects/umpan2.py work/v1/hf
 
 REMOVE = [
-    (0.85, 1.29),    # "okay"
+    # (0.85, 1.29) bukan "okay" — hujung "tikus" (owner: jangan potong)
     (1.96, 2.64),    # "aa"
     (4.50, 4.96),    # "aa"
     (6.30, 7.10),    # "okay, aa"
@@ -16,18 +16,21 @@ TAIL = 0.1
 # Kepala di atas frame (y ~10–30 %) → tajuk, CTA & gradien di BAWAH.
 POSITION = "bottom"
 
-END = 17.88
+END = 18.32
 HEADS = [
-    dict(start=0.0, end=1.52, kicker="Ini dia", title="Umpan tikus."),
-    dict(start=1.52, end=4.08, kicker="Cara guna", title="Letak je.",
-         pills=[(2.18, "Bentuk macam biji beras")]),
-    dict(start=4.08, end=6.30, kicker="Tikus akan", title="Makan umpan."),
-    dict(start=6.30, end=9.78, kicker="Lepas makan", title="Kehausan.",
-         pills=[(7.38, "Cari air"), (8.70, "Jadi kering")]),
-    dict(start=9.78, end=12.38, kicker="Jangan risau", title="Tak berbau.",
-         pills=[(10.78, "Tak busuk dalam rumah")]),
-    dict(start=12.38, end=13.98, kicker="Tikus akan", title="Keluar rumah.",
-         pills=[(12.58, "Cari air kat luar")]),
+    dict(start=0.0, end=1.96, kicker="Ini dia", title="Umpan tikus."),
+    dict(start=1.96, end=4.52, kicker="Cara guna", title="Letak je.",
+         pills=[(2.62, "Bentuk macam biji beras")]),
+    dict(start=4.52, end=6.74, kicker="Tikus akan", title="Makan umpan."),
+    dict(start=6.74, end=10.22, kicker="Lepas makan", title="Kehausan.",
+         pills=[(7.82, "Cari air"), (9.14, "Jadi kering")]),
+    dict(start=10.22, end=12.82, kicker="Jangan risau", title="Tak berbau.",
+         pills=[(11.22, "Tak busuk dalam rumah")]),
+    dict(start=12.82, end=14.42, kicker="Tikus akan", title="Keluar rumah.",
+         pills=[(13.02, "Cari air kat luar")]),
 ]
-IMAGES = []   # tiada gambar produk diberi
-CTA = dict(start=13.98, text="Beli di beg kuning")   # "berminat dengan umpan tikus ni, dapatkan di beg kuning ni"
+IMAGES = [  # screenshot listing owner (crop-listing.py)
+    dict(src="work/v1/img/p1.jpg", start=9.14, end=12.82),   # "Tikus mati kering, tiada bau" — masa "jadi kering" + "tak berbau"
+    dict(src="work/v1/img/p2.jpg", start=12.82, end=14.42),  # "Drinking water outside" — masa "cari air kat luar"
+]
+CTA = dict(start=14.42, text="Beli di beg kuning")   # "berminat dengan umpan tikus ni, dapatkan di beg kuning ni"
