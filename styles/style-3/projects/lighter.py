@@ -23,5 +23,10 @@ HEADS = [
     dict(start=12.84, end=14.08, kicker="Design", title="Menarik."),
     dict(start=14.08, end=16.6, kicker="Cara guna", title="Tolak belakang.", pills=[(15.07, "Api terus keluar")]),
 ]
-IMAGES = []   # tiada gambar produk diberi
+IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
+    dict(src="work/v1/img/usb.jpg", start=2.6, end=4.68),         # "ini USB … boleh charge" → USB convenient charging
+    dict(src="work/v1/img/windproof.jpg", start=8.8, end=10.6),   # "tak ada masalah" (angin) → Windproof lighter
+    dict(src="work/v1/img/mini.jpg", start=12.84, end=14.08),     # "desain sangat menarik" → Mini lighter
+    dict(src="work/v1/img/slide.jpg", start=14.1, end=15.95),     # "tolak ke belakang" → sliding switch; api sebenar nampak lepas ni
+]
 CTA = dict(start=16.6, text="Beli di beg kuning")   # mula pada "kat sini" supaya CTA >= 2 s
