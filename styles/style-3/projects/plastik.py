@@ -39,3 +39,5 @@ IMAGES = [  # screenshot listing owner (crop-listing.py); 5/9 berminyak, 7/9 cua
     dict(src="work/s3new/img/p_mudah.jpg", start=16.9, end=19.6),    # "senang nak buat" — mudah digunakan
 ]
 CTA = dict(start=22.15, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/s3new/raw.mp4 34.0 work/s3new/cover.png --style 3 --title "Plastik Restore." \
+#   --kicker "Berkilat · Seperti baru" --pills "Span dibagi,Tangan tak kotor,Senang guna" --pos bottom --y 1180   # y 760 tutup botol → teks di bawah botol
