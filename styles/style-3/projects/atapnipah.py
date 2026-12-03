@@ -24,5 +24,9 @@ HEADS = [
     dict(start=11.08, end=14.40, kicker="Sesuai untuk", title="Hiasan.",
          pills=[(11.52, "Hiasan cantik"), (12.92, "Dekorasi")]),
 ]
-IMAGES = []   # tiada gambar produk diberi
+IMAGES = [  # screenshot listing owner (crop-listing.py) — padan dengan apa yang disebut; pendek supaya footage tak tertutup lama
+    dict(src="work/v1/img/p1.jpg", start=2.0, end=3.35),    # produk — selepas "atap nipah ini sangat cantik" (buka dgn footage)
+    dict(src="work/v1/img/p7.jpg", start=4.3, end=5.7),     # Heat resistance / Waterproof — "tahan panas, tahan hujan"
+    dict(src="work/v1/img/p8.jpg", start=11.52, end=12.92), # kedai berhias — "nak buat hiasan"
+]   # tak guna: p6 (tak mudah reput, kad berturut terlalu panjang), p5 (dekorasi), p2/p3/p4, 9/9 (cara pasang)
 CTA = dict(start=14.40, text="Beli di beg kuning")
