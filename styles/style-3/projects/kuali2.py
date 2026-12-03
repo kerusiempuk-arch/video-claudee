@@ -27,5 +27,10 @@ HEADS = [
     dict(start=21.2, end=25.6, kicker="Tak payah", title="Buka-buka.",
          pills=[(21.6, "Tak perlu asyik guna sudip"), (24.0, "Tengok dari luar je")]),
 ]
-IMAGES = []   # tiada gambar produk diberi
+IMAGES = [  # screenshot listing owner (skip: bendera Jerman, "senang dicuci", "diamond" — tak disebut)
+    dict(src="work/v1/img/p1.jpg", start=2.4, end=4.2),     # multi-layer → "dia tebal"
+    dict(src="work/v1/img/p2.jpg", start=12.0, end=13.3),   # comfort handle → "pemegang pun selesa"
+    dict(src="work/v1/img/p3.jpg", start=13.3, end=15.0),   # wok + lid → "siap ada penutup"
+    dict(src="work/v1/img/p4s.jpg", start=17.9, end=20.0),  # glass lid → "nampak daripada dalam"
+]
 CTA = dict(start=25.6, text="Beli di beg kuning")
