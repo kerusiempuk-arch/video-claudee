@@ -31,6 +31,11 @@ HEADS = [
     dict(start=14.6, end=17.55, kicker="Contohnya", title="Mana-mana.",
          pills=[(14.88, "Belakang rumah"), (15.72, "Bawah dapur"), (16.64, "Bawah almari")]),
 ]
-IMAGES = []   # tiada gambar produk diberi
+IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
+    dict(src="work/v1/img/p1.jpg", start=0.25, end=2.62),   # nama produk: pek pelekat tikus
+    dict(src="work/v1/img/p2.jpg", start=4.96, end=6.6),    # "sepuluh pieces" -> 10PCS
+    dict(src="work/v1/img/p3c.jpg", start=9.4, end=10.9),   # bahagian pelekat bergetah di dalam
+    dict(src="work/v1/img/p4.jpg", start=14.66, end=17.55), # belakang rumah / dapur / almari -> lokasi
+]
 CTA = dict(start=17.55, text="Beli di beg kuning")   # mula pada "Sangat senang" supaya CTA >= 2 s
 # Cover: (selepas final)
