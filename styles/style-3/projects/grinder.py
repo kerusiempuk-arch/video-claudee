@@ -25,5 +25,9 @@ HEADS = [
     dict(start=15.40, end=21.00, kicker="Sekarang", title="Lebih mudah.",
          pills=[(18.40, "Harga sangat murah"), (20.20, "Sangat berbaloi")]),
 ]
-IMAGES = []   # tiada gambar produk lagi (minta screenshot listing dari owner)
+IMAGES = [  # screenshot listing owner (crop-listing.py)
+    dict(src="work/v1/img/p1.jpg", start=4.60, end=6.20),   # "Ini adalah grinder" — sebelum tunjuk bawang dalam cawan
+    dict(src="work/v1/img/p5.jpg", start=9.60, end=11.40),  # "sangat halus" — bilah 8 mata, serbuk halus (lepas bukti bawang)
+    dict(src="work/v1/img/p7.jpg", start=16.20, end=18.30), # "lebih memudahkan" — 3 langkah guna
+]
 CTA = dict(start=21.00, text="Beli di beg kuning")   # "berminat dengan grinder mini ni, dapatkan di beg kuning"
