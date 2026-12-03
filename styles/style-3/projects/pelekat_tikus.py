@@ -38,4 +38,5 @@ IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
     dict(src="work/v1/img/p4.jpg", start=14.83, end=17.72), # belakang rumah / dapur / almari -> lokasi
 ]
 CTA = dict(start=17.72, text="Beli di beg kuning")   # mula pada "Sangat senang" supaya CTA >= 2 s
-# Cover: (selepas final)
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 26.6 work/v1/cover.png --style 3 --title "Pelekat Tikus." \
+#   --kicker "10 pieces · Satu harga" --pills "Bergetah,Letak di laluan tikus,Sangat senang" --pos bottom --y 600   # produk rendah (paras pinggang)
