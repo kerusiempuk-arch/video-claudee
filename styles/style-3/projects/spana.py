@@ -30,3 +30,5 @@ IMAGES = [  # screenshot listing owner (crop-listing.py)
     dict(src="work/v1/img/p4.jpg", start=10.05, end=11.45),# Multiple scenarios — "Senang buat kerja."
 ]
 CTA = dict(start=18.35, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/blur.mp4 20.9 work/v1/cover.png --style 3 --title "Set Spana." \
+#   --kicker "14 pcs · 8–24mm" --pills "Tak berkarat,Siap dengan beg,Senang buat kerja" --pos bottom --y 470   # teks atas dada, beg penuh nampak
