@@ -1,0 +1,28 @@
+# Set spana kombinasi 14 pcs (Drive 1S1JVrfBl0juO1Sg5vxUfyhKPVtojnmtc) — Style 3
+# Plat motosikal latar (DFM…) dikaburkan dulu → work/v1/blur.mp4 (kunci-bingkai + jejak templat), guna sebagai RAW.
+# Bina: python3 -I styles/style-3/build.py work/v1/blur.mp4 styles/style-3/projects/spana.py work/v1/hf
+
+REMOVE = [
+    (0.0, 0.55),     # "Haa"
+    (10.18, 10.92),  # "okey?"
+    (21.45, 23.28),  # "Harga memang sangat…" (ulangan pertama)
+]
+SRC_END = 27.74
+TAIL = 0.1
+
+# Kepala di bahagian atas frame (y ~5–25 %) → tajuk, CTA & gradien di BAWAH.
+POSITION = "bottom"
+
+END = 20.56
+HEADS = [
+    dict(start=0.0, end=4.1, kicker="Tengok ni", title="Set spana.", pills=[(2.35, "Combination wrench set")]),
+    dict(start=4.1, end=5.5, kicker="Satu set", big=[(4.22, "14 pcs")], sub="semua lengkap."),
+    dict(start=5.5, end=7.7, kicker="Saiz · dari", big=[(5.56, "8mm"), (6.92, "24mm")], sub="banyak saiz dalam satu set."),
+    dict(start=7.7, end=10.05, kicker="Spana dia", title="Tak berkarat.", pills=[(8.93, "Banyak saiz")]),
+    dict(start=10.05, end=11.45, kicker="Senang", title="Buat kerja."),
+    dict(start=11.45, end=14.0, kicker="Siap ada", title="Beg sendiri.", pills=[(12.2, "Beg dia macam ni")]),
+    dict(start=14.0, end=16.6, kicker="Barang", title="Tersusun.", pills=[(16.05, "Lebih kemas")]),
+    dict(start=16.6, end=18.35, kicker="Harga", title="Berbaloi.", pills=[(16.98, "Memang sangat berbaloi")]),
+]
+IMAGES = []   # tiada gambar produk diberi
+CTA = dict(start=18.35, text="Beli di beg kuning")
