@@ -24,5 +24,9 @@ HEADS = [
     dict(start=14.0, end=16.6, kicker="Barang", title="Tersusun.", pills=[(16.05, "Lebih kemas")]),
     dict(start=16.6, end=18.35, kicker="Harga", title="Berbaloi.", pills=[(16.98, "Memang sangat berbaloi")]),
 ]
-IMAGES = []   # tiada gambar produk diberi
+IMAGES = [  # screenshot listing owner (crop-listing.py)
+    dict(src="work/v1/img/p1.jpg", start=1.0, end=4.1),    # Combination wrench set · 8-24MM 14PCS — "Set spana."
+    dict(src="work/v1/img/p5.jpg", start=8.4, end=10.05),  # Detail display (salutan hitam) — "Tak berkarat."
+    dict(src="work/v1/img/p4.jpg", start=10.05, end=11.45),# Multiple scenarios — "Senang buat kerja."
+]
 CTA = dict(start=18.35, text="Beli di beg kuning")
