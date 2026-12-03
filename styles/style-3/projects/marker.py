@@ -32,5 +32,9 @@ HEADS = [  # masa SELEPAS potong
     dict(start=27.4, end=32.6, kicker="Pelbagai warna", title="Siap kes.",
          pills=[(27.85, "Pelbagai pilihan warna"), (31.15, "Kemas · tersusun")]),
 ]
-IMAGES = []  # tiada screenshot listing lagi
+IMAGES = [  # screenshot listing dari owner (crop-listing.py)
+    dict(src="work/v12hT/img/p1.jpg", start=4.3, end=7.8),    # set 60 colour + kes
+    dict(src="work/v12hT/img/p3.jpg", start=12.85, end=15.0), # warna kekal terang
+    dict(src="work/v12hT/img/p2.jpg", start=15.1, end=16.6),  # no bleeding through paper (sebelum demo selak kertas)
+]
 CTA = dict(start=32.6, text="Beli di beg kuning")
