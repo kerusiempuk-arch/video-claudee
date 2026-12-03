@@ -1,0 +1,28 @@
+# Atap nipah hiasan (Drive 1Sli2sVSO95q24MDSlkO4QkwImaJsDZ8W) — Style 3
+# Bina: python3 -I styles/style-3/build.py work/v1/raw.mp4 styles/style-3/projects/atapnipah.py work/v1/hf
+
+REMOVE = [
+    (0.0, 0.40),     # "Aa,"
+    (8.95, 9.90),    # "tiga m-" (ayat tak habis, diulang "panjang dia tiga meter")
+    (13.60, 14.12),  # "Okey, aa"
+    (18.05, 18.69),  # "Okey, aa"
+]
+SRC_END = 22.0
+TAIL = 0.1
+
+# Kepala di bahagian atas frame (y ~15–25 %) → tajuk, CTA & gradien di BAWAH.
+POSITION = "bottom"
+
+END = 17.74
+HEADS = [
+    dict(start=0.0, end=3.35, kicker="Atap nipah", title="Sangat cantik."),
+    dict(start=3.35, end=6.95, kicker="Tahan lasak", title="Tahan cuaca.",
+         pills=[(4.04, "Tahan panas"), (4.84, "Tahan hujan"), (5.49, "Susah nak reput")]),
+    dict(start=6.95, end=8.40, kicker="Saiz dia", title="Sangat panjang."),
+    dict(start=8.40, end=9.60, kicker="Panjang dia", big=[(8.47, "3 m")], sub="panjang."),
+    dict(start=9.60, end=11.08, kicker="Lebar dia", big=[(10.08, "0.5 m")], sub="lebar."),   # "kosong poin lima"? — sahkan dgn owner
+    dict(start=11.08, end=14.40, kicker="Sesuai untuk", title="Hiasan.",
+         pills=[(11.52, "Hiasan cantik"), (12.92, "Dekorasi")]),
+]
+IMAGES = []   # tiada gambar produk diberi
+CTA = dict(start=14.40, text="Beli di beg kuning")
