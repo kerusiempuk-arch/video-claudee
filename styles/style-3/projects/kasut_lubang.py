@@ -28,5 +28,11 @@ HEADS = [
          pills=[(18.9, "Tak licin"), (19.9, "Simen basah · OK")]),
     dict(start=22.2, end=24.6, kicker="Harga dia", title="Sangat murah."),
 ]
-IMAGES = []   # tiada gambar listing diberi lagi
+IMAGES = [  # screenshot listing owner (crop-listing.py)
+    dict(src="work/v1/img/hero.jpg", start=0.8, end=4.9),     # EVA – kasut ni istimewa
+    dict(src="work/v1/img/grey.jpg", start=7.7, end=10.9),    # jaring berlubang – pengudaraan
+    dict(src="work/v1/img/khaki.jpg", start=12.9, end=14.2),  # sangat selesa
+    dict(src="work/v1/img/steps.jpg", start=19.8, end=22.2),  # jalan atas simen – tak licin
+    dict(src="work/v1/img/black.jpg", start=22.2, end=24.6),  # harga murah
+]
 CTA = dict(start=24.6, text="Beli di beg kuning")
