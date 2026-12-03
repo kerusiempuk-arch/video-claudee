@@ -26,5 +26,9 @@ HEADS = [  # masa SELEPAS potong
     dict(start=16.15, end=23.9, kicker="Operasi asas", title="Kira-kira.",
          pills=[(19.56, "Tambah · Tolak"), (21.23, "Darab · Bahagi"), (22.5, "Sama dengan")]),
 ]
-IMAGES = []
+IMAGES = [  # screenshot listing owner (crop-listing.py); 1/9 tak guna (ada "80% OFF" – harga tak disebut)
+    dict(src="work/v1/img/p2.jpg", start=4.4, end=7.95),    # listing 2/9 – "Puzzle Magic"
+    dict(src="work/v1/img/p3.jpg", start=13.6, end=16.15),  # listing 4/9 – warna-warni
+    dict(src="work/v1/img/p4.jpg", start=19.4, end=23.9),   # listing 7/9 – + − × ÷ = (operasi asas)
+]
 CTA = dict(start=23.9, text="Beli di beg kuning")
