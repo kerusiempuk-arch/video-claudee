@@ -36,3 +36,5 @@ IMAGES = [  # screenshot listing owner (crop-listing.py)
     dict(src="work/v1/img/black.jpg", start=22.56, end=24.96),  # harga murah
 ]
 CTA = dict(start=24.96, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 41.6 work/v1/cover.png --style 3 --title "Kasut EVA." \
+#   --kicker "Berlubang · Anti-slip" --pills "Tak panas,Sangat selesa,Tapak boleh cuci" --pos bottom --y 760
