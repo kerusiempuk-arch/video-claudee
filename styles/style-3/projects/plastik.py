@@ -2,9 +2,7 @@
 # Bina: python3 -I styles/style-3/build.py work/s3new/raw.mp4 styles/style-3/projects/plastik.py work/s3new/hf
 
 REMOVE = [
-    (0.0, 0.31),     # "Aa"
-    (1.57, 2.47),    # "aku, okay"
-    (2.71, 4.72),    # "belum nak buat live ni" (ulang → simpan "ini belum buat lagi")
+    (0.0, 4.72),     # "Aa, tengok sekarang aku, okay, ini belum nak buat live ni" — ayat tak habis (owner) → buka terus "Belum buat lagi."
     (5.80, 6.16),    # "Aa"
     (6.90, 7.83),    # "aku nak buat" (ulang → "sekarang aku pakai")
     (12.47, 13.79),  # "okay. Aa"
@@ -21,23 +19,23 @@ TAIL = 0.1
 # Kepala di bahagian atas frame bila bercakap → tajuk, CTA & gradien di BAWAH.
 POSITION = "bottom"
 
-END = 26.79
+END = 25.52
 HEADS = [
-    dict(start=0.0, end=2.2, kicker="Sebelum", title="Belum buat."),
-    dict(start=2.2, end=6.6, kicker="Sekarang pakai", title="Plastik Restore.",
-         pills=[(5.32, "Tengok perbezaan")]),
-    dict(start=6.6, end=9.28, kicker="Hasilnya", title="Berkilat.", pills=[(8.03, "Seperti baru")]),
-    dict(start=9.28, end=14.8, kicker="Sebelum · selepas", title="Jelas beza.",
-         pills=[(9.28, "Ini dah buat"), (10.23, "Ini belum")]),
-    dict(start=14.8, end=17.17, kicker="Beli sekali", title="Dapat span.", pills=[(16.40, "Span dibagi")]),
-    dict(start=17.17, end=23.6, kicker="Senang guna", title="Tangan bersih.",
-         pills=[(17.59, "Tak kotor"), (18.16, "Senang nak buat"), (19.08, "Lelaki · perempuan"),
-                (22.25, "Tak perlu mahir")]),
+    dict(start=0.0, end=2.0, kicker="Sebelum", title="Belum buat."),
+    dict(start=2.0, end=5.1, kicker="Sekarang pakai", title="Plastik Restore.",
+         pills=[(3.62, "Tengok perbezaan")]),
+    dict(start=5.1, end=7.9, kicker="Hasilnya", title="Berkilat.", pills=[(6.58, "Seperti baru")]),
+    dict(start=7.9, end=13.5, kicker="Sebelum · selepas", title="Jelas beza.",
+         pills=[(7.96, "Ini dah buat"), (9.06, "Ini belum")]),
+    dict(start=13.5, end=15.8, kicker="Beli sekali", title="Dapat span.", pills=[(14.85, "Span dibagi")]),
+    dict(start=15.8, end=22.15, kicker="Senang guna", title="Tangan bersih.",
+         pills=[(16.28, "Tak kotor"), (16.9, "Senang nak buat"), (17.75, "Lelaki · perempuan"),
+                (20.4, "Tak perlu mahir")]),
 ]
 IMAGES = [  # screenshot listing owner (crop-listing.py); 5/9 berminyak, 7/9 cuaca, 8/9 motosikal, 9/9 harga US$ — tak disebut, tak guna
-    dict(src="work/s3new/img/p_formula.jpg", start=3.0, end=5.3),   # "pakai plastik restore ni" — pemulih plastik hitam
-    dict(src="work/s3new/img/p_hasil.jpg", start=11.6, end=14.8),   # "perbezaan sangat jelas" — sebelum/selepas
-    dict(src="work/s3new/img/p_span.jpg", start=15.0, end=17.4),    # "sekali dengan span dibagi"
-    dict(src="work/s3new/img/p_mudah.jpg", start=18.16, end=20.9),  # "senang nak buat" — mudah digunakan
+    dict(src="work/s3new/img/p_formula.jpg", start=2.4, end=4.7),    # "pakai plastik restore ni" — pemulih plastik hitam
+    dict(src="work/s3new/img/p_hasil.jpg", start=10.3, end=13.5),    # "perbezaan sangat jelas" — sebelum/selepas
+    dict(src="work/s3new/img/p_span.jpg", start=13.6, end=15.8),     # "sekali dengan span dibagi"
+    dict(src="work/s3new/img/p_mudah.jpg", start=16.9, end=19.6),    # "senang nak buat" — mudah digunakan
 ]
-CTA = dict(start=23.6, text="Beli di beg kuning")
+CTA = dict(start=22.15, text="Beli di beg kuning")
