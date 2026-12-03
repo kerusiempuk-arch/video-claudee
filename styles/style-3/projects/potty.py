@@ -35,5 +35,7 @@ IMAGES = [  # screenshot listing owner (crop-listing.py) — hanya bila footage 
     dict(src="work/v1/img/plastik.jpg", start=11.4, end=13.1),    # "sarung plastik dulu" (footage tak tunjuk plastik)
 ]
 # Tak guna (footage sendiri dah tunjuk / tak disebut): baldi.jpg, tisu.jpg, antislip.jpg; 9/9, 2/9 (150kg), 5/9
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 32.9 work/v1/cover.png --style 3 --title "Portable Toilet." \
+#   --kicker "Anti-slip · Ada baldi" --pills "Tempat tangan,Tempat sandar,Tempat tisu" --pos bottom --y 600   # produk dipegang rendah
 # CTA mula pada "boleh bawa ke mana-mana" supaya butang >= 2 s (footage tamat terus selepas "beg kuning ni")
 CTA = dict(start=19.92, text="Beli di beg kuning")
