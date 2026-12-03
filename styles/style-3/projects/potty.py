@@ -1,4 +1,4 @@
-# Potty toilet / kerusi tandas mudah alih (Drive 176nTAnz3XZuBRK0JaiZScJMrfdARl93G) — Style 3
+# Portable toilet (nama dari owner) (Drive 176nTAnz3XZuBRK0JaiZScJMrfdARl93G) — Style 3
 # Bina: python3 -I styles/style-3/build.py work/v1/raw.mp4 styles/style-3/projects/potty.py work/v1/hf
 
 REMOVE = [
@@ -19,7 +19,7 @@ POSITION = "bottom"
 
 END = 24.22
 HEADS = [
-    dict(start=0.0, end=6.32, kicker="Potty toilet", title="Untuk siapa.",
+    dict(start=0.0, end=6.32, kicker="Portable toilet", title="Untuk siapa.",
          pills=[(1.68, "Orang uzur"), (2.86, "Orang tua"), (3.60, "Sakit lutut"),
                 (4.39, "Ibu mengandung"), (5.47, "Baru bersalin")]),
     dict(start=6.32, end=8.73, kicker="Dalam ni", title="Ada baldi."),
@@ -29,6 +29,11 @@ HEADS = [
          pills=[(13.52, "Tempat tangan"), (14.72, "Tempat sandar"), (15.62, "Tempat letak tisu")]),
     dict(start=17.08, end=19.92, kicker="Selamat", title="Anti-slip.", pills=[(18.30, "Susah licin")]),
 ]
-IMAGES = []   # tiada gambar produk diberi
+IMAGES = [  # screenshot listing owner (crop-listing.py) — hanya bila footage tak tunjuk bukti (kad kaburkan latar)
+    dict(src="work/v1/img/produk.jpg", start=0.9, end=3.4),       # "Portable toilet untuk… orang tua"
+    dict(src="work/v1/img/pemegang.jpg", start=4.2, end=6.3),     # "ibu mengandung, baru lepas bersalin" (orang duduk + pemegang)
+    dict(src="work/v1/img/plastik.jpg", start=11.4, end=13.1),    # "sarung plastik dulu" (footage tak tunjuk plastik)
+]
+# Tak guna (footage sendiri dah tunjuk / tak disebut): baldi.jpg, tisu.jpg, antislip.jpg; 9/9, 2/9 (150kg), 5/9
 # CTA mula pada "boleh bawa ke mana-mana" supaya butang >= 2 s (footage tamat terus selepas "beg kuning ni")
 CTA = dict(start=19.92, text="Beli di beg kuning")
