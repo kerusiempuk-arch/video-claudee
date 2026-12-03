@@ -15,12 +15,12 @@ POSITION = "bottom"
 
 END = 17.74
 HEADS = [
-    dict(start=0.0, end=3.35, kicker="Atap nipah", title="Sangat cantik."),
-    dict(start=3.35, end=6.95, kicker="Tahan lasak", title="Tahan cuaca.",
+    dict(start=0.0, end=3.6, kicker="Atap nipah", title="Sangat cantik.", pills=[(2.1, "Plastik")]),
+    dict(start=3.6, end=6.95, kicker="Tahan lasak", title="Tahan cuaca.",
          pills=[(4.04, "Tahan panas"), (4.84, "Tahan hujan"), (5.49, "Susah nak reput")]),
     dict(start=6.95, end=8.40, kicker="Saiz dia", title="Sangat panjang."),
     dict(start=8.40, end=9.60, kicker="Panjang dia", big=[(8.47, "3 m")], sub="panjang."),
-    dict(start=9.60, end=11.08, kicker="Lebar dia", big=[(10.08, "0.5 m")], sub="lebar."),   # "kosong poin lima"? — sahkan dgn owner
+    dict(start=9.60, end=11.08, kicker="Lebar dia", big=[(10.08, "0.5 m")], sub="lebar."),   # owner sahkan 0.5 m
     dict(start=11.08, end=14.40, kicker="Sesuai untuk", title="Hiasan.",
          pills=[(11.52, "Hiasan cantik"), (12.92, "Dekorasi")]),
 ]
@@ -30,3 +30,5 @@ IMAGES = [  # screenshot listing owner (crop-listing.py) — padan dengan apa ya
     dict(src="work/v1/img/p8.jpg", start=11.52, end=12.92), # kedai berhias — "nak buat hiasan"
 ]   # tak guna: p6 (tak mudah reput, kad berturut terlalu panjang), p5 (dekorasi), p2/p3/p4, 9/9 (cara pasang)
 CTA = dict(start=14.40, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 20.9 work/v1/cover.png --style 3 --title "Atap Nipah." \
+#   --kicker "Tahan panas · Tahan hujan" --pills "Panjang 3 meter,Susah nak reput,Sesuai untuk hiasan" --pos bottom --y 1240   # teks di bawah atap (atap paras pinggang penuh frame)
