@@ -25,5 +25,10 @@ HEADS = [
     dict(start=16.56, end=20.16, kicker="Rasa dia", title="Lebih bertenaga.", pills=[(18.74, "Lebih bersemangat")]),
     dict(start=20.16, end=22.92, kicker="Kaum lelaki", title="Lagi banyak manfaat."),
 ]
-IMAGES = []   # tiada gambar produk diberi (minta screenshot listing dari owner)
+IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
+    dict(src="work/v1/img/nama.jpg", start=8.40, end=10.09),     # Shilajit & Tongkat Ali Liquid (nama disebut)
+    dict(src="work/v1/img/sachet.jpg", start=10.30, end=13.40),  # 10 sachets
+    dict(src="work/v1/img/imun.jpg", start=14.00, end=16.50),    # Supports Immunity / Boosts Energy
+    dict(src="work/v1/img/lelaki.jpg", start=20.30, end=22.85),  # Male strength (kaum lelaki)
+]
 CTA = dict(start=22.92, text="Beli di beg kuning")
