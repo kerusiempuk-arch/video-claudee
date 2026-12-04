@@ -31,3 +31,5 @@ IMAGES = [  # screenshot listing owner (crop-listing.py)
     dict(src="work/v1/img/p7.jpg", start=16.20, end=18.30), # "lebih memudahkan" — 3 langkah guna
 ]
 CTA = dict(start=21.00, text="Beli di beg kuning")   # "berminat dengan grinder mini ni, dapatkan di beg kuning"
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 30.1 work/v1/cover.png --style 3 --title "Grinder Mini." \
+#   --kicker "Halus · Senang guna" --pills "Potong bawang,Untuk menumis,Harga murah" --pos top   # grinder di separuh bawah frame
