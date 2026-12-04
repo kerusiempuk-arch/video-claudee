@@ -30,3 +30,6 @@ IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
     dict(src="work/v1/img/slide.jpg", start=14.1, end=15.95),     # "tolak ke belakang" → sliding switch; api sebenar nampak lepas ni
 ]
 CTA = dict(start=16.6, text="Beli di beg kuning")   # mula pada "kat sini" supaya CTA >= 2 s
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 26.2 work/v1/cover.png --style 3 --title "Lighter USB." \
+#   --kicker "Boleh charge · Tahan angin" --pills "Tak perlu gas,Tolak terus menyala,Design menarik" --pos bottom --y 1180
+#   (lighter di paras dada → teks di bawah tangan supaya produk tak tertutup)
