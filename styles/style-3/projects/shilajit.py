@@ -32,3 +32,5 @@ IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
     dict(src="work/v1/img/lelaki.jpg", start=20.30, end=22.85),  # Male strength (kaum lelaki)
 ]
 CTA = dict(start=22.92, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 31.9 work/v1/cover.png --style 3 --title "Tongkat Ali." \
+#   --kicker "Shilajit · Liquid" --pills "10 sachet sekotak,Bantu imun badan,Lebih bertenaga" --pos bottom --y 980   # teks bawah kotak supaya produk nampak penuh
