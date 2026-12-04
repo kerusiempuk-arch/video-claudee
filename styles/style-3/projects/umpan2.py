@@ -30,7 +30,9 @@ HEADS = [
          pills=[(13.02, "Cari air kat luar")]),
 ]
 IMAGES = [  # screenshot listing owner (crop-listing.py)
-    dict(src="work/v1/img/p1.jpg", start=9.14, end=12.82),   # "Tikus mati kering, tiada bau" — masa "jadi kering" + "tak berbau"
+    dict(src="work/v1/img/p1c.jpg", start=9.14, end=12.82),  # p1 dipotong (buang "Beli 1, Kami Beri 2" — owner); "Tikus mati kering, tiada bau" — masa "jadi kering" + "tak berbau"
     dict(src="work/v1/img/p2.jpg", start=12.82, end=14.42),  # "Drinking water outside" — masa "cari air kat luar"
 ]
 CTA = dict(start=14.42, text="Beli di beg kuning")   # "berminat dengan umpan tikus ni, dapatkan di beg kuning ni"
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 19.7 work/v1/cover.png --style 3 --title "Umpan Tikus." \
+#   --kicker "Mati kering · Tak berbau" --pills "Macam biji beras,Letak je,Cari air kat luar" --pos bottom --y 760
