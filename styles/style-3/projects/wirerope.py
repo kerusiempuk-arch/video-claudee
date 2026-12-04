@@ -34,3 +34,5 @@ IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py); 8/9
     dict(src="work/v3new/img/p7.jpg", start=17.99, end=21.77),  # application: clothesline — ampaian
 ]
 CTA = dict(start=21.87, text="Beli di beg kuning")   # mula pada "ataupun nak buat ikat apa-apa" (CTA pada "klik beg kuning" < 2 s)
+# Cover: python3 -I tools/cover/make_cover.py work/v3new/raw.mp4 14.3 work/v3new/cover.png --style 3 --title "Wire Rope." \
+#   --kicker "Stainless steel · Tak berkarat" --pills "Cangkuk karabiner,Salut plastik,Panjang 15 m" --pos bottom --y 600   # produk di paras perut
