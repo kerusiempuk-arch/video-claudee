@@ -57,7 +57,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 ]
 CIRCLES = []
 BIG_WORDS = [(23.40, 25.90, "kecemasan", True)]
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=31.5, name="Lampu LED Serbaguna", points=["3 mod cahaya", "Ada hanger", "Bermagnet"]),
+    dict(at=14.5, name="Lampu LED Serbaguna", points=["Sangat terang", "Lekat dinding", "Kecemasan"]),
+]
 CTA = dict(title="serbaguna", title_at=25.96, title_y=230, card_at=26.20, card_y=1180,
            card_label="Lampu LED", name="Lampu LED Serbaguna", tags="3 mod cahaya · hanger · magnet",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
