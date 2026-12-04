@@ -35,3 +35,5 @@ IMAGES = [  # screenshot listing owner (crop-listing.py)
     dict(src="work/v1/img/p3.jpg", start=24.4, end=27.4),   # 3/9 Cantik dari setiap sudut — "bekas pun sangat cantik"
 ]
 CTA = dict(start=27.4, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 39.5 work/v1/cover.png --style 3 --title "Acuan Ais Biskut." \
+#   --kicker "4 warna · 9 petak" --pills "Ada penutup,Buat air batu sendiri,Bekas cantik" --pos bottom --y 600
