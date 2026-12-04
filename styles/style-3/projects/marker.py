@@ -38,3 +38,5 @@ IMAGES = [  # screenshot listing dari owner (crop-listing.py)
     dict(src="work/v12hT/img/p2.jpg", start=15.1, end=16.6),  # no bleeding through paper (sebelum demo selak kertas)
 ]
 CTA = dict(start=32.6, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v12hT/raw.mp4 43.0 work/v12hT/cover.png --style 3 --title "Acrylic Marker." \
+#   --kicker "60 warna · Siap kes" --pills "Sangat terang,Tak tembus kertas,Kemas tersusun" --pos bottom --y 600
