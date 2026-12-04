@@ -47,7 +47,10 @@ STICKERS = [
     (19.72, 21.1, "kecemasan ✓", 680, 300, 2.0),
 ]
 CIRCLES = []
-COVERS = []
+COVERS = [
+    dict(at=36.6, name="Gadget Tools", points=["Banyak alatan", "Lebih kemas", "Masa kecemasan"]),
+    dict(at=9.0, name="Gadget Tools", points=["Screwdriver", "Spanar", "Socket"]),
+]
 BIG_WORDS = [(15.6, 16.5, "kemas", True)]
 CTA = dict(title="kemas", title_at=21.28, title_y=230, card_at=22.0, card_y=1180,
            card_label="Gadget Tools", name="Set Gadget Tools", tags="banyak alatan · kemas · mudah bawa",
