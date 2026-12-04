@@ -39,7 +39,7 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)])
     (17.36, [("macam ni", 16.36, F)]),
     (18.54, [("Contoh", 17.36, F), ("nak letak", 17.82, F)]),
     (19.58, [("spana", 18.54, T), ("ke", 19.12, F)]),
-    (20.34, [("playar", 19.58, T), ("ke", 19.92, F)]),
+    (20.34, [("plier", 19.58, T), ("ke", 19.92, F)]),
     (21.84, [("ataupun", 20.34, F), ("apa-apa", 21.04, F), ("barang", 21.50, F)]),
     (22.50, [("macam", 21.84, F), ("paku", 22.16, T)]),
     (23.52, [("ke apa semua", 22.50, F)]),
@@ -61,15 +61,15 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (12.68, 14.65, "senang buka tutup", 80, 320, -1.5),
     (15.50, 17.25, "senang pegang ✓", 50, 250, 2.0),
     (18.54, 23.50, "spana", 50, 260, 2.0),
-    (19.58, 23.50, "playar", 80, 340, -1.5),
+    (19.58, 23.50, "plier", 80, 340, -1.5),
     (22.16, 23.50, "paku ✓", 110, 420, 1.5),
 ]
 CIRCLES = []
 BIG_WORDS = [(23.80, 25.20, "selamat", True)]
 COVERS = [  # at = masa video ASAL
     dict(at=40.6, name="Beg Peralatan", points=["kain tebal", "zip kemas", "tak tembus"]),
-    dict(at=3.0, name="Beg Peralatan", points=["senang pegang", "muat spana", "tak tembus"]),
+    dict(at=2.5, name="Beg Peralatan", points=["senang pegang", "muat spana", "tak tembus"]),
 ]
 CTA = dict(title="tebal", title_at=25.28, title_y=230, card_at=25.60, card_y=1460,
-           card_label="Beg Peralatan", name="Beg Kanvas", tags="kain tebal · zip kemas · tak tembus",
+           card_label="Beg Peralatan", name="Beg Peralatan", tags="kain tebal · zip kemas · tak tembus",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
