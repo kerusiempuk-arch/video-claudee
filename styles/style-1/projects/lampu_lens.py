@@ -72,7 +72,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 ]
 CIRCLES = []
 BIG_WORDS = [(15.18, 16.80, "kuning.", True)]
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=41.4, name="Lampu Suluh Lens", points=["lens kuning / biru", "tunduk & dongak", "sesuai outdoor"]),
+    dict(at=30.0, name="Lampu Suluh Lens", points=["tukar warna lens", "malam & hujan", "mancing & camping"]),
+]
 CTA = dict(title="sesuai", title_at=22.10, title_y=840, card_at=22.25, card_y=1180,
            card_label="Lampu Suluh", name="Lampu Suluh Lens", tags="lens kuning · lens biru · boleh laras",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
