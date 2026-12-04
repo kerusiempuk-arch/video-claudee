@@ -14,6 +14,7 @@ CARD_Y = 1420       # kad hook rendah supaya produk tak tertutup
 ZOOM = 0.04
 # CAPTION_ACCENT = (255, 212, 59, 255)   # paksa warna; default auto: baju/latar biru → kuning
 # BRIGHTEN = "auto"   # video gelap (YAVG < 105) dicerahkan auto; atau {"exposure": 0.4, "shadows": 0.25, "blacks": 0.08}; None = matikan
+#                     # malam + orang disuluh lampu (muka terlalu putih) -> {"exposure": 0.35, "shadows": 0.25, "blacks": 0.05}
 # SFX_WHOOSH = "drop"  # ganti whoosh dengan titisan air (produk air / dapur / mesin basuh)
 # DENOISE = True      # buang bunyi latar, kekalkan suara utama sahaja
 
@@ -34,7 +35,7 @@ COVERS = [  # cover photo (tools/cover.py) – at = masa video ASAL; 2 pilihan (
 ]
 BIG_WORDS = []  # (mula, tamat, perkataan, titik_merah) – perkataan besar sekejap di tengah video, cth. (11.1, 12.4, "berbuih", True); "sangat kuat" sebelum CTA -> (t, cta_title_at, "kuat", True)
 CTA = dict(title="<katakunci>",  # utamakan perkataan yang disebut di hujung (cth. "murah"), kalau tiada ulang tajuk hook
-           title_at=0.0, title_y=230, card_at=0.0, card_y=1180,  # orang duduk / produk di riba-dada -> card_y=1460
+           title_at=0.0, title_y=230, card_at=0.0, card_y=1180,  # orang duduk / produk di riba-dada -> card_y=1460; muka tinggi dalam frame (tajuk tutup muka) -> title_y=840
           
            card_label="<Produk>", name="<Produk>", tags="a · b · c",  # maks 3 tag pendek (1–2 perkataan)
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))

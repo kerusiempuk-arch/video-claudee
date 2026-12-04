@@ -39,6 +39,8 @@ Contoh siap: `styles/style-1/projects/boxer.py` (boxer lelaki — versi yang dil
 - Video **gelap mesti dicerahkan**. `build.py` ukur purata luma (YAVG 0–255); bawah **100** (`DARK_Y`) → exposure/shadows dinaikkan
   melalui `hyperframes media-treatment` (exposure = (118 − YAVG)/85, had 0.15–0.8).
 - Semak gambar frame: masih gelap atau terlalu putih → tetapkan `BRIGHTEN = {"exposure": …, "shadows": …, "blacks": …}` dalam config; `BRIGHTEN = None` untuk matikan.
+- **Footage malam + orang/produk disuluh lampu** (cth. video lampu suluh): auto (~0.5) buat muka/baju terlalu putih di bahagian
+  yang terang → guna `BRIGHTEN = {"exposure": 0.35, "shadows": 0.25, "blacks": 0.05}`. Rujukan: `projects/lampu_lens.py`.
 
 ## Plate nombor kenderaan (wajib tutup)
 - Kalau plate kereta/lori/pikap nampak dalam footage, **kaburkan dulu** sebelum `build.py`:
@@ -50,6 +52,11 @@ Contoh siap: `styles/style-1/projects/boxer.py` (boxer lelaki — versi yang dil
   `styles/style-1/tools/blur_plate_small.py <raw> <out> --ref T --car x,y,w,h --plate x,y --from A --to B --region x0,y0,x1,y1`
   (templat = bahagian depan kereta, cari dalam kawasan kecil sahaja, tempoh tertentu sahaja); boleh dijalankan atas output
   `blur_plate.py`. Lihat `--check`. Rujukan: `projects/seluar_trek.py` (kereta putih kanan belakang masa CTA).
+- **Kamera bergerak laju / malam, `blur_plate.py` tersasar (kotak ke baju, rumput) atau terlepas plate** → guna
+  `styles/style-1/tools/blur_plate_track.py <raw> <out> --range A:B --seed T:x,y,w,h [--seed …] [--range … --seed …]`:
+  hanya tempoh `--range` diproses; setiap `--seed` = kotak huruf plate yang ditanda sendiri (crop frame raw) dan dijejak
+  setempat ke depan/belakang. Kamera laju → beri seed setiap ~0.1 s. Semak output setiap 0.1–0.2 s; plate masih nampak →
+  tambah seed. Rujukan: `projects/lampu_lens.py`.
 - **Semak plate sekali lagi pada frame cover** (crop tepi kiri/kanan frame pada masa `COVERS.at`) sebelum render final — plate kecil di tepi frame (motosikal di belakang) mudah terlepas dalam contact sheet. Rujukan: `projects/toilet.py`.
 
 ## Bahagian "masalah" sebelum kelebihan (bila video banding produk biasa vs produk ni)
