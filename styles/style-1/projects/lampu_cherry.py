@@ -70,7 +70,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (22.46, 23.7, "selit pagar ✓", 80, 320, -1.5),
 ]
 CIRCLES = []
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=48.2, name="Lampu Solar Cherry Blossom", points=["cas solar", "banyak mod", "ada pancang"]),
+    dict(at=13.0, name="Lampu Solar Cherry Blossom", points=["berwarna-warni", "kelip perlahan / laju", "cucuk tanah / pagar"]),
+]
 BIG_WORDS = [(17.68, 19.10, "banyak", True)]
 CTA = dict(title="cantik", title_at=23.84, title_y=230, card_at=24.0, card_y=1460,
            card_label="Lampu Solar", name="Lampu Solar Cherry Blossom", tags="cas solar · banyak mod · ada pancang",
