@@ -9,7 +9,7 @@ REMOVE = [
     (28.00, 28.65),  # "okay. Aa"
     (31.20, 37.40),  # ulangan "ni simpan buat benda… nak minum air sejuk apa semua"
     (40.29, 41.38),  # "okay. Aa"
-    (45.96, 46.56),  # "okay."
+    (46.12, 46.56),  # "okay." (mula selepas hujung "cantik" — owner: jangan potong)
 ]
 SRC_END = 50.4
 TAIL = 0.1
@@ -17,7 +17,7 @@ TAIL = 0.1
 # Kepala di bahagian atas frame → tajuk, CTA & gradien di BAWAH.
 POSITION = "bottom"
 
-END = 31.84
+END = 32.00
 HEADS = [
     dict(start=0.0, end=5.32, kicker="Pilihan warna", title="4 warna.",
          pills=[(0.48, "Kuning"), (2.2, "Pink"), (3.6, "Ungu"), (4.62, "Biru")]),
