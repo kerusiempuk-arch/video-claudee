@@ -62,7 +62,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut) — muka di kiri atas -> sticke
 ]
 CIRCLES = []
 BIG_WORDS = [(9.52, 10.65, "selamat", True)]
-COVERS = []
-CTA = dict(title="jimat", title_at=20.00, title_y=230, card_at=20.30, card_y=1460,
+COVERS = [  # at = masa video ASAL
+    dict(at=26.6, name="Extension Socket", points=["3 soket 3 pin", "6 soket USB", "Jimat ruang"]),
+    dict(at=1.2, name="Extension Socket", points=["Lebih selamat", "Tak besar", "Senang bawa"]),
+]
+CTA = dict(title="soket", title_at=20.00, title_y=230, card_at=20.30, card_y=1460,
            card_label="Extension Socket", name="Extension Socket", tags="3 pin · 6 USB · jimat ruang",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
