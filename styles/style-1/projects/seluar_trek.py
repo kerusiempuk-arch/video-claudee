@@ -64,7 +64,9 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 ]
 CIRCLES = []
 BIG_WORDS = [(13.80, 14.42, "selamat", True)]
-COVERS = [  # at = masa video ASAL
+COVERS = [  # at = masa video ASAL (raw_blur2.mp4 – plat dikaburkan (blur_plate @4.5 + jejak kereta 44–48.3 s))
+    dict(at=46.0, name="Seluar Trek", points=["Kain berkualiti", "Poket zip", "Getah selesa"]),
+    dict(at=27.2, name="Seluar Trek", points=["Poket zip kanan & kiri", "Barang tak jatuh", "Ada tali ikat"]),
 ]
 CTA = dict(title="berkualiti", title_at=21.78, title_y=230, card_at=22.08, card_y=1180,
            card_label="Seluar Trek", name="Seluar Trek", tags="kain berkualiti · poket zip · getah selesa",
