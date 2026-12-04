@@ -39,6 +39,8 @@ Contoh siap: `styles/style-1/projects/boxer.py` (boxer lelaki — versi yang dil
 - Video **gelap mesti dicerahkan**. `build.py` ukur purata luma (YAVG 0–255); bawah **100** (`DARK_Y`) → exposure/shadows dinaikkan
   melalui `hyperframes media-treatment` (exposure = (118 − YAVG)/85, had 0.15–0.8).
 - Semak gambar frame: masih gelap atau terlalu putih → tetapkan `BRIGHTEN = {"exposure": …, "shadows": …, "blacks": …}` dalam config; `BRIGHTEN = None` untuk matikan.
+- **Footage malam + orang/produk disuluh lampu** (cth. video lampu suluh): auto (~0.5) buat muka/baju terlalu putih di bahagian
+  yang terang → guna `BRIGHTEN = {"exposure": 0.35, "shadows": 0.25, "blacks": 0.05}`. Rujukan: `projects/lampu_lens.py`.
 
 ## Plate nombor kenderaan (wajib tutup)
 - Kalau plate kereta/lori/pikap nampak dalam footage, **kaburkan dulu** sebelum `build.py`:
@@ -46,6 +48,15 @@ Contoh siap: `styles/style-1/projects/boxer.py` (boxer lelaki — versi yang dil
   (kotak huruf plate, piksel 1080×1920). Plate diikut dengan padanan templat + gerakan kamera; plate separuh di tepi frame
   → tambah `--anchor saat:x,y,w,h`. Lihat `--check check.jpg` dan semak setiap 0.2 s bila plate masuk/keluar frame.
 - Guna `raw_noplate.mp4` sebagai RAW untuk `build.py` dan `cover.py`. Rujukan: `projects/bar_ratchet.py`.
+- **Plate sangat kecil (~20 px, kereta jauh di latar)** → `blur_plate.py` tersasar (kotak lari ke muka/baju). Guna
+  `styles/style-1/tools/blur_plate_small.py <raw> <out> --ref T --car x,y,w,h --plate x,y --from A --to B --region x0,y0,x1,y1`
+  (templat = bahagian depan kereta, cari dalam kawasan kecil sahaja, tempoh tertentu sahaja); boleh dijalankan atas output
+  `blur_plate.py`. Lihat `--check`. Rujukan: `projects/seluar_trek.py` (kereta putih kanan belakang masa CTA).
+- **Kamera bergerak laju / malam, `blur_plate.py` tersasar (kotak ke baju, rumput) atau terlepas plate** → guna
+  `styles/style-1/tools/blur_plate_track.py <raw> <out> --range A:B --seed T:x,y,w,h [--seed …] [--range … --seed …]`:
+  hanya tempoh `--range` diproses; setiap `--seed` = kotak huruf plate yang ditanda sendiri (crop frame raw) dan dijejak
+  setempat ke depan/belakang. Kamera laju → beri seed setiap ~0.1 s. Semak output setiap 0.1–0.2 s; plate masih nampak →
+  tambah seed. Rujukan: `projects/lampu_lens.py`.
 - **Semak plate sekali lagi pada frame cover** (crop tepi kiri/kanan frame pada masa `COVERS.at`) sebelum render final — plate kecil di tepi frame (motosikal di belakang) mudah terlepas dalam contact sheet. Rujukan: `projects/toilet.py`.
 
 ## Bahagian "masalah" sebelum kelebihan (bila video banding produk biasa vs produk ni)
@@ -81,3 +92,12 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 1. Preview (render **draft**, tanpa watermark) → hantar ke user, senaraikan apa yang dipotong & teks yang perlu disemak.
 2. Tunggu user cakap **"okay render"** → render final 1080×1920 (`hyperframes render -q high`).
 3. Cover photo: `python3 -I styles/style-1/tools/cover.py <raw.mp4> projects/<nama>.py <out_dir>` → hantar cover.png + cover2.png.
+
+## Arahan potong dalam rakaman
+- Kalau penutur sebut **"okay buang"** / **"buang"** dalam video, itu arahan kepada editor: potong ayat sebelum arahan tu
+  (dari mula ayat yang tak jadi) sampai habis "buang" (+ "ha"/filler selepasnya). Rujukan: `projects/seluar_trek.py`.
+
+## Seksyen 1 terlalu pendek
+- Bila satu ayat dibuang (cth. owner minta potong ayat harga) dan "kelebihan 1 / 3" tinggal < ~2.5 s: pendekkan `HOOK.end`
+  ke hujung ayat pembuka, jadikan pilihan hook = dua perkara terawal yang disebut, dan pindahkan pilihan kedua lama jadi
+  sticker "… ✓" dalam seksyen 1 (cth. "untuk anak ✓"). Rujukan: `projects/seluar_trek.py`.

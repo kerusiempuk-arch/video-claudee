@@ -20,7 +20,9 @@ CAPTION_Y = 680
 CARD_Y = 1420
 ZOOM = 0.04
 BRIGHTEN = {"exposure": 0.35, "shadows": 0.25, "blacks": 0.05}  # auto (0.5) terlalu terang di hujung (orang disuluh lampu)
-# RAW = work/v1/raw_blur.mp4 (plat nombor kereta dikaburkan, 5.5–7.8 / 13.3–14.4 / 16.4–18.5 s)
+# RAW = raw_blur.mp4 – plat kereta dikaburkan dengan tools/blur_plate_track.py:
+#   --range 5.5:7.8 --seed 6.4:705,336,90,24 --seed 7.3:378,430,72,22 --range 13.3:14.4 --seed 13.4:190,305,76,20
+#   --seed 13.5:265,310,76,20 --seed 13.6:340,318,78,22 --range 16.4:18.5 --seed 17.8:90,495,75,30
 
 W_ = lambda *ws: [(w, t, h) for w, t, h in ws]
 CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)])
@@ -76,6 +78,7 @@ COVERS = [  # at = masa video ASAL
     dict(at=41.4, name="Lampu Suluh Lens", points=["lens kuning / biru", "tunduk & dongak", "sesuai outdoor"]),
     dict(at=30.0, name="Lampu Suluh Lens", points=["tukar warna lens", "malam & hujan", "mancing & camping"]),
 ]
-CTA = dict(title="sesuai", title_at=22.10, title_y=840, card_at=22.25, card_y=1180,
+CTA = dict(title="sesuai", title_at=22.10, title_y=840,  # muka tinggi dalam frame -> tajuk CTA di paras dada (bawah kapsyen), tak tutup muka
+           card_at=22.25, card_y=1180,
            card_label="Lampu Suluh", name="Lampu Suluh Lens", tags="lens kuning · lens biru · boleh laras",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
