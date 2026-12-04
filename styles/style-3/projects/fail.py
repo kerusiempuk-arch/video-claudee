@@ -1,5 +1,6 @@
 # Fail plastik dokumen saiz A4 (owner sahkan A4; dalam video tersebut "F4") (Drive 1CLq8NynJc-_pcCH-wVmJe9cEpWxqfqts) — Style 3
 # Bina: python3 -I styles/style-3/build.py work/v3new/raw.mp4 styles/style-3/projects/fail.py work/v3new/hf
+# Cover: python3 -I tools/cover/make_cover.py work/v3new/raw.mp4 14.0 work/v3new/cover.png --style 3 --title "Fail A4." --kicker "Waterproof · Ada butang" --pills "Pelbagai warna,Ada label nama,Sesuai anak sekolah" --pos bottom --y 760
 
 REMOVE = [
     (3.95, 5.14),    # "Dia size F4" (owner: saiz sebenar A4)
