@@ -72,7 +72,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (23.72, 24.4, "merah berkelip ✓", 110, 420, 1.5),
 ]
 CIRCLES = []
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=66.8, name="Lampu Kepala", points=["sangat terang", "boleh zoom", "indikator bateri"]),
+    dict(at=56.5, name="Lampu Kepala", points=["3 warna cahaya", "lampu sisi", "getah lembut"]),
+]
 BIG_WORDS = []
 CTA = dict(title="terang", title_at=24.64, title_y=230, card_at=24.90, card_y=1460,
            card_label="Lampu Kepala", name="Lampu Kepala", tags="sangat terang · boleh zoom · lampu sisi",
