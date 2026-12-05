@@ -1,5 +1,7 @@
 # Paip singki fleksibel (Drive 1-8MzIwqtz2IqNgi-bLRygMId2j5RBzAJ)
+# RAW = raw_blur.mp4: tulisan banner di latar dikaburkan (projects/paip_singki_blur_banner.py)
 REMOVE = [
+    (3.81, 4.38),   # "ha ini" sebelum "paip singki" (owner: buang)
     (7.96, 8.29),   # "okay" selepas "terbaru"
     (9.33, 9.85),   # "okay" selepas "futuristik"
     (10.27, 11.26), # "setakat" (ayat tak habis, ambil "bukan setakat")
@@ -10,57 +12,57 @@ REMOVE = [
 SRC_END = 42.36       # hujung klip (~0.4 s selepas "kuning")
 TAIL = 1.2
 # --- overlay, masa ikut video SELEPAS dipotong
-END = 34.88
+END = 34.33
 CAPTION_Y = 655
 
 CAPTIONS = [
     (1.54, [("Setiap", 0.03, ""), ("rumah,", 0.58, ""), ("kalau", 1.10, "")]),
     (2.56, [("ada", 1.54, ""), ("singki,", 1.80, "box")]),
-    (3.76, [("wajib", 2.56, ""), ("ada", 2.90, ""), ("paip.", 3.20, "serif")]),
-    (5.49, [("Ini", 3.76, ""), ("paip", 4.20, ""), ("singki.", 4.70, "box")]),
-    (6.76, [("Paip", 5.49, ""), ("ni,", 5.81, ""), ("desain", 6.19, "")]),
-    (7.63, [("terbaru,", 6.76, "box")]),
-    (8.68, [("futuristik.", 7.63, "serif")]),
-    (9.67, [("Paip", 8.68, ""), ("ni,", 8.84, ""), ("bukan", 9.05, ""), ("setakat", 9.27, "")]),
-    (10.62, [("nak", 9.67, ""), ("cuci", 9.84, ""), ("pinggan,", 10.06, "box")]),
-    (11.92, [("kita", 10.62, ""), ("nak", 10.67, ""), ("cuci", 10.72, ""), ("singki,", 11.14, "box")]),
-    (13.12, [("sampai", 11.92, ""), ("ke", 12.30, ""), ("hujung", 12.43, "serif"), ("pun", 12.81, "")]),
-    (13.79, [("dia", 13.12, ""), ("boleh.", 13.13, "")]),
-    (14.98, [("Kita", 13.79, ""), ("dongak", 13.92, "box"), ("ke", 14.34, ""), ("atas,", 14.54, "")]),
-    (15.94, [("air", 14.98, ""), ("akan", 15.10, ""), ("jauh,", 15.45, "serif")]),
-    (16.63, [("jarak", 15.94, ""), ("air", 16.38, "")]),
-    (17.58, [("akan", 16.63, ""), ("lagi", 17.03, ""), ("jauh.", 17.34, "box")]),
-    (18.61, [("Boleh", 17.58, ""), ("nak", 18.13, ""), ("pusing", 18.16, "box")]),
-    (19.37, [("ke", 18.61, ""), ("kanan,", 18.76, "")]),
-    (20.12, [("ke", 19.37, ""), ("kiri,", 19.52, "")]),
-    (20.59, [("ke", 20.12, ""), ("atas,", 20.13, "")]),
-    (21.33, [("ke", 20.59, ""), ("bawah.", 20.75, "")]),
-    (22.54, [("Muncung", 21.33, "box"), ("dia", 21.77, ""), ("ni", 22.00, ""), ("pun,", 22.20, "")]),
-    (23.72, [("kita", 22.54, ""), ("boleh", 23.03, ""), ("juga", 23.23, "")]),
-    (25.21, [("nak", 23.72, ""), ("pusing", 23.77, ""), ("360°.", 24.31, "serif")]),
-    (26.21, [("Kita", 25.21, ""), ("nak", 25.52, ""), ("pilih", 25.82, "box")]),
-    (26.81, [("air", 26.21, ""), ("keluar,", 26.35, "")]),
-    (28.26, [("ikut", 26.81, ""), ("lubang", 27.11, ""), ("tengah,", 27.41, "box")]),
-    (30.25, [("ataupun", 28.26, ""), ("keseluruhan", 28.90, "serif"), ("lubang", 29.89, "")]),
-    (31.51, [("semua", 30.25, ""), ("boleh.", 30.71, "")]),
-    (33.00, [("Desain", 31.51, ""), ("sangat", 31.89, ""), ("menarik,", 32.26, "box")]),
-    (33.96, [("berminat,", 33.00, ""), ("dapatkan", 33.44, "")]),
-    (34.88, [("di", 33.96, ""), ("beg kuning.", 34.09, "serif")]),
+    (3.90, [("wajib", 2.56, ""), ("ada", 2.90, ""), ("paip.", 3.20, "serif")]),
+    (4.94, [("Paip", 3.90, ""), ("singki.", 4.15, "box")]),
+    (6.21, [("Paip", 4.94, ""), ("ni,", 5.26, ""), ("desain", 5.64, "")]),
+    (7.08, [("terbaru,", 6.21, "box")]),
+    (8.13, [("futuristik.", 7.08, "serif")]),
+    (9.12, [("Paip", 8.13, ""), ("ni,", 8.29, ""), ("bukan", 8.50, ""), ("setakat", 8.72, "")]),
+    (10.07, [("nak", 9.12, ""), ("cuci", 9.29, ""), ("pinggan,", 9.51, "box")]),
+    (11.37, [("kita", 10.07, ""), ("nak", 10.12, ""), ("cuci", 10.17, ""), ("singki,", 10.59, "box")]),
+    (12.57, [("sampai", 11.37, ""), ("ke", 11.75, ""), ("hujung", 11.88, "serif"), ("pun", 12.26, "")]),
+    (13.24, [("dia", 12.57, ""), ("boleh.", 12.58, "")]),
+    (14.43, [("Kita", 13.24, ""), ("dongak", 13.37, "box"), ("ke", 13.79, ""), ("atas,", 13.99, "")]),
+    (15.39, [("air", 14.43, ""), ("akan", 14.55, ""), ("jauh,", 14.90, "serif")]),
+    (16.08, [("jarak", 15.39, ""), ("air", 15.83, "")]),
+    (17.03, [("akan", 16.08, ""), ("lagi", 16.48, ""), ("jauh.", 16.79, "box")]),
+    (18.06, [("Boleh", 17.03, ""), ("nak", 17.58, ""), ("pusing", 17.61, "box")]),
+    (18.82, [("ke", 18.06, ""), ("kanan,", 18.21, "")]),
+    (19.57, [("ke", 18.82, ""), ("kiri,", 18.97, "")]),
+    (20.04, [("ke", 19.57, ""), ("atas,", 19.58, "")]),
+    (20.78, [("ke", 20.04, ""), ("bawah.", 20.20, "")]),
+    (21.99, [("Muncung", 20.78, "box"), ("dia", 21.22, ""), ("ni", 21.45, ""), ("pun,", 21.65, "")]),
+    (23.17, [("kita", 21.99, ""), ("boleh", 22.48, ""), ("juga", 22.68, "")]),
+    (24.66, [("nak", 23.17, ""), ("pusing", 23.22, ""), ("360°.", 23.76, "serif")]),
+    (25.66, [("Kita", 24.66, ""), ("nak", 24.97, ""), ("pilih", 25.27, "box")]),
+    (26.26, [("air", 25.66, ""), ("keluar,", 25.80, "")]),
+    (27.71, [("ikut", 26.26, ""), ("lubang", 26.56, ""), ("tengah,", 26.86, "box")]),
+    (29.70, [("ataupun", 27.71, ""), ("keseluruhan", 28.35, "serif"), ("lubang", 29.34, "")]),
+    (30.96, [("semua", 29.70, ""), ("boleh.", 30.16, "")]),
+    (32.45, [("Desain", 30.96, ""), ("sangat", 31.34, ""), ("menarik,", 31.71, "box")]),
+    (33.41, [("berminat,", 32.45, ""), ("dapatkan", 32.89, "")]),
+    (34.33, [("di", 33.41, ""), ("beg kuning.", 33.54, "serif")]),
 ]
 
 HOOK = dict(start=0.15, end=3.0, text="review **paip singki**", x=350, y=860)
 
 CARDS = [
-    dict(kind="icon", start=5.49, end=8.68, kicker="01 · DESAIN", title="Desain *terbaru*", icon="star"),
-    dict(kind="check", start=8.68, end=13.79, kicker="02 · CUCI", title="Sampai *hujung*",
-         items=[("Cuci pinggan", 9.84), ("Cuci singki", 10.72), ("Sampai ke hujung", 11.92)]),
-    dict(kind="icon", start=13.79, end=17.58, kicker="03 · JARAK", title="Air lagi *jauh*", icon="wind"),
-    dict(kind="check", start=17.58, end=25.21, kicker="04 · PUSING", title="Semua *arah*",
-         items=[("Kanan & kiri", 18.76), ("Atas & bawah", 20.13), ("Muncung 360°", 24.31)]),
-    dict(kind="check", start=25.21, end=31.51, kicker="05 · ALIRAN", title="Pilih *aliran*",
-         items=[("Lubang tengah", 27.41), ("Keseluruhan lubang", 28.90)]),
+    dict(kind="icon", start=4.94, end=8.13, kicker="01 · DESAIN", title="Desain *terbaru*", icon="star"),
+    dict(kind="check", start=8.13, end=13.24, kicker="02 · CUCI", title="Sampai *hujung*",
+         items=[("Cuci pinggan", 9.29), ("Cuci singki", 10.17), ("Sampai ke hujung", 11.37)]),
+    dict(kind="icon", start=13.24, end=17.03, kicker="03 · JARAK", title="Air lagi *jauh*", icon="wind"),
+    dict(kind="check", start=17.03, end=24.66, kicker="04 · PUSING", title="Semua *arah*",
+         items=[("Kanan & kiri", 18.21), ("Atas & bawah", 19.58), ("Muncung 360°", 23.76)]),
+    dict(kind="check", start=24.66, end=30.96, kicker="05 · ALIRAN", title="Pilih *aliran*",
+         items=[("Lubang tengah", 26.86), ("Keseluruhan lubang", 28.35)]),
 ]
-RAIL = dict(start=5.49, end=31.51, steps=[(5.49, "Desain"), (8.68, "Cuci"), (13.79, "Jarak"), (17.58, "Pusing"), (25.21, "Aliran")])
-CTA = dict(start=31.51, button_at=32.68,  # klip habis terus selepas "beg kuning" – CTA mula pada "Desain sangat menarik"
+RAIL = dict(start=4.94, end=30.96, steps=[(4.94, "Desain"), (8.13, "Cuci"), (13.24, "Jarak"), (17.03, "Pusing"), (24.66, "Aliran")])
+CTA = dict(start=30.96, button_at=32.13,  # klip habis terus selepas "beg kuning" – CTA mula pada "Desain sangat menarik"
            button="Tekan *beg kuning*",
            items=["Desain terbaru, futuristik", "Air pergi lebih jauh", "Pusing 360°", "Pilih aliran air"])
