@@ -1,6 +1,7 @@
 # Magnetic Frame A4 (Drive 114YiUsrkVFBnYQpps2JGcmSOp0tGM4Zp)
 # Tiada filler jelas ("Nah," dan "Dah ada" dikekalkan – sebahagian ayat). Klip habis 32.71, "kuning" tamat ~31.86
 # → CTA mula pada "Berminat" (macam detergent_diy.py).
+# Cover: make_cover.py raw.mp4 27.5 --style 2 --kicker "A4 · BERMAGNET" --title "Magnetic *frame*" --pills "Tepi bermagnet,Melekat sendiri" --y 1400 (produk penuh di dada→pinggang, kad di kaki)
 REMOVE = []
 SRC_END = 32.45
 TAIL = 1.2
