@@ -1,4 +1,4 @@
-# Pad terapi garam panas (Drive 11Te9B4SKEXemBT-ruew2UzuIXr3OAT-c)
+# Pad Terapi Garam (Drive 11Te9B4SKEXemBT-ruew2UzuIXr3OAT-c)
 REMOVE = [
     (0.0, 1.15),    # "Nah, tak nak" – permulaan terputus
     (5.0, 5.45),    # "aa"
@@ -67,7 +67,7 @@ CAPTIONS = [
     (52.25, [("beg kuning", 51.06, "serif")]),
 ]
 
-HOOK = dict(start=0.15, end=3.0, text="review **terapi garam**", x=350, y=860)
+HOOK = dict(start=0.15, end=3.0, text="review **pad terapi garam**", x=350, y=860)
 
 CARDS = [
     dict(kind="icon", start=2.20, end=5.84, kicker="01 · BAHU", title="Kurang *lenguh*", icon="heart"),
