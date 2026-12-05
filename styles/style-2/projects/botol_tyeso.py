@@ -27,10 +27,11 @@ CARDS = [
     dict(kind="check", start=4.60, end=8.90, kicker="02 · PENUTUP", title="Flip & *kunci*",
          items=[("Penutup flip", 5.30), ("Butang kunci", 6.20), ("Ada pemegang", 7.10)]),
     dict(kind="icon", start=8.90, end=11.40, kicker="03 · TAPAK", title="Ada *boot* pelindung", icon="shield"),
-    dict(kind="chips", start=11.40, end=13.70, kicker="04 · PILIHAN", title="Tiga *saiz*",
-         chips=["1200ML", "1500ML", "2000ML"], chips_at=11.80),
+    dict(kind="chips", start=11.40, end=13.70, kicker="04 · PILIHAN", title="5 warna & *3 saiz*",
+         chips=["1200ML", "1500ML", "2000ML"], chips_at=11.80,
+         colors=["#2B2D30", "#C9CCCF", "#7F9BE0", "#B9A6F0", "#EBCFCF"], colors_at=12.50),  # hitam, kelabu, biru, ungu, pink (screenshot owner)
 ]
-RAIL = dict(start=0.40, end=13.70, steps=[(0.40, "Suhu"), (4.60, "Penutup"), (8.90, "Tapak"), (11.40, "Saiz")])
+RAIL = dict(start=0.40, end=13.70, steps=[(0.40, "Suhu"), (4.60, "Penutup"), (8.90, "Tapak"), (11.40, "Pilihan")])
 CTA = dict(start=13.70, button_at=14.40, button="Tekan *beg kuning*",
-           items=["Sejuk 24 jam, panas 12 jam", "Penutup flip berkunci", "1200 / 1500 / 2000 ML"])
+           items=["Sejuk 24 jam, panas 12 jam", "Penutup flip berkunci", "5 warna · 1200 / 1500 / 2000 ML"])
 EXTRA_SFX = [(0.40, "whoosh-short", 0.3)]
