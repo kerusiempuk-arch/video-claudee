@@ -1,4 +1,5 @@
 # Buku Solat (Drive 1QQa5hAeK0VCs4PPEDg3rM1Yw-s3ieG_b)
+# Cover: make_cover.py raw.mp4 1.5 --style 2 --kicker "BUKU SOLAT · 3 HARI" --title "Buku *Solat*" --pills "Beginner–advanced,Cetakan berwarna" --y 1360 (buku paras pinggang, kad di kaki)
 REMOVE = [
     (4.85, 5.30),   # "okey"
     (14.82, 17.00), # "okey, aa"
