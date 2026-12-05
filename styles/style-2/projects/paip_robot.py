@@ -1,4 +1,5 @@
 # Paip tangan robot / paip mekanikal sinki (Drive 1i4MxFFZhLqFYymtVzR6hfTLRKNzSctjr)
+# Cover: make_cover.py raw.mp4 1.5 --style 2 --kicker "PAIP SINKI · 2 MOD AIR" --title "Paip *robot*" --pills "Pancut sampai siling,Flexible" --y 1250
 REMOVE = [
     (3.25, 4.15),   # "okay"
     (7.95, 8.80),   # "okay"
