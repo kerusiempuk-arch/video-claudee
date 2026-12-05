@@ -1,4 +1,5 @@
 # Beg sekolah "You Are My Destiny" (Drive 1QHI3ehQnFlVSvYCd0UjyZ599HcW8JXd9)
+# Cover: make_cover.py raw.mp4 36.5 --style 2 --kicker "SESUAI · ANAK SEKOLAH" --title "Beg sekolah *bergaya*" --pills "Tali boleh laras,Ruang besar" --y 1440
 REMOVE = [
     (0.00, 0.53),   # "ah" sebelum "Beg"
     (2.15, 3.32),   # "nak buat riadah" – yang pertama (ulangan)
