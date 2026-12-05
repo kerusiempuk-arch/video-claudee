@@ -1,5 +1,5 @@
 # Paip singki fleksibel (Drive 1-8MzIwqtz2IqNgi-bLRygMId2j5RBzAJ)
-# RAW = raw_blur.mp4: tulisan banner di latar dikaburkan (projects/paip_singki_blur_banner.py)
+# RAW = raw_blur.mp4: tulisan banner dikaburkan – scripts/blur-banner.py raw.mp4 raw_blur.mp4 --dark-strip (di main; asal projects/paip_singki_blur_banner.py)
 # Cover: make_cover.py raw_blur.mp4 40.5 --style 2 --kicker "DESAIN TERBARU · FUTURISTIK" --title "Paip *singki*" --pills "Pusing 360°,Pilih aliran air" --y 1420
 REMOVE = [
     (3.81, 4.38),   # "ha ini" sebelum "paip singki" (owner: buang)
