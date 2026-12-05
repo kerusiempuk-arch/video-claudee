@@ -29,9 +29,15 @@ def process(img):
     low = np.minimum(low, 0.68 * 960)
     if prev_low is not None: low = 0.6 * low + 0.4 * prev_low
     prev_low = low
-    R = (ys <= low[None, :] + 30).astype(np.uint8)
+    R = (ys <= low[None, :] + 60).astype(np.uint8)
     # orang
     m = cv2.resize(matte(img), (540, 960)); person = (m > 0.35).astype(np.uint8)
+    dens = cv2.blur(P.astype(np.float32), (25, 25))
+    person[dens > 0.45] = 0                                      # celah antara lengan yang penuh banner
+    strip = (((v < 115) & (s > 100)) | ((s < 30) & (v > 165))).astype(np.uint8)   # jalur coklat gelap + huruf putih
+    strip = cv2.morphologyEx(strip, cv2.MORPH_CLOSE, K(7)); strip[:int(0.48 * 960)] = 0
+    person[strip > 0] = 0
+    person = cv2.morphologyEx(person, cv2.MORPH_OPEN, K(5))
     person = cv2.dilate(person, K(7))
     # paip: komponen gelap besar di bahagian bawah
     dark = ((v < 75) & (s < 70)).astype(np.uint8)
@@ -40,8 +46,9 @@ def process(img):
     tap = np.zeros_like(dark)
     for i in range(1, n):
         w_, h_, ar_ = st[i, cv2.CC_STAT_WIDTH], st[i, cv2.CC_STAT_HEIGHT], st[i, cv2.CC_STAT_AREA]
-        if ar_ > 600 and cen[i][1] > 0.30 * 960 and h_ > 35 and h_ >= 0.8 * w_ and ar_ > 0.2 * w_ * h_:
+        if ar_ > 600 and cen[i][1] > 0.30 * 960 and max(h_, w_) > 30 and ar_ > 0.2 * w_ * h_:
             tap[lab == i] = 1
+    tap[dens > 0.45] = 0                                         # huruf atas latar ungu = teks, bukan paip
     tap = cv2.dilate(tap, K(9))
     M = R & (1 - person) & (1 - tap)
     a = cv2.GaussianBlur(cv2.resize(M.astype(np.float32), (W, H)), (0, 0), 5)[..., None]
