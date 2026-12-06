@@ -34,3 +34,5 @@ HEADS = [
 ]
 IMAGES = []   # tiada screenshot listing lagi
 CTA = dict(start=25.98, text="Beli di beg kuning")   # mula pada "agak sangat murah" supaya CTA >= 3 s
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 37.0 work/v1/cover.png --style 3 --title "Pelekat Kuning." \
+#   --kicker "Perangkap serangga · Berkesan" --pills "Untuk pokok,Siap ada tali,Cicak pun melekat" --pos bottom --y 560   # kepala atas, pelekat di dada/pinggang
