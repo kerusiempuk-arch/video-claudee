@@ -28,3 +28,5 @@ HEADS = [
 ]
 IMAGES = []  # tiada screenshot listing lagi
 CTA = dict(start=23.6, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/vid/raw.mp4 2.0 work/vid/cover.png --style 3 --title "Kasut Lubang." \
+#   --kicker "Tapak tebal · Tak panas" --pills "Udara lancar,Span boleh buka,Lebih selamat" --pos bottom --y 760
