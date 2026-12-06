@@ -29,3 +29,5 @@ HEADS = [
 ]
 IMAGES = []  # belum ada screenshot listing dari owner
 CTA = dict(start=25.52, text="Beli di beg kuning")  # "Berminat dengan bag waterproof ni…"
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 5.5 work/v1/cover.png --style 3 --title "Waterproof." \
+#   --kicker "Beg · Buang angin" --pills "Penyelamat barang,Jadi lebih kecil,Senang dibawa" --pos bottom --y 1300  # beg di dada–pinggang → teks bawah beg
