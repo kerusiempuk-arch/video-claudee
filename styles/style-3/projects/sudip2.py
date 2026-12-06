@@ -28,3 +28,5 @@ HEADS = [
 IMAGES = []
 # CTA mula pada "sangat-sangat berbaloi" supaya butang >= 2 s (footage tamat terus selepas "beg kuning")
 CTA = dict(start=15.87, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 1.7 work/v1/cover.png --style 3 --title "Set 5 Sudip." \
+#   --kicker "Satu set · Satu harga" --pills "Tak berkarat,Pemegang selesa,Cukup lengkap" --pos bottom --y 1480   # teks di bawah sudip (atas karpet)
