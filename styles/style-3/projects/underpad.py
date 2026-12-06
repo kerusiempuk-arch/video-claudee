@@ -25,3 +25,5 @@ HEADS = [
 ]
 IMAGES = []
 CTA = dict(start=15.13, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 0.5 work/v1/cover.png --style 3 --title "Underpad." \
+#   --kicker "Dewasa · Super leak proof" --pills "Untuk warga emas,Susah nak bocor,Bahan berkualiti" --pos bottom --y 1270   # teks bawah tangan, produk nampak
