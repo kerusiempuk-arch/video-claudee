@@ -23,3 +23,5 @@ HEADS = [
 ]
 IMAGES = []   # tiada gambar produk diberi
 CTA = dict(start=18.0, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v3/raw.mp4 1.6 work/v3/cover.png --style 3 --title "Botol Tyeso." \
+#   --kicker "Senang buka · Berkualiti" --pills "Tekan terus terbuka,Design terbaru,Harga berbaloi" --pos bottom --y 560   # teks di dada, atas botol
