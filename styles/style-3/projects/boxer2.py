@@ -1,4 +1,5 @@
 # Boxer 4 pieces (Drive 1jLG0OW8WMYI3EGG_ey8khC-FCRWEyJIs) — Style 3, kepala di atas frame → POSITION bottom.
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 39.4 work/v1/cover.png --style 3 --title "Boxer Selesa." --kicker "4 pieces · Pelbagai corak" --pills "Getah lembut,Kain sejuk,Tak rimas" --pos bottom --y 1360
 # Bina: python3 -I styles/style-3/build.py work/v1/raw.mp4 styles/style-3/projects/boxer2.py work/v1/hf
 
 REMOVE = [
