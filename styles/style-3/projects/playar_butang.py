@@ -27,3 +27,5 @@ HEADS = [
 ]
 IMAGES = []   # tiada gambar produk diberi
 CTA = dict(start=14.0, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v3/raw.mp4 21.4 work/v3/cover.png --style 3 --title "Playar Butang." \
+#   --kicker "Tak payah jahit · Senang" --pills "Kepit & klik,Buat sendiri,Set butang baju" --pos bottom --y 1330   # teks bawah produk (dipegang paras dada)
