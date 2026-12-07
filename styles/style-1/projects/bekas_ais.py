@@ -83,4 +83,7 @@ CTA = dict(title="menarik", title_at=24.50, title_y=840, card_at=24.70, card_y=1
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
 
 # ---------- cover photo (tools/cover.py) – `at` ikut masa video ASAL
-COVERS = []
+COVERS = [
+    dict(at=49.5, name="Bekas Ais", points=["Senang buat ais", "Ais sejuk", "4 warna"]),
+    dict(at=1.5, name="Bekas Ais", points=["Isi air", "Letak peti beku", "Terus jadi ais"]),
+]
