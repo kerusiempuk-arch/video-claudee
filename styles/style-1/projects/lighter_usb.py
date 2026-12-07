@@ -57,8 +57,8 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 BIG_WORDS = []  # "murah." tutup muka; tajuk CTA "murah" sudah ada
 COVERS = [  # at = masa video ASAL
-    dict(at=22.0, name="Lighter USB", points=["Charge saja", "Bateri tahan lama", "Harga murah"]),
-    dict(at=5.5, name="Lighter USB", points=["Tangan basah ✓", "Berangin ✓", "Tak guna gas"]),
+    dict(at=22.5, name="Lighter USB", points=["Charge saja", "Bateri tahan lama", "Harga murah"]),
+    dict(at=4.0, name="Lighter USB", lines=["Lighter USB"], points=["Tangan basah ✓", "Berangin ✓", "Charge saja"]),
 ]
 CTA = dict(title="murah", title_at=17.04, title_y=840, card_at=17.20, card_y=1460,
            card_label="Lighter USB", name="Lighter USB", tags="charge saja · tahan lama · murah",
