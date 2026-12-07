@@ -1,4 +1,4 @@
-# Set Sudip 5 in 1 (Drive 1pJxSJdfbPjdQdcOsMdGcGJztSkWe_Obw)
+# Set Sudip 5pcs (Drive 1pJxSJdfbPjdQdcOsMdGcGJztSkWe_Obw)
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (13.40, 14.06),  # "okay" sebelum "Pemegang"
@@ -31,7 +31,7 @@ CAPTIONS = [
     (14.66, [("Dia", 13.30, False), ("tak", 13.58, False), ("berkarat.", 13.82, True)]),
     (15.95, [("Harga", 14.70, False), ("sangat", 14.98, False), ("murah.", 15.40, True)]),
 ]
-HOOK = dict(end=3.42, x=40, y=110, kicker="Set sudip dapur", title="Sudip.", title_at=0.2,
+HOOK = dict(end=3.42, x=40, y=110, kicker="Set Sudip 5pcs", title="Sudip.", title_at=0.2,
             sub=[(G(("5 pcs ", True), ("satu harga", False)), 0.0),
                  (G((" · 5 ", False), ("in 1", True), (".", False)), 2.52)])
 LABELS = [
@@ -50,12 +50,12 @@ PANELS = [
                 (13.58, "02", G(("Tak ", False), ("berkarat", True))),
                 (14.70, "03", G(("Harga ", False), ("murah", True)))]),
 ]
-CTA = dict(at=16.00, y=1150, kicker="5 PCS SATU HARGA", name=[G(("Sudip", False)), G(("5 in 1", True))],
+CTA = dict(at=16.00, y=1150, kicker="5 IN 1 SATU HARGA", name=[G(("Set Sudip", False)), G(("5pcs", True))],
            desc=G(("Pelbagai jenis. ", False), ("Tak berkarat", True), (".", False)),
            button="Tekan beg kuning", button_at=16.30)
 COVERS = [
-    dict(at=20.5, label="5 pcs satu harga", kicker="Pelbagai jenis", name=[G(("Sudip", False)), G(("5 in 1", True))],
+    dict(at=20.5, label="5 pcs satu harga", kicker="Pelbagai jenis", name=[G(("Set Sudip", False)), G(("5pcs", True))],
          points=[G(("Tak ", False), ("berkarat", True)), G(("Pemegang ", False), ("selesa", True))]),
-    dict(at=5.8, label="set sudip", kicker="Goreng & kacau", name=[G(("Sudip", False)), G(("5 in 1", True))],
-         points=[G(("Harga ", False), ("murah", True))]),
+    dict(at=14.8, label="set sudip", kicker="Pemegang selesa", name=[G(("Set Sudip", False)), G(("5pcs", True))],
+         points=[G(("Harga ", False), ("murah", True)), G(("Goreng & ", False), ("kacau", True))]),
 ]
