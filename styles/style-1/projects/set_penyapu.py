@@ -23,7 +23,7 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)])
     (3.96, W_(("penyapu", 3.00, True), ("ni", 3.66, False))),
     (5.12, W_(("Sekiranya", 4.04, False), ("terlekat", 4.60, False))),
     (6.10, W_(("rambut", 5.12, True), ("ke", 5.66, False))),
-    (6.74, W_(("benang", 6.18, True), ("yang", 6.56, False))),
+    (6.74, W_(("benda-benda", 6.18, True), ("yang", 6.56, False))),
     (7.56, W_(("panjang", 6.74, True), ("ke", 7.26, False))),
     (8.60, W_(("kita", 7.60, False), ("nak", 7.74, False), ("buang", 7.94, True))),
     (9.90, W_(("Ini", 8.74, False), ("penyodok", 8.84, True), ("dia ni", 9.28, False))),
@@ -61,7 +61,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 ]
 CIRCLES = []
 BIG_WORDS = [(12.10, 13.90, "senang", True)]
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=33.3, name="Set Penyapu Lipat", points=["Senang buang rambut", "Boleh klip", "Jimat ruang"]),
+    dict(at=17.0, name="Set Penyapu Lipat", points=["Tarik saja", "Sangat senang", "Nampak kemas"]),
+]
 CTA = dict(title="kemas", title_at=21.70, title_y=840, card_at=21.95, card_y=1180,
            card_label="Set Penyapu", name="Set Penyapu Lipat", tags="buang rambut · klip · lipat",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
