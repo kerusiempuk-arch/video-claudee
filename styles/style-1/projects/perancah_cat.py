@@ -74,8 +74,8 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 BIG_WORDS = []  # "ringan." di atas tutup muka -> guna tajuk CTA sahaja
 COVERS = [  # at = masa video ASAL
-    dict(at=1.5, name="Perancah Lipat", points=["Senang dibawa", "Boleh laras", "Boleh lipat"]),
-    dict(at=23.0, name="Perancah Lipat", points=["Dawai besi", "Lebih stabil", "Ringan"]),
+    dict(at=2.5, name="Perancah Lipat", points=["Senang dibawa", "Boleh laras", "Boleh lipat"]),
+    dict(at=30.0, name="Perancah Lipat", points=["Dawai besi", "Lebih stabil", "Ringan"]),
 ]
 CTA = dict(title="ringan", title_at=32.28, title_y=840, card_at=32.60, card_y=1180,
            card_label="Perancah Lipat", name="Perancah Lipat (Scaffolding)", tags="ringan · boleh laras · boleh lipat",
