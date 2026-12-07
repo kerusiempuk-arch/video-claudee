@@ -92,7 +92,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 BIG_WORDS = [  # "putus." @18.62 dibuang – tutup muka
     (38.56, 39.85, "selamat", True)]
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=61.5, name="Test Pen Elektrik", points=["tanpa sentuh dawai", "kesan wire putus", "anti slip"]),
+    dict(at=57.0, name="Test Pen Elektrik", points=["terus menyala", "sentuh switch pun boleh", "lebih selamat"]),
+]
 CTA = dict(title="selamat", title_at=42.14, title_y=840, card_at=42.30, card_y=1180,
            card_label="Test Pen", name="Test Pen Elektrik", tags="tanpa sentuh · kesan putus · anti slip",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
