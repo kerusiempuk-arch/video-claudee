@@ -65,8 +65,8 @@ CTA = dict(at=16.10, y=1150, kicker="BOLEH PUSING 360°", name=[G(("Paip", False
            desc=G(("Tunduk, dongak, kanan, kiri. ", False), ("Hitam & silver", True), (".", False)),
            button="Tekan beg kuning", button_at=16.90, photo_y=1000)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
-    dict(at=26.0, label="paip singki", kicker="Boleh pusing 360°", name=[G(("Paip", False)), G(("Singki", True))],
+    dict(at=26.0, y=560, label="paip singki", kicker="Boleh pusing 360°", name=[G(("Paip", False)), G(("Singki", True))],
          points=[G(("Tunduk & ", False), ("dongak", True)), G(("Hitam & ", False), ("silver", True))]),
-    dict(at=12.0, label="pelbagai warna", kicker="Cuci pinggan & singki", name=[G(("Paip", False)), G(("Singki", True))],
+    dict(at=12.0, y=620, label="pelbagai warna", kicker="Cuci pinggan & singki", name=[G(("Paip", False)), G(("Singki", True))],
          points=[G(("Pusing ", False), ("360°", True))]),
 ]
