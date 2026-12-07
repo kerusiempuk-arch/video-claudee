@@ -4,13 +4,14 @@ REMOVE = [
     (2.62, 4.42),    # "ah, dia dapat mening… dia dapat mening…" – simpan cubaan ke-3 yang lengkap
     (8.88, 9.90),    # "bau dia, tahu" – ulang, simpan "bau aroma herba"
     (12.15, 13.70),  # "okey, aah"
+    (34.36, 35.82),  # "waktu tidur kita buka" – owner minta potong
 ]
 SRC_END = 42.6        # potong selepas ni (orang keluar frame / kamera jatuh)
 TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2s supaya kad CTA sempat dibaca)
 PUNCH_Y = 0.25        # punch-in fokus ke atas (muka); tiada muka (tangan + produk) → 0.5
 
 # ---------- overlay (build.py) – masa ikut video SELEPAS dipotong
-END = 32.66
+END = 31.20
 CAPTION_Y = 900       # duduk, muka rendah dalam frame
 CARD_Y = 1420
 ZOOM = 0.04
@@ -41,15 +42,13 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)])
     (22.16, W_(("Kita", 21.40, False), ("tampal", 21.62, True))),
     (23.40, W_(("belah", 21.98, False), ("belakang", 22.18, True), ("kita", 22.58, False))),
     (24.10, W_(("Pada", 23.42, False), ("waktu", 23.60, False), ("malam", 23.82, True))),
-    (25.24, W_(("sebelum", 24.12, False), ("tidur", 24.42, True))),
-    (25.80, W_(("Waktu", 25.26, False), ("tidur", 25.40, False))),
-    (26.70, W_(("kita", 25.82, False), ("buka", 26.04, True))),
-    (27.82, W_(("Akhirnya", 26.72, False), ("kita", 26.94, False), ("akan", 27.18, False), ("rasa", 27.42, False))),
-    (28.64, W_(("perubahan", 27.84, True), ("dia", 28.44, False))),
-    (29.68, W_(("Berminat", 28.66, False), ("dengan", 29.36, False))),
-    (31.52, W_(("Tai Chi", 29.70, False), ("Wellness", 30.46, True), ("Patch", 30.90, True))),
-    (32.02, W_(("Dapatkan", 31.54, False), ("di", 31.96, False))),
-    (32.66, W_(("beg", 32.04, True), ("kuning", 32.20, True))),
+    (25.12, W_(("sebelum", 24.12, False), ("tidur", 24.44, True))),
+    (26.36, W_(("Akhirnya", 25.14, False), ("kita", 25.40, False), ("akan", 25.70, False), ("rasa", 25.98, False))),
+    (27.46, W_(("perubahan", 26.38, True), ("dia", 26.98, False))),
+    (28.20, W_(("Berminat", 27.48, False), ("dengan", 27.88, False))),
+    (30.20, W_(("Tai Chi", 28.22, False), ("Wellness", 28.98, True), ("Patch", 29.50, True))),
+    (30.58, W_(("Dapatkan", 30.22, False), ("di", 30.50, False))),
+    (31.20, W_(("beg", 30.60, True), ("kuning", 30.68, True))),
 ]
 HOOK = dict(end=7.5, y=100, kicker="tai chi wellness", title="patch",
             options=[("Tenaga lelaki", "01"), ("Aroma herba", "02")],
@@ -57,7 +56,7 @@ HOOK = dict(end=7.5, y=100, kicker="tai chi wellness", title="patch",
 SECTIONS = [  # (mula, tamat, label, "n / 3", subtajuk)
     (7.56, 14.10, "kelebihan", "1 / 3", "untuk lelaki yang selalu lesu"),
     (14.20, 18.90, "kelebihan", "2 / 3", "sakit pinggang, lenguh badan"),
-    (18.96, 26.60, "kelebihan", "3 / 3", "tampal sebelum tidur"),
+    (18.96, 25.10, "kelebihan", "3 / 3", "tampal sebelum tidur"),
 ]
 STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (9.92, 14.0, "selalu lesu ✓", 50, 260, 2.0),
@@ -66,16 +65,16 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (15.40, 18.8, "sakit pinggang ✓", 50, 260, 2.0),
     (16.66, 18.8, "lenguh badan ✓", 80, 340, -1.5),
     (17.32, 18.8, "sakit urat ✓", 110, 420, 1.5),
-    (20.14, 26.5, "buka pelekat", 50, 260, 2.0),
-    (21.62, 26.5, "tampal kat belakang", 80, 340, -1.5),
-    (24.12, 26.5, "sebelum tidur", 110, 420, 1.5),
+    (20.14, 25.0, "buka pelekat", 50, 260, 2.0),
+    (21.62, 25.0, "tampal kat belakang", 80, 340, -1.5),
+    (24.12, 25.0, "sebelum tidur", 110, 420, 1.5),
 ]
 CIRCLES = []
-BIG_WORDS = [(27.84, 28.62, "perubahan", True)]
+BIG_WORDS = [(26.38, 27.44, "perubahan", True)]
 COVERS = [  # at = masa video ASAL
     dict(at=40.5, name="Tai Chi Wellness Patch", points=["tenaga lelaki", "aroma herba", "tampal sebelum tidur"]),
     dict(at=29.0, name="Tai Chi Wellness Patch", points=["sakit pinggang", "lenguh badan", "sakit urat"]),
 ]
-CTA = dict(title="patch", title_at=28.66, title_y=230, card_at=28.8, card_y=1460,
+CTA = dict(title="patch", title_at=27.48, title_y=230, card_at=27.6, card_y=1460,
            card_label="Tai Chi Wellness Patch", name="Tai Chi Wellness Patch", tags="tenaga lelaki · aroma herba · sebelum tidur",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
