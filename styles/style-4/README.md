@@ -62,3 +62,6 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Berdiri, kepala di atas frame dalam shot lebar DAN close-up (punch-in / kamera dekat)**: tajuk di paras dada `HEAD_Y≈800`, kad hook kiri di dada `HOOK x=40, y≈620` – sama seperti "duduk dekat kamera". Semak snapshot setiap tajuk.
 2. **Ayat diulang dengan sambungan berbeza** ("Dia ada dua jenis. Dia lepe, dekatlah." / "Dia ada dua jenis. Dia leper dan dia bunga.") → simpan ambilan yang **lengkap**, buang yang tergantung.
 3. **Cover B untuk produk yang menyala** (lampu, LED, tester): pilih frame di mana lampu produk **betul-betul nampak menyala** – semak beberapa frame berdekatan.
+
+## Pelajaran (Tali Ampaian windproof – `projects/tali_ampaian.py`)
+1. **Banding dengan "tali biasa"** (yang biasa / lama): tajuk "Tali **biasa**" (pil label "tali biasa"), kemudian kelemahannya sebagai senarai **✗** ("Hanger **rapat** ✗", "Susah **kering** ✗"), lalu panel ciri produk menjawabnya ("Ada **penyangkut.**": hanger di hujung / tak payah ikat / boleh cangkuk saja). Sama corak dengan Lighter USB – guna setiap kali produk dibanding dengan versi biasa.
