@@ -7,7 +7,7 @@ REMOVE = [
     (10.48, 11.68),  # "okey" + "Ha"
     (17.00, 17.30),  # "Ha"
     (18.40, 19.98),  # "Ha, kat sini pun dia ada" (ulang – simpan yang kedua)
-    (21.18, 24.10),  # "Dia punya waf dia" (tak jelas) + "okey" + "Ha"
+    (22.34, 24.10),  # "okey" + "Ha"
     (32.50, 32.80),  # "binatang-" gagap
     (37.00, 39.94),  # "Berminat dengan" ambilan pertama
 ]
@@ -16,7 +16,7 @@ TAIL = 1.0
 PUNCH_Y = 0.25        # tiada muka (tangan + produk) → 0.5
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
-END = 30.93
+END = 32.09
 HEAD_Y = 1090         # berdiri, kepala di bucu atas + produk di pinggang → tajuk di bawah produk (paras peha)
 LABEL_Y = 46
 CAPTION_Y = 1400
@@ -38,17 +38,18 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)])
     (12.20, [("ataupun", 11.14, False), ("tersumbat.", 11.58, True)]),
     (13.28, [("Dia", 12.22, False), ("one", 12.62, True), ("way.", 12.90, True)]),
     (14.46, [("Kat", 13.34, False), ("sini", 13.54, False), ("pun", 13.80, False), ("dia", 14.02, False), ("ada.", 14.28, False)]),
-    (15.52, [("Dia", 14.50, False), ("punya", 14.74, False), ("mangkuk", 15.00, True)]),
-    (16.32, [("dia", 15.52, False), ("ni", 15.76, False), ("untuk", 15.98, False)]),
-    (17.56, [("kat", 16.34, False), ("dalam", 16.62, False), ("sinki", 16.84, True), ("ni,", 17.34, False)]),
-    (18.56, [("anti", 17.56, False), ("odor,", 18.02, True)]),
-    (19.66, [("anti", 18.60, False), ("serangga.", 18.90, True)]),
-    (20.40, [("Jadinya,", 19.72, False)]),
-    (21.40, [("bau", 20.42, True), ("daripada", 20.52, False), ("luar,", 20.86, False)]),
-    (22.38, [("binatang", 21.54, False), ("berbisa", 21.88, True)]),
-    (23.12, [("daripada", 22.38, False), ("luar,", 22.70, False)]),
-    (24.02, [("dia", 23.14, False), ("tak", 23.28, True), ("dapat", 23.44, True), ("masuk", 23.62, True)]),
-    (25.30, [("ke", 24.02, False), ("ruangan", 24.24, False), ("dapur", 24.50, True), ("kita.", 24.96, False)]),
+    (15.62, [("Dia", 14.60, False), ("punya", 14.78, False), ("valve", 15.02, True), ("dia.", 15.36, False)]),
+    (16.68, [("Dia", 15.72, False), ("punya", 15.90, False), ("mangkuk", 16.18, True)]),
+    (17.48, [("dia", 16.68, False), ("ni", 16.92, False), ("untuk", 17.14, False)]),
+    (18.72, [("kat", 17.50, False), ("dalam", 17.78, False), ("sinki", 18.00, True), ("ni,", 18.50, False)]),
+    (19.72, [("anti", 18.72, False), ("odor,", 19.18, True)]),
+    (20.82, [("anti", 19.76, False), ("serangga.", 20.06, True)]),
+    (21.56, [("Jadinya,", 20.88, False)]),
+    (22.56, [("bau", 21.58, True), ("daripada", 21.68, False), ("luar,", 22.02, False)]),
+    (23.54, [("binatang", 22.70, False), ("berbisa", 23.04, True)]),
+    (24.28, [("daripada", 23.54, False), ("luar,", 23.86, False)]),
+    (25.18, [("dia", 24.30, False), ("tak", 24.44, True), ("dapat", 24.60, True), ("masuk", 24.78, True)]),
+    (26.46, [("ke", 25.18, False), ("ruangan", 25.40, False), ("dapur", 25.66, True), ("kita.", 26.12, False)]),
 ]
 HOOK = dict(end=3.75, x=40, y=1080, kicker="Sinki double bowl", title="Drain.", title_at=0.0,
             sub=[(G(("Untuk ", False), ("double sink", True)), 1.16),
@@ -56,8 +57,8 @@ HOOK = dict(end=3.75, x=40, y=1080, kicker="Sinki double bowl", title="Drain.", 
 LABELS = [  # (mula, tamat, teks)
     (3.80, 6.40, "drain sink"),
     (6.44, 12.20, "yang spesial"),
-    (12.22, 14.46, "one way"),
-    (19.72, 25.30, "tak masuk"),
+    (12.22, 15.66, "one way"),
+    (20.88, 26.46, "tak masuk"),
 ]
 HEADLINES = [  # (mula, tamat, [("teks", hijau?)])
     (3.80, 6.40, G(("Double ", False), ("bowl.", True))),
@@ -66,19 +67,20 @@ HEADLINES = [  # (mula, tamat, [("teks", hijau?)])
     (8.62, 10.20, G(("Nampak ", False), ("kelodak", True), (" ✓", False))),
     (10.24, 12.20, G(("Nampak ", False), ("sumbat", True), (" ✓", False))),
     (12.22, 14.46, G(("One ", False), ("way.", True))),
-    (20.42, 21.50, G(("Bau ", False), ("luar", True), (" ✗", False))),
-    (21.54, 23.10, G(("Binatang ", False), ("bisa", True), (" ✗", False))),
-    (23.14, 25.30, G(("Tak dapat ", False), ("masuk.", True))),
+    (14.60, 15.66, G(("Ada ", False), ("valve.", True))),
+    (21.58, 22.66, G(("Bau ", False), ("luar", True), (" ✗", False))),
+    (22.70, 24.26, G(("Binatang ", False), ("bisa", True), (" ✗", False))),
+    (24.30, 26.46, G(("Tak dapat ", False), ("masuk.", True))),
 ]
 PANELS = [
-    dict(start=14.50, end=19.68, label="mangkuk sinki", title=("Ada", "mangkuk."),
-         items=[(16.34, "01", G(("Dalam ", False), ("sinki", True))),
-                (17.56, "02", G(("Anti ", False), ("odor", True))),
-                (18.60, "03", G(("Anti ", False), ("serangga", True)))]),
+    dict(start=15.66, end=20.84, label="mangkuk sinki", title=("Ada", "mangkuk."),
+         items=[(17.50, "01", G(("Dalam ", False), ("sinki", True))),
+                (18.72, "02", G(("Anti ", False), ("odor", True))),
+                (19.76, "03", G(("Anti ", False), ("serangga", True)))]),
 ]
-CTA = dict(at=25.82, y=1150, kicker="UNTUK SINKI DOUBLE BOWL", name=[G(("Drain", False)), G(("Sink.", True))],
+CTA = dict(at=26.98, y=1150, kicker="UNTUK SINKI DOUBLE BOWL", name=[G(("Drain", False)), G(("Sink.", True))],
            desc=G(("Warna jernih. ", False), ("Anti bau & serangga", True), (".", False)),
-           button="Tekan beg kuning", button_at=26.90)
+           button="Tekan beg kuning", button_at=28.06)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
     dict(at=30.0, label="double bowl", kicker="Warna jernih", name=[G(("Drain", False)), G(("Sink.", True))],
          points=[G(("Anti ", False), ("bau", True)), G(("Anti ", False), ("serangga", True))]),
