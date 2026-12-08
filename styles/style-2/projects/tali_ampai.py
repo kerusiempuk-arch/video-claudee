@@ -10,7 +10,7 @@ REMOVE = [
     (25.06, 26.12),  # "okay"
 ]
 SRC_END = 32.88
-AUDIO_END = 31.50    # bisukan "ni" selepas "beg kuning" + "yaaa" (owner)
+AUDIO_END = 31.84    # bisukan "ni/yaaa" di hujung (31.52–31.79 = "-ning", kekal)
 TAIL = 1.2
 END = 23.39
 CAPTION_Y = 655
@@ -32,10 +32,10 @@ CAPTIONS = [
     (15.94, [("Bila", 14.69, ""), ("macam", 14.89, ""), ("ini,", 15.34, "")]),
     (16.60, [("pakaian", 15.94, "box")]),
     (17.73, [("susah", 16.60, ""), ("nak", 16.87, ""), ("kering.", 17.08, "serif")]),
-    (19.23, [("Dapatkan", 17.73, ""), ("sangat", 18.45, ""), ("murah.", 18.71, "box")]),   # owner: "dapatkan"
+    (19.23, [("Barang", 17.73, ""), ("sangat", 18.45, ""), ("murah.", 18.71, "box")]),   # owner: "barang sangat murah"
     (20.35, [("Berminat", 19.23, ""), ("dengan", 19.69, "")]),
     (21.48, [("tali", 20.35, ""), ("berlubang", 20.61, "serif"), ("ni,", 21.04, "")]),
-    (23.39, [("dapatkan", 21.48, ""), ("di", 21.81, ""), ("beg kuning.", 21.91, "box")]),
+    (23.39, [("dapatkan", 21.48, ""), ("di", 21.69, ""), ("beg kuning.", 21.81, "box")]),
 ]
 
 HOOK = dict(start=0.15, end=2.22, text="review **tali ampai**", x=350, y=860)
