@@ -78,3 +78,4 @@ RAIL = dict(start=11.38, end=31.39, steps=[(11.38, "Senang"), (13.00, "Dapat"), 
                                            (17.46, "Cara"), (23.00, "Tanggal")])
 CTA = dict(start=31.39, button_at=33.25, button="Tekan *beg kuning*",
            items=["Enjin kelodak & berminyak", "Minyak tanggal", "Dapat berus sekali", "Spray & botol"])
+# Cover: python3 -I tools/cover/make_cover.py work/<nama>/raw_blur.mp4 1.2 cover.png --style 2 --kicker "ENJIN · KELODAK" --title "Engine *degreaser*" --pills "Minyak tanggal,Dapat berus" --y 560
