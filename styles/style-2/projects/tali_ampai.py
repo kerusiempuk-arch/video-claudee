@@ -1,52 +1,52 @@
 # Tali ampai berlubang windproof (Drive 1urGhdndZk6LoVy2ep-QGbE7VH0bw0APb)
 REMOVE = [
+    (0.00, 0.59),    # "ok" di awal (owner: buang "k" di awal)
     (2.78, 3.30),    # "aa" sebelum "windproof"
     (10.55, 11.32),  # "ha"
-    (13.45, 13.90),  # "aa" perlahan sebelum "contoh"
+    (12.53, 13.90),  # "macam ini" yang pertama + "aa" (owner: buang)
     (15.33, 16.62),  # "aa" / bunyi perlahan
     (16.98, 18.31),  # "aaa" selepas "bila"
     (21.38, 21.78),  # "aa" selepas "merapat" (21.23 blob = hujung "-pat", kekal)
     (25.06, 26.12),  # "okay"
 ]
 SRC_END = 32.88
-AUDIO_END = 32.45    # bisukan "yaaa" di hujung
+AUDIO_END = 31.50    # bisukan "ni" selepas "beg kuning" + "yaaa" (owner)
 TAIL = 1.2
-END = 24.68
+END = 23.39
 CAPTION_Y = 655
 
 CAPTIONS = [
-    (1.77, [("Ini", 0.30, ""), ("tali", 0.75, ""), ("ampai", 1.02, "box"), ("yang", 1.23, "")]),
-    (2.69, [("dia", 1.77, ""), ("berlubang,", 2.00, "serif")]),
-    (3.56, [("windproof.", 2.69, "box")]),
-    (4.97, [("Kalau", 3.56, ""), ("angin", 3.80, "box"), ("pun", 4.22, ""), ("semua,", 4.40, "")]),
-    (6.38, [("pakaian", 4.97, ""), ("dia", 5.15, ""), ("tetap", 5.81, "serif")]),
-    (7.43, [("tergantung,", 6.38, "box")]),
-    (8.27, [("tepat", 7.43, ""), ("sama,", 7.73, "")]),
-    (9.24, [("dia", 8.27, ""), ("tak", 8.48, ""), ("merapat.", 8.57, "serif")]),
-    (10.57, [("Kalau", 9.24, ""), ("tali", 9.50, ""), ("biasa,", 9.81, "box")]),
-    (11.26, [("macam", 10.57, ""), ("ini,", 10.79, "")]),
-    (12.70, [("contoh", 11.26, ""), ("kalau", 11.71, ""), ("macam", 11.95, ""), ("ini,", 12.29, "")]),
-    (13.92, [("bila", 12.70, ""), ("dah", 13.05, ""), ("banyak,", 13.22, "box")]),
-    (15.24, [("dia", 13.92, ""), ("akan", 14.19, ""), ("melenduk", 14.31, "serif")]),
-    (15.98, [("dan", 15.24, ""), ("merapat.", 15.43, "box")]),
-    (17.23, [("Bila", 15.98, ""), ("macam", 16.18, ""), ("ini,", 16.63, "")]),
-    (17.89, [("pakaian", 17.23, "box")]),
-    (19.02, [("susah", 17.89, ""), ("nak", 18.16, ""), ("kering.", 18.37, "serif")]),
-    (20.52, [("Bahkan", 19.02, ""), ("sangat", 19.74, ""), ("murah.", 20.00, "box")]),   # "Bahkan"/"Bagan" – SAHKAN
-    (21.64, [("Berminat", 20.52, ""), ("dengan", 20.98, "")]),
-    (22.77, [("tali", 21.64, ""), ("berlubang", 21.90, "serif"), ("ni,", 22.33, "")]),
-    (24.68, [("dapatkan", 22.77, ""), ("di", 23.10, ""), ("beg kuning", 23.20, "box"), ("ni.", 23.50, "")]),
+    (1.30, [("Ini", 0.00, ""), ("tali", 0.28, ""), ("ampai", 0.55, "box"), ("yang", 0.76, "")]),
+    (2.22, [("dia", 1.30, ""), ("berlubang,", 1.53, "serif")]),
+    (3.09, [("windproof.", 2.22, "box")]),
+    (4.50, [("Kalau", 3.09, ""), ("angin", 3.33, "box"), ("pun", 3.75, ""), ("semua,", 3.93, "")]),
+    (5.91, [("pakaian", 4.50, ""), ("dia", 4.68, ""), ("tetap", 5.34, "serif")]),
+    (6.96, [("tergantung,", 5.91, "box")]),
+    (7.80, [("tepat", 6.96, ""), ("sama,", 7.26, "")]),
+    (8.77, [("dia", 7.80, ""), ("tak", 8.01, ""), ("merapat.", 8.10, "serif")]),
+    (9.97, [("Kalau", 8.77, ""), ("tali", 9.03, ""), ("biasa,", 9.34, "box")]),
+    (11.41, [("contoh", 9.97, ""), ("kalau", 10.42, ""), ("macam", 10.66, ""), ("ini,", 11.00, "")]),
+    (12.63, [("bila", 11.41, ""), ("dah", 11.76, ""), ("banyak,", 11.93, "box")]),
+    (13.95, [("dia", 12.63, ""), ("akan", 12.90, ""), ("melenduk", 13.02, "serif")]),
+    (14.69, [("dan", 13.95, ""), ("merapat.", 14.14, "box")]),
+    (15.94, [("Bila", 14.69, ""), ("macam", 14.89, ""), ("ini,", 15.34, "")]),
+    (16.60, [("pakaian", 15.94, "box")]),
+    (17.73, [("susah", 16.60, ""), ("nak", 16.87, ""), ("kering.", 17.08, "serif")]),
+    (19.23, [("Dapatkan", 17.73, ""), ("sangat", 18.45, ""), ("murah.", 18.71, "box")]),   # owner: "dapatkan"
+    (20.35, [("Berminat", 19.23, ""), ("dengan", 19.69, "")]),
+    (21.48, [("tali", 20.35, ""), ("berlubang", 20.61, "serif"), ("ni,", 21.04, "")]),
+    (23.39, [("dapatkan", 21.48, ""), ("di", 21.81, ""), ("beg kuning.", 21.91, "box")]),
 ]
 
-HOOK = dict(start=0.15, end=2.69, text="review **tali ampai**", x=350, y=860)
+HOOK = dict(start=0.15, end=2.22, text="review **tali ampai**", x=350, y=860)
 
 CARDS = [
-    dict(kind="icon", start=2.69, end=4.97, kicker="01 · WINDPROOF", title="Tahan *angin*", icon="wind"),
-    dict(kind="check", start=4.97, end=9.24, kicker="02 · TETAP", title="Tak *merapat*",
-         items=[("Tetap tergantung", 6.38), ("Tepat sama", 7.43), ("Tak merapat", 8.57)]),
-    dict(kind="vs", start=9.24, end=19.02, kicker="03 · TALI BIASA", old="Tali biasa", new="Berlubang", new_at=17.23),
-    dict(kind="icon", start=19.02, end=20.52, kicker="04 · MURAH", title="Sangat *murah*", icon="tag"),
+    dict(kind="icon", start=2.22, end=4.50, kicker="01 · WINDPROOF", title="Tahan *angin*", icon="wind"),
+    dict(kind="check", start=4.50, end=8.77, kicker="02 · TETAP", title="Tak *merapat*",
+         items=[("Tetap tergantung", 5.91), ("Tepat sama", 6.96), ("Tak merapat", 8.10)]),
+    dict(kind="vs", start=8.77, end=17.73, kicker="03 · TALI BIASA", old="Tali biasa", new="Berlubang", new_at=15.94),
+    dict(kind="icon", start=17.73, end=19.23, kicker="04 · MURAH", title="Sangat *murah*", icon="tag"),
 ]
-RAIL = dict(start=2.69, end=20.52, steps=[(2.69, "Windproof"), (4.97, "Tetap"), (9.24, "Banding"), (19.02, "Murah")])
-CTA = dict(start=20.52, button_at=22.48, button="Tekan *beg kuning*",
+RAIL = dict(start=2.22, end=19.23, steps=[(2.22, "Windproof"), (4.50, "Tetap"), (8.77, "Banding"), (17.73, "Murah")])
+CTA = dict(start=19.23, button_at=21.19, button="Tekan *beg kuning*",
            items=["Tali ampai berlubang", "Windproof, tak merapat", "Sangat murah"])
