@@ -12,7 +12,7 @@ ZOOM = 0.04
 
 W_ = lambda *ws: [(w, t, h) for w, t, h in ws]
 CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)])
-    (1.02, W_(("Cangkul", 0.00, True), ("untuk", 0.72, False))),
+    (1.02, W_(("Sekop", 0.00, True), ("untuk", 0.72, False))),
     (1.94, W_(("nak", 1.02, False), ("gali", 1.20, False), ("lubang", 1.44, True))),
     (2.52, W_(("ataupun", 1.94, False), ("nak", 2.34, False))),
     (3.40, W_(("tanam", 2.52, False), ("pokok", 2.78, True))),
