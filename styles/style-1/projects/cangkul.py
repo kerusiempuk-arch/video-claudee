@@ -61,12 +61,11 @@ CTA = dict(title="lubang", title_at=15.49, title_y=840, card_at=15.63, card_y=11
            card_label="Sekop", name="Sekop Hujung Tajam", tags="besi tebal · tajam · heavy duty",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
 
-# ---------- gambar produk dari owner (per-video; disuntik selepas build oleh cangkul_photos.py)
-# (mula, tamat, fail dalam cangkul_assets/, x, y, lebar, sudut) – masa ikut video SELEPAS dipotong
+# ---------- gambar produk dari owner (build.py: PHOTOS)
+# (mula, tamat, fail relatif kepada folder ni, x, y, lebar, sudut) – masa ikut video SELEPAS dipotong
 PHOTOS = [
-    (2.52, 3.29, "ladang.jpg", 610, 770, 400, 3.0),    # "tanam pokok"
-    (4.13, 6.63, "tebal.jpg", 530, 770, 500, -2.5),    # "besi dia tebal"
-    (8.91, 11.53, "pijak.jpg", 680, 770, 340, 3.0),   # "nak pijak supaya masuk lagi dalam"
-    (13.75, 15.43, "kuat.jpg", 520, 770, 520, -2.5),   # "berkualiti, heavy duty"
+    (2.52, 3.29, "cangkul_assets/ladang.jpg", 610, 770, 400, 3.0),    # "tanam pokok"
+    (4.13, 6.63, "cangkul_assets/tebal.jpg", 530, 770, 500, -2.5),    # "besi dia tebal"
+    (8.91, 11.53, "cangkul_assets/pijak.jpg", 680, 770, 340, 3.0),   # "nak pijak supaya masuk lagi dalam"
+    (13.75, 15.43, "cangkul_assets/kuat.jpg", 520, 770, 520, -2.5),   # "berkualiti, heavy duty"
 ]
-EXTRA_SFX = [(a0, "pop", 0.55) for a0, *_ in PHOTOS]
