@@ -8,7 +8,7 @@ REMOVE = [
 ]
 SRC_END = 16.1
 TAIL = 1.2
-AUDIO_END = 15.38    # bisukan "ni" selepas "beg kuning" (permintaan owner)
+AUDIO_END = 15.48    # "kuning" habis 15.46 ("ni" melekat rapat, tiada jeda) – owner: kuning mesti habis disebut
 
 # --- overlay, masa ikut video SELEPAS dipotong
 END = 12.62
