@@ -18,6 +18,7 @@ Apa yang build.py buat (automatik):
      macOS dengan 2–3 pilihan 01/02/03), progress bar + label "kelebihan n / N" (atau "tip n / N"), sticker putih condong,
      perkataan besar sekejap di tengah video (BIG_WORDS),
      bulatan biru, kapsyen atas (paras dada) ikut perkataan (kata kunci kuning auto bila baju/latar biru; CAPTIONS = [] → tiada kapsyen),
+     kad gambar produk (PHOTOS – gambar listing dari owner, kad putih senget, pop bila ayat sepadan disebut),
      CTA (tajuk + kad + butang), sound effect.
 """
 import html, json, math, os, runpy, shutil, subprocess, sys, wave, array
@@ -335,6 +336,27 @@ def build_stickers(stickers, circles, big_words=()):
     return scene("stickers", css, "\n".join(body), js)
 
 
+def build_photos(photos):
+    """Kad gambar produk: (mula, tamat, fail, x, y, lebar, sudut); fail relatif kepada folder config projek."""
+    body, js = [], ""
+    css = """
+    .ph { position: absolute; transform-origin: 50% 50%; }
+    .ph-in { background: #fff; padding: 12px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+    .ph-in img { display: block; width: 100%; border-radius: 8px; }"""
+    os.makedirs(os.path.join(W, "assets", "photos"), exist_ok=True)
+    for i, (a0, a1, f, x, y, w, ang) in enumerate(photos):
+        name = f"{i:02d}-{os.path.basename(f)}"
+        shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(PROJ)), f), os.path.join(W, "assets", "photos", name))
+        body.append(f'    <div id="ph{i}" class="clip" data-start="{f2(a0)}" data-duration="{f2(a1 - a0)}">'
+                    f'<div class="ph" style="left:{x}px;top:{y}px;width:{w}px;transform:rotate({ang}deg)">'
+                    f'<div class="ph-in" id="ph{i}-in"><img src="assets/photos/{esc(name)}" /></div></div></div>')
+        js += (f'    tl.fromTo("#ph{i}-in", {{ opacity: 0, scale: 0.8 }}, {{ opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)" }}, {f2(a0)});\n'
+               f'    tl.to("#ph{i}-in", {{ opacity: 0, scale: 0.92, duration: 0.15, ease: "power2.in" }}, {f2(a1 - 0.15)});\n')
+    if not body:
+        body.append('    <div id="ph-none" class="clip" data-start="0" data-duration="0.1"></div>')
+    return scene("photos", css, "\n".join(body), js)
+
+
 def build_captions(caps):
     body, js = [], ""
     css = f"""
@@ -390,6 +412,7 @@ def sfx_events(end):
     ev += [(a0, "pop", 0.55) for a0, *_ in ST]
     ev += [(c[0], "pop", 0.55) for c in CI]
     ev += [(b[0], wh, 0.45) for b in C.get("BIG_WORDS", [])]
+    ev += [(p[0], "pop", 0.55) for p in C.get("PHOTOS", [])]
     ev += [(CTA["title_at"], wh, 0.5), (CTA["card_at"], "ding", 0.5)]
     ev += [tuple(e) for e in C.get("EXTRA_SFX", [])]
     return sorted((max(0.0, t), n, v) for t, n, v in ev if t < end)
@@ -421,7 +444,7 @@ def build_index(keep, end, patch):
         sfx.append(f'      <audio id="sfx{k}-{name}" src="assets/sfx/{name}.wav" data-start="{f2(t)}" '
                    f'data-duration="{min(dur, end - t):.3f}" data-volume="{vol}" data-track-index="{6 + lane}"></audio>')
     hosts = [("hook", 0, C["HOOK"]["end"], 2), ("sections", C["HOOK"]["end"], end - C["HOOK"]["end"], 3),
-             ("stickers", 0, end, 4), ("cta", 0, end, 4), ("captions", 0, end, 5)]
+             ("stickers", 0, end, 4), ("cta", 0, end, 4), ("photos", 0, end, 4), ("captions", 0, end, 5)]
     host_html = "\n".join(
         f'      <div id="{h}" data-composition-id="{h}" data-composition-src="compositions/{h}.html" data-start="{f2(s)}" '
         f'data-duration="{f2(d)}" data-track-index="{ti}" data-track-kind="{"captions" if h == "captions" else "graphics"}" '
@@ -510,6 +533,7 @@ def main():
         "stickers": build_stickers(C["STICKERS"], C["CIRCLES"], C.get("BIG_WORDS", [])),
         "captions": build_captions(C.get("CAPTIONS", [])),
         "cta": build_cta(C["CTA"], end),
+        "photos": build_photos(C.get("PHOTOS", [])),
     }
     for k, v in files.items():
         open(os.path.join(comp, k + ".html"), "w").write(v)
