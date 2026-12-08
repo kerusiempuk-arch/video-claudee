@@ -1,4 +1,4 @@
-# Cangkul penggali lubang (Drive 1VW2m3qFm0WcpRHac4lCQDPko6ITQvs__). Bina: python3 -I styles/style-1/build.py <raw.mp4> <fail ini> <work_dir>
+# Sekop (cangkul penggali lubang) (Drive 1VW2m3qFm0WcpRHac4lCQDPko6ITQvs__). Bina: python3 -I styles/style-1/build.py <raw.mp4> <fail ini> <work_dir>
 REMOVE = [
     (24.12, 24.32),  # hembus nafas selepas "beg kuning"
 ]
@@ -35,7 +35,7 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)])
     (18.28, W_(("penggali", 17.36, False), ("lubang", 17.80, True), ("ni", 18.12, False))),
     (19.67, W_(("beg", 18.30, True), ("kuning", 18.52, True))),
 ]
-HOOK = dict(end=4.40, y=100, kicker="cangkul untuk", title="lubang",
+HOOK = dict(end=4.40, y=100, kicker="sekop untuk", title="lubang",
             options=[("Gali lubang", "01"), ("Tanam pokok", "02")], select_at=[1.20, 2.52])
 SECTIONS = [  # (mula, tamat, label, "n / 3", subtajuk)
     (4.50, 7.80, "kelebihan", "1 / 3", "besi tebal"),
@@ -54,9 +54,19 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 BIG_WORDS = [(8.40, 9.40, "tajam", True)]
 COVERS = [  # at = masa video ASAL
-    dict(at=21.5, name="Penggali Lubang", points=["Besi tebal", "Hujung tajam", "Heavy duty"]),
-    dict(at=14.0, name="Penggali Lubang", points=["Susah bengkok", "Pijak, masuk dalam", "Heavy duty"]),
+    dict(at=21.5, name="Sekop", points=["Besi tebal", "Hujung tajam", "Heavy duty"]),
+    dict(at=14.0, name="Sekop", points=["Susah bengkok", "Pijak, masuk dalam", "Heavy duty"]),
 ]
 CTA = dict(title="lubang", title_at=16.66, title_y=840, card_at=16.80, card_y=1180,
-           card_label="Cangkul", name="Penggali Lubang", tags="besi tebal · tajam · heavy duty",
+           card_label="Sekop", name="Sekop Hujung Tajam", tags="besi tebal · tajam · heavy duty",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
+
+# ---------- gambar produk dari owner (per-video; disuntik selepas build oleh cangkul_photos.py)
+# (mula, tamat, fail dalam cangkul_assets/, x, y, lebar, sudut) – masa ikut video SELEPAS dipotong
+PHOTOS = [
+    (2.52, 4.40, "ladang.jpg", 610, 770, 400, 3.0),    # "tanam pokok"
+    (5.30, 7.80, "tebal.jpg", 530, 770, 500, -2.5),    # "besi dia tebal"
+    (10.08, 12.70, "pijak.jpg", 680, 770, 340, 3.0),   # "nak pijak supaya masuk lagi dalam"
+    (14.92, 16.60, "kuat.jpg", 520, 770, 520, -2.5),   # "berkualiti, heavy duty"
+]
+EXTRA_SFX = [(a0, "pop", 0.55) for a0, *_ in PHOTOS]
