@@ -8,7 +8,7 @@ REMOVE = [
 ]
 SRC_END = 16.1
 TAIL = 1.2
-AUDIO_END = 15.38    # bisukan "ni" selepas "beg kuning" (permintaan owner)
+AUDIO_END = 15.40    # bisukan "ni" selepas "beg kuning" – fade 15.34–15.40 kekalkan "-ng" kuning (15.29–15.37)
 
 # --- overlay, masa ikut video SELEPAS dipotong
 END = 12.62
