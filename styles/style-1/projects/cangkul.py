@@ -54,7 +54,7 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 BIG_WORDS = [(7.23, 8.23, "tajam", True)]
 COVERS = [  # at = masa video ASAL
-    dict(at=21.5, name="Sekop", points=["Besi tebal", "Hujung tajam", "Heavy duty"]),
+    dict(at=21.0, name="Sekop", points=["Besi tebal", "Hujung tajam", "Heavy duty"]),
     dict(at=14.0, name="Sekop", points=["Susah bengkok", "Pijak, masuk dalam", "Heavy duty"]),
 ]
 CTA = dict(title="lubang", title_at=15.49, title_y=840, card_at=15.63, card_y=1180,
