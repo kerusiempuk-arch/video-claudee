@@ -30,3 +30,6 @@ IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py); kad
 ]
 # Tak guna kad "sliding switch" — footage sendiri tunjuk tolak ke belakang (bukti).
 CTA = dict(start=16.8, text="Beli di beg kuning")   # mula pada "menarik" supaya CTA >= 2 s (footage habis lepas "beg kuning ni")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 22.9 work/v1/cover.png --style 3 --title "Lighter USB." \
+#   --kicker "Tak pakai gas · Tahan angin" --pills "Tangan basah pun boleh,Mudah buka,Design menarik" --pos top
+#   (t 22.9 paling tajam, lighter USB besar; t 1.9 pil hampir kena lighter gas)
