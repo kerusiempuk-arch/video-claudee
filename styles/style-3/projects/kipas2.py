@@ -22,6 +22,9 @@ HEADS = [
     dict(start=13.31, end=15.56, kicker="Boleh adjust", title="Dekat · depan."),
     dict(start=15.56, end=18.80, kicker="Lagi satu", title="Boleh ketatkan."),
 ]
-IMAGES = []
+IMAGES = [  # screenshot listing owner (2/9, 8/9) → scripts/crop-listing.py
+    dict(src="work/v3/img/p2.jpg", start=5.0, end=6.4),    # "ada tiga kipas" → Three-head fan
+    dict(src="work/v3/img/p8.jpg", start=10.9, end=12.3),  # "kita pun boleh" → Three heads blow five seats
+]
 # Video asal tamat pada "…klik beg ni" → CTA mula pada "Agak sangat murah" (tajuk harga digugurkan) supaya butang >= 2 s.
 CTA = dict(start=18.80, text="Beli di beg kuning")
