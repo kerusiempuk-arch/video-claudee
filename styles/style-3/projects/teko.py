@@ -27,5 +27,8 @@ HEADS = [
     dict(start=18.92, end=21.7, kicker="Ada", title="Pelbagai.",
          pills=[(19.27, "Pelbagai saiz"), (20.0, "Pelbagai warna")]),
 ]
-IMAGES = []   # tiada gambar listing diberi
+IMAGES = [  # listing owner (crop-listing.py): 1/8 hero, 8/8 empat warna
+    dict(src="work/v1/img/p1.jpg", start=16.0, end=17.4),    # "Saiz je besar" — sebelum 2.5L muncul
+    dict(src="work/v1/img/p8.jpg", start=19.27, end=20.67),  # "pelbagai saiz, pelbagai warna"
+]
 CTA = dict(start=21.7, text="Beli di beg kuning")
