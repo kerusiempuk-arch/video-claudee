@@ -25,3 +25,5 @@ IMAGES = [  # screenshot listing owner (skip: 5/9 "diamond pot vs poor coating" 
     dict(src="work/new/img/p1c.jpg", start=3.55, end=5.05),  # 8/9 telur dadar licin → "non-stick, tak melekat" (teks + bendera Jerman dipotong)
 ]
 CTA = dict(start=13.63, text="Beli di beg kuning")   # mula pada "Harga sangat berbaloi" supaya CTA ~3 s
+# Cover: python3 -I tools/cover/make_cover.py work/new/raw.mp4 4.6 work/new/cover.png --style 3 --title "Non-Stick." \
+#   --kicker "Kuali terbaru · Tak melekat" --pills "Siap ada penutup,Pemegang panjang,Jatuh tak kemik" --pos bottom --y 600
