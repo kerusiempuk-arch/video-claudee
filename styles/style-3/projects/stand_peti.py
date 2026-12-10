@@ -29,3 +29,5 @@ HEADS = [
 ]
 IMAGES = []   # tiada gambar listing diberi
 CTA = dict(start=21.0, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 6.4 work/v1/cover.png --style 3 --title "Stand Beroda." \
+#   --kicker "Mesin basuh · Peti sejuk" --pills "Boleh laras,Senang gerak,Senang cuci" --pos bottom --y 760
