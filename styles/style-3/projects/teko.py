@@ -32,3 +32,5 @@ IMAGES = [  # listing owner (crop-listing.py): 1/8 hero, 8/8 empat warna
     dict(src="work/v1/img/p8.jpg", start=19.27, end=20.67),  # "pelbagai saiz, pelbagai warna"
 ]
 CTA = dict(start=21.7, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 26.5 work/v1/cover.png --style 3 --title "Teko TYESO." \
+#   --kicker "Boleh pusing · Tak tumpah" --pills "2.5 liter,Tekan baru keluar,Pelbagai warna" --pos bottom --y 1260   # teks bawah teko (paras dada)
