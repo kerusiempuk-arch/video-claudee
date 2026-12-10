@@ -1,0 +1,24 @@
+# Pengupas kulit buah (Drive 1DPCiii4f3CK1U7E4bioCR-X4NLh-rsJC) — Style 3
+# Bina: python3 -I styles/style-3/build.py work/v1/raw.mp4 styles/style-3/projects/pengupas.py work/v1/hf
+
+REMOVE = [
+    (0.00, 0.47),    # "Nah,"
+    (7.80, 8.20),    # "Nah,"
+    (14.00, 14.24),  # "Nah,"
+]
+SRC_END = 25.55
+TAIL = 0.3            # CTA >= 2 s
+
+# Kepala di bahagian atas frame (y ~0–25 %) → tajuk, CTA & gradien di BAWAH.
+POSITION = "bottom"
+
+END = 20.04
+HEADS = [
+    dict(start=0.0, end=3.65, kicker="Kupas kulit", title="Apa-apa buah.", pills=[(1.24, "Epal")]),
+    dict(start=3.65, end=5.88, kicker="Guna ini", title="Sangat senang."),
+    dict(start=5.88, end=9.48, kicker="Potongan", title="Lebih sekata.", pills=[(6.11, "Lagi memudahkan")]),
+    dict(start=9.48, end=12.6, kicker="Pisau", title="Sangat tajam.", pills=[(10.88, "Dua belah boleh")]),  # sahkan dgn owner
+    dict(start=12.6, end=16.84, kicker="Pemegang", title="Selesa dipegang.", pills=[(15.28, "Harga berbaloi")]),
+]
+IMAGES = []  # tiada screenshot listing lagi
+CTA = dict(start=16.84, text="Beli di beg kuning")   # "Berminat dengan pengupas kulit buah ni, klik beg kuning ni"
