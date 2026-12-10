@@ -21,5 +21,7 @@ HEADS = [
     dict(start=9.32, end=11.03, kicker="Kuali biasa", title="Tiada penutup."),
     dict(start=11.03, end=13.63, kicker="Dia tebal", title="Tak kemik.", pills=[(12.0, "Jatuh pun tak kemik")]),
 ]
-IMAGES = []   # tiada gambar listing diberi
+IMAGES = [  # screenshot listing owner (skip: 5/9 "diamond pot vs poor coating" & 4/9 span — tak disebut; 9/9 kuali merah)
+    dict(src="work/new/img/p1c.jpg", start=3.55, end=5.05),  # 8/9 telur dadar licin → "non-stick, tak melekat" (teks + bendera Jerman dipotong)
+]
 CTA = dict(start=13.63, text="Beli di beg kuning")   # mula pada "Harga sangat berbaloi" supaya CTA ~3 s
