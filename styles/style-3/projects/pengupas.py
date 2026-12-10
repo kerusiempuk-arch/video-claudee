@@ -26,3 +26,6 @@ IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py)
     dict(src="work/v1/img/p4.jpg", start=14.2, end=15.6),   # "selesa dipegang" → Comfort Grip
 ]
 CTA = dict(start=16.84, text="Beli di beg kuning")   # "Berminat dengan pengupas kulit buah ni, klik beg kuning ni"
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 23.9 work/v1/cover.png --style 3 --title "Pengupas." \
+#   --kicker "Kulit buah · Dua fungsi" --pills "Sangat tajam,Potongan sekata,Selesa dipegang" --pos bottom --y 700
+#   (kepala di atas, pengupas di dada kanan → teks tepat bawah muka; tajuk pendek supaya produk tak tertutup)
