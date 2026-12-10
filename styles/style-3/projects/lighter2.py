@@ -23,5 +23,10 @@ HEADS = [
     dict(start=12.3, end=15.48, kicker="Cara guna", title="Mudah buka.", pills=[(13.03, "Tolak ke belakang")]),
     dict(start=15.48, end=16.8, kicker="Design", title="Menarik."),
 ]
-IMAGES = []   # tiada gambar listing lagi — tanya owner
+IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py); kad ~1.4 s, tak bersambung
+    dict(src="work/v1/img/usb.jpg", start=4.6, end=6.0),          # "ini lighter USB, tak pakai gas" → USB convenient charging
+    dict(src="work/v1/img/windproof.jpg", start=7.4, end=8.8),    # "udara berangin … tak ada masalah" → Windproof lighter
+    dict(src="work/v1/img/mini.jpg", start=15.48, end=16.8),      # "design sangat menarik" → Mini lighter
+]
+# Tak guna kad "sliding switch" — footage sendiri tunjuk tolak ke belakang (bukti).
 CTA = dict(start=16.8, text="Beli di beg kuning")   # mula pada "menarik" supaya CTA >= 2 s (footage habis lepas "beg kuning ni")
