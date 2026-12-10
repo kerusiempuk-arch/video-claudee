@@ -1,4 +1,4 @@
-# Beg simpanan foil (Drive 1B696Jau8cq7XCH4c6_8fOWKpHcWPGpPr) — Style 3
+# Beg Simpan Makanan (foil) (Drive 1B696Jau8cq7XCH4c6_8fOWKpHcWPGpPr) — Style 3
 # Bina: python3 -I styles/style-3/build.py work/v1/raw.mp4 styles/style-3/projects/beg_foil.py work/v1/hf
 
 REMOVE = [
@@ -21,6 +21,10 @@ HEADS = [
          pills=[(12.65, "Asingkan · bag berlainan")]),
     dict(start=14.44, end=16.27, kicker="Makanan", title="Lebih selamat."),
 ]
-IMAGES = []   # tiada gambar produk diberi
-CTA = dict(start=16.27,   # mula pada "sayur lebih segar" supaya CTA >= 2 s
-           text="Beli di beg kuning")
+IMAGES = [  # screenshot listing owner (crop-listing.py); kad pendek, tak bertindih
+    dict(src="work/v1/img/p1.jpg", start=1.9, end=3.3),    # 1/9 Reusable Food Storage Bags — "setiap bag"
+    dict(src="work/v1/img/p4.jpg", start=4.3, end=5.7),    # 4/9 lobak before/after — "kekal segar lagi lama"
+    dict(src="work/v1/img/p9.jpg", start=12.65, end=14.05),  # 9/9 beg tersusun dalam peti — "asingkan · bag berlainan"
+]
+CTA = dict(start=16.27, text="Beli di beg kuning")   # mula pada "sayur lebih segar" supaya CTA >= 2 s (owner: kekalkan teks)
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 <t> work/v1/cover.png --style 3 --title "Beg Simpan Makanan." ...
