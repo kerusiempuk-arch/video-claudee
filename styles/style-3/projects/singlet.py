@@ -5,9 +5,9 @@ REMOVE = [
     (3.62, 7.06),    # "aa" + ulangan "ini bukan yang biasa-biasa yang awak pakai" → sambung "…pakai ketika musim panas"
     (13.95, 14.42),  # "aa"
     (15.27, 16.10),  # "okay, aa"
-    (17.86, 19.84),  # "tengok bahagian perut dia, aa" (take pertama)
+    (18.15, 19.84),  # "tengok bahagian perut dia, aa" (take pertama) — mula selepas "-tam" (hitam), owner
     (21.45, 23.42),  # "aa, dia lebih, aa"
-    (26.30, 28.36),  # "Bergetah, okay" (ulang)
+    (26.62, 28.36),  # "Bergetah, okay" (ulang) — "getah" penuh, owner
 ]
 SRC_END = 31.95
 TAIL = 0.1
@@ -15,16 +15,20 @@ TAIL = 0.1
 # Kepala di bahagian atas frame (y ~10–25 %) → tajuk, CTA & gradien di BAWAH.
 POSITION = "bottom"
 
-END = 18.76
+END = 19.27
 HEADS = [
-    dict(start=0.0, end=4.40, kicker="Singlet ni", title="Bukan biasa.",
+    dict(start=0.0, end=4.42, kicker="Singlet ni", title="Bukan biasa.",
          pills=[(2.9, "Bukan untuk musim panas")]),
-    dict(start=4.40, end=9.69, kicker="Fungsi", title="Jaga perut.",
-         pills=[(7.71, "Badan lebih tegak")]),
-    dict(start=9.69, end=12.0, kicker="Bergetah", title="2 warna.",
-         pills=[(10.40, "Putih · Hitam")]),
-    dict(start=12.0, end=15.93, kicker="Bahagian perut", title="Lebih tebal.",
-         pills=[(14.50, "Ada pad · getah")]),
+    dict(start=4.42, end=9.68, kicker="Fungsi", title="Jaga perut.",
+         pills=[(7.59, "Badan lagi tegap")]),          # owner: "lagi tegap"
+    dict(start=9.68, end=12.22, kicker="Bergetah", title="2 warna.",
+         pills=[(10.42, "Putih · Hitam")]),
+    dict(start=12.22, end=16.30, kicker="Bahagian perut", title="Lebih tebal.",
+         pills=[(14.80, "Ada getah")]),                 # owner: "getah"
 ]
-IMAGES = []   # tiada gambar listing diberi
-CTA = dict(start=15.93, text="Beli di beg kuning")   # mula pada "agak sangat berbaloi" supaya CTA >= 2 s
+IMAGES = [  # listing owner (crop-listing.py); kad pendek, tak bertindih demo
+    dict(src="work/v1/img/p1.jpg", start=2.1, end=3.5),   # hero VVL — "bukan yang biasa-biasa"
+    dict(src="work/v1/img/p4.jpg", start=5.6, end=7.0),   # "Membentuk pinggang & perut" — "jaga perut"
+    dict(src="work/v1/img/p3.jpg", start=8.3, end=9.7),   # "Sokongan belakang / postur" — "lagi tegap"
+]
+CTA = dict(start=16.30, text="Beli di beg kuning")   # mula pada "agak sangat berbaloi" supaya CTA >= 2 s
