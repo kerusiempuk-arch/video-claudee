@@ -23,6 +23,10 @@ HEADS = [
     dict(start=19.32, end=22.75, kicker="Dawai", title="Lebih stabil.", pills=[(21.3, "Ada penyangga")]),
     dict(start=22.75, end=24.0, kicker="Senang", title="Simpan · buka."),
 ]
-IMAGES = []   # tiada gambar produk lagi — minta screenshot listing
+IMAGES = [  # listing owner (crop-listing.py); kad pendek ~1.4 s, tidak bersambung
+    dict(src="work/v3/img/p6.jpg", start=3.6, end=5.0),     # 6/9 hero "Foldable Working Platform" pada "scaffolding"
+    dict(src="work/v3/img/p2.jpg", start=14.3, end=15.65),  # 2/9 "Max load 400KG" pada "sangat kuat"
+    dict(src="work/v3/img/p9s.jpg", start=19.6, end=21.0),  # 9/9 tile "Steel wire rope" (dipotong segi empat) pada "dawai… stabil"
+]
 # CTA mula pada "senang dibuka" supaya butang >= 2 s (footage tamat terus selepas "beg kuning")
 CTA = dict(start=24.0, text="Beli di beg kuning")
