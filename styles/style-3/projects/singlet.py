@@ -32,3 +32,6 @@ IMAGES = [  # listing owner (crop-listing.py); kad pendek, tak bertindih demo
     dict(src="work/v1/img/p3.jpg", start=8.3, end=9.7),   # "Sokongan belakang / postur" — "lagi tegap"
 ]
 CTA = dict(start=16.30, text="Beli di beg kuning")   # mula pada "agak sangat berbaloi" supaya CTA >= 2 s
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 31.2 work/v1/cover.png --style 3 --title "Singlet Perut." \
+#   --kicker "Jaga perut · Badan tegap" --pills "Bergetah,Perut lebih tebal,Putih · Hitam" --pos bottom --y 1480
+#   (singlet putih dipegang di dada → teks di bawah atas gradien gelap; --y 760/1180 tak terbaca atas kain putih)
