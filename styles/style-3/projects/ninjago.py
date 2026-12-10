@@ -20,6 +20,10 @@ HEADS = [  # masa SELEPAS potong
     dict(start=8.95, end=15.75, kicker="Macam-macam", title="Boleh buat.",
          pills=[(10.81, "Rumah · Roket"), (12.18, "Kapal terbang"), (13.25, "Kapal · Istana")]),
 ]
-IMAGES = []  # tiada gambar listing lagi
+IMAGES = [  # screenshot listing owner (crop-listing.py); kad pendek ~1.4 s, tak bersambung
+    dict(src="work/v1/img/p1.jpg", start=2.85, end=4.25),    # listing 9/9 – bangunan siap ("buat bangunan")
+    dict(src="work/v1/img/p2.jpg", start=6.81, end=8.21),    # listing 1/9 – naga + figura ninja ("super hero")
+    dict(src="work/v1/img/p3.jpg", start=14.32, end=15.72),  # listing 3/9 – kuil/istana siap ("nak buat istana")
+]
 # "anak-anak akan jadi lebih kreatif" → tajuk digugurkan; CTA mula di "semua boleh" supaya butang >= 2 s (video tamat terus selepas "beg kuning")
 CTA = dict(start=15.75, text="Beli di beg kuning")
