@@ -41,6 +41,10 @@ Then fill (all overlay times = CUT times):
 - No face in frame (torso + product only) → headlines stay at the top with `HEAD_Y≈165` (clear of the label pill), `PUNCH_Y 0.5`.
 - A "haa" right before a word can be the start of that word ("ta-" of "tapak") → check with a short-clip transcript + RMS before adding it to `REMOVE`.
 - Many short features → one headline each ("Tapak **span.**", "Kotor? **Berbau?**", "Boleh **cuci** ✓"); the panel takes one main feature with 3 items from the same sentence ("Memang **anti-slip.**": Anti-slip / Lantai basah / Lebih selamat).
+- A sentence repeated straight away, both complete ("Berbanding asyik pakai slipper saja" ×2) → keep the SECOND, smoother take.
+- Restart mid-sentence ("Harga, memang ber-…" → "Harga memang sangat murah") → remove the hanging take; odd transcript there → check a short-clip transcript of the ORIGINAL first.
+- Comparison said in one sentence only (slipper / ordinary product) → one ✗ headline ("Asyik **slipper** ✗", label "berbanding") then straight to the panel.
+- Panel with no specs → title from a praise line ("Nampak **kemas.**"), 3 items from the praise said (Nampak kemas / Lagi smart / Harga murah).
 - A sentence repeated with a different ending ("Dia ada dua jenis. Dia lepe, dekatlah." / "…dia leper dan dia bunga.") → keep the complete take.
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf

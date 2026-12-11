@@ -89,3 +89,9 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Berdiri, kepala di atas frame, produk dipegang ke kanan + punch-in (dagu ~780)**: tajuk di paras dada `HEAD_Y≈870` (640 kena dagu/mulut), kad hook kiri `HOOK x=40, y≈880`. Semak snapshot setiap tajuk.
 2. **"Hujan ke, ribut ke, terjatuh ke… isi dalam selamat"**: setiap keadaan jadi tajuk ✓ ("**Hujan** ✓", "**Ribut** ✓", "**Terjatuh** ✓") ditutup dengan ayat hasil yang disebut ("Isi **selamat.**"), label pil "isi selamat".
 3. **Produk potret (fail/dokumen A4)**: crop `PHOTO` ~4:3 pada bahagian atas produk (penutup + butang + sedikit isi), cth. `(330, 880, 750, 570)` – crop potret penuh dipotong teruk oleh `object-fit: cover`.
+
+## Pelajaran (Kasut Kanvas – `projects/kasut.py`)
+1. **Ayat diulang terus-menerus** ("Berbanding asyik pakai slipper saja" × 2, satu lepas satu) → simpan ambilan **kedua** yang lebih lancar, buang yang pertama.
+2. **Mula semula di tengah ayat** ("Harga, memang ber-…" → "Harga memang sangat murah") → buang ambilan yang tergantung. Transkrip pelik di situ ("berharga", perkataan PANJANG) → semak dengan transkrip klip pendek video ASAL sebelum potong.
+3. **Banding dengan slipper / barang biasa dalam satu ayat sahaja** → satu tajuk ✗ ("Asyik **slipper** ✗", pil label "berbanding") terus ke panel; tak perlu senarai ✗ panjang.
+4. **Panel tanpa spesifikasi**: tajuk panel dari pujian ("Nampak **kemas.**") dan 3 item dari pujian yang disebut (Nampak kemas / Lagi smart / Harga murah).
