@@ -5,7 +5,6 @@ REMOVE = [
     (6.95, 7.52),    # "Haa,"
     (11.10, 12.18),  # "Okay. Haa,"
     (14.32, 14.76),  # "Haa,"
-    (18.85, 19.36),  # "Haa,"
     (20.70, 21.10),  # "Haa,"
 ]
 SRC_END = 30.90     # bunyi sampah selepas 31.0
@@ -13,7 +12,7 @@ TAIL = 1.0
 PUNCH_Y = 0.5         # tiada muka (badan + kasut)
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
-END = 22.30
+END = 22.81
 HEAD_Y = 165          # tiada muka; tajuk panjang bertindih pil label → turun sedikit
 LABEL_Y = 46
 PHOTO = dict(at=2.0, crop=(0, 760, 1080, 820))   # dua kasut penuh
@@ -44,18 +43,18 @@ HEADLINES = [  # (mula, tamat, [("teks", hijau?)])
     (11.90, 13.95, G(("Boleh ", False), ("cuci", True), (" ✓", False))),
 ]
 PANELS = [
-    dict(start=14.04, end=18.25, label="tapak luar", title=("Memang", "anti-slip."),
-         items=[(14.96, "01", G(("Anti-", False), ("slip", True))), (16.44, "02", "Lantai basah"),
-                (17.50, "03", G(("Lebih ", False), ("selamat", True)))]),
+    dict(start=14.10, end=18.75, label="tapak luar", title=("Memang", "anti-slip."),
+         items=[(15.44, "01", G(("Anti-", False), ("slip", True))), (16.96, "02", "Lantai basah"),
+                (17.98, "03", G(("Lebih ", False), ("selamat", True)))]),
 ]
 CAPTIONS += [
-    (15.90, [("Tapak", 14.04, False), ("dia", 14.22, False), ("tengok", 14.40, False), ("memang", 14.68, False), ("anti-slip", 14.96, True)]),
-    (17.40, [("Jalan", 15.94, False), ("kat", 16.22, False), ("lantai", 16.44, False), ("basah", 16.86, True)]),
-    (18.25, [("lebih", 17.50, False), ("selamat", 17.60, True)]),
+    (16.30, [("Tapak", 14.14, False), ("dia", 14.74, False), ("tengok", 14.92, False), ("memang", 15.16, False), ("anti-slip", 15.44, True)]),
+    (17.90, [("Jalan", 16.38, False), ("kat", 16.72, False), ("lantai", 16.96, False), ("basah", 17.38, True)]),
+    (18.75, [("lebih", 17.98, False), ("selamat", 18.12, True)]),
 ]
-CTA = dict(at=18.34, y=1150, kicker="LAIN DARIPADA LAIN", name=[G(("Kasut", False)), G(("Berlubang", True))],
+CTA = dict(at=18.86, y=1150, kicker="LAIN DARIPADA LAIN", name=[G(("Kasut", False)), G(("Berlubang", True))],
            desc=G(("Udara masuk. ", False), ("Tapak span", True), (" · anti-slip.", False)),
-           button="Tekan beg kuning", button_at=19.00)
+           button="Tekan beg kuning", button_at=19.50)
 COVERS = [  # at = masa video ASAL
     dict(at=2.0, label="kasut ni", kicker="Lain daripada lain", name=[G(("Kasut", False)), G(("Berlubang", True))],
          points=[G(("Udara ", False), ("masuk", True)), G(("Tapak ", False), ("span", True))]),
