@@ -17,6 +17,7 @@ LABEL_Y = 46          # pil mono kiri atas
 # ada ruang atas kepala (tajuk bertindih pil label pada 80/105) → HEAD_Y≈165
 # tiada muka (badan + produk sahaja) → HEAD_Y≈165, PUNCH_Y 0.5
 # kepala dekat atas tapi ada sedikit ruang → HEAD_Y≈80 + tamatkan pil label sebelum senarai ✓/✗
+# duduk bersila, kepala dekat atas + punch-in, tajuk pendek sahaja → HEAD_Y≈80 + LABELS kosong (tiada pil)
 # kepala di bucu atas frame (tiada ruang) → HEAD_Y≈640, HOOK y≈420, CAPTION_Y≈1640
 # berdiri, kepala di atas frame (shot lebar + close-up) → HEAD_Y≈800, HOOK x=40 y≈620
 # duduk atas produk, kepala di atas frame → HEAD_Y≈640, HOOK x=40 y≈880 (y 1150 kena kapsyen 1380)

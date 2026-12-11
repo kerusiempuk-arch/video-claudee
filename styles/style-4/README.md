@@ -99,3 +99,7 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 ## Pelajaran (Kasut Slip-On – `projects/kasut_slipon.py`)
 1. **Masalah → jawapan**: masalah yang disebut jadi tajuk soalan ("Dah **pudar?**"), terus dijawab tajuk seterusnya ("Boleh **polish.**").
 2. **Produk tegak sepasang (kasut dipegang menegak)**: crop `PHOTO` hampir segi empat (≈900×1000) – kad potong sedikit atas/bawah tapi kedua-dua kasut masih nampak.
+
+## Pelajaran (Tai Chi Wellness Patch 2 – `projects/taichi_patch.py`)
+1. **Duduk bersila, kepala dekat atas frame + punch-in, tajuk pendek sahaja** (tiada senarai ✓): `HEAD_Y≈80` dan **tiada pil label** (`LABELS` kosong) – pil bertindih tajuk/kepala. Semak snapshot.
+2. **Ayat tergantung sebelum CTA** ("Semenjak pakai ini, nak tahu…" lalu "Apa pun yang nak tahu dia punya potensi macam mana, cuba dapatkan…") → buang ambilan tergantung, simpan ayat lengkap yang terus masuk ke CTA.
