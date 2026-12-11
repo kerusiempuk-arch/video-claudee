@@ -70,7 +70,7 @@ CTA = dict(at=22.44, y=1150, kicker="STAINLESS STEEL", name=[G(("Paip", False)),
            desc=G(("Tak berkarat. ", False), ("Siap filter", True), (" · senang pasang.", False)),
            button="Tekan beg kuning", button_at=22.54)
 COVERS = [  # at = masa ASAL
-    dict(at=26.0, label="stainless steel", kicker="Tak berkarat", name=[G(("Paip", False)), G(("Singki", True))],
+    dict(at=12.5, label="stainless steel", kicker="Tak berkarat", name=[G(("Paip", False)), G(("Singki", True))],
          points=[G(("Siap ada ", False), ("filter", True))]),
     dict(at=17.0, label="boleh adjust", kicker="Senang pasang", name=[G(("Paip", False)), G(("Singki", True))],
          points=[G(("Boleh ", False), ("bengkok", True), (" ikut kesesuaian", False)), G(("Harga ", False), ("murah", True))]),
