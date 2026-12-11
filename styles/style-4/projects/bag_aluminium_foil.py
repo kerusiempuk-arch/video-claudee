@@ -1,4 +1,4 @@
-# Beg Zip Sayur (Drive 1udz5np-k22SPHr6pGA38Dp2GoeWuIgiD)
+# Bag Aluminium Foil (Drive 1udz5np-k22SPHr6pGA38Dp2GoeWuIgiD)
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (0.0, 1.88),     # bisikan/bunyi sebelum "Nak simpan sayur"
@@ -35,7 +35,7 @@ CAPTIONS = [
     (21.10, [("Senang", 20.26, False), ("nak", 20.32, False), ("buka,", 20.48, True)]),
     (22.65, [("senang", 21.24, False), ("nak", 21.56, False), ("tutup.", 21.76, True)]),
 ]
-HOOK = dict(end=4.45, x=40, y=620, kicker="Simpan sayur", title="Sayur.", title_at=0.3,
+HOOK = dict(end=4.45, x=40, y=620, kicker="Bag aluminium foil", title="Sayur.", title_at=0.3,
             sub=[(G(("Cili", True), (" · ", False)), 2.30),
                  (G(("Serai", True)), 3.50)])
 LABELS = [  # (mula, tamat, teks)
@@ -59,12 +59,12 @@ PANELS = [
                 (10.74, "02", G(("Lebih ", False), ("bersih", True))),
                 (12.24, "03", G(("Susah ", False), ("rosak", True)))]),
 ]
-CTA = dict(at=22.70, y=1150, kicker="SIMPAN SAYUR", name=[G(("Beg Zip", False)), G(("Sayur", True))],
+CTA = dict(at=22.70, y=1150, kicker="SIMPAN SAYUR", name=[G(("Bag", False)), G(("Aluminium Foil", True))],
            desc=G(("Sayur lebih segar. ", False), ("Tahan lama", True), (".", False)),
            button="Tekan beg kuning", button_at=22.85)
 COVERS = [  # at = masa ASAL
-    dict(at=3.0, label="simpan sayur", kicker="Lebih segar", name=[G(("Beg Zip", False)), G(("Sayur", True))],
+    dict(at=3.0, label="simpan sayur", kicker="Lebih segar", name=[G(("Bag", False)), G(("Aluminium Foil", True))],
          points=[G(("Tahan ", False), ("lama", True)), G(("Pelbagai ", False), ("saiz", True))]),
-    dict(at=26.2, label="penutup zip", kicker="Senang buka, senang tutup", name=[G(("Beg Zip", False)), G(("Sayur", True))],
+    dict(at=26.2, label="penutup zip", kicker="Senang buka, senang tutup", name=[G(("Bag", False)), G(("Aluminium Foil", True))],
          points=[G(("Harga ", False), ("murah", True))]),
 ]
