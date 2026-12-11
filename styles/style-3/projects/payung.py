@@ -26,5 +26,9 @@ HEADS = [
     dict(start=17.78, end=22.32, kicker="Pemegang", title="Boleh gantung.",
          pills=[(19.3, "Gantung kat tali"), (20.8, "Senang pegang")]),
 ]
-IMAGES = []   # tiada screenshot listing lagi
+IMAGES = [  # screenshot listing dari owner (crop-listing.py + buang jalur hitam); 2 kad sahaja, ~1.4 s
+    dict(src="work/v1/img/cara_c.jpg", start=5.35, end=6.75),   # "payung ni auto, nak buka nak tutup" → Cara Penggunaan Payung (BM)
+    dict(src="work/v1/img/hook.jpg", start=19.3, end=20.7),     # "boleh gantung kat tali" → payung pemegang cangkuk (tile tengah listing 6/9)
+]
+# Dilangkau: saiz 95/105 cm, rib, UV, "4 models", LEXUZ hero, One-Click/cap — tak disebut dalam video.
 CTA = dict(start=22.32, text="Beli di beg kuning")   # "Berminat dengan payung auto ni, klik link di bawah"
