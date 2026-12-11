@@ -108,3 +108,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Gagap perkataan berulang** ("Gantung pada pokok, pokok contoh…"): semak tenaga bunyi (RMS) dahulu, **simpan perkataan pertama yang lengkap**, buang yang kedua – buang yang pertama memotong hujung ayat ("pok…").
 2. **Pil label bertindih tajuk panjang** (`check` error: "Pokok sayur ✓" vs pil "GANTUNG PADA"): guna label satu perkataan ("pokok") atau tunjuk label hanya semasa tajuk pendek.
 3. **Masalah tanpa produk pembanding** ("Serangga ke, apa-apa yang mengganggu pokok sayur ke, ni senang"): senarai **✗** ("**Serangga** ✗", "Ganggu **pokok** ✗"), kemudian panel menjawabnya pada ayat yang disebut ("Ini **senang.**": Tanpa bahan kimia / Tanpa racun / Gam dua belah).
+
+## Pelajaran (Paip Singki – `projects/paip_singki.py`)
+1. **Mencangkung, kepala di bucu atas frame (shot lebar + punch-in)**: tajuk di paras dada `HEAD_Y≈800` – di 105 tajuk kena rambut dan bertindih pil label. Kad hook boleh kekal kanan atas (`HOOK x≈330`) kalau tak tutup muka. Semak snapshot.
+2. **Cover A**: pilih frame di mana **seluruh produk** nampak (cth. mangkuk penapis + hos), bukan sebahagian sahaja – semak cover sebelum hantar.
+3. **Perkataan tak jelas** (Whisper tak pasti walaupun transkrip semula klip pendek): kekalkan suara, **jangan tulis kapsyen** untuknya – jangan teka perkataan.
