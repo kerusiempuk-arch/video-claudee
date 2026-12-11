@@ -13,7 +13,7 @@ PUNCH_Y = 0.25        # tiada muka (tangan + produk) → 0.5
 END = 0.0
 HEAD_Y = 105          # tajuk atas (di atas kepala; naikkan/turunkan ikut snapshot)
 LABEL_Y = 46          # pil mono kiri atas
-# tajuk panjang bertindih pil label & ada ruang atas kepala → HEAD_Y≈165
+# ada ruang atas kepala (tajuk bertindih pil label pada 80/105) → HEAD_Y≈165
 # kepala dekat atas tapi ada sedikit ruang → HEAD_Y≈80 + tamatkan pil label sebelum senarai ✓/✗
 # kepala di bucu atas frame (tiada ruang) → HEAD_Y≈640, HOOK y≈420, CAPTION_Y≈1640
 # berdiri, kepala di atas frame (shot lebar + close-up) → HEAD_Y≈800, HOOK x=40 y≈620

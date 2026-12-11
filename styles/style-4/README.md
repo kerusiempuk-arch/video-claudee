@@ -65,3 +65,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 
 ## Pelajaran (Tali Ampaian windproof – `projects/tali_ampaian.py`)
 1. **Banding dengan "tali biasa"** (yang biasa / lama): tajuk "Tali **biasa**" (pil label "tali biasa"), kemudian kelemahannya sebagai senarai **✗** ("Hanger **rapat** ✗", "Susah **kering** ✗"), lalu panel ciri produk menjawabnya ("Ada **penyangkut.**": hanger di hujung / tak payah ikat / boleh cangkuk saja). Sama corak dengan Lighter USB – guna setiap kali produk dibanding dengan versi biasa.
+
+## Pelajaran (Beg Guni – `projects/beg_guni.py`)
+1. **Ada ruang atas kepala + pil label setiap bahagian**: `HEAD_Y≈165` – pada 80 tajuk bertindih pil label ("● BUKAAN ZIP" tertutup). Semak snapshot shot punch-in (kepala naik).
+2. **Senarai "sesuai untuk"** (tempat / pengguna): satu tajuk ✓ setiap item ("Balik **kampung** ✓", "Pergi **travel** ✓", "Satu **family** ✓"), pil label "sesuai untuk" kekal sepanjang senarai.
+3. **Panel pada ayat pujian kualiti** ("sangat berkualiti, susah nak rosak"): tajuk "Sangat **berkualiti.**", 3 item dari ayat berlainan (Warna cerah / Zip berkualiti / Susah rosak).
