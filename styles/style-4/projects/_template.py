@@ -20,6 +20,7 @@ LABEL_Y = 46          # pil mono kiri atas
 # kepala di bucu atas frame (tiada ruang) → HEAD_Y≈640, HOOK y≈420, CAPTION_Y≈1640
 # berdiri, kepala di atas frame (shot lebar + close-up) → HEAD_Y≈800, HOOK x=40 y≈620
 # duduk atas produk, kepala di atas frame → HEAD_Y≈640, HOOK x=40 y≈880 (y 1150 kena kapsyen 1380)
+# berdiri, kepala di atas, produk dipegang ke kanan + punch-in (dagu ~780) → HEAD_Y≈870, HOOK x=40 y≈880
 # kepala di bucu atas + produk dipegang di dada → HEAD_Y≈1450 (bawah produk), CAPTION_Y≈1640, HOOK x=40 y≈1250
 # kepala di tengah frame + ada ruang atas → HOOK x≈300 y≈30 (tengah atas; x 560 tajuk terkeluar skrin)
 # banding "lama vs baru" → hook sub "Yang lama vs yang baru.", label "frame lama" + senarai ✗, panel "frame baru" menjawabnya

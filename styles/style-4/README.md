@@ -84,3 +84,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Video tanpa muka** (badan + produk sahaja): tajuk kekal di atas tetapi `HEAD_Y≈165` supaya tak bertindih pil label; `PUNCH_Y 0.5`.
 2. **"Haa" sebelum perkataan boleh jadi awal perkataan itu** ("ta-" dalam "tapak"): semak dengan transkrip klip pendek (dan RMS) sebelum masukkan ke `REMOVE`.
 3. **Banyak ciri pendek**: setiap satu jadi tajuk ("Tapak **span.**", "Kotor? **Berbau?**", "Boleh **cuci** ✓"); panel untuk satu ciri utama dengan 3 item dari ayat yang sama ("Memang **anti-slip.**": Anti-slip / Lantai basah / Lebih selamat).
+
+## Pelajaran (Fail Daun A4 – `projects/fail_butang.py`)
+1. **Berdiri, kepala di atas frame, produk dipegang ke kanan + punch-in (dagu ~780)**: tajuk di paras dada `HEAD_Y≈870` (640 kena dagu/mulut), kad hook kiri `HOOK x=40, y≈880`. Semak snapshot setiap tajuk.
+2. **"Hujan ke, ribut ke, terjatuh ke… isi dalam selamat"**: setiap keadaan jadi tajuk ✓ ("**Hujan** ✓", "**Ribut** ✓", "**Terjatuh** ✓") ditutup dengan ayat hasil yang disebut ("Isi **selamat.**"), label pil "isi selamat".
+3. **Produk potret (fail/dokumen A4)**: crop `PHOTO` ~4:3 pada bahagian atas produk (penutup + butang + sedikit isi), cth. `(330, 880, 750, 570)` – crop potret penuh dipotong teruk oleh `object-fit: cover`.
