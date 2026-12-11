@@ -95,3 +95,7 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 2. **Mula semula di tengah ayat** ("Harga, memang ber-…" → "Harga memang sangat murah") → buang ambilan yang tergantung. Transkrip pelik di situ ("berharga", perkataan PANJANG) → semak dengan transkrip klip pendek video ASAL sebelum potong.
 3. **Banding dengan slipper / barang biasa dalam satu ayat sahaja** → satu tajuk ✗ ("Asyik **slipper** ✗", pil label "berbanding") terus ke panel; tak perlu senarai ✗ panjang.
 4. **Panel tanpa spesifikasi**: tajuk panel dari pujian ("Nampak **kemas.**") dan 3 item dari pujian yang disebut (Nampak kemas / Lagi smart / Harga murah).
+
+## Pelajaran (Kasut Slip-On – `projects/kasut_slipon.py`)
+1. **Masalah → jawapan**: masalah yang disebut jadi tajuk soalan ("Dah **pudar?**"), terus dijawab tajuk seterusnya ("Boleh **polish.**").
+2. **Produk tegak sepasang (kasut dipegang menegak)**: crop `PHOTO` hampir segi empat (≈900×1000) – kad potong sedikit atas/bawah tapi kedua-dua kasut masih nampak.
