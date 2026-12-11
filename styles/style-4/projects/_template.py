@@ -2,6 +2,7 @@
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     # bunyi angin luar rumah → jeda senyap tak dikesan auto: buang jeda secara manual di sini
+    # bunyi barang berlaga antara ayat ("BUNYI PENDEK?", tiada perkataan dalam transkrip ASAL) → buang di sini
     # CTA diulang beberapa kali → simpan ambilan TERAKHIR yang terus ke "dapatkan di beg kuning"
     # (mula, tamat),  # "aa" / "okay" / ayat ulang (simpan ayat pembuka/lengkap)
 ]

@@ -74,3 +74,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 ## Pelajaran (Magnetic Frame – frame lama vs baru, `projects/magnetic_frame2.py`)
 1. **Video banding "yang lama vs yang baru"**: hook "Yang **lama** vs yang **baru**." (kicker "Frame lama vs baru"), pil label "frame lama" + kelemahannya sebagai senarai **✗** ("Jatuh **rosak** ✗", "**Pecah** ✗"), kemudian panel "frame baru" menjawabnya ("Dia **bermagnet.**": Bermagnet / Senang buka / Tanggal & lekat).
 2. **Kepala di tengah frame, ada ruang atas kepala**: kad hook di tengah atas `HOOK x≈300, y≈30` – di x 560 tajuk panjang ("Magnetic.") terkeluar skrin kanan, di y 120 kad kena atas kepala. Semak snapshot.
+
+## Pelajaran (Set Sudip 5 in 1 – `projects/set_sudip.py`)
+1. **Ciri disebut sebelum kegunaan**: panel dahulu, dibuka pada ayat pujian ("Sangat **selesa.**": Pemegang selesa / Kaler menarik / Stainless steel), kemudian senarai ✓ kegunaan ("Masak **nasi** ✓", "**Goreng** ✓", "Kacau **kuah** ✓", "Kacau **sayur** ✓", "Semua **boleh.**").
+2. **Nama produk disebut dalam loghat** ("sodik") → tulis ejaan baku ("Sudip") dalam kapsyen, CTA dan cover.
+3. **Bunyi barang berlaga antara ayat** (sudip berlaga selepas "tak berkarat", selepas "gorengkan"): amaran "BUNYI PENDEK?" – bila transkrip ASAL tiada perkataan di situ, buang secara manual dalam `REMOVE`.
