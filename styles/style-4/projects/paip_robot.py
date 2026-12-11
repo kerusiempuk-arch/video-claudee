@@ -70,8 +70,8 @@ CTA = dict(at=26.09, y=1150, kicker="PUSING 360°", name=[G(("Paip Tangan", Fals
            desc=G(("Sambung ke dinding. ", False), ("Laras air", True), (" ikut suka.", False)),
            button="Tekan beg kuning", button_at=27.25)
 COVERS = [
-    dict(at=46.5, label="paip mekanikal", kicker="Pusing 360°", name=[G(("Paip Tangan", False)), G(("Robot", True))],
+    dict(at=2.0, label="paip mekanikal", kicker="Pusing 360°", name=[G(("Paip Tangan", False)), G(("Robot", True))],
          points=[G(("Pusing ", False), ("360°", True)), G(("Laras ", False), ("air keluar", True))]),
-    dict(at=3.5, label="paip tangan robot", kicker="Boleh adjust", name=[G(("Paip Tangan", False)), G(("Robot", True))],
+    dict(at=10.0, label="paip tangan robot", kicker="Boleh adjust", name=[G(("Paip Tangan", False)), G(("Robot", True))],
          points=[G(("Sambung ke ", False), ("dinding", True))]),
 ]
