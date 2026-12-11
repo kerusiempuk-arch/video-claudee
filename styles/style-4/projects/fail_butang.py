@@ -1,4 +1,4 @@
-# Fail Butang A4 (Drive 16UNTaTdDF20MFBGymCp_6Hlwi6SzV16R)
+# Fail Daun A4 (Drive 16UNTaTdDF20MFBGymCp_6Hlwi6SzV16R)
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (11.70, 11.96),  # okay
@@ -26,7 +26,7 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)])
     (9.75, [("Ini", 8.74, False), ("butang", 9.04, True), ("ni", 9.54, False)]),
     (10.90, [("Kita", 9.82, False), ("butang", 10.02, True), ("saja", 10.50, False)]),
 ]
-HOOK = dict(end=1.72, x=40, y=880, kicker="Fail butang A4", title="Spesial.", title_at=0.36,
+HOOK = dict(end=1.72, x=40, y=880, kicker="Fail daun A4", title="Spesial.", title_at=0.36,
             sub=[(G(("Yang spesial ", False), ("fail ni", True)), 1.10)])
 LABELS = [  # (mula, tamat, teks)
     (1.76, 6.90, "isi selamat"),
@@ -48,7 +48,7 @@ HEADLINES = [  # (mula, tamat, [("teks", hijau?)])
     (24.86, 28.50, G(("Letak ", False), ("nama", True), (" ✓", False))),
 ]
 PANELS = [  # panel navy skrin penuh + senarai 01/02/03 + gambar produk + PiP
-    dict(start=11.00, end=15.60, label="kelebihan", title=("Fail", "butang."),
+    dict(start=11.00, end=15.60, label="kelebihan", title=("Fail", "daun."),
          items=[(11.52, "01", G(("Barang ", False), ("tak jatuh", True))),
                 (12.98, "02", G(("Hujan ", False), ("tak basah", True))),
                 (14.38, "03", G(("Pelbagai ", False), ("color", True)))]),
@@ -69,12 +69,12 @@ CAPTIONS += [
     (28.54, [("Senang", 28.04, True)]),
 ]
 CAPTIONS.sort(key=lambda c: c[1][0][1])
-CTA = dict(at=28.56, y=1150, kicker="KALIS HUJAN", name=[G(("Fail Butang", False)), G(("Saiz A4", True))],
+CTA = dict(at=28.56, y=1150, kicker="KALIS HUJAN", name=[G(("Fail Daun", False)), G(("Saiz A4", True))],
            desc=G(("Isi selamat. ", False), ("Pelbagai color", True), (" · ada label.", False)),
            button="Tekan beg kuning", button_at=30.50)
 COVERS = [  # at = masa ASAL
-    dict(at=43.0, label="saiz a4", kicker="Kalis hujan", name=[G(("Fail Butang", False)), G(("Saiz A4", True))],
+    dict(at=43.0, label="saiz a4", kicker="Kalis hujan", name=[G(("Fail Daun", False)), G(("Saiz A4", True))],
          points=[G(("Isi ", False), ("selamat", True)), G(("Pelbagai ", False), ("color", True))]),
-    dict(at=22.0, label="pelbagai color", kicker="Bawa ke sekolah", name=[G(("Fail Butang", False)), G(("Saiz A4", True))],
+    dict(at=22.0, label="pelbagai color", kicker="Bawa ke sekolah", name=[G(("Fail Daun", False)), G(("Saiz A4", True))],
          points=[G(("Ada ", False), ("butang", True), (" · ada label", False))]),
 ]
