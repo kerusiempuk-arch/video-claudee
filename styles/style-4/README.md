@@ -70,3 +70,7 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Ada ruang atas kepala + pil label setiap bahagian**: `HEAD_Y≈165` – pada 80 tajuk bertindih pil label ("● BUKAAN ZIP" tertutup). Semak snapshot shot punch-in (kepala naik).
 2. **Senarai "sesuai untuk"** (tempat / pengguna): satu tajuk ✓ setiap item ("Balik **kampung** ✓", "Pergi **travel** ✓", "Satu **family** ✓"), pil label "sesuai untuk" kekal sepanjang senarai.
 3. **Panel pada ayat pujian kualiti** ("sangat berkualiti, susah nak rosak"): tajuk "Sangat **berkualiti.**", 3 item dari ayat berlainan (Warna cerah / Zip berkualiti / Susah rosak).
+
+## Pelajaran (Magnetic Frame – frame lama vs baru, `projects/magnetic_frame2.py`)
+1. **Video banding "yang lama vs yang baru"**: hook "Yang **lama** vs yang **baru**." (kicker "Frame lama vs baru"), pil label "frame lama" + kelemahannya sebagai senarai **✗** ("Jatuh **rosak** ✗", "**Pecah** ✗"), kemudian panel "frame baru" menjawabnya ("Dia **bermagnet.**": Bermagnet / Senang buka / Tanggal & lekat).
+2. **Kepala di tengah frame, ada ruang atas kepala**: kad hook di tengah atas `HOOK x≈300, y≈30` – di x 560 tajuk panjang ("Magnetic.") terkeluar skrin kanan, di y 120 kad kena atas kepala. Semak snapshot.
