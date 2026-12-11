@@ -33,3 +33,6 @@ IMAGES = [  # screenshot listing dari owner (crop-listing.py + buang jalur hitam
 ]
 # Dilangkau: saiz 95/105 cm, rib, UV, "4 models", LEXUZ hero, One-Click/cap — tak disebut dalam video.
 CTA = dict(start=20.95, text="Beli di beg kuning")   # "Berminat dengan payung auto ni, klik link di bawah"
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 2.3 work/v1/cover.png --style 3 --title "Payung Auto." \
+#   --kicker "Senang buka · Tutup sendiri" --pills "Hujan · panas,Boleh gantung,Design menarik" --pos bottom --y 1180
+#   (t 2.3 paling tajam, payung terbuka penuh + muka; teks di bawah tangan supaya pemegang & payung nampak)
