@@ -4,6 +4,7 @@ REMOVE = [
     # bunyi angin luar rumah → jeda senyap tak dikesan auto: buang jeda secara manual di sini
     # bunyi barang berlaga antara ayat ("BUNYI PENDEK?", tiada perkataan dalam transkrip ASAL) → buang di sini
     # CTA diulang beberapa kali → simpan ambilan TERAKHIR yang terus ke "dapatkan di beg kuning"
+    # gagap perkataan berulang ("pokok, pokok") → simpan perkataan PERTAMA yang lengkap (semak RMS), buang yang kedua
     # (mula, tamat),  # "aa" / "okay" / ayat ulang (simpan ayat pembuka/lengkap)
 ]
 # SRC_END = 0.0      # potong selepas ni (pilihan)
@@ -17,6 +18,7 @@ LABEL_Y = 46          # pil mono kiri atas
 # ada ruang atas kepala (tajuk bertindih pil label pada 80/105) → HEAD_Y≈165
 # tiada muka (badan + produk sahaja) → HEAD_Y≈165, PUNCH_Y 0.5
 # kepala dekat atas tapi ada sedikit ruang → HEAD_Y≈80 + tamatkan pil label sebelum senarai ✓/✗
+# tajuk panjang bertindih pil label → label satu perkataan ("pokok") atau label hanya semasa tajuk pendek
 # duduk bersila, kepala dekat atas + punch-in, tajuk pendek sahaja → HEAD_Y≈80 + LABELS kosong (tiada pil)
 # kepala di bucu atas frame (tiada ruang) → HEAD_Y≈640, HOOK y≈420, CAPTION_Y≈1640
 # berdiri, kepala di atas frame (shot lebar + close-up) → HEAD_Y≈800, HOOK x=40 y≈620

@@ -103,3 +103,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 ## Pelajaran (Tai Chi Wellness Patch 2 – `projects/taichi_patch.py`)
 1. **Duduk bersila, kepala dekat atas frame + punch-in, tajuk pendek sahaja** (tiada senarai ✓): `HEAD_Y≈80` dan **tiada pil label** (`LABELS` kosong) – pil bertindih tajuk/kepala. Semak snapshot.
 2. **Ayat tergantung sebelum CTA** ("Semenjak pakai ini, nak tahu…" lalu "Apa pun yang nak tahu dia punya potensi macam mana, cuba dapatkan…") → buang ambilan tergantung, simpan ayat lengkap yang terus masuk ke CTA.
+
+## Pelajaran (Pelekat Serangga – `projects/pelekat_serangga.py`)
+1. **Gagap perkataan berulang** ("Gantung pada pokok, pokok contoh…"): semak tenaga bunyi (RMS) dahulu, **simpan perkataan pertama yang lengkap**, buang yang kedua – buang yang pertama memotong hujung ayat ("pok…").
+2. **Pil label bertindih tajuk panjang** (`check` error: "Pokok sayur ✓" vs pil "GANTUNG PADA"): guna label satu perkataan ("pokok") atau tunjuk label hanya semasa tajuk pendek.
+3. **Masalah tanpa produk pembanding** ("Serangga ke, apa-apa yang mengganggu pokok sayur ke, ni senang"): senarai **✗** ("**Serangga** ✗", "Ganggu **pokok** ✗"), kemudian panel menjawabnya pada ayat yang disebut ("Ini **senang.**": Tanpa bahan kimia / Tanpa racun / Gam dua belah).
