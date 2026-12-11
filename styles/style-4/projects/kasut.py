@@ -1,4 +1,4 @@
-# Kasut lelaki slip-on (Drive 1BJiYpAy0H9doAjcUhrVb9TXhIPk_eUdl)
+# Kasut Slip-On (Drive 1BJiYpAy0H9doAjcUhrVb9TXhIPk_eUdl)
 REMOVE = [
     (3.38, 3.66),     # "Haa" sebelum "kalau"
     (13.95, 14.40),   # "Okay."
@@ -31,7 +31,7 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)])
     (14.56, [("Harga", 13.82, False), ("memang", 14.24, False)]),
     (15.25, [("sangat", 14.56, False), ("murah.", 14.84, True)]),
 ]
-HOOK = dict(end=2.98, x=40, y=110, kicker="Kasut lelaki", title="Smart.", title_at=0.30,
+HOOK = dict(end=2.98, x=40, y=110, kicker="Kasut slip-on", title="Smart.", title_at=0.30,
             sub=[(G(("Pakai ", False), ("kasut", True), (" ni", False)), 1.40), (G((" lagi ", False), ("smart", True)), 2.18)])
 LABELS = [  # (mula, tamat, teks)
     (3.16, 5.85, "kasut ni"),
@@ -51,12 +51,12 @@ PANELS = [
          items=[(11.64, "01", G(("Sangat ", False), ("selesa", True))), (12.68, "02", "Nampak simple"),
                 (14.84, "03", G(("Harga ", False), ("murah", True)))]),
 ]
-CTA = dict(at=15.36, y=1150, kicker="NAK TAHU BERAPA?", name=[G(("Kasut", False)), G(("Smart", True))],
+CTA = dict(at=15.36, y=1150, kicker="NAK TAHU BERAPA?", name=[G(("Kasut", False)), G(("Slip-On", True))],
            desc=G(("Tapak ", False), ("anti-slip", True), (". Boleh polish · harga murah.", False)),
            button="Tekan beg kuning", button_at=15.50)
 COVERS = [  # at = masa video ASAL
-    dict(at=25.5, label="kasut lelaki", kicker="Pakai lagi smart", name=[G(("Kasut", False)), G(("Smart", True))],
+    dict(at=25.5, label="kasut slip-on", kicker="Pakai lagi smart", name=[G(("Kasut", False)), G(("Slip-On", True))],
          points=[G(("Tapak ", False), ("anti-slip", True))]),
-    dict(at=9.0, label="tapak dia", kicker="Lantai basah tak licin", name=[G(("Kasut", False)), G(("Smart", True))],
+    dict(at=9.0, label="tapak dia", kicker="Lantai basah tak licin", name=[G(("Kasut", False)), G(("Slip-On", True))],
          points=[G(("Boleh ", False), ("polish", True)), G(("Harga ", False), ("murah", True))]),
 ]
