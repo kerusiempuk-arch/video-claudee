@@ -2,6 +2,7 @@
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     # bunyi angin luar rumah → jeda senyap tak dikesan auto: buang jeda secara manual di sini
+    # bunyi barang berlaga antara ayat ("BUNYI PENDEK?", tiada perkataan dalam transkrip ASAL) → buang di sini
     # CTA diulang beberapa kali → simpan ambilan TERAKHIR yang terus ke "dapatkan di beg kuning"
     # (mula, tamat),  # "aa" / "okay" / ayat ulang (simpan ayat pembuka/lengkap)
 ]
@@ -13,12 +14,14 @@ PUNCH_Y = 0.25        # tiada muka (tangan + produk) → 0.5
 END = 0.0
 HEAD_Y = 105          # tajuk atas (di atas kepala; naikkan/turunkan ikut snapshot)
 LABEL_Y = 46          # pil mono kiri atas
-# tajuk panjang bertindih pil label & ada ruang atas kepala → HEAD_Y≈165
+# ada ruang atas kepala (tajuk bertindih pil label pada 80/105) → HEAD_Y≈165
 # kepala dekat atas tapi ada sedikit ruang → HEAD_Y≈80 + tamatkan pil label sebelum senarai ✓/✗
 # kepala di bucu atas frame (tiada ruang) → HEAD_Y≈640, HOOK y≈420, CAPTION_Y≈1640
 # berdiri, kepala di atas frame (shot lebar + close-up) → HEAD_Y≈800, HOOK x=40 y≈620
 # duduk atas produk, kepala di atas frame → HEAD_Y≈640, HOOK x=40 y≈880 (y 1150 kena kapsyen 1380)
 # kepala di bucu atas + produk dipegang di dada → HEAD_Y≈1450 (bawah produk), CAPTION_Y≈1640, HOOK x=40 y≈1250
+# kepala di tengah frame + ada ruang atas → HOOK x≈300 y≈30 (tengah atas; x 560 tajuk terkeluar skrin)
+# banding "lama vs baru" → hook sub "Yang lama vs yang baru.", label "frame lama" + senarai ✗, panel "frame baru" menjawabnya
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
 PHOTO = dict(at=0.0, crop=(40, 830, 1000, 760))   # gambar produk (masa ASAL, crop dalam 1080×1920)
 G = lambda *p: list(p)   # [("teks", hijau?)]
