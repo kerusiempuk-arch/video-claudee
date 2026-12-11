@@ -79,3 +79,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Ciri disebut sebelum kegunaan**: panel dahulu, dibuka pada ayat pujian ("Sangat **selesa.**": Pemegang selesa / Kaler menarik / Stainless steel), kemudian senarai ✓ kegunaan ("Masak **nasi** ✓", "**Goreng** ✓", "Kacau **kuah** ✓", "Kacau **sayur** ✓", "Semua **boleh.**").
 2. **Nama produk disebut dalam loghat** ("sodik") → tulis ejaan baku ("Sudip") dalam kapsyen, CTA dan cover.
 3. **Bunyi barang berlaga antara ayat** (sudip berlaga selepas "tak berkarat", selepas "gorengkan"): amaran "BUNYI PENDEK?" – bila transkrip ASAL tiada perkataan di situ, buang secara manual dalam `REMOVE`.
+
+## Pelajaran (Kasut Berlubang – `projects/kasut_berlubang.py`)
+1. **Video tanpa muka** (badan + produk sahaja): tajuk kekal di atas tetapi `HEAD_Y≈165` supaya tak bertindih pil label; `PUNCH_Y 0.5`.
+2. **"Haa" sebelum perkataan boleh jadi awal perkataan itu** ("ta-" dalam "tapak"): semak dengan transkrip klip pendek (dan RMS) sebelum masukkan ke `REMOVE`.
+3. **Banyak ciri pendek**: setiap satu jadi tajuk ("Tapak **span.**", "Kotor? **Berbau?**", "Boleh **cuci** ✓"); panel untuk satu ciri utama dengan 3 item dari ayat yang sama ("Memang **anti-slip.**": Anti-slip / Lantai basah / Lebih selamat).

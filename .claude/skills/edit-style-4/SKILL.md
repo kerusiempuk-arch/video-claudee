@@ -38,6 +38,9 @@ Then fill (all overlay times = CUT times):
 - Outdoor wind noise → auto silence detection keeps the pauses: remove them by hand in `REMOVE` (check RMS / re-transcribe short pieces), and check words split by a long pause ("pakai … USB") with a short-clip transcript before cutting.
 - "# BUNYI PENDEK?" suggestions can be the start of a word — check the word times in the ORIGINAL transcript before adding them to `REMOVE`, and re-listen to the last sentence of the preview. Real clatter between sentences (utensils knocking, e.g. after "tak berkarat") → when the original transcript has no word there, remove it by hand in `REMOVE`.
 - `COVERS` A (looking at camera, product whole) + B (other angle / uses). Product that lights up (lamp, LED, tester) → pick a B frame where the light is clearly on (check a few nearby frames).
+- No face in frame (torso + product only) → headlines stay at the top with `HEAD_Y≈165` (clear of the label pill), `PUNCH_Y 0.5`.
+- A "haa" right before a word can be the start of that word ("ta-" of "tapak") → check with a short-clip transcript + RMS before adding it to `REMOVE`.
+- Many short features → one headline each ("Tapak **span.**", "Kotor? **Berbau?**", "Boleh **cuci** ✓"); the panel takes one main feature with 3 items from the same sentence ("Memang **anti-slip.**": Anti-slip / Lantai basah / Lebih selamat).
 - A sentence repeated with a different ending ("Dia ada dua jenis. Dia lepe, dekatlah." / "…dia leper dan dia bunga.") → keep the complete take.
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf
