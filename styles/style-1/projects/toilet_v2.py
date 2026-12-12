@@ -71,8 +71,8 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = [(6.14, 6.74, "kuat", True)]
 COVERS = [
-    dict(at=1.5, name="Portable Toilet", points=["sangat kuat", "ada baldi", "anti-slip"]),
-    dict(at=27.5, name="Portable Toilet", points=["ada baldi", "tempat sandar", "letak tangan"]),
+    dict(at=1.0, name="Portable Toilet", points=["sangat kuat", "ada baldi", "anti-slip"]),
+    dict(at=26.0, name="Portable Toilet", points=["ada baldi", "tempat sandar", "tak licin"]),
 ]
 CTA = dict(title="berbaloi", title_at=26.29, title_y=230, card_at=27.01, card_y=1460,
            card_label="Portable Toilet", name="Portable Toilet", tags="kuat · ada baldi · anti-slip",
