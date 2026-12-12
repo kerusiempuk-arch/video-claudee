@@ -104,8 +104,8 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 BIG_WORDS = [(16.58, 18.20, "garam", True)]  # "sesuai." dibuang: tutup muka
 COVERS = [  # at = masa video ASAL
-    dict(at=73.0, name="Beg Terapi Garam", points=["Tak payah panaskan", "Set masa 30–60 minit", "9 level panas"]),
-    dict(at=38.0, name="Beg Terapi Garam", points=["Set masa", "9 level panas", "Ada tali"]),
+    dict(at=72.5, name="Beg Terapi Garam", points=["Tak payah panaskan", "Set masa 30–60 minit", "9 level panas"]),
+    dict(at=36.5, name="Beg Terapi Garam", points=["Set masa", "9 level panas", "Ada tali"]),
 ]
 CTA = dict(title="garam", title_at=54.62, title_y=650, card_at=54.90, card_y=1460,
            card_label="Terapi Garam", name="Beg Terapi Garam", tags="set masa · 9 level · ada tali",
