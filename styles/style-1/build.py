@@ -151,9 +151,9 @@ def blue_share():
 
 
 def pick_caption_accent():
-    """Baju/latar biru di belakang kapsyen (≥ 15 % piksel) → kuning (biru-ungu tak nampak); lain → biru-ungu."""
+    """Baju/latar biru di belakang kapsyen (≥ 10 % piksel, cth. baju corak biru — video ninjago kapal 11 %) → kuning (biru-ungu tak nampak); lain → biru-ungu."""
     share = blue_share()
-    return (YELLOW_ACCENT if share >= 0.15 else ACCENT), share
+    return (YELLOW_ACCENT if share >= 0.10 else ACCENT), share
 
 
 def brighten_patch(y):
