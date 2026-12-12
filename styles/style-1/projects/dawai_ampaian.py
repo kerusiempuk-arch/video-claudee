@@ -80,7 +80,7 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 BIG_WORDS = []  # "cangkuk." tutup mata (muka di tengah) – dibuang
 COVERS = [  # at = masa video ASAL
-    dict(at=37.0, name="Dawai Ampaian", points=["Heavy duty", "Tak berkarat", "Salut plastik"]),
+    dict(at=37.4, name="Dawai Ampaian", points=["Heavy duty", "Tak berkarat", "Salut plastik"]),
     dict(at=13.0, name="Dawai Ampaian", points=["Cangkuk 2 hujung", "Tak payah ikat", "30 meter"]),
 ]
 PHOTOS = []
