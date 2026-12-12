@@ -1,5 +1,6 @@
 # Portable Toilet v2 – cara guna (Drive 1ECXhT19S3nh4SUxfjnyBMsaDXIeICbC1) — salin fail ni, isi ikut video. Contoh lengkap: styles/style-1/projects/boxer.py. Bina: python3 -I styles/style-1/build.py <raw.mp4> <fail ini> <work_dir>
-# RAW = work/v1/raw_blur.mp4 – plat kereta biru dikaburkan (jejak templat belakang kereta + sandaran warna biru, skrip sesi)
+# RAW = raw_blur.mp4 – plat kereta biru dikaburkan dengan tools/blur_plate_car.py:
+#   --ref 34.0 --car 745,795,170,110 --plate 788,851,58,22 --plate-tpl 752,828,130,64
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (3.20, 3.62),    # jeda
