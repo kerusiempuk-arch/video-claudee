@@ -66,7 +66,8 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)])
     (48.25, W_(("Kita", 46.66, False), ("letak", 47.24, False), ("kat pinggang", 47.60, True))),
     (49.60, W_(("kita", 48.26, False), ("ketatkan", 48.72, True))),
     (51.10, W_(("Ini", 49.62, False), ("dia", 49.90, False), ("ada tali", 50.06, True))),
-    (52.40, W_(("Sakit", 51.12, False), ("bahu", 51.76, True))),
+    (52.14, W_(("Sakit", 51.12, False), ("bahu", 51.76, True))),
+    (52.72, W_(("drive", 52.16, True), ("kereta", 52.56, False))),
     (53.65, W_(("jauh-jauh", 52.74, False), ("ke", 53.38, False))),
     (54.60, W_(("Sangat", 53.68, False), ("sesuai", 54.02, True))),
     (55.72, W_(("Berminat", 54.62, False), ("dengan", 55.14, False))),
@@ -98,6 +99,7 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (45.24, 46.60, "sakit pinggang ✓", 110, 420, 1.5),
     (50.06, 51.10, "ada tali ✓", 50, 250, 2.0),
     (51.12, 53.60, "sakit bahu ✓", 50, 250, 2.0),
+    (52.16, 53.60, "drive jauh ✓", 80, 320, -1.5),
 ]
 CIRCLES = []
 BIG_WORDS = [(16.58, 18.20, "garam", True)]  # "sesuai." dibuang: tutup muka
