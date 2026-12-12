@@ -8,7 +8,7 @@ REMOVE = [
     (13.95, 14.75),  # "okey"
     (18.93, 19.58),  # "okay"
     (24.88, 26.40),  # "Kalau tak nak." (ayat tak habis, ulang)
-    (32.15, 32.75),  # "okay"
+    (32.15, 34.50),  # "okay" + "harga sangat murah" (owner: buang)
     (38.36, 38.56),  # bunyi pendek sebelum "portable"
 ]
 SRC_END = 41.80        # potong TERUS selepas perkataan terakhir CTA ("… beg kuning") — owner tak mahu hujung senyap (atau orang keluar frame / kamera jatuh)
@@ -16,7 +16,7 @@ TAIL = 0.0            # tiada hujung senyap selepas "beg kuning" (owner, video s
 PUNCH_Y = 0.25        # punch-in fokus ke atas (muka); tiada muka (tangan + produk) → 0.5
 
 # ---------- overlay (build.py) – masa ikut video SELEPAS dipotong
-END = 31.88
+END = 30.31
 CAPTION_Y = 900       # banyak bahagian duduk atas produk -> paras dada
 CARD_Y = 1420
 ZOOM = 0.04
@@ -44,19 +44,18 @@ CAPTIONS = [
     (22.20, W_(("letak", 21.68, False), ("terus", 21.96, True))),
     (23.40, W_(("atas", 22.42, False), ("lubang jamban", 22.66, True))),
     (23.94, W_(("rumah", 23.42, False), ("kita", 23.62, False))),
-    (25.52, W_(("terus", 24.50, False), ("boleh", 24.72, False), ("guna", 24.92, True))),
-    (27.30, W_(("Harga", 25.95, False), ("sangat", 26.38, False), ("murah", 26.76, True))),
-    (28.56, W_(("harga", 27.34, False), ("sangat", 27.58, False), ("berbaloi", 27.86, True))),
-    (30.04, W_(("Berminat", 28.58, False), ("dengan", 29.18, False))),
-    (31.20, W_(("portable", 30.06, False), ("toilet", 30.42, True), ("ni", 30.82, False))),
-    (31.88, W_(("tekan", 31.22, False), ("beg kuning", 31.36, True), ("di bawah", 31.56, False))),
+    (25.45, W_(("terus", 24.50, False), ("boleh", 24.72, False), ("guna", 24.92, True))),
+    (26.99, W_(("Harga", 25.51, False), ("sangat", 26.01, False), ("berbaloi", 26.29, True))),
+    (28.47, W_(("Berminat", 27.01, False), ("dengan", 27.61, False))),
+    (29.63, W_(("portable", 28.49, False), ("toilet", 28.85, True), ("ni", 29.25, False))),
+    (30.31, W_(("tekan", 29.65, False), ("beg kuning", 29.79, True), ("di bawah", 29.99, False))),
 ]
 HOOK = dict(end=5.9, y=100, kicker="portable toilet · cara", title="guna",
             options=[("Buka", "01"), ("Duduk", "02")], select_at=[3.64, 4.64])
 SECTIONS = [
     (5.95, 11.80, "kelebihan", "1 / 3", "kuat & tak licin"),
     (11.80, 20.22, "kelebihan", "2 / 3", "ada baldi"),
-    (20.22, 25.52, "kelebihan", "3 / 3", "terus atas jamban"),
+    (20.22, 25.45, "kelebihan", "3 / 3", "terus atas jamban"),
 ]
 STICKERS = [
     (6.76, 11.7, "letak tangan ✓", 50, 260, 2.0),
@@ -70,11 +69,11 @@ STICKERS = [
 ]
 CIRCLES = []
 PHOTOS = []
-BIG_WORDS = [(6.14, 6.74, "kuat", True), (26.38, 27.30, "murah", True)]
+BIG_WORDS = [(6.14, 6.74, "kuat", True)]
 COVERS = [
     dict(at=1.5, name="Portable Toilet", points=["sangat kuat", "ada baldi", "anti-slip"]),
     dict(at=27.5, name="Portable Toilet", points=["ada baldi", "tempat sandar", "letak tangan"]),
 ]
-CTA = dict(title="berbaloi", title_at=27.86, title_y=230, card_at=28.58, card_y=1460,
+CTA = dict(title="berbaloi", title_at=26.29, title_y=230, card_at=27.01, card_y=1460,
            card_label="Portable Toilet", name="Portable Toilet", tags="kuat · ada baldi · anti-slip",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
