@@ -60,7 +60,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 ]
 CIRCLES = []
 BIG_WORDS = [(11.14, 11.62, "selamat", True), (19.90, 20.55, "berbaloi", True)]
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=17.6, name="Seluar Trek", points=["Kain payung", "Poket zip", "Getah selesa"]),
+    dict(at=30.5, name="Seluar Trek", points=["Poket zip kanan & kiri", "Ada tali ikat", "Sangat kuat"]),
+]
 CTA = dict(title="berbaloi", title_at=20.64, title_y=230, card_at=20.94, card_y=1180,
            card_label="Seluar Trek", name="Seluar Trek Kain Payung", tags="kain payung · poket zip · getah selesa",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
