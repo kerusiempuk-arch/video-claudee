@@ -67,6 +67,8 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = [(22.00, 23.10, "jimat", True)]
 COVERS = [  # at = masa video ASAL
+    dict(at=35.0, name="Magnetic Frame", points=["Saiz A4", "Bermagnet", "Jimat kos"]),
+    dict(at=17.0, name="Magnetic Frame", points=["Melekat sendiri", "Senang guna", "Design menarik"]),
 ]
 CTA = dict(title="menarik", title_at=24.68, title_y=840, card_at=24.95, card_y=1460,
            card_label="Magnetic Frame", name="Magnetic Frame A4", tags="saiz A4 · bermagnet · jimat kos",
