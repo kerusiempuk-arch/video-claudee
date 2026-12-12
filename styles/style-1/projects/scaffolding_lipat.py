@@ -54,8 +54,8 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = [(13.26, 14.30, "foldable", True)]
 COVERS = [  # at = masa video ASAL
-    dict(at=24.5, name="Scaffolding Lipat", points=["Boleh lipat", "Lebih stabil", "Serbaguna"]),
-    dict(at=19.0, name="Scaffolding Lipat", points=["Senang buka tutup", "Ringan", "Kerja tinggi"]),
+    dict(at=0.5, name="Scaffolding Lipat", points=["Boleh lipat", "Lebih stabil", "Serbaguna"]),
+    dict(at=12.5, name="Scaffolding Lipat", points=["Senang buka tutup", "Ringan", "Kerja tinggi"]),
 ]
 CTA = dict(title="serbaguna", title_at=19.66, title_y=840, card_at=19.90, card_y=1180,
            card_label="Scaffolding Lipat", name="Scaffolding Lipat", tags="boleh lipat · stabil · serbaguna",
