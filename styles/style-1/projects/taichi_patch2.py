@@ -68,8 +68,8 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = [(23.76, 25.08, "tenaga", True)]
 COVERS = [  # at = masa video ASAL
-    dict(at=36.0, name="Tai Chi Wellness Patch", points=["tampal saja", "sebelum tidur", "tenaga lelaki"]),
-    dict(at=13.0, name="Tai Chi Wellness Patch", points=["sakit pinggang", "lemah badan", "kurang tenaga"]),
+    dict(at=35.5, name="Tai Chi Wellness Patch", points=["tampal saja", "sebelum tidur", "tenaga lelaki"]),
+    dict(at=12.5, name="Tai Chi Wellness Patch", points=["sakit pinggang", "lemah badan", "kurang tenaga"]),
 ]
 CTA = dict(title="tenaga", title_at=25.12, title_y=230, card_at=25.3, card_y=1460,
            card_label="Tai Chi Wellness Patch", name="Tai Chi Wellness Patch", tags="tampal saja · sebelum tidur · tenaga lelaki",
