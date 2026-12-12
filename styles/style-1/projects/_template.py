@@ -9,11 +9,12 @@ PUNCH_Y = 0.25        # punch-in fokus ke atas (muka); tiada muka (tangan + prod
 
 # ---------- overlay (build.py) – masa ikut video SELEPAS dipotong
 END = 0.0             # tempoh selepas potongan (build.py --plan)
-CAPTION_Y = 680       # atas, paras dada (pilihan user); kena muka -> 700–760 (duduk: 760); muka rendah dalam frame / duduk atas produk (kerusi) -> 900
+CAPTION_Y = 680       # atas, paras dada (pilihan user); kena muka -> 700–760 (duduk: 760; berdiri + kerap tunduk lihat produk: 740); muka rendah dalam frame / duduk atas produk (kerusi) -> 900
 CARD_Y = 1420       # kad hook rendah supaya produk tak tertutup
 ZOOM = 0.04
 # CAPTION_ACCENT = (255, 212, 59, 255)   # paksa warna; default auto: baju/latar biru → kuning
 # BRIGHTEN = "auto"   # video gelap (YAVG < 105) dicerahkan auto; atau {"exposure": 0.4, "shadows": 0.25, "blacks": 0.08}; None = matikan
+#                     # bilik dinding kuning (auto pudar) -> {"exposure": 0.2, "shadows": 0.2, "blacks": 0.05}
 #                     # malam + orang disuluh lampu (muka terlalu putih) -> {"exposure": 0.35, "shadows": 0.25, "blacks": 0.05}
 # SFX_WHOOSH = "drop"  # ganti whoosh dengan titisan air (produk air / dapur / mesin basuh)
 # DENOISE = True      # buang bunyi latar, kekalkan suara utama sahaja
@@ -31,13 +32,13 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut) — x 50/80/110, y 250/320/390;
 ]
 CIRCLES = []  # (mula, tamat, cx, cy, r, label, label_x, label_y)
 COVERS = [  # cover photo (tools/cover.py) – at = masa video ASAL; 2 pilihan (produk+muka, close-up/hasil; tiada muka → A produk penuh frame paling tajam, B close-up sudut lain; 3 point setiap satu)
-    # dict(at=4.2, name="<Nama Produk>", points=["<point 1>", "<point 2>", "<point 3>"]),   # nama di tengah + 2–3 point kotak putih mendatar (lalai owner)
+    # dict(at=4.2, name="<Nama Produk>", points=["<point 1>", "<point 2>", "<point 3>"]),   # nama di tengah + 2–3 point kotak putih mendatar (lalai owner); produk di paras perut tertutup teks -> text_up=150
 ]
 PHOTOS = []  # gambar produk dari owner (listing): (mula, tamat, "<nama>_assets/x.jpg", x, y, lebar, sudut) – fail relatif kepada folder ni;
 #              kad putih senget di kanan bawah kapsyen (y≈770, x 520–680, lebar 340–520, sudut ±2.5–3), pop bila ayat sepadan disebut
-BIG_WORDS = []  # (mula, tamat, perkataan, titik_merah) – perkataan besar sekejap di tengah video, cth. (11.1, 12.4, "berbuih", True); "sangat kuat" sebelum CTA -> (t, cta_title_at, "kuat", True)
+BIG_WORDS = []  # (mula, tamat, perkataan, titik_merah) – perkataan besar sekejap di tengah video, cth. (11.1, 12.4, "berbuih", True); "lebih menjimatkan kos" -> "jimat"; "sangat kuat" sebelum CTA -> (t, cta_title_at, "kuat", True)
 CTA = dict(title="<katakunci>",  # utamakan perkataan yang disebut di hujung (cth. "murah"), kalau tiada ulang tajuk hook
-           title_at=0.0, title_y=230, card_at=0.0, card_y=1180,  # orang duduk / produk di riba-dada -> card_y=1460; muka tinggi dalam frame (tajuk tutup muka) -> title_y=840
+           title_at=0.0, title_y=230, card_at=0.0, card_y=1180,  # orang duduk / produk di riba-dada -> card_y=1460; muka tinggi dalam frame (tajuk tutup muka) -> title_y=840 (880 bila CAPTION_Y=740); berdiri + muka tinggi + produk dipegang rendah -> title_y=840, card_y=1460
           
            card_label="<Produk>", name="<Produk>", tags="a · b · c",  # maks 3 tag pendek (1–2 perkataan)
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))

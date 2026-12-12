@@ -5,7 +5,7 @@ Guna (dari root repo):
     -> <out_dir>/cover.png (cover pertama), cover2.png, cover3.png …
 
 Config projek – susun atur LALAI (owner, video puzzle matematik): nama produk di TENGAH
-  COVERS = [dict(at=5.6, name="Puzzle Matematik",   # name: 1–3 perkataan → satu perkataan sebaris; 4+ → 2 baris (atau lines=[...])
+  COVERS = [dict(at=5.6, name="Puzzle Matematik",   # name: 1–2 perkataan → satu perkataan sebaris; 3+ → 2 baris (atau lines=[...])
                  points=["sambil belajar", "nombor & lambang", "operasi asas"])]   # 2–3 point (dari apa yang DISEBUT)
       fon tajuk Style 1 (InterDisplay Bold) putih + bayang + titik merah, 150px (auto kecil kalau panjang),
       gambar penuh tanpa gradient putih; TIADA sticker condong, TIADA pil hitam, TIADA kicker.
@@ -53,7 +53,7 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#f6
 .pill{position:absolute;left:60px;top:1600px;height:62px;padding:0 18px;border-radius:9px;background:rgba(24,24,28,.92);font:500 36px/62px M;color:#fff;white-space:pre}
 .pill em{font-style:normal;color:#6e7bff}
 #shade{position:absolute;left:0;top:640px;width:1080px;height:640px;background:radial-gradient(ellipse at center,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 70%)}
-.mid{position:absolute;top:0;height:1920px;width:1080px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.mid{position:absolute;top:MIDTOPpx;height:1920px;width:1080px;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .mid span{position:relative;font:700 MFSpx/1.02 D;letter-spacing:-3px;color:#fff;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.5)}
 .pts{display:flex;justify-content:center;gap:16px;margin-top:34px}
 .pts div{height:68px;padding:0 20px;border-radius:10px;background:#fff;display:flex;align-items:center;font:600 PFSpx I;color:#16161a;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)}
@@ -80,7 +80,7 @@ for n, cv in enumerate(covers, 1):
     mfs, pfs = 150, 40
     if cv.get("name") or cv.get("lines"):                     # susun atur lalai: nama produk di tengah
         lines = cv.get("lines") or cv["name"].split()
-        if not cv.get("lines") and len(lines) >= 4:            # nama panjang (4+ perkataan) -> 2 baris seimbang, tak tutup muka
+        if not cv.get("lines") and len(lines) >= 3:            # nama 3+ perkataan (tali_ampaian.py) -> 2 baris seimbang, tak tutup muka
             k = min(range(1, len(lines)), key=lambda i: max(len(" ".join(lines[:i])), len(" ".join(lines[i:]))))
             lines = [" ".join(lines[:k]), " ".join(lines[k:])]
         mfs = min(150, int(960 / (0.56 * max(len(l) for l in lines))))
@@ -103,7 +103,7 @@ for n, cv in enumerate(covers, 1):
             pill = re.sub(r"(\d+)", r"<em>\1</em>", esc(cv["pill"]))
             body.append(f'<div class="pill">{pill}</div>')
     page = os.path.join(tmp, "cover.html")
-    open(page, "w").write(f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS.replace("PFS", str(pfs)).replace("MFS", str(mfs)).replace("FS", str(fs))}</style></head>'
+    open(page, "w").write(f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS.replace("PFS", str(pfs)).replace("MFS", str(mfs)).replace("MIDTOP", str(-int(cv.get("text_up", 0)))).replace("FS", str(fs))}</style></head>'
                           f'<body>{"".join(body)}</body></html>')
     out = os.path.join(os.path.abspath(OUT), "cover.png" if n == 1 else f"cover{n}.png")
     js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();"
