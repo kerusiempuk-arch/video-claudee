@@ -15,7 +15,6 @@ END = 29.04
 CAPTION_Y = 680
 CARD_Y = 1420
 ZOOM = 0.04
-CAPTION_ACCENT = (255, 212, 59, 255)   # baju biru-corak: aksen biru tenggelam → kuning
 
 CAPTIONS = [
     (0.82, [("Ninjago", 0.00, True)]),
