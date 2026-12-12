@@ -55,7 +55,10 @@ STICKERS = [
 CIRCLES = []
 PHOTOS = []
 BIG_WORDS = [(9.56, 10.38, "senang", True)]
-COVERS = []
+COVERS = [
+    dict(at=24.8, name="Penutup Lubang Air", points=["ada filter", "one way", "senang pasang"]),
+    dict(at=4.0, name="Penutup Lubang Air", points=["valve one way", "binatang tak masuk", "air tak masuk"]),
+]
 CTA = dict(title="selamat", title_at=19.08, title_y=230, card_at=19.44, card_y=1460,
            card_label="Penutup Lubang Air", name="Penutup Lubang Air", tags="ada filter · one way · senang pasang",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
