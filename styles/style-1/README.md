@@ -67,6 +67,9 @@ Contoh siap: `styles/style-1/projects/boxer.py` (boxer lelaki — versi yang dil
   letak **3 sticker masalah** (`STICKERS`, x 50/80/110, y 260/340/420) bertanda **✗** pada masa ia disebut — **sebelum** `SECTIONS` bermula.
 - Dalam seksyen kelebihan yang menjawab masalah itu, ulang perkara sama dengan **✓** (cth. "tangan basah ✓", "tahan angin ✓").
 - Teks hanya dari apa yang disebut. Rujukan: `projects/lighter.py`.
+- Bila perbandingan dengan produk biasa disebut **di hujung** (selepas kelebihan, sebelum CTA), jadikan ia seksyen terakhir:
+  `"kelebihan", "3 / 3", "berbanding <produk> biasa"` dengan 3 sticker **✗** (masalah produk biasa) muncul bila disebut.
+  Rujukan: `projects/tali_ampaian.py`.
 
 ## Visual lain
 - **Gambar produk dari owner** (gambar listing yang owner hantar dalam chat): crop bahagian produk/penggunaan (buang bar telefon, butang "Find similar products"; potong bulatan/kolaj yang terpotong), simpan dalam `projects/<nama>_assets/`, dan senaraikan dalam `PHOTOS = [(mula, tamat, "<nama>_assets/x.jpg", x, y, lebar, sudut)]`. Kad putih (padding 12px, sudut bulat, bayang) senget ±2.5–3°, di kanan bawah kapsyen (y ≈ 770, x 520–680, lebar 340–520 — potret sempit 340, segi empat 500–520), pop + bunyi "pop" automatik **bila ayat yang sepadan disebut** (cth. "tanam pokok" → gambar kerja ladang, "besi tebal" → gambar ukuran/ketebalan, "pijak" → gambar but pijak sekop, "heavy duty" → gambar "lebih kuat"). Gambar yang tiada ayat sepadan — jangan guna. Elak bertindih kad hook (y 1420) dan kad CTA (rujukan `projects/cangkul.py`).
@@ -84,7 +87,7 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 `tools/cover.py` jana cover TikTok 1080×1920 PNG daripada `COVERS` dalam config projek.
 **Susun atur lalai (owner, video puzzle matematik – `projects/puzzle_matematik.py`):**
 - `COVERS = [dict(at=5.6, name="Puzzle Matematik", points=["sambil belajar", "nombor & lambang", "operasi asas"]), …]`
-- **Nama produk** guna fon tajuk Style 1 (InterDisplay Bold), **di tengah gambar**, satu perkataan sebaris (nama 4+ perkataan → **2 baris** seimbang, cth. "Tai Chi / Wellness Patch", supaya tak tutup muka; paksa dengan `lines=[...]`)
+- **Nama produk** guna fon tajuk Style 1 (InterDisplay Bold), **di tengah gambar**, satu perkataan sebaris (nama 3+ perkataan → **2 baris** seimbang, cth. "Tali Ampaian / Windproof", "Tai Chi / Wellness Patch", supaya tak tutup muka; paksa dengan `lines=[...]`)
   (`lines=[...]` untuk pecah sendiri), putih + bayang lembut + titik merah, 150px (auto kecil kalau panjang).
 - **2–3 point penting** dalam **kotak putih**, disusun **mendatar** terus di bawah nama, tulisan lebih kecil (Inter SemiBold ≤40px, auto kecil supaya muat sebaris) — ayat dari apa yang **disebut** dalam video, jangan reka.
 - Gambar penuh (tiada gradient putih atas). **Tiada** sticker condong, **tiada** pil hitam, tiada kicker.
