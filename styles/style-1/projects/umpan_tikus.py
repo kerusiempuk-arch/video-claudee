@@ -62,7 +62,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
-COVERS = []
+COVERS = [  # at = masa video ASAL; produk dipegang rendah -> teks dinaikkan 150px (salinan cover.py sementara, style tak diubah)
+    dict(at=37.6, name="Umpan Tikus", points=["tabur saja", "tikus keluar cari air", "tak berbau busuk"]),
+    dict(at=12.6, name="Umpan Tikus", points=["tak mati dalam rumah", "rumah selamat", "bagi makan saja"]),
+]
 CTA = dict(title="selamat", title_at=24.80, title_y=230, card_at=24.84, card_y=1180,
            card_label="Umpan Tikus", name="Umpan Tikus", tags="tabur saja · tak berbau · rumah selamat",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
