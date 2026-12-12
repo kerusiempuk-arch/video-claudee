@@ -14,6 +14,7 @@ Video editing for TikTok — all styles render with HyperFrames (HTML → MP4). 
 General style notes from the first reference video: `STYLE_GUIDE.md`.
 
 ## Owner's editing rules (all styles)
+- **Check for duplicates first** (before downloading): take the file ID from the Drive link and search the project configs (`grep -rl "<ID>" styles/*/projects/`). **Same ID = video already edited → tell the owner which project/style it was and cancel straight away** (no edit). Different ID but same product (e.g. `taichi_patch.py` exists) → tell the owner the product was edited before (name the project) before starting. Always put the Drive ID in the first line of each project config so this check works.
 - Remove every filler ("aaa", "emm", "okay"), repeated phrases and stutters; shorten pauses > 0.3 s.
 - **Keep only the main voice**: remove background noise / unwanted sounds (RNNoise denoise, −14 LUFS).
 - **Brighten dark footage** (mean luma < 100 → `hyperframes media-treatment` exposure/shadows).
