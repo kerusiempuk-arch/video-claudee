@@ -35,7 +35,7 @@ CAPTIONS = [
     (19.00, W_(("lebih", 17.96, False), ("selamat", 18.06, True))),
     (20.00, W_(("Berminat", 19.08, False), ("dengan", 19.44, False))),
     (21.08, W_(("penutup", 19.80, False), ("lubang air", 20.24, True), ("ni", 20.72, False))),
-    (21.98, W_(("dapatkan", 21.12, False), ("di belakang", 21.40, True), ("ni", 21.72, False))),
+    (21.98, W_(("dapatkan", 21.12, False), ("di beg", 21.40, True), ("kuning", 21.62, True))),
 ]
 HOOK = dict(end=4.90, y=100, kicker="penutup lubang air", title="filter",
             options=[("Ada filter", "01"), ("Valve one way", "02")], select_at=[1.72, 3.44])
