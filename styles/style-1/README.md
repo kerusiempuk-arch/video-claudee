@@ -101,6 +101,10 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 ## Arahan potong dalam rakaman
 - Kalau penutur sebut **"okay buang"** / **"buang"** dalam video, itu arahan kepada editor: potong ayat sebelum arahan tu
   (dari mula ayat yang tak jadi) sampai habis "buang" (+ "ha"/filler selepasnya). Rujukan: `projects/seluar_trek.py`.
+- Ayat tak jelas sambil tunjuk produk dekat (cth. "ha tengok, dekatlah kalau lagi tengok, ha") → buang terus. Rujukan: `projects/boxer_v2.py`.
+
+## Video pendek → 2 kelebihan
+- Kalau seksyen ketiga cuma < ~2 s, guna **2 seksyen** (`kelebihan 1 / 2`, `2 / 2`); perkara lebih jadi sticker "✓" bertindan (y 260/340/420) dalam seksyen 2. Rujukan: `projects/boxer_v2.py`.
 
 ## Seksyen 1 terlalu pendek
 - Bila satu ayat dibuang (cth. owner minta potong ayat harga) dan "kelebihan 1 / 3" tinggal < ~2.5 s: pendekkan `HOOK.end`
