@@ -102,3 +102,8 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - Bila satu ayat dibuang (cth. owner minta potong ayat harga) dan "kelebihan 1 / 3" tinggal < ~2.5 s: pendekkan `HOOK.end`
   ke hujung ayat pembuka, jadikan pilihan hook = dua perkara terawal yang disebut, dan pindahkan pilihan kedua lama jadi
   sticker "… ✓" dalam seksyen 1 (cth. "untuk anak ✓"). Rujukan: `projects/seluar_trek.py`.
+
+## Buang background (owner minta latar putih)
+- `hyperframes remove-background` hanya kekalkan **orang** — produk besi nipis/jarang (scaffolding, rak, rangka) hilang sekali. Uji 1–2 frame dulu dan hantar perbandingan; kalau produk hilang, cadangkan kekalkan latar asal atau rakam semula depan dinding kosong (`projects/scaffolding_lipat.py`).
+- Hook produk pelbagai kerja → 3 pilihan kerja ("Cat rumah / Ikat bata / Tempat tinggi"), kicker = jenis produk, tajuk = "serbaguna".
+- Muka tinggi dalam frame semasa CTA → `CTA title_y=840` (paras dada).
