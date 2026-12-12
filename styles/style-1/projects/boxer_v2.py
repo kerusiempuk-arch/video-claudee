@@ -46,7 +46,7 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
 COVERS = [
-    dict(at=22.4, name="Boxer Lelaki", points=["Getah lembut", "Kain sejuk", "Pelbagai saiz"]),
+    dict(at=23.8, name="Boxer Lelaki", points=["Getah lembut", "Kain sejuk", "Pelbagai saiz"]),
     dict(at=19.0, name="Boxer Lelaki", points=["Getah lembut", "Tak berpeluh", "Pelbagai saiz"]),
 ]
 YELLOW = (255, 200, 40, 255)
