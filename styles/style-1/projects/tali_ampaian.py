@@ -63,7 +63,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (23.94, 24.65, "lambat kering ✗", 110, 420, 1.5),
 ]
 CIRCLES = []
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=37.5, name="Tali Ampaian Windproof", lines=["Tali Ampaian", "Windproof"], points=["berlubang", "rintang angin", "cepat kering"]),
+    dict(at=23.5, name="Tali Ampaian Windproof", lines=["Tali Ampaian", "Windproof"], points=["hanger tak merapat", "udara lancar", "cepat kering"]),
+]
 PHOTOS = []
 BIG_WORDS = [(14.06, 15.20, "lancar.", True)]
 CTA = dict(title="berlubang", title_at=24.82, title_y=230, card_at=25.00, card_y=1180,
