@@ -1,5 +1,6 @@
 # Beg waterproof saiz besar (Drive 1VFGHzaDxSQwkEFoBHuLgiz6ec_9RvuYX)
 # Bina: python3 -I styles/style-2/build.py work/v1/raw.mp4 styles/style-2/projects/beg_waterproof.py work/v1/hf
+# Cover: make_cover.py raw.mp4 1.0 --style 2 --kicker "KALIS AIR · SAIZ BESAR" --title "Beg *waterproof*" --pills "Tak bocor,Tangkai kuat,Sesuai camping" --y 1450 (tengah tutup beg)
 REMOVE = [
     (2.40, 3.21),   # "okey, aaa" sebelum "hujan"
     (4.64, 5.62),   # "yang ...usik" – perkataan tak jelas
