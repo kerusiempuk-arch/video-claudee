@@ -1,4 +1,5 @@
 # Kepala pengisi angin tayar + meter jarum (Drive 1TApQ2pUgoD42oSBp_SgrS4cmJeGXOYdB)
+# Cover: make_cover.py raw.mp4 3.0 --style 2 --kicker "GAUGE · ISI ANGIN TAYAR" --title "Gauge *tayar*" --pills "Meter jarum,Heavy duty" --y 560
 REMOVE = [
     (0.00, 1.05),   # "Helo" – owner: mula dengan "Gauge"
     (11.78, 13.70), # "kita beli online" (ulangan pertama) – ambil "kita beli online tu"
