@@ -1,4 +1,5 @@
 # Lampu UFO kristal LED (Drive 10AZpUmuzbbz_YHU3UwFa0G39F7fyjOCC)
+# Cover: tools/cover/make_cover.py raw.mp4 24.6 cover.png --style 2 --kicker "LAMPU LED · JIMAT TENAGA" --title "Lampu *UFO*" --pills "Sangat terang,Senang pasang,Murah" --y 1300
 REMOVE = [
     (13.20, 14.10),  # "kita pusing" (owner: buang) – "kita pulas" mula 14.17
     (18.30, 18.95),  # "okey" (18.48–18.62)
