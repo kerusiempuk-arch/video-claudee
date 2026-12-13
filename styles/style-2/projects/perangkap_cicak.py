@@ -1,5 +1,6 @@
 # Perangkap Cicak (Drive 16HFryLxAk5tTtMD59F8visDOjZkZ3Qqd)
 # Bina: python3 -I styles/style-2/build.py work/v16HF/raw.mp4 styles/style-2/projects/perangkap_cicak.py work/v16HF/hf
+# Cover: python3 -I tools/cover/make_cover.py <raw> 3.2 cover.png --style 2 --kicker "cicak · lipas · serangga" --title "Perangkap cicak *murah*" --pills "Getah sangat kuat,Senang guna,Sepuluh pek" --y 1350  (pek kipas di tengah → kad ke bawah)
 
 REMOVE = [
     (0.00, 0.49),    # "Aa," pembuka
