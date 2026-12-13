@@ -16,6 +16,7 @@ Cutting, voice cleaning (RNNoise, −14 LUFS) and brightness are the same as Sty
 - Style 4 is protected on `main`; per-video tweaks only in `styles/style-4/projects/<name>.py`. After the final, ask whether to save changes into the style.
 
 ## Steps (`W=work/<name>`, `HF="node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs"`)
+0. **Check for duplicates before anything else (owner's rule, all styles):** take the file ID from the Drive link and run `grep -rl "<ID>" styles/*/projects/`. **Same ID = this video was already edited → tell the owner (in Malay) which project/style it was and cancel the edit straight away** — no download, no edit. Different ID but same product (`ls styles/*/projects/`, `grep -rliE "<product words>" styles/*/projects/`) → tell the owner which project edited that product before, then continue. Always put the Drive ID in the first line of the new project config so this check works.
 ```bash
 styles/style-1/tools/setup.sh
 styles/style-1/tools/fetch_drive.sh "<drive link>" $W/raw.mp4
