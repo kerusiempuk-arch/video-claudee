@@ -1,4 +1,5 @@
 # Bekas makanan tak berkarat, satu set + penutup (Drive 1qghl9_wM91fE-JrZnfhwtYxF3ZF_HMo6)
+# Cover: make_cover.py raw.mp4 24.2 --style 2 --kicker "BEKAS · TAK BERKARAT" --title "Bekas *makanan*" --pills "Selamat & bersih,Ada penutup,Satu set" --y 1250
 REMOVE = [
     (0.00, 0.16),   # bunyi sebelum "ini"
     (6.20, 6.47),   # dengung "a" sebelum "nak letak ulam-ulaman"
