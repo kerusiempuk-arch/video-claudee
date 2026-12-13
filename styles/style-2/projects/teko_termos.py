@@ -67,3 +67,4 @@ CARDS = [
 RAIL = dict(start=14.25, end=33.21, steps=[(14.25, "Filter"), (22.95, "Air panas"), (26.80, "Picu")])
 CTA = dict(start=33.21, button_at=35.22, button="Tekan *beg kuning*",
            items=["Ada filter teh & kopi", "Tekan picu, air keluar", "Lebih selamat", "Terbalik tak tumpah"])
+# Cover: python3 -I tools/cover/make_cover.py <raw> 41.5 cover.png --style 2 --kicker "teh · kopi" --title "Teapot *ada filter*" --pills "Tekan picu,Lebih selamat,Tak tumpah" --y 1500
