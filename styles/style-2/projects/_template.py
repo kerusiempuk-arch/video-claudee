@@ -29,6 +29,8 @@ CARDS = [
     # Kegunaan lain selepas kad penutup (LASAK/KUAT), sebelum CTA – tanpa nombor:
     # dict(kind="check", start=, end=, kicker="LAGI", title="Kemas *rumah*", items=[("Mengemas rumah", <t>), ("Simpan barang", <t>)]),
     # Pembuka (pilihan): kad "check" untuk apa yang dapat sebelum kelebihan 01, ganti "vs" bila tiada perbandingan, cth
+    # Produk satu set (contoh projects/penyapu.py): tanda tiap barang bila disebut
+    # dict(kind="check", start=, end=, kicker="DAPAT SET", title="Sapu & *penyodok*", items=[("Penyodok", <t>), ("Penyapu", <t>), ("Satu lagi boleh lipat", <t>)]),
     # dict(kind="check", start=, end=, kicker="DAPAT 2 SET", title="10 pieces *satu box*", items=[("Bermagnetic", <t>), ...]),
     # Atau kad "PILIHAN" bila produk sebut warna/saiz (contoh projects/kasut.py) – hanya apa yang disebut
     # dict(kind="check", start=, end=, kicker="PILIHAN", title="Warna & *saiz*", items=[("Warna hitam", <t>), ("Saiz pelbagai", <t>)]),
