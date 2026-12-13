@@ -42,3 +42,5 @@ Gambar frame draf → preview video draf → render akhir selepas diluluskan.
 - **Perkataan pendek terputus** (cth "Nampak," antara dua jeda): PAD 0.15 (default) + `VOICE_BOOST` pada suku kata yang perlahan ("-pak", contoh `projects/kain_lap_buluh.py`).
 - **Demo tanpa suara** (bilas bawah paip, bunyi air sahaja): kekalkan ~2.5 s sebagai b-roll, buang selebihnya dalam `REMOVE` (contoh `projects/kain_lap_buluh.py`).
 - **Sebutan tak jelas**: kelantangan sama dengan ayat lain tapi sebutan kabur → buang seluruh ayat (semua take), jangan `VOICE_BOOST`.
+- **Arahan kepada jurukamera** (cth. "fokus ke ni lah") dibuang terus dalam `REMOVE` (contoh `projects/beg_waterproof.py`).
+- **Cover beg besar tergantung di sisi badan** (dada → lutut, muka pandang kamera) → kotak cover ke bawah dengan `--y 1450` supaya tak tutup beg (contoh `projects/beg_waterproof.py`).
