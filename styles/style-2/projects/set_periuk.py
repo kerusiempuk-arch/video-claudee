@@ -49,3 +49,4 @@ RAIL = dict(start=0.15, end=16.24, steps=[(0.15, "5 pieces"), (5.61, "Stainless"
                                           (10.93, "Sesuai"), (14.88, "Penutup")])
 CTA = dict(start=16.24, button_at=18.07, button="Tekan *beg kuning*",
            items=["5 pieces satu set", "Stainless, tak berkarat", "Siap ada penutup", "Harga sangat berbaloi"])
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 24.6 work/v1/cover.png --style 2 --kicker "5 pieces · satu set" --title "Set periuk *stainless*" --pills "Tak berkarat,Siap penutup,Besar ke kecil" --y 1450
