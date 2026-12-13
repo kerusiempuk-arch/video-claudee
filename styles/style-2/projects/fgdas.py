@@ -1,4 +1,5 @@
 # FGDAS Laundry Detergent 4-in-1 (Drive 1Hz0enGc2pfYefeSDEtctF6w09tAJYBvv)
+# Cover: make_cover.py raw.mp4 3.5 --style 2 --kicker "4 DALAM 1 · 3.2 KG" --title "Detergent *FGDAS*" --pills "Pelembut,Pewangi,Antibakteria" --y 560
 # Bina: python3 -I styles/style-2/build.py work/v1/raw.mp4 styles/style-2/projects/fgdas.py work/v1/hf
 REMOVE = [
     (0.00, 1.22),   # "baiklah/okay" pembuka
