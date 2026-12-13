@@ -1,4 +1,5 @@
 # Set penyapu + penyodok boleh lipat (Drive 15ekB08yqGy6R_b4Bm4Tn5cIc4HoEGyoh)
+# Cover: make_cover.py raw.mp4 33.0 --style 2 --kicker "SET PENYAPU · BOLEH LIPAT" --title "Set *penyapu*" --pills "Buang rambut senang,Jimat ruang" --y 560
 # Bina: python3 -I styles/style-2/build.py work/v15ek/raw.mp4 styles/style-2/projects/set_penyapu.py work/v15ek/hf
 REMOVE = [
     (0.00, 0.46),   # "aa" sebelum "sapu sampah"
