@@ -1,4 +1,5 @@
 # Set sudip 5 pieces (Drive 1k8AzE_iSiszY2-CE_OiFJHEgxkZZITRA)
+# Cover: python3 -I tools/cover/make_cover.py <raw> 25.5 cover.png --style 2 --kicker "5 pieces · satu set" --title "Set *sudip*" --pills "Tak berkarat,Pelbagai guna" --y 560
 REMOVE = [
     (0.00, 0.58),    # "aaaa" pembuka (tengok mula 0.62)
     (7.95, 8.38),    # "aa"
