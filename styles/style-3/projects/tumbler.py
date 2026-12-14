@@ -1,4 +1,4 @@
-# Tumbler / botol air (Drive 1rJO1Y48SCwF4QbaQGy0yG9Zotr_ooi14) — Style 3
+# Tumbler Tyeso / botol air (Drive 1rJO1Y48SCwF4QbaQGy0yG9Zotr_ooi14) — Style 3
 # Bina: python3 -I styles/style-3/build.py work/tumbler/raw.mp4 styles/style-3/projects/tumbler.py work/tumbler/hf
 
 REMOVE = [
@@ -11,7 +11,7 @@ POSITION = "bottom"   # kepala di atas frame (muka di jalur tajuk atas)
 
 END = 21.46
 HEADS = [
-    dict(start=0.0, end=4.57, kicker="Botol air", title="Tumbler.", pills=[(2.6, "Kapasiti besar")]),
+    dict(start=0.0, end=4.57, kicker="Tumbler · botol air", title="Tyeso.", pills=[(2.6, "Kapasiti besar")]),
     dict(start=4.57, end=9.86, kicker="Desain terbaru", title="Tekan, buka.",
          pills=[(5.52, "Tekan sekali"), (7.34, "Terus terbuka"), (8.89, "Terus minum")]),
     dict(start=9.86, end=13.48, kicker="Pemegang · warna", title="Menarik.",
