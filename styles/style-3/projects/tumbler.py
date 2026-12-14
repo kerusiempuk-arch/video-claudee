@@ -19,5 +19,9 @@ HEADS = [
     dict(start=13.48, end=16.56, kicker="Kapasiti", big=[(14.19, "1500 ml")], sub="sangat besar."),
     dict(start=16.56, end=18.79, kicker="Bekal kerja", title="Seharian.", pills=[(16.93, "Memang cukup")]),
 ]
-IMAGES = []
+IMAGES = [  # listing owner (crop-listing.py); 3 daripada 8 — yang sepadan dengan apa disebut
+    dict(src="work/tumbler/img/p1.jpg", start=2.0, end=3.4),     # hero Tyeso — nama produk
+    dict(src="work/tumbler/img/p6.jpg", start=10.56, end=11.96), # warna kelabu — "pelbagai warna"
+    dict(src="work/tumbler/img/p5c.jpg", start=14.19, end=15.59),# lajur 1500ML sahaja dari carta saiz — "1500 ml"
+]
 CTA = dict(start=18.79, text="Beli di beg kuning")
