@@ -23,5 +23,8 @@ HEADS = [
          pills=[(9.14, "Bengkok"), (10.32, "Lurus"), (12.24, "Ikut kesesuaian")]),
     dict(start=14.52, end=17.36, kicker="Siap ada", title="Filter.", pills=[(15.88, "Harga murah")]),
 ]
-IMAGES = []   # tiada gambar listing diberi
+IMAGES = [  # screenshot listing owner (crop): 4/9 tajuk + paip, 8/9 tanpa "Anti-clog" & "Universal Fit"
+    dict(src="work/v1__kU/img/nama.jpg", start=2.0, end=3.4),        # "Paip singki." — nama produk
+    dict(src="work/v1__kU/img/stainless.jpg", start=5.0, end=6.4),   # "stainless tak berkarat"
+]   # tiada kad masa "bengkok/lurus" & "filter" — abang tunjuk sendiri dalam footage
 CTA = dict(start=17.36, text="Beli di beg kuning")   # mula pada "agak murah" (lepas tu terus "berminat… beg kuning")
