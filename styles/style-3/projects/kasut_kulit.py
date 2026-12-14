@@ -23,5 +23,9 @@ HEADS = [
     dict(start=10.5, end=13.7, kicker="Jalan-jalan", title="Sesuai.",
          pills=[(11.19, "Kedai · pasar raya"), (12.2, "Jumpa kawan")]),
 ]
-IMAGES = []  # belum ada screenshot listing dari owner
+IMAGES = [  # screenshot listing owner (crop-listing.py); skip carta saiz, coklat & "Ship today" (tak disebut)
+    dict(src="work/v1zD5/img/hero.jpg", start=2.0, end=3.4),    # kasut hitam – pembuka
+    dict(src="work/v1zD5/img/pair.jpg", start=8.6, end=10.0),   # boleh polish, lagi berkilat
+    dict(src="work/v1zD5/img/worn.jpg", start=12.2, end=13.6),  # dipakai – jalan-jalan, jumpa kawan
+]
 CTA = dict(start=13.7, text="Beli di beg kuning")  # mula pada "sangat sesuai" supaya CTA >= 2 s
