@@ -22,5 +22,9 @@ HEADS = [
          pills=[(11.44, "Pemegang selesa"), (13.04, "Stainless steel")]),
     dict(start=14.44, end=15.97, kicker="Yang penting", title="Harga murah."),
 ]
-IMAGES = []   # tiada gambar listing diberi
+IMAGES = [  # screenshot listing owner (crop-listing.py); set_c = 3/9 tanpa jalur teks "Anti-slip, Heat insulation" (tak disebut)
+    dict(src="work/v1/img/nasi.jpg", start=6.84, end=8.22),    # "untuk nasi" → Rice Soup
+    dict(src="work/v1/img/kuah.jpg", start=9.73, end=11.13),   # "untuk kuah" → Soup Ladle
+    dict(src="work/v1/img/set_c.jpg", start=13.04, end=14.44), # "stainless, tak berkarat" → set tergantung
+]
 CTA = dict(start=15.97, text="Beli di beg kuning")
