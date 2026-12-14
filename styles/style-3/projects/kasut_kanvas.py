@@ -27,3 +27,6 @@ IMAGES = [  # screenshot listing owner (crop-listing.py); kad ~1.4 s, tak bersam
     dict(src="work/kasut_kanvas/img/warna.jpg", start=12.17, end=13.57),     # "ada pelbagai kaler" → 4/8 biru dipakai + hitam dipegang
 ]
 CTA = dict(start=13.75, text="Beli di beg kuning")   # dalam "yang aku ni kaler hitam" — "berminat" 14.50 terlalu lewat (CTA < 2 s)
+# Cover: python3 -I tools/cover/make_cover.py work/kasut_kanvas/raw.mp4 2.8 work/kasut_kanvas/cover.png --style 3 --title "Kasut Simple." \
+#   --kicker "Sangat sesuai · Murah" --pills "Tapak bercorak,Jalan-jalan · Santai,Pelbagai warna" --pos bottom --y 1420
+#   (t 2.8 paling tajam, dua-dua kasut penuh; --y 1420 supaya teks bawah hujung kasut)
