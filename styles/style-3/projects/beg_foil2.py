@@ -8,7 +8,7 @@ REMOVE = [
     (10.89, 11.29),  # "aa" sebelum "dengan kita asingkan"
     (17.50, 18.13),  # "okay. Aa" selepas "sangat murah"
     (20.10, 21.57),  # "dia macam tu. Okey" selepas "penutup dia zip dia"
-    (23.70, 24.68),  # "Dan dia ada label," — ulangan pertama
+    (23.50, 24.68),  # "bel… Dan dia ada label," — ulangan pertama (owner: buang "bel" saat 19)
 ]
 SRC_END = 33.43      # audio tamat pada "…beg kuning ni"
 TAIL = 0.1
@@ -16,7 +16,7 @@ TAIL = 0.1
 # Kepala di atas frame (y ~5–25 %) → tajuk, CTA & gradien di BAWAH.
 POSITION = "bottom"
 
-END = 27.21
+END = 27.01
 HEADS = [
     dict(start=0.0, end=3.53, kicker="Simpan lauk", title="Beg foil.",
          pills=[(1.0, "Aluminium foil")]),
@@ -25,10 +25,13 @@ HEADS = [
     dict(start=9.37, end=13.86, kicker="Ikut jenis", title="Asingkan.",
          pills=[(11.33, "Lebih bersih · selamat")]),
     dict(start=13.86, end=15.12, kicker="Harga", title="Sangat murah."),
-    dict(start=15.12, end=19.22, kicker="Penutup dia", title="Senang.",
+    dict(start=15.12, end=19.02, kicker="Penutup dia", title="Senang.",
          pills=[(17.09, "Senang buka"), (17.8, "Senang simpan")]),
-    dict(start=19.22, end=24.80, kicker="Ada label", title="Boleh tulis.",
-         pills=[(20.86, "Tulis isi dalam"), (23.0, "Tarikh pembelian")]),
+    dict(start=19.02, end=24.60, kicker="Ada label", title="Boleh tulis.",
+         pills=[(20.66, "Tulis isi dalam"), (22.8, "Tarikh pembelian")]),
 ]
-IMAGES = []  # tiada screenshot listing untuk video ni (img beg_foil lama tiada dalam work/)
-CTA = dict(start=24.80, text="Beli di beg kuning")   # "berminat, dapatkan di beg kuning"
+IMAGES = [  # screenshot listing owner (crop-listing.py); 2 kad pendek
+    dict(src="work/v1kjX/img/l1.jpg", start=2.0, end=3.4),     # 1/9 Reusable Food Storage Bags — "bag aluminium foil, nak letak lauk"
+    dict(src="work/v1kjX/img/l4c.jpg", start=22.8, end=24.2),  # 4/9 tulis pada label (bulatan Sealing/Thickened/Leak-proof dipotong) — "tarikh pembelian"
+]
+CTA = dict(start=24.60, text="Beli di beg kuning")   # "berminat, dapatkan di beg kuning"
