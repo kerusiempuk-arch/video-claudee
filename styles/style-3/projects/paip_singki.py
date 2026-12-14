@@ -28,3 +28,5 @@ IMAGES = [  # screenshot listing owner (crop): 4/9 tajuk + paip, 8/9 tanpa "Anti
     dict(src="work/v1__kU/img/stainless.jpg", start=5.0, end=6.4),   # "stainless tak berkarat"
 ]   # tiada kad masa "bengkok/lurus" & "filter" — abang tunjuk sendiri dalam footage
 CTA = dict(start=17.36, text="Beli di beg kuning")   # mula pada "agak murah" (lepas tu terus "berminat… beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1__kU/raw.mp4 22.6 work/v1__kU/cover.png --style 3 --title "Paip Singki." \
+#   --kicker "Stainless · Tak berkarat" --pills "Heavy duty,Boleh bengkok,Ada filter" --pos bottom --y 1580   # teks bawah paip (y 640 tutup penapis)
