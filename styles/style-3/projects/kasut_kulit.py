@@ -29,3 +29,5 @@ IMAGES = [  # screenshot listing owner (crop-listing.py); skip carta saiz, cokla
     dict(src="work/v1zD5/img/worn.jpg", start=12.2, end=13.6),  # dipakai – jalan-jalan, jumpa kawan
 ]
 CTA = dict(start=13.7, text="Beli di beg kuning")  # mula pada "sangat sesuai" supaya CTA >= 2 s
+# Cover: python3 -I tools/cover/make_cover.py work/v1zD5/raw.mp4 2.4 work/v1zD5/cover.png --style 3 --title "Kasut Hitam." \
+#   --kicker "Anti-slip · Serba guna" --pills "Pergi kerja,Boleh polish,Lagi berkilat" --pos top
