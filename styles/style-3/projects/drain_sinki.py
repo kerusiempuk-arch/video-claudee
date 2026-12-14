@@ -18,5 +18,9 @@ HEADS = [
     dict(start=6.2, end=10.4, kicker="Paip rumah", title="Tukar sendiri."),                                  # "aku nak tukar … rumah aku ni, aku … sendiri"
     dict(start=10.4, end=13.2, kicker="Yang penting", title="Sangat murah.", pills=[(10.45, "Lebih berkualiti")]),
 ]
-IMAGES = []   # tiada gambar listing lagi
+IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py). Dilangkau: 1/8 "Motor Parts", 3/8 & 4/8 anti-bau (tak disebut),
+            # 5/8 & 6/8 ukuran (tak disebut), 8/8 tahan panas/tikus (tak disebut). Filter & bengkok ditunjuk sendiri dalam video → tiada kad.
+    dict(src="work/v1/img/p7.jpg", start=6.9, end=8.3),    # "aku nak tukar paip rumah aku" (dia tunduk) → 7/8 paip terpasang bawah sinki
+    dict(src="work/v1/img/p2.jpg", start=10.5, end=11.9),  # "lebih berkualiti" → 2/8 Stainless steel bellows
+]
 CTA = dict(start=13.2, text="Beli di beg kuning")   # dari "murah" → "Berminat, dapatkan di beg kuning ni"
