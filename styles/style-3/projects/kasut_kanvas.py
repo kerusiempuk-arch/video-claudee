@@ -6,13 +6,13 @@ REMOVE = [
     (7.10, 7.86),    # "aa" sebelum "pakai buat jalan-jalan"
     (19.12, 19.94),  # "okay" selepas "kaler hitam"
 ]
-SRC_END = 21.65      # selepas "…klik beg kuning ni" (suara habis ~21.47)
-TAIL = 0.1
+SRC_END = 21.9       # suara habis 21.47 ("…beg kuning ni"); fade-out 0.4 s klip akhir mesti jatuh atas senyap, bukan "kuning ni"
+TAIL = 0.4           # senyap selepas 21.5 tak dipotong → klip akhir tamat 21.9, fade 21.5–21.9 (owner: "beg kuning sebut tak habis")
 
 # Tiada muka; kasut di separuh atas/tengah frame hampir sepanjang video → tajuk di BAWAH (contoh kipas.py).
 POSITION = "bottom"
 
-END = 15.94
+END = 16.30
 HEADS = [
     dict(start=0.0, end=2.97, kicker="Kasut ni", title="Simple."),                  # "Kasut, tengok simple sahaja kasut ni"
     dict(start=2.97, end=5.04, kicker="Tapak dia", title="Bercorak."),                  # "tapak dia, tengok corak dia"
