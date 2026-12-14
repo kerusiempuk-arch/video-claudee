@@ -24,3 +24,6 @@ IMAGES = [  # screenshot listing dari owner (crop: scripts/crop-listing.py). Dil
     dict(src="work/v1/img/p2.jpg", start=10.5, end=11.9),  # "lebih berkualiti" → 2/8 Stainless steel bellows
 ]
 CTA = dict(start=13.2, text="Beli di beg kuning")   # dari "murah" → "Berminat, dapatkan di beg kuning ni"
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 1.2 work/v1/cover.png --style 3 --title "Drain Sinki." \
+#   --kicker "Siap filter · Fleksibel" --pills "Lebih berkualiti,Sangat murah" --pos bottom --y 740
+#   (muka di atas, filter dipegang di pinggang kiri → teks di dada, 2 pil sahaja supaya pil tak sentuh filter)
