@@ -26,5 +26,10 @@ HEADS = [
          pills=[(11.94, "Siap ada tali"), (13.40, "Senang buka"), (14.69, "Senang tutup")]),
     dict(start=15.95, end=18.0, kicker="Harga", title="Sangat murah."),
 ]
-IMAGES = []   # tiada gambar listing diberi
+IMAGES = [  # listing owner (crop-listing.py) — hanya yang sepadan dengan apa disebut
+    dict(src="work/v1vF/img/waterproof.jpg", start=4.79, end=6.19),  # "hujan tak basah" — listing 4/9 titis air
+    dict(src="work/v1vF/img/tali.jpg", start=11.94, end=13.34),      # "siap ada tali" — listing 9/9 zipper + tali
+    dict(src="work/v1vF/img/hero.jpg", start=16.1, end=17.5),        # "harga sangat murah" — listing 2/9 pelbagai warna
+]
+# Dilangkau: 1/9 (20pcs + bendera + fast delivery — tak disebut), 3/9 translucent, 5/9 250 helai, 6/9 corner wear, 7/9 metal zipper, 8/9 anti-static — tak disebut
 CTA = dict(start=18.0, text="Beli di beg kuning")
