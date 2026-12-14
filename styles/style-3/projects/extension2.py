@@ -22,5 +22,9 @@ HEADS = [
     dict(start=16.88, end=19.12, kicker="Yang ni", title="Senang.", pills=[(17.15, "Tiada masalah")]),
     dict(start=19.12, end=21.8, kicker="Wire dia", title="Tebal.", pills=[(20.36, "Ada cop SIRIM")]),
 ]
-IMAGES = []   # tiada gambar produk diberi
+IMAGES = [  # listing owner: 9/9 tanpa teks "5 Gang 5 Meter"; 2/9 dipotong (label "Easy for 2pin" / "Sirim Plug Top · Body" sahaja)
+    dict(src="work/v1YTh/img/hero.jpg", start=2.0, end=3.4),      # "5 soket"
+    dict(src="work/v1YTh/img/pin2.jpg", start=17.15, end=18.55),  # "tak ada masalah, senang saja"
+    dict(src="work/v1YTh/img/sirim.jpg", start=20.36, end=21.76), # "ada cop SIRIM"
+]
 CTA = dict(start=21.8, text="Beli di beg kuning")
