@@ -1,4 +1,5 @@
 # Tumbler Tyeso / botol air (Drive 1rJO1Y48SCwF4QbaQGy0yG9Zotr_ooi14) — Style 3
+# Cover: python3 -I tools/cover/make_cover.py work/tumbler/raw.mp4 1.1 work/tumbler/cover.png --style 3 --title "Tyeso." --kicker "Tumbler · 1500 ml" --pills "Tekan terus buka,Ada pemegang,Pelbagai warna" --pos bottom --y 1500
 # Bina: python3 -I styles/style-3/build.py work/tumbler/raw.mp4 styles/style-3/projects/tumbler.py work/tumbler/hf
 
 REMOVE = [
