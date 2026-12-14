@@ -33,3 +33,5 @@ IMAGES = [  # screenshot listing owner (crop-listing.py); 3 dari 9, padan dgn ap
     dict(src="work/v3new/img/light.jpg", start=18.12, end=19.52), # cahaya tembus jaring – "pengaliran udara"
 ]
 CTA = dict(start=20.18, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v3new/raw.mp4 31.8 work/v3new/cover.png --style 3 --title "Sneaker." \
+#   --kicker "Kasut berlubang · Tetap melekat" --pills "Span boleh cuci,Lebih selesa,Udara lancar" --pos bottom --y 330
