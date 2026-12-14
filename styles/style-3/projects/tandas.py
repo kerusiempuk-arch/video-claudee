@@ -38,5 +38,7 @@ IMAGES = [  # screenshot listing owner (crop-listing.py) — 3 daripada 9, hanya
     dict(src="work/v3new/img/p8.jpg", start=24.05, end=25.45),   # 8/9 beg sampah – "sarung plastik dulu" (footage tak tunjuk plastik)
 ]
 # Tak guna: 7/9 baldi, 4/9 & 5/9 tisu/penutup (footage dah tunjuk); 2/9 150kg, 3/9 & 9/9 warranty/delivery (tak disebut)
+# Cover: python3 -I tools/cover/make_cover.py work/v3new/raw.mp4 39.1 work/v3new/cover.png --style 3 --title "Portable Toilet." \
+#   --kicker "Boleh bawa · Ada baldi" --pills "Tempat tangan,Tempat sandar,Tempat tisu" --pos bottom --y 380   # kepala atas, produk dipegang di pinggang (--y 600 tutup penutup)
 # CTA mula pada "berbaloi" (footage tamat terus selepas "klik beg kuning ni") → butang ~2.2 s
 CTA = dict(start=29.45, text="Beli di beg kuning")
