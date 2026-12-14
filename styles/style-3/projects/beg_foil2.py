@@ -35,3 +35,5 @@ IMAGES = [  # screenshot listing owner (crop-listing.py); 2 kad pendek
     dict(src="work/v1kjX/img/l4c.jpg", start=22.6, end=24.0),  # 4/9 tulis pada label (bulatan Sealing/Thickened/Leak-proof dipotong) — "tarikh pembelian"
 ]
 CTA = dict(start=24.40, text="Beli di beg kuning")   # "berminat, dapatkan di beg kuning"
+# Cover: python3 -I tools/cover/make_cover.py work/v1kjX/raw.mp4 32.0 work/v1kjX/cover.png --style 3 --title "Beg Foil." \
+#   --kicker "Simpan lauk · Ada label" --pills "Ayam · Ikan · Udang,Senang buka · simpan,Tulis tarikh" --pos bottom --y 700
