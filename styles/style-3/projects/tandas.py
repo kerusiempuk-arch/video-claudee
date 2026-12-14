@@ -32,6 +32,11 @@ HEADS = [
     # "Harga sangat berbaloi" (29.58) — tajuk mula awal sedikit (jeda selepas "kotoran") supaya CTA >= 2 s
     dict(start=28.90, end=30.50, kicker="Harga", title="Berbaloi."),
 ]
-IMAGES = []  # tiada screenshot listing dari owner
+IMAGES = [  # screenshot listing owner (crop-listing.py) — 3 daripada 9, hanya yang footage tak tunjuk
+    dict(src="work/v3new/img/p1c.jpg", start=2.0, end=3.4),    # 1/9 produk (logo kedai di bucu dipotong) – "orang keuzuran"
+    dict(src="work/v3new/img/p6.jpg", start=4.99, end=6.4),    # 6/9 orang duduk + pemegang – "isteri mengandung, baru bersalin"
+    dict(src="work/v3new/img/p8.jpg", start=25.1, end=26.5),   # 8/9 beg sampah – "sarung plastik dulu" (footage tak tunjuk plastik)
+]
+# Tak guna: 7/9 baldi, 4/9 & 5/9 tisu/penutup (footage dah tunjuk); 2/9 150kg, 3/9 & 9/9 warranty/delivery (tak disebut)
 # CTA mula pada "berbaloi" (footage tamat terus selepas "klik beg kuning ni") → butang ~2.2 s
 CTA = dict(start=30.50, text="Beli di beg kuning")
