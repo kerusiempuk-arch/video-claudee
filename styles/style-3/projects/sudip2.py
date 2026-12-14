@@ -28,3 +28,5 @@ IMAGES = [  # screenshot listing owner (crop-listing.py); set_c = 3/9 tanpa jalu
     dict(src="work/v1/img/set_c.jpg", start=13.04, end=14.44), # "stainless, tak berkarat" → set tergantung
 ]
 CTA = dict(start=15.97, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 18.7 work/v1/cover.png --style 3 --title "Set 5 Sudip." \
+#   --kicker "5 in 1 · Satu harga" --pills "Tak berkarat,Pemegang selesa,Nasi · Goreng · Kuah" --pos bottom --y 1260   # bawah tangan, sudip jelas
