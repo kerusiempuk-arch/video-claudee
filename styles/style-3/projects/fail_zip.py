@@ -33,3 +33,5 @@ IMAGES = [  # listing owner (crop-listing.py) — hanya yang sepadan dengan apa 
 ]
 # Dilangkau: 1/9 (20pcs + bendera + fast delivery — tak disebut), 3/9 translucent, 5/9 250 helai, 6/9 corner wear, 7/9 metal zipper, 8/9 anti-static — tak disebut
 CTA = dict(start=18.0, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1vF/raw.mp4 31.8 work/v1vF/cover.png --style 3 --title "Fail Zip A4." \
+#   --kicker "Waterproof · Susah koyak" --pills "Hujan tak basah,Siap ada tali,Senang buka · tutup" --pos bottom --y 760
