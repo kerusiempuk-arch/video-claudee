@@ -21,5 +21,9 @@ HEADS = [
     dict(start=10.72, end=12.17, kicker="Agak sangat", title="Murah."),                  # "agak sangat murah"
     dict(start=12.17, end=13.75, kicker="Ada pelbagai", title="Warna."),                 # "ada pelbagai kaler"
 ]
-IMAGES = []   # tiada screenshot listing lagi
+IMAGES = [  # screenshot listing owner (crop-listing.py); kad ~1.4 s, tak bersambung; carta saiz dilangkau (saiz tak disebut)
+    dict(src="work/kasut_kanvas/img/hero_c.jpg", start=1.6, end=2.97),      # "simple sahaja kasut ni" → 1/8 EVA (jalur Ship Today/bendera dipotong)
+    dict(src="work/kasut_kanvas/img/hitam_pakai.jpg", start=7.04, end=8.44), # "santai-santai, pergi pasar raya" → 7/8 hitam dipakai
+    dict(src="work/kasut_kanvas/img/warna.jpg", start=12.17, end=13.57),     # "ada pelbagai kaler" → 4/8 biru dipakai + hitam dipegang
+]
 CTA = dict(start=13.75, text="Beli di beg kuning")   # dalam "yang aku ni kaler hitam" — "berminat" 14.50 terlalu lewat (CTA < 2 s)
