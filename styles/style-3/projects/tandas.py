@@ -1,0 +1,37 @@
+# Portable toilet (Drive 1PVDIFHSMIVHY6UNMrV5BhwezLwDPg4os) — Style 3 (produk sama pernah: style-3 potty.py, style-1 toilet.py, style-4 portable_toilet.py)
+# Bina: python3 -I styles/style-3/build.py work/v3new/raw.mp4 styles/style-3/projects/tandas.py work/v3new/hf
+
+REMOVE = [
+    (0.0, 1.95),     # bunyi / "eh" sebelum "Portable toilet"
+    (9.79, 11.25),   # "okay, aa"
+    (20.50, 20.76),  # "aa"
+    (21.71, 22.08),  # "aa"
+    (25.50, 26.13),  # "okay, aa"
+    (34.45, 36.00),  # "okay, aa" (blob 34.29–34.38 = hujung "kotoran", simpan)
+]
+SRC_END = 40.72      # tamat terus selepas "…klik beg kuning ni"
+TAIL = 0.1
+
+# Kepala di bahagian atas frame (y ~5–25 %), produk di paras lutut → tajuk, CTA & gradien di BAWAH.
+POSITION = "bottom"
+
+END = 32.72
+HEADS = [
+    dict(start=0.0, end=7.95, kicker="Portable toilet", title="Untuk siapa.",
+         pills=[(1.95, "Orang uzur"), (3.13, "Orang tua"), (3.74, "Sakit lutut"),
+                (4.99, "Isteri mengandung"), (6.03, "Baru bersalin")]),
+    dict(start=7.95, end=13.85, kicker="Ke mana-mana", title="Boleh bawa.",
+         pills=[(10.11, "Letak dalam kereta"), (11.30, "Balik kampung"), (12.26, "Pergi rumah orang")]),
+    dict(start=13.85, end=16.15, kicker="Boleh buka", title="Satu-satu."),
+    dict(start=16.15, end=20.75, kicker="Dia ada", title="Lengkap.",
+         pills=[(16.20, "Baldi"), (17.30, "Tempat sandar"), (18.20, "Tempat tangan"), (19.52, "Tempat tisu")]),
+    dict(start=20.75, end=24.10, kicker="Baldi", title="Ikut suka.",
+         pills=[(20.80, "Nak guna · boleh"), (22.46, "Tak guna · boleh")]),
+    dict(start=24.10, end=28.90, kicker="Kalau guna baldi", title="Sarung plastik.",
+         pills=[(26.21, "Senang nak cuci")]),
+    # "Harga sangat berbaloi" (29.58) — tajuk mula awal sedikit (jeda selepas "kotoran") supaya CTA >= 2 s
+    dict(start=28.90, end=30.50, kicker="Harga", title="Berbaloi."),
+]
+IMAGES = []  # tiada screenshot listing dari owner
+# CTA mula pada "berbaloi" (footage tamat terus selepas "klik beg kuning ni") → butang ~2.2 s
+CTA = dict(start=30.50, text="Beli di beg kuning")
