@@ -1,0 +1,28 @@
+# Drain sinki double bowl (Drive 1uKEJKnXIX-Bevl_hFFBE4htkQ0V91j92) — Style 3
+# Bina: python3 -I styles/style-3/build.py work/v1uK/raw.mp4 styles/style-3/projects/drain_double.py work/v1uK/hf
+
+REMOVE = [
+    (2.17, 2.40),    # jeda selepas "double bowl" (whisper: "aa")
+    (26.98, 27.82),  # "okay, aa" selepas "buka dan cuci"
+]
+SRC_END = 32.62      # selepas "…klik beg kuning ni"
+TAIL = 0.1
+
+# Kepala di y ~15–35 % (dalam jalur tajuk) → tajuk, CTA & gradien di BAWAH.
+POSITION = "bottom"
+
+END = 28.51
+HEADS = [
+    dict(start=0.0, end=4.07, kicker="Double bowl", title="Drain Sinki.",
+         pills=[(2.22, "Anti bau"), (3.17, "Anti serangga")]),                 # "Drain sink double bowl, anti odour, anti serangga"
+    dict(start=4.07, end=10.6, kicker="Dari luar", title="Tak masuk.",
+         pills=[(4.12, "Bau"), (5.77, "Serangga"), (6.90, "Binatang berbisa")]),  # "bau … serangga ataupun binatang berbisa … tak masuk ke ruangan dapur"
+    dict(start=10.6, end=15.8, kicker="Ikut singki", title="Boleh laras.",
+         pills=[(11.66, "Nak panjang"), (12.45, "Nak pendek")]),              # "boleh laras, nak panjang, nak pendek, ikut … jarak singki"
+    dict(start=15.8, end=21.9, kicker="Tabung", title="Warna jernih.",
+         pills=[(19.68, "Nampak kelodak"), (20.28, "Nampak tersumbat")]),    # "tabung dia warna jernih … kelodak ke, tersumbat ke, kita boleh nampak"
+    dict(start=21.9, end=24.3, kicker="Buka terus", title="Boleh cuci."),    # "kita boleh buka dan cuci"
+    dict(start=24.3, end=25.76, kicker="Nak pasang", title="Senang."),       # "nak pasang pun senang"
+]
+IMAGES = []   # tiada screenshot listing lagi
+CTA = dict(start=25.76, text="Beli di beg kuning")   # dari "harga sangat berbaloi" → "berminat klik beg kuning ni"
