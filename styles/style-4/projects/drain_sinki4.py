@@ -7,13 +7,13 @@ REMOVE = [
     (9.16, 9.84),    # "okay"
     (14.45, 16.38),  # "Di sini pun ada filter" ambilan pertama (simpan ambilan kedua)
     (17.62, 19.84),  # jeda + "Ini dia punya bul-" (tergantung)
-    (27.38, 28.06),  # "okay"
+    (27.38, 27.89),  # "okay" ("ha-" harga mula 27.94)
 ]
 SRC_END = 31.75
 TAIL = 1.5
 PUNCH_Y = 0.25
 
-END = 21.29
+END = 21.46
 HEAD_Y = 165          # ada ruang atas kepala (shot lebar); semak shot dekat
 LABEL_Y = 46
 PHOTO = dict(at=21.0, crop=(0, 920, 1000, 750))   # drain + tabung jernih dipegang
@@ -33,7 +33,7 @@ CAPTIONS = [  # "ya lama" & "pakai batang paip(?)" tak jelas → tiada kapsyen
     (15.40, [("anti", 13.92, False), ("serangga", 14.58, True)]),
     (16.90, [("Binatang", 15.52, False), ("berbisa", 15.92, True), ("ke", 16.40, False)]),
     (17.95, [("dia", 17.02, False), ("tak", 17.14, False), ("dapat", 17.30, False), ("masuk", 17.48, True)]),
-    (19.08, [("Harga", 18.04, False), ("sangat", 18.28, False), ("murah", 18.60, True)]),
+    (19.25, [("Harga", 18.00, False), ("sangat", 18.40, False), ("murah", 18.74, True)]),
 ]
 HOOK = dict(end=3.95, x=40, y=110, kicker="Drain sinki", title="Lama.", title_at=0.3,
             sub=[(G(("Aku ", False), ("custom", True), (" sendiri.", False)), 1.44)])
@@ -48,14 +48,14 @@ HEADLINES = [  # (mula, tamat, [("teks", hijau?)])
     (13.92, 15.45, G(("Anti ", False), ("serangga", True), (" ✓", False))),
     (15.52, 16.98, G(("Binatang ", False), ("berbisa", True), (" ✗", False))),
     (17.02, 17.98, G(("Tak dapat ", False), ("masuk.", True))),
-    (18.04, 19.10, G(("Sangat ", False), ("murah.", True))),
+    (18.00, 19.28, G(("Sangat ", False), ("murah.", True))),
 ]
 PANELS = [
     dict(start=7.40, end=12.32, label="dalam drain ni", title=("Siap ada", "filter."),
          items=[(7.82, "01", "Ada filter"), (9.72, "02", G(("Tabung ", False), ("jernih", True))), (10.58, "03", G(("One ", False), ("way", True)))]),
 ]
-CTA = dict(at=19.12, y=1150, kicker="SIAP FILTER", name=[G(("Drain", False)), G(("Sinki", True))],
-           desc=G(("Anti odour. ", False), ("Anti serangga", True), (".", False)), button="Tekan beg kuning", button_at=19.30)
+CTA = dict(at=19.30, y=1150, kicker="SIAP FILTER", name=[G(("Drain", False)), G(("Sinki", True))],
+           desc=G(("Anti odour. ", False), ("Anti serangga", True), (".", False)), button="Tekan beg kuning", button_at=19.48)
 COVERS = [  # at = masa ASAL
     dict(at=30.5, label="drain baru", kicker="Siap ada filter", name=[G(("Drain", False)), G(("Sinki", True))],
          points=[G(("Anti ", False), ("odour", True)), G(("Anti ", False), ("serangga", True))]),
