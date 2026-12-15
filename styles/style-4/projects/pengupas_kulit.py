@@ -65,7 +65,7 @@ CTA = dict(at=21.45, y=1150, kicker="KUPAS KULIT", name=[G(("Pengupas", False)),
            desc=G(("Pisau tajam. ", False), ("Lebih sekata", True), (".", False)),
            button="Tekan beg kuning", button_at=21.75)
 COVERS = [  # at = masa ASAL
-    dict(at=26.9, label="pengupas", kicker="Kupas kulit", name=[G(("Pengupas", False)), G(("Kulit", True))],
+    dict(at=26.3, label="pengupas", kicker="Kupas kulit", name=[G(("Pengupas", False)), G(("Kulit", True))],
          points=[G(("Pisau ", False), ("tajam", True)), G(("Lebih ", False), ("sekata", True))]),
     dict(at=12.0, label="kupas carrot", kicker="Senang saja", name=[G(("Pengupas", False)), G(("Kulit", True))],
          points=[G(("Pegang ", False), ("selesa", True))]),
