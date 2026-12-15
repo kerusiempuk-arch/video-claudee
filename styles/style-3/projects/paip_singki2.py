@@ -22,5 +22,9 @@ HEADS = [
     dict(start=11.86, end=14.63, kicker="Pilihan", title="Dua jenis.", pills=[(13.11, "Tiang · Dinding")]),
     dict(start=14.63, end=17.61, kicker="Boleh laras", title="Pusing.", pills=[(15.47, "Ke mana-mana")]),
 ]
-IMAGES = []   # tiada screenshot listing lagi — minta owner
+IMAGES = [  # screenshot listing owner (crop-listing.py): 3 daripada 9, ikut apa yang disebut
+    dict(src="work/v1WmT/img/p2c.jpg", start=6.75, end=8.15),    # 2/9 tanpa banner "Safe and durable…" — 2 mod air, "lubang tengah / keseluruhan"
+    dict(src="work/v1WmT/img/p8c.jpg", start=13.11, end=14.51),  # 8/9 tanpa label SKU — "tiang dan dinding"
+    dict(src="work/v1WmT/img/p3.jpg", start=15.93, end=17.33),   # 3/9 "360° free rotation" — "pusing ke mana-mana"
+]   # tiada kad masa "tekan sini" — abang tunjuk butang sendiri dalam footage
 CTA = dict(start=17.61, text="Beli di beg kuning")   # mula pada "agak sangat berbaloi" (dari "berminat" CTA cuma 2.0 s)
