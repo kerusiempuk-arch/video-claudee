@@ -81,7 +81,7 @@ CTA = dict(at=31.11, y=1150, kicker="BOLEH LIPAT", name=[G(("Penyapu", False)), 
            desc=G(("Penyodok bergigi. ", False), ("Sangkut dinding", True), (".", False)),
            button="Tekan beg kuning", button_at=31.19)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
-    dict(at=44.8, label="boleh lipat", kicker="Lagi senang", name=[G(("Penyapu", False)), G(("Penyodok", True))],
+    dict(at=16.8, y=640, label="boleh lipat", kicker="Lagi senang", name=[G(("Penyapu", False)), G(("Penyodok", True))],
          points=[G(("Penyodok ", False), ("bergigi", True)), G(("Sangkut ", False), ("dinding", True))]),
     dict(at=36.0, label="kegunaan", kicker="Cuci atas", name=[G(("Penyapu", False)), G(("Penyodok", True))],
          points=[G(("Boleh ", False), ("lipat", True))]),
