@@ -31,3 +31,6 @@ IMAGES = [  # screenshot listing owner (crop: scripts/crop-listing.py). Dilangka
     dict(src="work/v1uK/img/p7.jpg", start=12.45, end=13.85), # "nak pendek, ikut kesesuaian" → 7/7 Mudah dilaras
 ]
 CTA = dict(start=25.76, text="Beli di beg kuning")   # dari "harga sangat berbaloi" → "berminat klik beg kuning ni"
+# Cover: python3 -I tools/cover/make_cover.py work/v1uK/raw.mp4 32.1 work/v1uK/cover.png --style 3 --title "Drain Sinki." \
+#   --kicker "Double bowl · Boleh laras" --pills "Anti bau,Anti serangga,Tabung jernih" --pos bottom --y 1580
+#   (paip dipegang dada–pinggang, muka pandang kamera → teks di lantai bawah produk, frame paling tajam)
