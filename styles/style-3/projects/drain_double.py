@@ -24,5 +24,10 @@ HEADS = [
     dict(start=21.9, end=24.3, kicker="Buka terus", title="Boleh cuci."),    # "kita boleh buka dan cuci"
     dict(start=24.3, end=25.76, kicker="Nak pasang", title="Senang."),       # "nak pasang pun senang"
 ]
-IMAGES = []   # tiada screenshot listing lagi
+IMAGES = [  # screenshot listing owner (crop: scripts/crop-listing.py). Dilangkau: 2/7 (jimat ruang 60 %, 3 lapis — tak disebut;
+            # tabung dibuka ditunjuk sendiri), 3/7 kolaj spesifikasi, 4/7 sebelum/selepas "jimat ruang", 6/7 ukur saiz.
+    dict(src="work/v1uK/img/p1c.jpg", start=2.2, end=3.6),    # "anti odour, anti serangga" → 1/7 hero, "• JIMAT RUANG" dipadam (tak disebut)
+    dict(src="work/v1uK/img/p5c.jpg", start=6.9, end=8.3),    # "binatang berbisa … tak masuk" → 5/7 baris bawah: injap tutup, lipas tak masuk
+    dict(src="work/v1uK/img/p7.jpg", start=12.45, end=13.85), # "nak pendek, ikut kesesuaian" → 7/7 Mudah dilaras
+]
 CTA = dict(start=25.76, text="Beli di beg kuning")   # dari "harga sangat berbaloi" → "berminat klik beg kuning ni"
