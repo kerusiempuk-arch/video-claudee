@@ -24,5 +24,10 @@ HEADS = [
     dict(start=13.4, end=16.1, kicker="Nampak lagi", title="Kemas.", pills=[(14.57, "Jatuh pun tak rosak")]),
     dict(start=16.1, end=20.6, kicker="Berbanding", title="Frame lama.", pills=[(18.40, "Jatuh · terus rosak")]),
 ]
-IMAGES = []   # tiada screenshot listing lagi
+IMAGES = [  # screenshot listing dari owner (crop-listing.py → crop). Dilangkau: 2/9 & 3/9 (magnet/pelekat — demo ditunjuk sendiri / tak disebut),
+            # 4/9 & 5/9 cara pasang (tak disebut), 7/9 saiz A3/A4/A6 (tak disebut), 8/9 (tak disebut).
+    dict(src="work/v1/img/p1c.jpg", start=2.0, end=3.4),     # 1/9 hero tanpa header kedai, "A3/A4/A5/A6" & jalur "Fast delivery" → "Frame magnetic, harga…"
+    dict(src="work/v1/img/p9c.jpg", start=8.04, end=9.44),   # 9/9 jubin gambar di dinding → "letak gambar · sangat sesuai"
+    dict(src="work/v1/img/p6c.jpg", start=14.57, end=15.97), # 6/9 PVC lembut digulung (tanpa label) → "kalau jatuh pun dia tak rosak"
+]
 CTA = dict(start=20.6, text="Beli di beg kuning")   # "Berminat dengan magnetic frame, dapatkan di beg kuning ni"
