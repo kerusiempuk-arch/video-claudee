@@ -58,8 +58,8 @@ CTA = dict(at=15.12, y=1150, kicker="PELBAGAI CORAK", name=[G(("Seluar", False))
            desc=G(("Getah lembut. ", False), ("Tak berpeluh", True), (" · selesa.", False)),
            button="Tekan beg kuning", button_at=15.60)
 COVERS = [  # at = masa ASAL
-    dict(at=26.0, label="satu set", kicker="Pelbagai corak", name=[G(("Seluar", False)), G(("Boxer", True))],
+    dict(at=9.5, y=520, label="satu set", kicker="Pelbagai corak", name=[G(("Seluar", False)), G(("Boxer", True))],
          points=[G(("Getah ", False), ("lembut", True)), G(("Tak ", False), ("berpeluh", True))]),
-    dict(at=15.5, label="kelebihan", kicker="Lagi selesa", name=[G(("Seluar", False)), G(("Boxer", True))],
+    dict(at=25.0, y=1350, label="kelebihan", kicker="Lagi selesa", name=[G(("Seluar", False)), G(("Boxer", True))],
          points=[G(("Pelbagai ", False), ("corak & saiz", True))]),
 ]
