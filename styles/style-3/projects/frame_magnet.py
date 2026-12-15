@@ -31,3 +31,6 @@ IMAGES = [  # screenshot listing dari owner (crop-listing.py → crop). Dilangka
     dict(src="work/v1/img/p6c.jpg", start=14.57, end=15.97), # 6/9 PVC lembut digulung (tanpa label) → "kalau jatuh pun dia tak rosak"
 ]
 CTA = dict(start=20.6, text="Beli di beg kuning")   # "Berminat dengan magnetic frame, dapatkan di beg kuning ni"
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 31.1 work/v1/cover.png --style 3 --title "Magnetic." \
+#   --kicker "Frame sijil · Harga murah" --pills "Letak sijil,Letak gambar,Jatuh tak rosak" --pos bottom --y 650
+#   (kepala di atas, frame sijil dipegang dada–pinggang → teks di dada di atas frame; "Frame Magnetic." sentuh tepi → 1 perkataan)
