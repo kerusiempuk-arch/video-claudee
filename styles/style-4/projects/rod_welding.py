@@ -8,14 +8,14 @@ REMOVE = [
     # gagap perkataan berulang ("pokok, pokok") → simpan perkataan PERTAMA yang lengkap (semak RMS), buang yang kedua
     # (mula, tamat),  # "aa" / "okay" / ayat ulang (simpan ayat pembuka/lengkap)
     (6.38, 6.96),    # "nak ia mana" (tak jelas)
-    (15.45, 17.15),  # CTA tergantung "Berminat dengan…" – simpan ambilan terakhir
+    (15.45, 17.96),  # CTA tergantung "Berminat dengan…" + "rod untuk weld…" – simpan ambilan terakhir
 ]
 # SRC_END = 0.0      # potong selepas ni (pilihan)
 TAIL = 1.0            # video pendek, butang CTA < 2 s → 1.5 + CTA mula sebaik ayat terakhir tamat
 PUNCH_Y = 0.25        # tiada muka (tangan + produk) → 0.5
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
-END = 18.48
+END = 17.68
 HEAD_Y = 600
 LABEL_Y = 46
 PHOTO = dict(at=9.0, crop=(160, 760, 760, 570))   # rod dalam bekas kuning (masa ASAL)
@@ -35,7 +35,7 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)])
     (11.54, [("Dia", 10.50, False), ("sangat", 10.62, False), ("murah.", 10.90, True)]),
     (12.28, [("Yang", 11.60, False), ("aku", 11.94, False), ("ni", 12.06, False)]),
     (12.96, [("lebih", 12.28, False), ("kurang", 12.46, False)]),
-    (13.70, [("100", 12.96, True), ("pieces.", 13.24, False)]),
+    (13.64, [("100", 12.96, True), ("pieces.", 13.24, False)]),
 ]
 HOOK = dict(end=4.30, x=40, y=620, kicker="untuk welding", title="Rod.", title_at=0.0,
             sub=[(G(("Dalam ", False), ("bekas", True), (".", False)), 2.50)])
@@ -50,14 +50,14 @@ HEADLINES = [  # (mula, tamat, [("teks", hijau?)])
     (8.52, 10.15, G(("Sangat ", False), ("sesuai.", True))),
 ]
 PANELS = [
-    dict(start=10.45, end=13.75, label="rod welding", title=("Sangat", "murah."),
+    dict(start=10.45, end=13.64, label="rod welding", title=("Sangat", "murah."),
          items=[(10.90, "01", G(("Harga ", False), ("murah", True))),
                 (11.60, "02", G(("Siap ", False), ("bekas", True))),
                 (12.96, "03", G(("±100 ", True), ("pieces", False)))]),
 ]
-CTA = dict(at=13.86, y=1420, kicker="UNTUK WELDING", name=[G(("Rod", False)), G(("Welding", True))],
+CTA = dict(at=13.64, y=1420, kicker="UNTUK WELDING", name=[G(("Rod", False)), G(("Welding", True))],
            desc=G(("±100 pieces. ", False), ("Harga murah", True), (".", False)),
-           button="Tekan beg kuning", button_at=14.60)
+           button="Tekan beg kuning", button_at=14.00)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
     dict(at=1.5, label="untuk welding", kicker="Harga sangat murah", name=[G(("Rod", False)), G(("Welding", True))],
          points=[G(("±100 ", True), ("pieces", False)), G(("Dalam ", False), ("bekas", True))]),
