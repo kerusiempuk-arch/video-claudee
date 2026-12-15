@@ -26,8 +26,8 @@ HEAD_Y = 80           # duduk bersila, kepala dekat atas → tiada pil label
 LABEL_Y = 46
 PHOTO = dict(at=19.0, crop=(300, 660, 780, 620))   # stand penuh dipegang (kad panel + CTA)
 G = lambda *p: list(p)   # [("teks", hijau?)]
-CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)]) – 'tepak pacaan' & 'tapak kekal' tak jelas → tiada kapsyen
-    (1.45, [('untuk', 0.24, False), ('peti', 0.5, True), ('sejuk', 0.74, True), ('boleh', 1.06, False)]),
+CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)]) – 'tempat bacaan air' disahkan owner; 'tapak kekal' tak jelas → tiada kapsyen
+    (1.45, [('Stand', 0.0, False), ('untuk', 0.24, False), ('peti', 0.5, True), ('sejuk', 0.74, True), ('boleh', 1.06, False)]),
     (3.10, [('untuk', 1.72, False), ('mesin', 1.9, True), ('basuh', 2.16, True), ('boleh', 2.6, False)]),
     (4.75, [('ataupun', 3.2, False), ('benda-benda', 3.66, False), ('yang', 4.22, False), ('berat', 4.5, True)]),
     (6.30, [('Stand', 4.72, False), ('ini', 4.94, False), ('dia', 5.2, False), ('ada', 5.38, False), ('roda', 5.5, True)]),
@@ -48,7 +48,8 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)]) – 'tepak pacaan' & 't
     (26.40, [('Bagi', 25.6, False), ('tempat', 25.72, False), ('letak', 26.14, True)]),
     (27.90, [('dia', 26.6, False), ('ni', 26.8, False), ('dia', 27.1, False), ('ada', 27.2, False), ('span', 27.48, True)]),
     (29.45, [('Lepas', 27.88, False), ('itu', 28.42, False), ('dia', 28.94, False), ('ada', 29.1, False)]),
-    (32.10, [('air', 31.06, False), ('untuk', 31.38, False)]),
+    (31.00, [('tempat', 29.42, False), ('bacaan', 30.52, True)]),
+    (32.10, [('air', 31.06, True), ('untuk', 31.38, False)]),
     (33.25, [('keseimbangan', 31.96, True), ('dia', 32.88, False)]),
 ]
 HOOK = dict(end=4.70, x=560, y=110, kicker="Stand heavy duty", title="Stand.", title_at=0.30,
@@ -64,6 +65,7 @@ HEADLINES = [  # (mula, tamat, [("teks", hijau?)])
     (22.12, 23.50, G(("Besarkan", True), (" ✓", False))),
     (23.56, 25.40, G(("Kecilkan", True), (" ✓", False))),
     (27.20, 28.50, G(("Ada ", False), ("span.", True))),
+    (29.42, 31.90, G(("Bacaan ", False), ("air.", True))),
     (31.96, 33.30, G(("Keseimbangan", True), (" ✓", False))),
 ]
 PANELS = [
