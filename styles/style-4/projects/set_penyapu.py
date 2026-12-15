@@ -1,6 +1,6 @@
 # Set penyapu + penyodok lipat (Drive 1OuyXhsGgvYo-6RcXqc2PU5LRIKSpRC9r)
 REMOVE = [
-    (0.00, 0.95),    # "haa"
+    (0.00, 1.77),    # "haa" + "aku nak" (saat pertama – permintaan owner)
     (4.78, 5.02),    # "haa" sebelum "ini penyapu"
     (6.36, 8.06),    # "selain daripada nak cuci lan-" (ambilan tergantung) – simpan ambilan lengkap
     (13.10, 13.31),  # "haa" sebelum "boleh bengkok"
@@ -16,69 +16,69 @@ TAIL = 1.0
 PUNCH_Y = 0.25
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
-END = 33.27
+END = 32.45
 HEAD_Y = 800          # berdiri, kepala di atas frame dalam shot dekat → tajuk paras dada
 LABEL_Y = 46
 CAPTION_Y = 1380
 PHOTO = dict(at=40.5, crop=(250, 1000, 560, 420))   # set berlipat (penyapu + penyodok)
 G = lambda *p: list(p)
 CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)])
-    (1.25, [("Kita", 0.00, False), ("nak", 0.62, False), ("sapu", 0.86, True)]),
-    (2.25, [("sarang", 1.28, False), ("labah-labah", 1.60, True)]),
-    (2.88, [("kat", 2.28, False), ("dinding", 2.50, True)]),
-    (3.60, [("pun", 2.90, False), ("boleh", 3.14, False)]),
-    (5.10, [("Ini", 3.86, False), ("penyapu", 4.20, True), ("ni", 4.84, False)]),
-    (5.80, [("Selain", 5.12, False), ("daripada", 5.36, False)]),
-    (6.70, [("nak", 5.64, False), ("sapu", 5.82, False), ("kat", 6.14, False), ("lantai", 6.24, True)]),
-    (7.90, [("sapu", 6.74, False), ("kat", 7.04, False), ("dinding", 7.20, True)]),
-    (8.95, [("sapu", 7.94, False), ("sarang", 8.18, False), ("labah-labah", 8.44, True)]),
-    (9.70, [("boleh", 9.14, False)]),
-    (10.95, [("Boleh", 9.72, False), ("bengkok", 9.98, True), ("macam", 10.42, False), ("ni", 10.74, False)]),
-    (12.38, [("Lagi", 10.98, False), ("yang", 11.60, False), ("spesialnya", 11.64, True)]),
-    (13.40, [("lepas", 12.40, False), ("sarang", 13.02, False)]),
-    (14.40, [("labah-labah", 13.42, True), ("ataupun", 14.02, False)]),
-    (15.40, [("rambut", 14.44, True), ("ke", 14.90, False), ("melekat", 15.06, False)]),
-    (16.00, [("kat", 15.42, False), ("sini", 15.62, False)]),
-    (17.40, [("kita", 16.02, False), ("boleh", 16.18, False), ("tanggalkan", 16.42, True), ("dia", 17.02, False)]),
-    (18.90, [("Kita", 17.42, False), ("buat", 17.62, False), ("macam", 17.82, False), ("ni", 18.14, False), ("saja", 18.36, False)]),
+    (0.45, [("Sapu", 0.00, True)]),
+    (1.43, [("sarang", 0.46, False), ("labah-labah", 0.78, True)]),
+    (2.06, [("kat", 1.46, False), ("dinding", 1.68, True)]),
+    (2.78, [("pun", 2.08, False), ("boleh", 2.32, False)]),
+    (4.28, [("Ini", 3.04, False), ("penyapu", 3.38, True), ("ni", 4.02, False)]),
+    (4.98, [("Selain", 4.30, False), ("daripada", 4.54, False)]),
+    (5.88, [("nak", 4.82, False), ("sapu", 5.00, False), ("kat", 5.32, False), ("lantai", 5.42, True)]),
+    (7.08, [("sapu", 5.92, False), ("kat", 6.22, False), ("dinding", 6.38, True)]),
+    (8.13, [("sapu", 7.12, False), ("sarang", 7.36, False), ("labah-labah", 7.62, True)]),
+    (8.88, [("boleh", 8.32, False)]),
+    (10.13, [("Boleh", 8.90, False), ("bengkok", 9.16, True), ("macam", 9.60, False), ("ni", 9.92, False)]),
+    (11.56, [("Lagi", 10.16, False), ("yang", 10.78, False), ("spesialnya", 10.82, True)]),
+    (12.58, [("lepas", 11.58, False), ("sarang", 12.20, False)]),
+    (13.58, [("labah-labah", 12.60, True), ("ataupun", 13.20, False)]),
+    (14.58, [("rambut", 13.62, True), ("ke", 14.08, False), ("melekat", 14.24, False)]),
+    (15.18, [("kat", 14.60, False), ("sini", 14.80, False)]),
+    (16.58, [("kita", 15.20, False), ("boleh", 15.36, False), ("tanggalkan", 15.60, True), ("dia", 16.20, False)]),
+    (18.08, [("Kita", 16.60, False), ("buat", 16.80, False), ("macam", 17.00, False), ("ni", 17.32, False), ("saja", 17.54, False)]),
 ]
 CAPTIONS += [
-    (19.95, [("Penyodok", 18.96, True), ("ni", 19.36, False)]),
-    (21.30, [("Dia", 20.00, False), ("bergigi", 20.18, True)]),
-    (22.65, [("Dan", 21.44, False), ("lagi", 21.58, False), ("spesial", 21.84, True), ("lagi", 22.26, False)]),
-    (23.70, [("penyodok", 22.68, False), ("ni", 23.06, False), ("kita", 23.28, False)]),
-    (24.80, [("boleh", 23.60, False), ("lipat", 23.76, True), ("macam", 24.18, False), ("tu", 24.48, False)]),
-    (25.65, [("Nak", 24.86, False), ("simpan", 24.98, True)]),
-    (26.40, [("ini", 25.70, False), ("kita", 25.86, False), ("letak", 26.14, False)]),
-    (27.25, [("macam", 26.44, False), ("ni", 26.76, False), ("saja", 27.04, False)]),
-    (28.80, [("Lagi", 27.28, False), ("kemas", 28.02, True)]),
-    (30.20, [("lagi", 28.84, False), ("menjimatkan", 28.94, False), ("ruang", 29.62, True)]),
+    (19.13, [("Penyodok", 18.14, True), ("ni", 18.54, False)]),
+    (20.48, [("Dia", 19.18, False), ("bergigi", 19.36, True)]),
+    (21.83, [("Dan", 20.62, False), ("lagi", 20.76, False), ("spesial", 21.02, True), ("lagi", 21.44, False)]),
+    (22.88, [("penyodok", 21.86, False), ("ni", 22.24, False), ("kita", 22.46, False)]),
+    (23.98, [("boleh", 22.78, False), ("lipat", 22.94, True), ("macam", 23.36, False), ("tu", 23.66, False)]),
+    (24.83, [("Nak", 24.04, False), ("simpan", 24.16, True)]),
+    (25.58, [("ini", 24.88, False), ("kita", 25.04, False), ("letak", 25.32, False)]),
+    (26.43, [("macam", 25.62, False), ("ni", 25.94, False), ("saja", 26.22, False)]),
+    (27.98, [("Lagi", 26.46, False), ("kemas", 27.20, True)]),
+    (29.38, [("lagi", 28.02, False), ("menjimatkan", 28.12, False), ("ruang", 28.80, True)]),
 ]
-HOOK = dict(end=3.70, x=40, y=620, kicker="Set penyapu + penyodok", title="Penyapu.", title_at=0.30,
-            sub=[(G(("Sapu ", False), ("sarang labah-labah", True)), 1.28),
-                 (G(("kat ", False), ("dinding", True), (" pun boleh.", False)), 2.28)])
+HOOK = dict(end=2.88, x=40, y=620, kicker="Set penyapu + penyodok", title="Penyapu.", title_at=0.10,
+            sub=[(G(("Sapu ", False), ("sarang labah-labah", True)), 0.20),
+                 (G(("kat ", False), ("dinding", True), (" pun boleh.", False)), 1.46)])
 LABELS = [  # (mula, tamat, teks)
-    (5.12, 9.70, "boleh sapu"),
-    (24.86, 30.20, "nak simpan"),
+    (4.30, 8.88, "boleh sapu"),
+    (24.04, 29.38, "nak simpan"),
 ]
 HEADLINES = [  # (mula, tamat, [("teks", hijau?)])
-    (5.82, 6.72, G(("Lantai", True), (" ✓", False))),
-    (6.74, 7.92, G(("Dinding", True), (" ✓", False))),
-    (7.94, 9.70, G(("Labah-labah", True), (" ✓", False))),
-    (9.72, 10.96, G(("Boleh ", False), ("bengkok.", True))),
-    (11.00, 12.38, G(("Yang ", False), ("spesial.", True))),
-    (14.44, 16.00, G(("Rambut ", False), ("melekat?", True))),
-    (16.02, 18.90, G(("Senang ", False), ("tanggal.", True))),
-    (25.70, 28.80, G(("Lagi ", False), ("kemas.", True))),
-    (28.84, 30.20, G(("Jimat ", False), ("ruang.", True))),
+    (5.00, 5.90, G(("Lantai", True), (" ✓", False))),
+    (5.92, 7.10, G(("Dinding", True), (" ✓", False))),
+    (7.12, 8.88, G(("Labah-labah", True), (" ✓", False))),
+    (8.90, 10.14, G(("Boleh ", False), ("bengkok.", True))),
+    (10.18, 11.56, G(("Yang ", False), ("spesial.", True))),
+    (13.62, 15.18, G(("Rambut ", False), ("melekat?", True))),
+    (15.20, 18.08, G(("Senang ", False), ("tanggal.", True))),
+    (24.88, 27.98, G(("Lagi ", False), ("kemas.", True))),
+    (28.02, 29.38, G(("Jimat ", False), ("ruang.", True))),
 ]
 PANELS = [
-    dict(start=18.96, end=24.82, label="penyodok", title=("Penyodok", "bergigi."),
-         items=[(20.18, "01", "Bergigi"), (21.40, "02", "Tanggal rambut"), (23.76, "03", G(("Boleh ", False), ("lipat", True)))]),
+    dict(start=18.14, end=24.00, label="penyodok", title=("Penyodok", "bergigi."),
+         items=[(19.36, "01", "Bergigi"), (20.58, "02", "Tanggal rambut"), (22.94, "03", G(("Boleh ", False), ("lipat", True)))]),
 ]
-CTA = dict(at=30.22, y=1150, kicker="SAPU LANTAI · DINDING", name=[G(("Set", False)), G(("Penyapu", True))],
+CTA = dict(at=29.40, y=1150, kicker="SAPU LANTAI · DINDING", name=[G(("Set", False)), G(("Penyapu", True))],
            desc=G(("Penyodok bergigi. ", False), ("Boleh lipat", True), (".", False)),
-           button="Tekan beg kuning", button_at=30.90)
+           button="Tekan beg kuning", button_at=30.08)
 COVERS = [  # at = masa video ASAL
     dict(at=42.5, label="set penyapu", kicker="Penyodok bergigi", name=[G(("Set", False)), G(("Penyapu", True))],
          points=[G(("Boleh ", False), ("lipat", True)), G(("Lagi ", False), ("kemas", True))]),
