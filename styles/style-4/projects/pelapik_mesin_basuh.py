@@ -56,7 +56,7 @@ CTA = dict(at=16.14, y=1150, kicker="MESIN BASUH · PETI SEJUK", name=[G(("Pelap
            desc=G(("Banyak roda. ", False), ("Boleh laras", True), (".", False)),
            button="Tekan beg kuning", button_at=16.30, photo_y=800)
 COVERS = [  # at = masa video ASAL
-    dict(at=19.5, label="mesin basuh", kicker="Peti sejuk pun boleh", name=[G(("Pelapik", False)), G(("Beroda", True))],
+    dict(at=19.5, y=560, label="mesin basuh", kicker="Peti sejuk pun boleh", name=[G(("Pelapik", False)), G(("Beroda", True))],
          points=[G(("Banyak ", False), ("roda", True)), G(("Boleh ", False), ("laras", True), (" panjang · pendek", False))]),
     dict(at=13.0, label="boleh laras", kicker="Mesin basuh · peti sejuk", name=[G(("Pelapik", False)), G(("Beroda", True))],
          points=[G(("Boleh ", False), ("laras", True)), G(("Harga ", False), ("murah", True))]),
