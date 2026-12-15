@@ -33,6 +33,9 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)])
     (9.44, [("sangat", 8.52, False), ("sesuai,", 8.80, True)]),
     (10.15, [("beli", 9.44, False), ("ni.", 9.82, False)]),
     (11.54, [("Dia", 10.50, False), ("sangat", 10.62, False), ("murah.", 10.90, True)]),
+    (12.28, [("Yang", 11.60, False), ("aku", 11.94, False), ("ni", 12.06, False)]),
+    (12.96, [("lebih", 12.28, False), ("kurang", 12.46, False)]),
+    (13.70, [("100", 12.96, True), ("pieces.", 13.24, False)]),
 ]
 HOOK = dict(end=4.30, x=40, y=620, kicker="untuk welding", title="Rod.", title_at=0.0,
             sub=[(G(("Dalam ", False), ("bekas", True), (".", False)), 2.50)])
@@ -50,14 +53,14 @@ PANELS = [
     dict(start=10.45, end=13.75, label="rod welding", title=("Sangat", "murah."),
          items=[(10.90, "01", G(("Harga ", False), ("murah", True))),
                 (11.60, "02", G(("Siap ", False), ("bekas", True))),
-                (12.40, "03", G(("Sesuai ", False), ("DIY", True)))]),
+                (12.96, "03", G(("±100 ", True), ("pieces", False)))]),
 ]
 CTA = dict(at=13.86, y=1420, kicker="UNTUK WELDING", name=[G(("Rod", False)), G(("Welding", True))],
-           desc=G(("Dalam bekas. ", False), ("Harga murah", True), (".", False)),
+           desc=G(("±100 pieces. ", False), ("Harga murah", True), (".", False)),
            button="Tekan beg kuning", button_at=14.60)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
     dict(at=1.5, label="untuk welding", kicker="Harga sangat murah", name=[G(("Rod", False)), G(("Welding", True))],
-         points=[G(("Dalam ", False), ("bekas", True)), G(("Sesuai ", False), ("DIY", True))]),
+         points=[G(("±100 ", True), ("pieces", False)), G(("Dalam ", False), ("bekas", True))]),
     dict(at=9.0, label="rod welding", kicker="Sangat sesuai", name=[G(("Rod", False)), G(("Welding", True))],
          points=[G(("Buat ", False), ("welding", True))]),
 ]
