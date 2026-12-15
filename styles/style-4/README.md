@@ -117,3 +117,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 ## Pelajaran (Plier Butang Baju – `projects/plier_butang.py`)
 1. **Duduk bersila, kepala di bucu atas frame, produk dipegang di riba**: tajuk di paras dada `HEAD_Y≈640`, kad hook kiri `HOOK x=40, y≈420`, kapsyen di bawah produk `CAPTION_Y≈1640`. Semak snapshot.
 2. **Cover bila produk di riba** (blok teks lalai y 1090 tutup produk): naikkan blok teks ke paras dada `y≈600` dalam dict `COVERS` (bawah dagu) supaya produk nampak penuh.
+
+## Pelajaran (Beg Guni terang – `projects/beg_guni_terang.py`)
+1. **Berdiri, kepala di atas frame, beg besar dipegang di dada**: tajuk di paras dada `HEAD_Y≈800`, kad hook kiri `HOOK x=40, y≈620`. Semak snapshot.
+2. **Perkataan terpotong sebelum titik potong** ("bantal" → "ban…"): Whisper boleh tamatkan perkataan terlalu awal. Semak tenaga bunyi (RMS, langkah 0.05 s) dan mulakan `REMOVE` selepas hujung sebenar perkataan (di sini +0.3 s), kemudian transkrip semula klip potongan.
+3. **Video pendek, butang CTA < 2 s**: `TAIL = 1.5` dan mula CTA (`at` + `button_at`) sebaik ayat terakhir sebelum "Berminat…" tamat, supaya butang kelihatan ≥ 2 s.
