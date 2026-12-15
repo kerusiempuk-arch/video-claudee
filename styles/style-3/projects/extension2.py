@@ -1,5 +1,6 @@
 # Extension wire 5 soket, video 2 (Drive 1YThWQIe9LU8IfSjOhOQ30I711zFxgXgU) — Style 3. Produk sama: projects/extension.py
 # Bina: python3 -I styles/style-3/build.py work/v1YTh/raw.mp4 styles/style-3/projects/extension2.py work/v1YTh/hf
+# Cover: python3 -I tools/cover/make_cover.py work/v1YTh/raw.mp4 33.7 work/v1YTh/cover.png --style 3 --title "Extension." --kicker "Wire 5 soket · Cop SIRIM" --pills "Plug 2 kaki pun boleh,Wire tebal" --pos bottom --y 700
 
 REMOVE = [
     (2.20, 3.58),    # "aa, untuk soket tiga," (ulang → "untuk soket tiga kaki")
