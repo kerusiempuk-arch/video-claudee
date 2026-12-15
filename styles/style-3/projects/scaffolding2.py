@@ -24,6 +24,10 @@ HEADS = [
     dict(start=26.19, end=29.96, kicker="Ketinggian", title="Boleh laras.",
          pills=[(27.32, "Ada lubang-lubang"), (28.55, "Harga murah")]),
 ]
-IMAGES = []   # tiada gambar listing diberi
+IMAGES = [  # listing owner (crop-listing.py); kad ~1.4 s, tidak bersambung
+    dict(src="work/v1cx/img/p4t.jpg", start=6.0, end=7.4),    # 4/9 tile "Interior decoration" pada "nak mengecat rumah"
+    dict(src="work/v1cx/img/p8.jpg", start=15.9, end=17.3),   # 8/9 "lightweight… easy to carry and store" pada "dia ringan"
+    dict(src="work/v1cx/img/p5.jpg", start=21.2, end=22.6),   # 5/9 "Usage demonstration" (lipat/buka) pada "boleh lipat, buka, simpan"
+]
 # CTA pada "berminat dengan scaffolding ni" → 2.9 s
 CTA = dict(start=29.96, text="Beli di beg kuning")
