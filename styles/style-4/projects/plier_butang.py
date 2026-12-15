@@ -62,7 +62,7 @@ CTA = dict(at=23.68, y=1150, kicker="TAK PAYAH JAHIT", name=[G(("Plier", False))
            desc=G(("Siap set butang. ", False), ("Klik", True), (" saja.", False)),
            button="Tekan beg kuning", button_at=25.40)
 COVERS = [  # at = masa ASAL
-    dict(at=34.0, label="pasang butang", kicker="Tak payah jahit", name=[G(("Plier", False)), G(("Butang Baju", True))],
+    dict(at=33.0, y=600, label="pasang butang", kicker="Tak payah jahit", name=[G(("Plier", False)), G(("Butang Baju", True))],
          points=[G(("Klik ", True), ("saja", False)), G(("Harga ", False), ("murah", True))]),
     dict(at=3.0, label="buat sendiri", kicker="Banyak set", name=[G(("Plier", False)), G(("Butang Baju", True))],
          points=[G(("Butang ", False), ("tercabut?", True), (" Klik saja", False))]),
