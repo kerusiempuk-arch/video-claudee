@@ -20,5 +20,8 @@ HEADS = [
     dict(start=9.63, end=14.72, kicker="Ada butang", title="Tak jatuh.",
          pills=[(11.07, "Lebih selamat"), (13.19, "Harga murah")]),
 ]
-IMAGES = []   # tiada gambar listing diberi
+IMAGES = [  # screenshot listing owner (crop-listing.py); kad pendek, tak bertindih
+    dict(src="work/vid/img/p5.jpg", start=2.2, end=3.6),     # 5/9 folder berisi kertas — "nota, kertas"
+    dict(src="work/vid/img/p7.jpg", start=11.6, end=13.0),   # 7/9 "Button design · prevent files from falling" — "lebih selamat, tak jatuh"
+]   # warna: footage dah tunjuk warna → tiada kad; 1/2/3/4/6/9 ada spec tak disebut (A4, 6PCS, 2cm, 300 sheets, side opening)
 CTA = dict(start=14.72, text="Beli di beg kuning")   # mula pada "murah" supaya CTA >= 2 s
