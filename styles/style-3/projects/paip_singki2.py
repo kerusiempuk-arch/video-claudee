@@ -34,3 +34,5 @@ CTA = dict(start=17.61, text="Beli di beg kuning")   # mula pada "agak sangat be
 #   W=work/v1WmT; cp $W/hf/voice.m4a $W/voice_orig.m4a
 #   ffmpeg -y -i $W/raw.mp4 -vn -af "highpass=f=80,lowpass=f=12000,loudnorm=I=-14:TP=-2" -ar 48000 -ac 2 -c:a aac -b:a 192k $W/voice_nodn.m4a
 #   ffmpeg -y -i $W/voice_nodn.m4a -i $W/voice_orig.m4a -filter_complex "[0:a]atrim=0:1.00,asetpts=PTS-STARTPTS,volume='if(lt(t,0.10),0.2,if(lt(t,0.32),2.8,if(lt(t,0.42),0.3,1)))':eval=frame,alimiter=limit=0.79[a];[1:a]atrim=1.00,asetpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=0:a=1[o]" -map "[o]" -ar 48000 -ac 2 -c:a aac -b:a 192k $W/hf/voice.m4a
+# Cover: python3 -I tools/cover/make_cover.py work/v1WmT/raw.mp4 24.2 work/v1WmT/cover.png --style 3 --title "Paip Singki." \
+#   --kicker "Boleh pusing · Ke mana-mana" --pills "Tekan tukar air,Tiang · Dinding,Sangat berbaloi" --pos bottom --y 1180   # teks bawah paip (dipegang paras dada); t 25.1 kepala paip kabur
