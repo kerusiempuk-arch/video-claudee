@@ -31,3 +31,5 @@ IMAGES = [  # listing owner (crop-listing.py); kad ~1.4 s, tidak bersambung
 ]
 # CTA pada "berminat dengan scaffolding ni" → 2.9 s
 CTA = dict(start=29.96, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1cx/raw.mp4 40.2 work/v1cx/cover.png --style 3 --title "Scaffolding." \
+#   --kicker "Ringan · Boleh lipat" --pills "Untuk cat rumah,Boleh laras,Senang simpan" --pos bottom --y 1380
