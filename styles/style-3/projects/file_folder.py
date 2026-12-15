@@ -25,3 +25,6 @@ IMAGES = [  # screenshot listing owner (crop-listing.py); kad pendek, tak bertin
     dict(src="work/vid/img/p7.jpg", start=11.6, end=13.0),   # 7/9 "Button design · prevent files from falling" — "lebih selamat, tak jatuh"
 ]   # warna: footage dah tunjuk warna → tiada kad; 1/2/3/4/6/9 ada spec tak disebut (A4, 6PCS, 2cm, 300 sheets, side opening)
 CTA = dict(start=14.72, text="Beli di beg kuning")   # mula pada "murah" supaya CTA >= 2 s
+# Cover: python3 -I tools/cover/make_cover.py work/vid/raw.mp4 17.8 work/vid/cover.png --style 3 --title "File Folder." \
+#   --kicker "Butang · Tak jatuh" --pills "Nota · Kertas,Pelbagai warna,Harga murah" --pos bottom --y 1560
+#   (folder dikembangkan di dada sampai pinggang → teks di BAWAH produk)
