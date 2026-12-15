@@ -67,8 +67,8 @@ CTA = dict(at=16.62, y=1150, kicker="LEBIH SELAMAT", name=[G(("Penutup", False))
            desc=G(("One way. ", False), ("Ada filter", True), (".", False)),
            button="Tekan beg kuning", button_at=17.54)
 COVERS = [  # at = masa video ASAL
-    dict(at=30.5, label="one way", kicker="Lebih selamat", name=[G(("Penutup", False)), G(("Lubang Air", True))],
+    dict(at=30.5, y=600, label="one way", kicker="Lebih selamat", name=[G(("Penutup", False)), G(("Lubang Air", True))],
          points=[G(("Serangga ", False), ("tak masuk", True)), G(("Ada ", False), ("filter", True))]),
-    dict(at=22.0, label="ada filter", kicker="Dia one way", name=[G(("Penutup", False)), G(("Lubang Air", True))],
+    dict(at=24.0, y=1250, label="ada filter", kicker="Dia one way", name=[G(("Penutup", False)), G(("Lubang Air", True))],
          points=[G(("Binatang berbisa ", False), ("tak masuk", True))]),
 ]
