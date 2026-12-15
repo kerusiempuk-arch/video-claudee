@@ -59,8 +59,8 @@ CTA = dict(at=13.64, y=1420, kicker="UNTUK WELDING", name=[G(("Rod", False)), G(
            desc=G(("±100 pieces. ", False), ("Harga murah", True), (".", False)),
            button="Tekan beg kuning", button_at=14.00)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
-    dict(at=1.5, label="untuk welding", kicker="Harga sangat murah", name=[G(("Rod", False)), G(("Welding", True))],
+    dict(at=1.5, y=1300, label="untuk welding", kicker="Harga sangat murah", name=[G(("Rod", False)), G(("Welding", True))],
          points=[G(("±100 ", True), ("pieces", False)), G(("Dalam ", False), ("bekas", True))]),
-    dict(at=9.0, label="rod welding", kicker="Sangat sesuai", name=[G(("Rod", False)), G(("Welding", True))],
+    dict(at=9.0, y=1300, label="rod welding", kicker="Sangat sesuai", name=[G(("Rod", False)), G(("Welding", True))],
          points=[G(("Buat ", False), ("welding", True))]),
 ]
