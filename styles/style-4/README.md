@@ -113,3 +113,7 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Mencangkung, kepala di bucu atas frame (shot lebar + punch-in)**: tajuk di paras dada `HEAD_Y≈800` – di 105 tajuk kena rambut dan bertindih pil label. Kad hook boleh kekal kanan atas (`HOOK x≈330`) kalau tak tutup muka. Semak snapshot.
 2. **Cover A**: pilih frame di mana **seluruh produk** nampak (cth. mangkuk penapis + hos), bukan sebahagian sahaja – semak cover sebelum hantar.
 3. **Perkataan tak jelas** (Whisper tak pasti walaupun transkrip semula klip pendek): kekalkan suara, **jangan tulis kapsyen** untuknya – jangan teka perkataan.
+
+## Pelajaran (Plier Butang Baju – `projects/plier_butang.py`)
+1. **Duduk bersila, kepala di bucu atas frame, produk dipegang di riba**: tajuk di paras dada `HEAD_Y≈640`, kad hook kiri `HOOK x=40, y≈420`, kapsyen di bawah produk `CAPTION_Y≈1640`. Semak snapshot.
+2. **Cover bila produk di riba** (blok teks lalai y 1090 tutup produk): naikkan blok teks ke paras dada `y≈600` dalam dict `COVERS` (bawah dagu) supaya produk nampak penuh.

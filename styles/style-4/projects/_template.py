@@ -21,6 +21,7 @@ LABEL_Y = 46          # pil mono kiri atas
 # tajuk panjang bertindih pil label → label satu perkataan ("pokok") atau label hanya semasa tajuk pendek
 # duduk bersila, kepala dekat atas + punch-in, tajuk pendek sahaja → HEAD_Y≈80 + LABELS kosong (tiada pil)
 # kepala di bucu atas frame (tiada ruang) → HEAD_Y≈640, HOOK y≈420, CAPTION_Y≈1640
+# duduk bersila, kepala di bucu atas + produk di riba → HEAD_Y≈640, HOOK x=40 y≈420, CAPTION_Y≈1640
 # berdiri, kepala di atas frame (shot lebar + close-up) → HEAD_Y≈800, HOOK x=40 y≈620
 # mencangkung, kepala di bucu atas (shot lebar + punch-in) → HEAD_Y≈800 (hook kanan atas OK kalau tak tutup muka)
 # duduk atas produk, kepala di atas frame → HEAD_Y≈640, HOOK x=40 y≈880 (y 1150 kena kapsyen 1380)
@@ -46,5 +47,6 @@ CTA = dict(at=0.0, y=1150, kicker="<KICKER>", name=[G(("Nama", False)), G(("Prod
            desc=G(("Ciri 1. ", False), ("Ciri 2", True), (".", False)), button="Tekan beg kuning", button_at=0.0)
 # CTA pilihan: photo_y=680, photo_right=40, photo_w=340, photo_h=255 (gambar produk paras dada kanan – jangan tutup muka)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
+    # produk di riba tertutup teks → y≈600 (blok teks naik ke paras dada, bawah dagu; lalai 1090)
     # dict(at=, label="…", kicker="…", name=[G(("Nama", False)), G(("Produk", True))], points=[...]),
 ]
