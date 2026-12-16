@@ -1,5 +1,6 @@
 # Portable Toilet – video 2 (Drive 1s2cE6tHCWUGF5XbCWm5RH4lzzRH6jFEb)
 # produk sama dengan portable_toilet.py (Drive 1Nd8lAOy7ROXD45c-d0gFwQBh-sthx6Ps)
+# SELEPAS build.py: jalankan styles/style-4/projects/portable_toilet2_voicefix.sh <raw.mp4> <hf> (kuatkan "Por-" saat pertama)
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (1.82, 2.52),    # "okey. Aa," (mula selepas hujung "toilet" – RMS)
