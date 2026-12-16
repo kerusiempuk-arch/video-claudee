@@ -65,7 +65,7 @@ CTA = dict(at=26.36, y=1150, kicker="1000ML · ADA FILTER", name=[G(("Teapot", F
            desc=G(("Tekan picu. ", False), ("Harga murah", True), (".", False)),
            button="Tekan beg kuning", button_at=26.80, photo_y=930)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
-    dict(at=34.0, label="1000ml", kicker="Warna putih", name=[G(("Teapot", False)), G(("Tyeso", True))],
+    dict(at=34.0, y=620, label="1000ml", kicker="Warna putih", name=[G(("Teapot", False)), G(("Tyeso", True))],
          points=[G(("Ada ", False), ("filter", True)), G(("Teh · kopi · ", False), ("nescafe", True))]),
     dict(at=17.5, label="belah dalam", kicker="Rendam teh / kopi", name=[G(("Teapot", False)), G(("Tyeso", True))],
          points=[G(("Tekan ", False), ("picu", True), (" baru keluar", False))]),
