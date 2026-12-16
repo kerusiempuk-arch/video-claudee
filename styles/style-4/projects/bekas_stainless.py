@@ -60,7 +60,7 @@ CTA = dict(at=13.64, y=1150, kicker="STAINLESS STEEL", name=[G(("Set", False)), 
            desc=G(("Siap penutup. ", False), ("Tak berkarat", True), (".", False)),
            button="Tekan beg kuning", button_at=14.00)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
-    dict(at=19.0, label="satu set", kicker="Siap penutup", name=[G(("Set", False)), G(("Bekas", True))],
+    dict(at=3.0, y=1290, label="satu set", kicker="Siap penutup", name=[G(("Set", False)), G(("Bekas", True))],
          points=[G(("Stainless ", False), ("steel", True)), G(("Tak ", False), ("berkarat", True))]),
     dict(at=20.5, label="boleh letak", kicker="Hidangan, kacang", name=[G(("Set", False)), G(("Bekas", True))],
          points=[G(("Harga ", False), ("berbaloi", True))]),
