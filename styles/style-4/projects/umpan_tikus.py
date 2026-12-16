@@ -66,6 +66,6 @@ CTA = dict(at=19.42, y=1150, kicker="TABUR SAJA", name=[G(("Umpan", False)), G((
 COVERS = [
     dict(at=31.5, label="umpan tikus", kicker="Rumah bebas tikus", name=[G(("Umpan", False)), G(("Tikus", True))],
          points=[G(("Tabur ", True), ("saja", False)), G(("Macam ", False), ("biji beras", True))]),
-    dict(at=27.0, label="cara guna", kicker="Tabur di laluan tikus", name=[G(("Umpan", False)), G(("Tikus", True))],
-         points=[G(("Rumah ", False), ("selamat", True))]),
+    dict(at=23.8, label="cara guna", kicker="Macam biji beras", name=[G(("Umpan", False)), G(("Tikus", True))],
+         points=[G(("Tabur di ", False), ("laluan tikus", True))]),
 ]
