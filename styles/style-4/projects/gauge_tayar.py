@@ -63,8 +63,8 @@ CTA = dict(at=22.95, y=1150, kicker="ISI ANGIN LEBIH TEPAT", name=[G(("Gauge", F
            desc=G(("Siap ada meter. ", False), ("Heavy duty", True), (".", False)),
            button="Tekan beg kuning", button_at=22.98)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
-    dict(at=26.5, label="isi angin tayar", kicker="Siap ada meter", name=[G(("Gauge", False)), G(("Tayar", True))],
+    dict(at=26.5, y=620, label="isi angin tayar", kicker="Siap ada meter", name=[G(("Gauge", False)), G(("Tayar", True))],
          points=[G(("Isi angin lebih ", False), ("tepat", True)), G(("Heavy ", False), ("duty", True))]),
-    dict(at=11.5, label="gauge tayar", kicker="Tekan picu saja", name=[G(("Gauge", False)), G(("Tayar", True))],
+    dict(at=11.5, y=620, label="gauge tayar", kicker="Tekan picu saja", name=[G(("Gauge", False)), G(("Tayar", True))],
          points=[G(("Sambung pada ", False), ("kompresor", True))]),
 ]
