@@ -70,8 +70,8 @@ PANELS = [
 CTA = dict(at=25.64, y=1150, kicker="LEBIH SELAMAT", name=[G(("Jag Air", False)), G(("TYESO", True))],
            desc=G(("2500 ml. ", False), ("Panas 12 jam", True), (" · sejuk 24 jam.", False)), button="Tekan beg kuning", button_at=26.20)
 COVERS = [  # at = masa video ASAL
-    dict(at=21.0, label="jag air", kicker="2500 ml · lebih selamat", name=[G(("Jag Air", False)), G(("TYESO", True))],
+    dict(at=21.0, y=560, label="jag air", kicker="2500 ml · lebih selamat", name=[G(("Jag Air", False)), G(("TYESO", True))],
          points=[G(("Panas ", False), ("12 jam", True), (" · sejuk ", False), ("24 jam", True))]),
-    dict(at=14.0, label="lebih selamat", kicker="Terbalik tak tumpah", name=[G(("Jag Air", False)), G(("TYESO", True))],
+    dict(at=14.0, y=560, label="lebih selamat", kicker="Terbalik tak tumpah", name=[G(("Jag Air", False)), G(("TYESO", True))],
          points=[G(("Tak ", False), ("tumpah", True)), G(("Pelbagai ", False), ("saiz & warna", True))]),
 ]
