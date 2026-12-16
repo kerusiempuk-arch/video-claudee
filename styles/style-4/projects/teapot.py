@@ -1,4 +1,4 @@
-# Teapot filter 1000ml (Drive 1D5paNq6nqFN0osnHuKfx7YXldrTYU2N2)
+# Teapot Tyeso 1000ml (Drive 1D5paNq6nqFN0osnHuKfx7YXldrTYU2N2) – jenama TYESO disahkan owner
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (4.68, 6.36),    # "okey" + "haa" sebelum "saiz" (saiz mula 6.40)
@@ -20,7 +20,7 @@ PHOTO = dict(at=9.5, crop=(380, 1040, 720, 560))   # teapot penuh (masa ASAL)
 G = lambda *p: list(p)   # [("teks", hijau?)]
 CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)])
     (1.08, [("Teapot", 0.00, True), ("daripada", 0.70, False)]),
-    (2.40, [("Tyeso.", 1.08, False)]),
+    (2.40, [("Tyeso.", 1.08, True)]),
     (3.72, [("ni", 2.76, False), ("warna", 2.96, False), ("putih,", 3.22, True)]),
     (5.20, [("saiz", 3.72, False), ("1000ml.", 4.08, True)]),
     (6.62, [("Nak", 5.38, False), ("tuang", 5.84, False), ("air,", 6.22, False)]),
@@ -42,7 +42,7 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)])
     (26.30, [("Harga", 25.36, False), ("sangat", 25.54, False), ("murah.", 25.92, True)]),
 ]
 # kepala ada ruang atas pada awal video → kad hook kiri atas
-HOOK = dict(end=5.20, x=40, y=40, kicker="Teapot filter", title="Teapot.", title_at=0.0,
+HOOK = dict(end=5.20, x=40, y=40, kicker="Teapot Tyeso", title="Teapot.", title_at=0.0,
             sub=[(G(("Warna ", False), ("putih", True), (" · ", False)), 2.96),
                  (G(("1000ml", True)), 4.08)])
 LABELS = []           # kepala dekat atas frame → tiada pil label
@@ -61,12 +61,12 @@ PANELS = [
                 (15.24, "02", G(("Nescafe", True))),
                 (16.32, "03", G(("Kopi", True)))]),
 ]
-CTA = dict(at=26.36, y=1150, kicker="1000ML · ADA FILTER", name=[G(("Teapot", False)), G(("Filter", True))],
+CTA = dict(at=26.36, y=1150, kicker="1000ML · ADA FILTER", name=[G(("Teapot", False)), G(("Tyeso", True))],
            desc=G(("Tekan picu. ", False), ("Harga murah", True), (".", False)),
            button="Tekan beg kuning", button_at=26.80, photo_y=930)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
-    dict(at=34.0, label="1000ml", kicker="Warna putih", name=[G(("Teapot", False)), G(("Filter", True))],
+    dict(at=34.0, label="1000ml", kicker="Warna putih", name=[G(("Teapot", False)), G(("Tyeso", True))],
          points=[G(("Ada ", False), ("filter", True)), G(("Teh · kopi · ", False), ("nescafe", True))]),
-    dict(at=17.5, label="belah dalam", kicker="Rendam teh / kopi", name=[G(("Teapot", False)), G(("Filter", True))],
+    dict(at=17.5, label="belah dalam", kicker="Rendam teh / kopi", name=[G(("Teapot", False)), G(("Tyeso", True))],
          points=[G(("Tekan ", False), ("picu", True), (" baru keluar", False))]),
 ]
