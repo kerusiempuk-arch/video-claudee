@@ -59,8 +59,8 @@ CTA = dict(at=18.44, y=1150, kicker="BUANG KARAT · ASAH", name=[G(("Mata", Fals
            desc=G(("3 pieces satu harga. ", False), ("Sangat tahan", True), (" · 3 inci.", False)),
            button="Tekan beg kuning", button_at=18.60)
 COVERS = [  # at = masa ASAL
-    dict(at=7.0, label="3 pieces", kicker="Buang karat · asah", name=[G(("Mata", False)), G(("Grinder", True))],
+    dict(at=7.0, y=1230, label="3 pieces", kicker="Buang karat · asah", name=[G(("Mata", False)), G(("Grinder", True))],
          points=[G(("Saiz ", False), ("3 inci", True)), G(("Sangat ", False), ("tahan", True))]),
-    dict(at=24.6, label="3 inci", kicker="Sambung pada grinder", name=[G(("Mata", False)), G(("Grinder", True))],
+    dict(at=24.6, y=1230, label="3 inci", kicker="Sambung pada grinder", name=[G(("Mata", False)), G(("Grinder", True))],
          points=[G(("Buang ", False), ("karat", True), (" · asah ", False), ("pisau", True))]),
 ]
