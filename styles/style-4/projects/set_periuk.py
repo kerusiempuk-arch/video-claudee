@@ -49,8 +49,8 @@ CTA = dict(at=11.28, y=1150, kicker="STAINLESS STEEL", name=[G(("Set Periuk", Fa
            desc=G(("Tak berkarat. ", False), ("Pelbagai warna", True), (".", False)),
            button="Tekan beg kuning", button_at=11.82)
 COVERS = [  # at = masa video ASAL
-    dict(at=1.5, label="5 in 1", kicker="Stainless steel", name=[G(("Set Periuk", False)), G(("5 in 1", True))],
+    dict(at=18.0, label="5 in 1", kicker="Stainless steel", name=[G(("Set Periuk", False)), G(("5 in 1", True))],
          points=[G(("Tak ", False), ("berkarat", True)), G(("Satu ", False), ("harga", True))]),
-    dict(at=15.0, label="boleh masak", kicker="Semua boleh", name=[G(("Set Periuk", False)), G(("5 in 1", True))],
+    dict(at=12.5, label="boleh masak", kicker="Semua boleh", name=[G(("Set Periuk", False)), G(("5 in 1", True))],
          points=[G(("Bubur · nasi · ", False), ("gulai", True))]),
 ]
