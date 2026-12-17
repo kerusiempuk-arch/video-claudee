@@ -51,8 +51,8 @@ CTA = dict(at=15.14, y=1150, kicker="UNTUK DAPUR", name=[G(("Aluminium", False))
            desc=G(("Panjang ", False), ("10 meter", True), (" · senang cuci.", False)),
            button="Tekan beg kuning", button_at=15.60)
 COVERS = [  # at = masa ASAL
-    dict(at=17.0, label="aluminium foil", kicker="Untuk dapur", name=[G(("Aluminium", False)), G(("Foil", True))],
-         points=[G(("Panjang ", False), ("10 meter", True)), G(("Senang ", False), ("cuci", True))]),
-    dict(at=1.0, label="dinding dapur", kicker="Kesan minyak?", name=[G(("Aluminium", False)), G(("Foil", True))],
+    dict(at=17.0, y=1340, label="aluminium foil", kicker="Untuk dapur", name=[G(("Aluminium", False)), G(("Foil", True))],
+         points=[G(("Panjang ", False), ("10 meter", True), (" · senang cuci", False))]),
+    dict(at=20.0, y=1340, label="dinding dapur", kicker="Kesan minyak?", name=[G(("Aluminium", False)), G(("Foil", True))],
          points=[G(("Senang ", False), ("cuci", True), (" · harga murah", False))]),
 ]
