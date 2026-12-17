@@ -55,7 +55,7 @@ CTA = dict(at=15.10, y=1150, kicker="1500 ML", name=[G(("Tumbler", False)), G(("
            desc=G(("Klik, ", False), ("buka sendiri", True), (". Pelbagai warna.", False)),
            button="Tekan beg kuning", button_at=15.10)
 COVERS = [  # at = masa ASAL
-    dict(at=20.3, label="botol air", kicker="Saiz besar · 1500 ml", name=[G(("Tumbler", False)), G(("Tyeso", True))],
+    dict(at=0.3, label="botol air", kicker="Saiz besar · 1500 ml", name=[G(("Tumbler", False)), G(("Tyeso", True))],
          points=[G(("Klik, ", False), ("buka sendiri", True)), G(("Pelbagai ", False), ("warna", True))]),
     dict(at=13.6, label="cara buka", kicker="Klik sini saja", name=[G(("Tumbler", False)), G(("Tyeso", True))],
          points=[G(("Buka ", False), ("sendiri", True))]),
