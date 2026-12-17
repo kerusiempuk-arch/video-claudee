@@ -58,7 +58,7 @@ CTA = dict(at=19.40, y=1150, kicker="STAND BERODA", name=[G(("Stand", False)), G
            desc=G(("Ada roda. ", False), ("Senang gerak", True), (" · senang cuci.", False)),
            button="Tekan beg kuning", button_at=19.60)
 COVERS = [  # at = masa video ASAL
-    dict(at=8.5, label="stand beroda", kicker="Peti sejuk · peti ais", name=[G(("Stand", False)), G(("Peti Sejuk", True))],
+    dict(at=8.6, label="stand beroda", kicker="Peti sejuk · peti ais", name=[G(("Stand", False)), G(("Peti Sejuk", True))],
          points=[G(("Ada ", False), ("roda", True))]),
     dict(at=22.6, label="tujuannya", kicker="Senang gerak", name=[G(("Stand", False)), G(("Peti Sejuk", True))],
          points=[G(("Senang ", False), ("cuci bawah", True)), G(("Alih ", False), ("tempat lain", True))]),
