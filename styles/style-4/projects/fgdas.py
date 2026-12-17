@@ -55,7 +55,7 @@ CTA = dict(at=16.48, y=1150, kicker="LAUNDRY DETERGENT", name=[G(("Detergent", F
            desc=G(("Bau wangi. ", False), ("Bakteria mati", True), (" · 3.2 kg.", False)),
            button="Tekan beg kuning", button_at=17.00)
 COVERS = [  # at = masa ASAL
-    dict(at=2.0, label="laundry detergent", kicker="3.2 KG · BAU WANGI", name=[G(("Detergent", False)), G(("FGDAS", True))],
+    dict(at=8.2, y=1270, label="laundry detergent", kicker="3.2 KG · BAU WANGI", name=[G(("Detergent", False)), G(("FGDAS", True))],
          points=[G(("Bau ", False), ("wangi", True)), G(("Bakteria ", False), ("mati", True))]),
     dict(at=21.0, label="senang guna", kicker="ADA PENUTUP · TUANG SAJA", name=[G(("Detergent", False)), G(("FGDAS", True))],
          points=[G(("Ada ", False), ("penutup", True)), G(("Tuang ", False), ("saja", True))]),
