@@ -49,7 +49,7 @@ CTA = dict(at=14.00, y=1150, kicker="RUMAH SELAMAT", name=[G(("Umpan", False)), 
            desc=G(("Tabur saja. ", False), ("Tikus datang makan", False), (".", False)),
            button="Tekan beg kuning", button_at=14.60)
 COVERS = [  # at = masa video ASAL
-    dict(at=20.5, label="umpan tikus", kicker="Banyak tikus?", name=[G(("Umpan", False)), G(("Tikus", True))],
+    dict(at=1.0, label="umpan tikus", kicker="Banyak tikus?", name=[G(("Umpan", False)), G(("Tikus", True))],
          points=[G(("Tabur ", False), ("saja", True)), G(("Rumah ", False), ("selamat", True))]),
     dict(at=11.0, label="cara guna", kicker="Tabur tepi rumah", name=[G(("Umpan", False)), G(("Tikus", True))],
          points=[G(("Tikus datang ", False), ("makan", True))]),
