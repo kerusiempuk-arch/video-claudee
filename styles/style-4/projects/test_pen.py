@@ -68,7 +68,7 @@ CTA = dict(at=23.38, y=1150, kicker="TAK PERLU SENTUH DAWAI", name=[G(("Test", F
            desc=G(("Salut sampai hujung. ", False), ("Lebih selamat", True), (".", False)),
            button="Tekan beg kuning", button_at=24.10, photo_y=740)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
-    dict(at=30.0, label="test pen", kicker="Tak perlu sentuh dawai", name=[G(("Test", False)), G(("Pen", True))],
+    dict(at=30.0, y=1280, label="test pen", kicker="Tak perlu sentuh dawai", name=[G(("Test", False)), G(("Pen", True))],
          points=[G(("Sentuh luar ", False), ("terus menyala", True)), G(("Lebih ", False), ("selamat", True))]),
     dict(at=15.28, label="test pen", kicker="Sentuh luar kotak", name=[G(("Test", False)), G(("Pen", True))],
          points=[G(("Terus ", False), ("menyala", True)), G(("Salut ", False), ("sampai hujung", True))]),
