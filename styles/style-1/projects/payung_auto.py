@@ -80,8 +80,8 @@ PHOTOS = [  # screenshot listing dari owner (asal penuh dalam payung_auto_assets
 # Dilangkau: LEXUZ / 4 model, saiz 95/105 cm, UV, batang besi, one-piece cap, 3 jenis — tak disebut dalam video
 BIG_WORDS = []
 COVERS = [  # at = masa video ASAL
-    dict(at=37.0, name="Payung Auto", points=["Buka sendiri", "Tutup sendiri", "Boleh gantung"]),
-    dict(at=15.0, name="Payung Auto", points=["Ada spring", "Sangat mudah", "Ada cangkuk"]),
+    dict(at=35.2, name="Payung Auto", points=["Buka sendiri", "Tutup sendiri", "Boleh gantung"]),
+    dict(at=14.5, name="Payung Auto", points=["Ada spring", "Sangat mudah", "Ada cangkuk"]),
 ]
 CTA = dict(title="auto", title_at=19.00, title_y=840,  # muka tinggi dalam frame masa CTA
            card_at=19.60, card_y=1180,
