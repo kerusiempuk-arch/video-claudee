@@ -57,7 +57,10 @@ STICKERS = [
     (14.17, 14.90, "stainless steel ✓", 110, 420, 1.5),
 ]
 CIRCLES = []
-COVERS = []
+COVERS = [  # produk di dada + muka di atas -> teks di bawah produk
+    dict(at=24.3, name="Pisau Pengupas", points=["Sangat tajam", "Pemegang selesa", "Stainless steel"], text_up=-380),
+    dict(at=19.0, name="Pisau Pengupas", points=["Harga murah", "Tak berkarat", "Serbaguna"], text_up=-380),
+]
 PHOTOS = [  # gambar listing owner (asal penuh dalam pisau_lipat_assets/asal/)
     (5.38, 6.60, "pisau_lipat_assets/kupas.jpg", 70, 990, 380, -3.0),        # "nak potong buah pun boleh"
     (6.93, 9.00, "pisau_lipat_assets/tajam.jpg", 70, 990, 340, -2.5),        # "sangat tajam"
