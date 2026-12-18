@@ -69,7 +69,15 @@ STICKERS = [
 ]
 CIRCLES = []
 COVERS = []
-PHOTOS = []
+PHOTOS = [  # gambar listing owner (salinan penuh: assets/products/beg_waterproof_yinpin/)
+    (0.20, 1.86, "beg_waterproof_assets/kemping.jpg", 560, 770, 440, 3.0),    # "kaki kemping"
+    (2.62, 4.86, "beg_waterproof_assets/pantai.jpg", 640, 770, 360, -2.5),    # "beg ni sangat sesuai untuk anda"
+    (6.54, 8.84, "beg_waterproof_assets/penutup.jpg", 640, 770, 360, 3.0),    # "dia berpelekat"
+    (9.40, 11.82, "beg_waterproof_assets/gulung.jpg", 660, 770, 340, -2.5),   # "kita gulung saja"
+    (14.70, 16.58, "beg_waterproof_assets/pegang.jpg", 560, 770, 440, 3.0),   # "sambung saja, boleh pegang"
+    (20.70, 22.76, "beg_waterproof_assets/injap.jpg", 580, 770, 420, -2.5),   # "kita tekan saja, angin keluar"
+    (23.68, 25.48, "beg_waterproof_assets/kecil.jpg", 520, 770, 500, 3.0),    # "saiz dia akan jadi lebih kecil"
+]
 BIG_WORDS = []  # "kecil." tutup cermin mata (muka tinggi) -> jadi sticker
 YELLOW = (255, 200, 40, 255)
 CTA = dict(title="serbaguna", title_at=25.50, title_y=230, card_at=25.80, card_y=1180,
