@@ -2,6 +2,7 @@
 REMOVE = [
     (0.00, 0.66),    # senyap awal
     (2.35, 2.63),    # "haa"
+    (3.95, 6.20),    # "Nak kupas buah" (owner: sama dgn "potong buah")
     (7.95, 8.62),    # "semua," (ulangan) -> "… botol ke apa, semua boleh"
     (10.60, 11.55),  # "Okay?"
     (13.55, 13.97),  # "tengok dia" (ulangan) -> "… pemegang, melengkung macam itu"
@@ -11,7 +12,7 @@ SRC_END = 25.55
 TAIL = 0.0
 PUNCH_Y = 0.3
 
-END = 17.67
+END = 16.02
 CAPTION_Y = 900       # duduk, muka tinggi dalam frame
 CARD_Y = 1420
 ZOOM = 0.04
@@ -22,44 +23,43 @@ CAPTIONS = [
     (1.30, [("Pisau", 0.00, False), ("ni", 0.36, False), ("sangat", 0.54, False)]),
     (1.90, [("tajam", 0.86, True), ("tau.", 1.30, False)]),
     (3.10, [("Macam-macam", 2.02, False), ("boleh", 2.42, False), ("buat.", 2.62, True)]),
-    (4.40, [("Nak", 3.50, False), ("kupas", 3.62, True)]),
-    (4.90, [("buah,", 4.48, True), ("nak", 4.72, False)]),
-    (6.20, [("buka", 4.92, True), ("tudung", 5.28, False), ("botol,", 5.60, False)]),
-    (6.95, [("semua", 6.28, False), ("boleh.", 6.56, True)]),
-    (7.74, [("Nak", 7.02, False), ("potong", 7.16, True), ("buah", 7.54, False)]),
-    (8.28, [("pun", 7.74, False), ("boleh.", 7.86, False)]),
-    (9.15, [("Sangat", 8.30, False), ("tajam.", 8.58, True)]),
-    (9.80, [("Tengok", 9.22, False), ("dia", 9.46, False), ("punya", 9.58, False)]),
-    (10.72, [("pemegang", 9.80, True), ("melengkung", 10.20, False)]),
-    (11.30, [("macam", 10.72, False), ("tu.", 10.98, False)]),
-    (12.90, [("Pegang", 11.40, False), ("lagi", 11.86, False), ("selesa.", 12.14, True)]),
-    (14.20, [("Harga", 13.10, False), ("sangat", 13.32, False), ("murah.", 13.62, True)]),
-    (14.95, [("Besi", 14.38, False), ("dia", 14.70, False)]),
-    (15.75, [("tak", 15.04, False), ("berkarat.", 15.06, True)]),
-    (16.50, [("Stainless", 15.82, True), ("steel.", 16.18, True)]),
-    (17.30, [("Berminat,", 16.60, False), ("klik", 17.22, False)]),
-    (17.67, [("beg", 17.32, True), ("kuning", 17.50, True)]),
+    (3.62, [("Nak", 3.14, False), ("buka", 3.28, True)]),
+    (4.55, [("tudung", 3.63, False), ("botol,", 3.95, False)]),
+    (5.30, [("semua", 4.63, False), ("boleh.", 4.91, True)]),
+    (6.06, [("Nak", 5.38, False), ("potong", 5.51, True), ("buah", 5.89, False)]),
+    (6.63, [("pun", 6.09, False), ("boleh.", 6.21, False)]),
+    (7.50, [("Sangat", 6.65, False), ("tajam.", 6.93, True)]),
+    (8.15, [("Tengok", 7.57, False), ("dia", 7.81, False), ("punya", 7.93, False)]),
+    (9.07, [("pemegang", 8.15, True), ("melengkung", 8.55, False)]),
+    (9.65, [("macam", 9.07, False), ("tu.", 9.33, False)]),
+    (11.25, [("Pegang", 9.75, False), ("lagi", 10.21, False), ("selesa.", 10.49, True)]),
+    (12.55, [("Harga", 11.45, False), ("sangat", 11.67, False), ("murah.", 11.97, True)]),
+    (13.30, [("Besi", 12.73, False), ("dia", 13.05, False)]),
+    (14.10, [("tak", 13.24, False), ("berkarat.", 13.40, True)]),
+    (14.85, [("Stainless", 14.17, True), ("steel.", 14.53, True)]),
+    (15.65, [("Berminat,", 14.95, False), ("klik", 15.60, False)]),
+    (16.02, [("beg", 15.66, True), ("kuning", 15.80, True)]),
 ]
-HOOK = dict(end=8.25, y=100,
+HOOK = dict(end=6.60, y=100,
             kicker="pisau lipat", title="serbaguna",
-            options=[("Kupas buah", "01"), ("Buka botol", "02"), ("Potong buah", "03")],
-            select_at=[3.50, 4.92, 7.02])
+            options=[("Buka botol", "01"), ("Potong buah", "02")],
+            select_at=[3.28, 5.37])
 SECTIONS = [
-    (8.30, 12.90, "kelebihan", "1 / 2", "tajam · pemegang selesa"),
-    (13.10, 16.55, "kelebihan", "2 / 2", "murah · tak berkarat"),
+    (6.65, 11.25, "kelebihan", "1 / 2", "tajam · pemegang selesa"),
+    (11.45, 14.90, "kelebihan", "2 / 2", "murah · tak berkarat"),
 ]
 STICKERS = [
-    (8.58, 12.90, "sangat tajam ✓", 50, 260, 2),
-    (9.80, 12.90, "pemegang melengkung ✓", 80, 340, -1.5),
-    (12.14, 12.90, "lagi selesa ✓", 110, 420, 1.5),
-    (13.62, 16.55, "harga murah ✓", 50, 260, 2),
-    (15.06, 16.55, "tak berkarat ✓", 80, 340, -1.5),
-    (15.82, 16.55, "stainless steel ✓", 110, 420, 1.5),
+    (6.93, 11.25, "sangat tajam ✓", 50, 260, 2),
+    (8.15, 11.25, "pemegang melengkung ✓", 80, 340, -1.5),
+    (10.49, 11.25, "lagi selesa ✓", 110, 420, 1.5),
+    (11.97, 14.90, "harga murah ✓", 50, 260, 2),
+    (13.41, 14.90, "tak berkarat ✓", 80, 340, -1.5),
+    (14.17, 14.90, "stainless steel ✓", 110, 420, 1.5),
 ]
 CIRCLES = []
 COVERS = []
 PHOTOS = []
 BIG_WORDS = []
-CTA = dict(title="murah", title_at=16.60, title_y=190, card_at=16.60, card_y=1460,
+CTA = dict(title="murah", title_at=14.95, title_y=165, card_at=14.95, card_y=1460,
            card_label="Pisau lipat", name="Pisau lipat", tags="Tajam · Selesa · Stainless",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
