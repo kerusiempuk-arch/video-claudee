@@ -81,8 +81,8 @@ PHOTOS = [  # gambar listing owner – (mula, tamat, fail, x, y, lebar, sudut), 
 ]
 BIG_WORDS = []  # "kecil." kena cermin mata – buang
 COVERS = [  # at = masa video ASAL
-    dict(at=17.0, name="Beg Waterproof", points=["Penutup berpelekat", "Boleh buang angin", "Sangat senang"]),
-    dict(at=28.0, name="Beg Waterproof", points=["Kaki kamping", "Kaki memancing", "Saiz jadi kecil"]),
+    dict(at=17.4, name="Beg Waterproof", points=["Penutup berpelekat", "Boleh buang angin", "Sangat senang"]),
+    dict(at=27.0, name="Beg Waterproof", points=["Kaki kamping", "Kaki memancing", "Saiz jadi kecil"]),
 ]
 CTA = dict(title="sesuai", title_at=25.48, title_y=230, card_at=25.80, card_y=1180,
            card_label="Beg Waterproof", name="Beg Waterproof", tags="berpelekat · boleh pegang · buang angin",
