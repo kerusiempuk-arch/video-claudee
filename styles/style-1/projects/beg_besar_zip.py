@@ -1,4 +1,4 @@
-# Beg besar lutsinar berzip, simpan barang (Drive 1OXVAoOr18CHzhYR-CxmgZuWau_G7oZg0)
+# Beg toto transparent (beg besar lutsinar berzip) (Drive 1OXVAoOr18CHzhYR-CxmgZuWau_G7oZg0)
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (5.10, 6.70),    # "okey"
@@ -51,7 +51,7 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)])
     (33.36, W_(("Berminat", 32.54, False))),
     (34.02, W_(("Klik", 33.40, False), ("beg", 33.54, True), ("kuning", 33.68, True))),
 ]
-HOOK = dict(end=8.9, y=100, kicker="beg simpanan, saiz", title="besar",
+HOOK = dict(end=8.9, y=100, kicker="beg toto, saiz", title="besar",
             options=[("Barang banyak", "01"), ("Simpan semua", "02")], select_at=[3.48, 7.80])
 SECTIONS = [  # (mula, tamat, label, "n / 3", subtajuk)
     (8.9, 13.62, "kelebihan", "1 / 3", "lutsinar, nampak dalam"),
@@ -68,10 +68,16 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (25.02, 25.48, "zip balik ✓", 110, 420, 1.5),
 ]
 CIRCLES = []
-PHOTOS = []
+PHOTOS = [  # gambar listing dari owner – (mula, tamat, fail, x, y, lebar, sudut), masa SELEPAS potong
+    (5.12, 8.84, "beg_besar_zip_assets/selimut.jpg", 560, 770, 460, 3.0),   # "Toto … simpan dalam ni"
+    (9.36, 10.70, "beg_besar_zip_assets/utama.jpg", 540, 770, 480, -2.5),   # "saiz dia besar"
+    (14.26, 16.80, "beg_besar_zip_assets/zip.jpg", 640, 770, 380, 3.0),     # "dia punya zip"
+    (23.46, 25.48, "beg_besar_zip_assets/simpan.jpg", 540, 770, 480, -2.5), # "letak … zip balik"
+    (30.42, 31.70, "beg_besar_zip_assets/kemas.jpg", 540, 770, 480, 3.0),   # "lagi kemas, lagi tersusun"
+]
 BIG_WORDS = []  # "kemas." @30.92 tutup muka (muka tinggi) -> dibuang
 COVERS = [  # at = masa video ASAL
 ]
 CTA = dict(title="besar", title_at=31.74, title_y=840, card_at=32.0, card_y=1460,
-           card_label="Beg Besar", name="Beg Besar Berzip", tags="saiz besar · lutsinar · zip",
+           card_label="Beg Toto", name="Beg Toto Transparent", tags="saiz besar · lutsinar · zip",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
