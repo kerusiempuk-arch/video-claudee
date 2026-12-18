@@ -59,11 +59,18 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (17.40, 18.30, "warna gold ✓", 80, 340, -1.5),
 ]
 CIRCLES = []
-PHOTOS = []
+PHOTOS = [  # gambar listing dari owner (asal penuh dalam magnetic_frame_v2_assets/asal/)
+    (0.00, 1.48, "magnetic_frame_v2_assets/dinding_gambar.jpg", 560, 830, 400, 3.0),   # "frame gambar pun boleh"
+    (1.48, 3.28, "magnetic_frame_v2_assets/dinding_sijil.jpg", 560, 830, 420, -2.5),   # "letak sijil pun boleh"
+    (9.44, 11.30, "magnetic_frame_v2_assets/gulung.jpg", 560, 830, 420, 3.0),          # "boleh nak lipat"
+    (12.48, 13.96, "magnetic_frame_v2_assets/magnet_tepi.jpg", 580, 830, 400, -2.5),   # "dia melekat, dia bermagnet"
+    (14.30, 16.20, "magnetic_frame_v2_assets/warna.jpg", 540, 830, 460, 3.0),          # "beberapa color"
+    (16.98, 18.30, "magnetic_frame_v2_assets/gold.jpg", 680, 830, 300, -2.5),          # "color gold"
+]
 BIG_WORDS = []
 COVERS = [  # at = masa video ASAL
-    dict(at=26.5, name="Magnetic Frame", points=["Saiz A4", "Tak pecah", "Bermagnet"]),
-    dict(at=17.0, name="Magnetic Frame", points=["Boleh lipat", "Tepi melekat", "Warna gold"]),
+    dict(at=25.5, name="Magnetic Frame", points=["Saiz A4", "Tak pecah", "Bermagnet"], text_up=160),   # pandang kamera, frame di paras perut -> teks di dada (bawah dagu)
+    dict(at=22.5, name="Magnetic Frame", points=["Boleh lipat", "Tepi melekat", "Warna gold"], text_up=500),  # close-up, teks atas produk
 ]
 CTA = dict(title="murah", title_at=18.34, title_y=900, card_at=20.02, card_y=1460,
            card_label="Magnetic Frame", name="Magnetic Frame A4", tags="saiz A4 · bermagnet · tak pecah",
