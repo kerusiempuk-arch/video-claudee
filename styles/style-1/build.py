@@ -17,7 +17,7 @@ Apa yang build.py buat (automatik):
   4. Overlay Style 1: gradient putih atas, zoom perlahan, hook (kicker + tajuk besar + titik merah + kad
      macOS dengan 2–3 pilihan 01/02/03), progress bar + label "kelebihan n / N" (atau "tip n / N"), sticker putih condong,
      perkataan besar sekejap di tengah video (BIG_WORDS),
-     bulatan biru, kapsyen atas (paras dada) ikut perkataan (kata kunci kuning auto bila baju/latar biru; CAPTIONS = [] → tiada kapsyen),
+     bulatan biru, kapsyen atas (paras dada) ikut perkataan (kata kunci kuning auto bila baju/latar biru atau baju ungu; CAPTIONS = [] → tiada kapsyen),
      kad gambar produk (PHOTOS – gambar listing dari owner, kad putih senget, pop bila ayat sepadan disebut),
      CTA (tajuk + kad + butang), sound effect.
 """
@@ -150,10 +150,21 @@ def blue_share():
     return blue / len(px) if px else 0.0
 
 
+def purple_share():
+    """Bahagian piksel ungu (baju ungu/ungu-kelabu: merah & biru > hijau) di jalur kapsyen — video penggali lubang 38 %."""
+    out = subprocess.run(["ffmpeg", "-v", "error", "-i", RAW, "-vf",
+                          f"fps=1,scale=1080:1920,crop=600:200:240:{CAPTION_Y - 100},scale=60:20",
+                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    px = [out[i:i + 3] for i in range(0, len(out) - 2, 3)]
+    purple = sum(1 for r, g, b in px if r > g + 8 and b > g + 12 and abs(r - b) < 45)
+    return purple / len(px) if px else 0.0
+
+
 def pick_caption_accent():
-    """Baju/latar biru di belakang kapsyen (≥ 10 % piksel, cth. baju corak biru — video ninjago kapal 11 %) → kuning (biru-ungu tak nampak); lain → biru-ungu."""
-    share = blue_share()
-    return (YELLOW_ACCENT if share >= 0.10 else ACCENT), share
+    """Baju/latar biru di belakang kapsyen (≥ 10 % piksel, cth. baju corak biru — video ninjago kapal 11 %)
+    atau baju ungu (≥ 15 % piksel ungu — video penggali lubang) → kuning (biru-ungu tak nampak); lain → biru-ungu."""
+    share, purple = blue_share(), purple_share()
+    return (YELLOW_ACCENT if share >= 0.10 or purple >= 0.15 else ACCENT), share, purple
 
 
 def brighten_patch(y):
@@ -522,9 +533,9 @@ def main():
     print(f"# kecerahan purata YAVG={y:.0f}" + (f" → dicerahkan {json.dumps(patch)}" if patch else " (ok)"))
     global CAPTION_ACCENT
     if CAPTION_ACCENT is None:
-        CAPTION_ACCENT, share = pick_caption_accent()
-        print(f"# piksel biru di paras kapsyen {share:.0%} → kata kunci "
-              + ("KUNING (latar/baju biru)" if CAPTION_ACCENT == YELLOW_ACCENT else "biru-ungu"))
+        CAPTION_ACCENT, share, purple = pick_caption_accent()
+        print(f"# piksel biru {share:.0%} / ungu {purple:.0%} di paras kapsyen → kata kunci "
+              + ("KUNING (latar/baju biru atau ungu)" if CAPTION_ACCENT == YELLOW_ACCENT else "biru-ungu"))
     comp = os.path.join(W, "compositions")
     os.makedirs(comp, exist_ok=True)
     files = {
