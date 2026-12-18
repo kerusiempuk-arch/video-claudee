@@ -77,6 +77,8 @@ PHOTOS = [  # gambar listing dari owner – (mula, tamat, fail, x, y, lebar, sud
 ]
 BIG_WORDS = []  # "kemas." @30.92 tutup muka (muka tinggi) -> dibuang
 COVERS = [  # at = masa video ASAL
+    dict(at=1.5, name="Beg Toto Transparent", points=["saiz besar", "lutsinar", "zip sampai bawah"]),
+    dict(at=23.0, name="Beg Toto Transparent", points=["zip sampai bawah", "nampak dalam", "lagi kemas"]),
 ]
 CTA = dict(title="besar", title_at=31.74, title_y=840, card_at=32.0, card_y=1460,
            card_label="Beg Toto", name="Beg Toto Transparent", tags="saiz besar · lutsinar · zip",
