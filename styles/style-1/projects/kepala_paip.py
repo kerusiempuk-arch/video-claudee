@@ -53,7 +53,13 @@ STICKERS = [
     (21.06, 21.85, "dinding ✓", 80, 320, -1.5),
 ]
 CIRCLES = []
-PHOTOS = []
+PHOTOS = [  # gambar listing dari owner – (mula, tamat, fail, x, y, lebar, sudut), masa selepas potong
+    (2.74, 3.94, "kepala_paip_assets/dua_kepala.jpg", 600, 770, 420, 3.0),     # "dua kepala"
+    (4.72, 7.85, "kepala_paip_assets/putar_360.jpg", 560, 770, 460, -2.5),     # "senang nak adjust / ke bawah / ke atas"
+    (11.16, 14.15, "kepala_paip_assets/dua_mod.jpg", 580, 770, 440, 3.0),      # "air keluar lubang tengah / seluruh"
+    (14.20, 17.10, "kepala_paip_assets/tukar_mod.jpg", 560, 770, 460, -2.5),   # "tekan sini saja"
+    (18.92, 21.85, "kepala_paip_assets/lurus_dinding.jpg", 540, 770, 480, 2.5),  # "lurus ke bawah / dinding"
+]
 BIG_WORDS = []  # "manual." tutup muka (muka tinggi) – dibuang
 COVERS = []
 CTA = dict(title="murah", title_at=21.90, title_y=840, card_at=23.00, card_y=1460,
