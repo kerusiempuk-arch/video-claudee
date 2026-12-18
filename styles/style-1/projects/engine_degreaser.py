@@ -61,7 +61,10 @@ STICKERS = [
     (26.16, 26.88, "sekejap saja ✓", 50, 260, 2.0),
 ]
 CIRCLES = []
-COVERS = []
+COVERS = [
+    dict(at=36.9, name="Engine Degreaser", points=["senang guna", "brus diberi", "berkilat"], text_up=-470),
+    dict(at=9.6, name="Engine Degreaser", points=["cuci kelodak", "senang guna", "sekejap saja"], text_up=-540),
+]
 PHOTOS = []
 BIG_WORDS = [(9.86, 10.60, "senang", True), (25.34, 26.12, "berkilat", True)]
 CTA = dict(title="berkilat", title_at=26.92, title_y=200, card_at=27.46, card_y=1460,
