@@ -79,7 +79,10 @@ STICKERS = [  # (start, end, text, x, y, angle)
     (28.16, 31.32, "boleh berpusing ✓", 80, 340, -1.5),
 ]
 CIRCLES = []
-COVERS = []
+COVERS = [
+    dict(at=26.0, name="Teko 2.5L", points=["2.5 liter", "tak tumpah", "panas 12 jam"], text_up=-560),
+    dict(at=37.5, name="Teko 2.5L", points=["ada roda", "boleh berpusing", "sejuk 24 jam"], text_up=-700),
+]
 PHOTOS = [  # gambar listing owner (teko_assets/, asal penuh dalam teko_assets/asal/)
     (6.16, 9.50, "teko_assets/1_teko_beige.jpg", 600, 770, 380, 3.0),        # "teko ni saiz dia 2.5 liter"
     (10.58, 13.68, "teko_assets/4_penutup_spring.jpg", 620, 770, 360, -3.0), # "terbalik … tak tumpah"
