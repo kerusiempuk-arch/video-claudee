@@ -70,7 +70,11 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (25.68, 27.60, "ikut jarak sink ✓", 50, 420, 1.5),
 ]
 CIRCLES = []
-PHOTOS = []
+PHOTOS = [  # gambar listing dari owner – (mula, tamat, fail, x, y, lebar, sudut)
+    (6.26, 8.40, "sink_double_bowl_assets/injap.jpg", 540, 770, 500, 2.5),     # "ada valve … one way"
+    (13.58, 16.94, "sink_double_bowl_assets/selepas.jpg", 560, 770, 470, -2.5), # "ruangan dapur kita lebih selesa"
+    (23.40, 27.60, "sink_double_bowl_assets/laras.jpg", 620, 770, 420, 3.0),    # "boleh panjang, boleh pendek, ikut jarak"
+]
 BIG_WORDS = []
 CTA = dict(title="bowl",
            title_at=27.74, title_y=200, card_at=27.90, card_y=1460,
