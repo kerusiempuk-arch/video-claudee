@@ -61,7 +61,10 @@ PHOTOS = [  # gambar listing dari owner – (mula, tamat, fail, x, y, lebar, sud
     (18.92, 21.85, "kepala_paip_assets/lurus_dinding.jpg", 540, 770, 480, 2.5),  # "lurus ke bawah / dinding"
 ]
 BIG_WORDS = []  # "manual." tutup muka (muka tinggi) – dibuang
-COVERS = []
+COVERS = [
+    dict(at=1.2, name="Kepala Paip Singki", points=["dua kepala", "senang adjust", "2 cara air"]),
+    dict(at=17.6, text_up=-340, name="Kepala Paip Singki", points=["lubang tengah", "seluruh lubang", "tekan saja"]),
+]
 CTA = dict(title="murah", title_at=21.90, title_y=840, card_at=23.00, card_y=1460,
            card_label="Kepala Paip Singki", name="Kepala Paip Singki", tags="2 kepala · senang adjust · 2 cara air",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
