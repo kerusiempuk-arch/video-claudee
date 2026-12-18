@@ -1,4 +1,5 @@
 # Full face mask (Drive 1dtdoAFMcfRNeoh2jTAfhfXU4CIlmsAOx) — salin fail ni, isi ikut video. Contoh lengkap: styles/style-1/projects/boxer.py. Bina: python3 -I styles/style-1/build.py <raw.mp4> <fail ini> <work_dir>
+# Plat kereta biru/perak (0.4–11.5 s) dikaburkan dulu: blur_plate_track.py --range 0.4:1.95 … --range 1.95:6.4 … --range 7.0:11.5 (seed dalam sejarah sesi) → raw_blur.mp4 sebagai RAW
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (4.25, 4.92),    # "ah ini" – ulang, ambil "mask ini, full mask"
@@ -77,8 +78,8 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 ]
 CIRCLES = []
 COVERS = [
-    dict(at=4.6, name="Full Face Mask", points=["Selesa bernafas", "Boleh ketatkan", "Sejuk"]),
-    dict(at=29.0, name="Full Face Mask", points=["Lembut", "Sejuk", "Tak panas"]),
+    dict(at=23.5, name="Full Face Mask", points=["Selesa bernafas", "Boleh ketatkan", "Sejuk"], text_up=-380),
+    dict(at=29.5, name="Full Face Mask", points=["Lembut", "Sejuk", "Tak panas"], text_up=-540),
 ]
 PHOTOS = []
 BIG_WORDS = []
