@@ -69,7 +69,16 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 BIG_WORDS = []  # "kuat." tutup muka (muka tinggi) – dibuang
 COVERS = []
-PHOTOS = []
+PHOTOS = [  # (mula, tamat, fail, x, y, lebar, sudut) – gambar listing owner, pop bila ayat sepadan disebut
+    (0.72, 1.64, "tali_dawai_ampaian_assets/ampaian.jpg", 640, 1050, 360, 3.0),      # "buat ampaian" (y 770 kena dagu, orang jauh)
+    (2.22, 3.52, "tali_dawai_ampaian_assets/panjang.jpg", 540, 770, 500, -2.5),      # "sangat panjang tali ni"
+    (6.38, 7.72, "tali_dawai_ampaian_assets/salut_pvc.jpg", 540, 770, 500, 2.5),     # "salutan plastik"
+    (8.10, 10.40, "tali_dawai_ampaian_assets/tahan_cuaca.jpg", 600, 770, 420, -2.5), # "waterproof dan tak berkarat"
+    (11.38, 12.92, "tali_dawai_ampaian_assets/karabiner.jpg", 540, 770, 500, 2.5),   # "karabiner"
+    (13.92, 15.10, "tali_dawai_ampaian_assets/dua_hujung.jpg", 600, 770, 420, -2.5), # "begitu juga sebelah sini"
+    (16.08, 17.70, "tali_dawai_ampaian_assets/langkah.jpg", 540, 770, 500, 2.5),     # "simpul / kita cangkuk saja"
+    (17.70, 19.00, "tali_dawai_ampaian_assets/kuat.jpg", 540, 770, 500, -2.5),       # "dan dia kuat"
+]
 CTA = dict(title="ampaian", title_at=19.02, title_y=840, card_at=19.15, card_y=1460,
            card_label="Tali dawai", name="Tali Dawai Ampaian", tags="salut plastik · karabiner · kuat",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
