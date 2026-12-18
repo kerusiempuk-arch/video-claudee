@@ -32,13 +32,13 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut) — x 50/80/110, y 250/320/390;
 ]
 CIRCLES = []  # (mula, tamat, cx, cy, r, label, label_x, label_y)
 COVERS = [  # cover photo (tools/cover.py) – at = masa video ASAL; 2 pilihan (produk+muka, close-up/hasil; tiada muka → A produk penuh frame paling tajam, B close-up sudut lain; 3 point setiap satu)
-    # dict(at=4.2, name="<Nama Produk>", points=["<point 1>", "<point 2>", "<point 3>"]),   # nama di tengah + 2–3 point kotak putih mendatar (lalai owner); produk di paras perut tertutup teks -> text_up=150
+    # dict(at=4.2, name="<Nama Produk>", points=["<point 1>", "<point 2>", "<point 3>"]),   # nama di tengah + 2–3 point kotak putih mendatar (lalai owner); produk di paras perut tertutup teks -> text_up=150; produk dada/perut + muka di atas -> text_up negatif (-380 berdiri, -540 close-up lantai) = teks di bawah produk
 ]
 PHOTOS = []  # gambar produk dari owner (listing): (mula, tamat, "<nama>_assets/x.jpg", x, y, lebar, sudut) – fail relatif kepada folder ni;
 #              kad putih senget di kanan bawah kapsyen (y≈770; CAPTION_Y 740 -> y≈830, x 520–680, lebar 340–520, sudut ±2.5–3), pop bila ayat sepadan disebut
 BIG_WORDS = []  # (mula, tamat, perkataan, titik_merah) – perkataan besar sekejap di tengah video, cth. (11.1, 12.4, "berbuih", True); "lebih menjimatkan kos" -> "jimat"; "sangat kuat" sebelum CTA -> (t, cta_title_at, "kuat", True)
 CTA = dict(title="<katakunci>",  # utamakan perkataan yang disebut di hujung (cth. "murah"), kalau tiada ulang tajuk hook
-           title_at=0.0, title_y=230, card_at=0.0, card_y=1180,  # orang duduk / produk di riba-dada -> card_y=1460; muka tinggi dalam frame (tajuk tutup muka) -> title_y=840 (880 bila CAPTION_Y=740); berdiri + muka tinggi + produk dipegang rendah -> title_y=840, card_y=1460
+           title_at=0.0, title_y=230, card_at=0.0, card_y=1180,  # orang duduk / produk di riba-dada -> card_y=1460; muka tinggi dalam frame (tajuk tutup muka) -> title_y=840 (880 bila CAPTION_Y=740); berdiri + muka tinggi + produk dipegang rendah -> title_y=840, card_y=1460; berdiri + produk dipegang di paras dada (840 tutup produk) -> title_y=200, card_y=1460
           
            card_label="<Produk>", name="<Produk>", tags="a · b · c",  # maks 3 tag pendek (1–2 perkataan)
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))

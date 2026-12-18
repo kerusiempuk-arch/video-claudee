@@ -101,6 +101,7 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - `at` = masa video ASAL, frame tajam; buat **2 pilihan** (A = produk + muka, B = close-up produk / hasil; tiada muka → A = produk penuh dari frame paling tajam, B = close-up sudut lain, cth. zip/detail; 3 point setiap satu). Frame suram dicerahkan sendiri.
 - **Cover A: mata mesti pandang kamera** — bandingkan beberapa frame (cth. setiap 0.5–1 s di awal video) dan elak frame mata pandang ke bawah / produk. Rujukan: `projects/ninjago_rumah.py` (2.0 s pandang bawah → guna 8.0 s). **Utamakan frame orang angkat / tunjuk produk penuh sambil pandang kamera** — selalunya di bahagian CTA hujung video (`projects/terapi_garam.py`: 48.3 s); elak frame tangan bergerak kabur / mata tertutup.
 - **Produk dipegang di paras perut / tengah frame (tertutup nama + point)** → cari frame produk lebih rendah dan tambah `text_up=150` dalam dict cover (nama + point naik 150px, masih bawah dagu). Semak kedua-dua PNG: produk mesti nampak. Rujukan: `projects/umpan_tikus.py` (A 37.6 s pegang produk pandang kamera, B 12.6 s tengah menabur).
+- **Produk dipegang di paras dada/perut dan muka di atas (text_up=150 kena muka)** → turunkan teks ke bawah produk dengan `text_up` **negatif** (−380 orang berdiri: teks di paras kaki/seluar; −540 close-up produk di lantai/bawah sinki: teks atas lantai). Semak PNG: produk penuh nampak, teks tak kena muka. Rujukan: `projects/sink_double_bowl.py` (A 1.0 s `text_up=-380`, B 26.6 s `text_up=-540`).
 - Susun atur lama "atas" (kicker + tajuk + sticker + pil, cth. `projects/sabun.py`) masih jalan bila config tiada `name` – guna hanya kalau owner minta.
 
 ## Aliran kerja
@@ -126,3 +127,4 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - Hook produk pelbagai kerja → 3 pilihan kerja ("Cat rumah / Ikat bata / Tempat tinggi"), kicker = jenis produk, tajuk = "serbaguna".
 - Muka tinggi dalam frame semasa CTA → `CTA title_y=840` (paras dada). Kalau `CAPTION_Y = 740` → `title_y=880` supaya tajuk tak bertindih kapsyen (`projects/dawai_ampaian.py`).
 - Orang berdiri, muka tinggi dalam frame **dan** produk dipegang rendah (paras pinggang) semasa CTA → `CTA title_y=840, card_y=1460` supaya muka dan produk tak tertutup, `projects/magnetic_frame.py`.
+- Orang berdiri **pegang produk di paras dada** semasa CTA (tajuk di 840 tutup produk) → `CTA title_y=200`: di atas kepala, bawah garisan biru (rail di y≈120; 100 bertindih rail), `card_y=1460`, `projects/sink_double_bowl.py`.
