@@ -60,7 +60,12 @@ STICKERS = [
     (13.34, 14.28, "putih ✓", 80, 340, -1.5),
 ]
 CIRCLES = []
-PHOTOS = []
+PHOTOS = [  # gambar listing owner (asal penuh dalam singlet_perut_assets/asal/; carta saiz tak guna – fakta tak disebut)
+    (0.82, 2.56, "singlet_perut_assets/singlet_hero.jpg", 690, 770, 280, 3.0),    # "singlet biasa-biasa" (logo + swatch warna dipotong)
+    (4.38, 6.10, "singlet_perut_assets/badan_tegak.jpg", 690, 770, 280, -2.5),    # "nak badan lebih tegak"
+    (6.50, 8.50, "singlet_perut_assets/perut.jpg", 560, 770, 440, 2.5),           # "bahagian perut dia ni"
+    (10.84, 11.92, "singlet_perut_assets/elastik.jpg", 540, 770, 480, -2.5),      # "tengok, elastik"
+]
 BIG_WORDS = []
 COVERS = [
     dict(at=26.3, name="Singlet Perut", points=["Jaga badan", "Bergetah", "Kain cotton"]),
