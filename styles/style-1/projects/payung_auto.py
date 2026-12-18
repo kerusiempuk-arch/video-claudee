@@ -71,7 +71,13 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (18.32, 18.90, "boleh gantung ✓", 80, 340, -1.5),
 ]
 CIRCLES = []
-PHOTOS = []
+PHOTOS = [  # screenshot listing dari owner (asal penuh dalam payung_auto_assets/asal/)
+    (3.14, 5.40, "payung_auto_assets/buka_tekan.jpg", 520, 770, 520, -2.5),     # "tekan kat sini saja, dia buka dengan sendiri"
+    (8.48, 9.70, "payung_auto_assets/rangka_jejari.jpg", 640, 770, 380, 3.0),   # "setiap jejari dia"
+    (10.96, 12.90, "payung_auto_assets/tutup_sendiri.jpg", 580, 770, 460, -2.5), # "dia akan lipat dengan sendiri, sangat mudah"
+    (16.90, 18.95, "payung_auto_assets/cangkuk.jpg", 520, 770, 520, 2.5),       # "ada cangkuk macam ni, kita boleh gantung"
+]
+# Dilangkau: LEXUZ / 4 model, saiz 95/105 cm, UV, batang besi, one-piece cap, 3 jenis — tak disebut dalam video
 BIG_WORDS = []
 COVERS = [  # at = masa video ASAL
     dict(at=37.0, name="Payung Auto", points=["Buka sendiri", "Tutup sendiri", "Boleh gantung"]),
