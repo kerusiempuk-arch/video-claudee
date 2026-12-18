@@ -73,8 +73,8 @@ STICKERS = [
 ]
 CIRCLES = []
 COVERS = [
-    dict(at=24.0, name="Ninjago Block Series", points=["lebih kreatif", "lebih fokus", "kubu & rumah"]),
-    dict(at=12.0, name="Ninjago Block Series", points=["watak superhero", "lebih kreatif", "lebih fokus"]),
+    dict(at=24.6, name="Ninjago Block Series", points=["lebih kreatif", "lebih fokus", "kubu & rumah"]),
+    dict(at=11.5, name="Ninjago Block Series", points=["watak superhero", "lebih kreatif", "lebih fokus"], text_up=560),
 ]
 PHOTOS = []
 BIG_WORDS = []
