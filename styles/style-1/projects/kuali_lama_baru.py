@@ -81,8 +81,8 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = [(28.58, 29.16, "berbaloi", True)]
 COVERS = [  # at = masa video ASAL
-    dict(at=32.0, name="Kuali Anti-Stick", points=["Ada penutup", "Tak melekat", "Lebih tebal"]),
-    dict(at=24.5, name="Kuali Anti-Stick", points=["Pemegang panjang", "Susah kemik", "Terbaru"]),
+    dict(at=38.0, name="Kuali Anti-Stick", points=["Ada penutup", "Tak melekat", "Lebih tebal"], text_up=-600),
+    dict(at=27.0, name="Kuali Anti-Stick", points=["Pemegang panjang", "Susah kemik", "Terbaru"], text_up=-540),
 ]
 CTA = dict(title="terbaru", title_at=29.16, title_y=840, card_at=29.30, card_y=1460,
            card_label="Kuali Anti-Stick", name="Kuali Anti-Stick", tags="ada penutup · tak melekat · tebal",
