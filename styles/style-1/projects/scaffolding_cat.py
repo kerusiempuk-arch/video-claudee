@@ -69,7 +69,12 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (28.20, 29.78, "lebih stabil ✓", 50, 260, 2.0),
 ]
 CIRCLES = []
-PHOTOS = []
+PHOTOS = [  # gambar listing dari owner
+    (11.80, 15.60, "scaffolding_cat_assets/cat.jpg", 560, 770, 480, 3.0),      # "mengecat ceiling / dinding"
+    (15.92, 17.60, "scaffolding_cat_assets/ringan.jpg", 560, 770, 480, -2.5),  # "dia ringan saja"
+    (20.06, 21.90, "scaffolding_cat_assets/laras.jpg", 540, 770, 500, 2.5),    # "boleh laras ikut ketinggian"
+    (26.42, 28.70, "scaffolding_cat_assets/dawai.jpg", 660, 770, 340, -3.0),   # "dia ada dawai, lebih stabil"
+]
 BIG_WORDS = []  # "ringan." tutup muka (muka tinggi tengah) → buang
 COVERS = []
 CTA = dict(title="ringan", title_at=29.82, title_y=840, card_at=30.90, card_y=1180,
