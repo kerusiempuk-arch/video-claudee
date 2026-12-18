@@ -71,7 +71,13 @@ COVERS = [
     dict(at=29.0, name="Beg Aluminium Foil", points=["Simpan lauk", "Simpan sayur", "Pelbagai saiz"]),
     dict(at=3.0, name="Beg Aluminium Foil", points=["Lebih lama", "Lebih selamat", "Lebih bersih"]),
 ]
-PHOTOS = []
+PHOTOS = [  # screenshot listing owner (asal/ = penuh); pop bila ayat sepadan disebut
+    (0.90, 2.62, "beg_foil_assets/beg_sayur_daging.jpg", 560, 830, 460, 2.5),       # "simpan sayur… simpan lauk"
+    (2.64, 4.40, "beg_foil_assets/lobak_sebelum_selepas.jpg", 560, 830, 420, -2.5), # "supaya lebih lama"
+    (8.04, 9.88, "beg_foil_assets/tangan_pegang_beg.jpg", 560, 830, 460, 2.5),     # "aluminium foil"
+    (17.20, 20.40, "beg_foil_assets/tulis_label.jpg", 560, 830, 460, -2.5),        # "asingkan setiap jenis makanan"
+    (22.90, 23.84, "beg_foil_assets/dua_saiz.jpg", 560, 830, 440, 2.5),            # "ada pelbagai saiz"
+]
 BIG_WORDS = []
 YELLOW = (255, 200, 40, 255)
 CTA = dict(title="selamat", title_at=23.84, title_y=200, card_at=24.0, card_y=1460,
