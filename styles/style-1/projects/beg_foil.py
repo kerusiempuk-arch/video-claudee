@@ -68,8 +68,8 @@ STICKERS = [
 ]
 CIRCLES = []
 COVERS = [
-    dict(at=29.0, name="Beg Aluminium Foil", points=["Simpan lauk", "Simpan sayur", "Pelbagai saiz"]),
-    dict(at=3.0, name="Beg Aluminium Foil", points=["Lebih lama", "Lebih selamat", "Lebih bersih"]),
+    dict(at=31.0, name="Beg Aluminium Foil", points=["Simpan lauk", "Simpan sayur", "Pelbagai saiz"], text_up=-600),
+    dict(at=29.5, name="Beg Aluminium Foil", points=["Lebih lama", "Lebih selamat", "Lebih bersih"], text_up=-600),
 ]
 PHOTOS = [  # screenshot listing owner (asal/ = penuh); pop bila ayat sepadan disebut
     (0.90, 2.62, "beg_foil_assets/beg_sayur_daging.jpg", 560, 830, 460, 2.5),       # "simpan sayur… simpan lauk"
