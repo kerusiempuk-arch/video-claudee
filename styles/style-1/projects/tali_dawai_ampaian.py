@@ -68,7 +68,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 ]
 CIRCLES = []
 BIG_WORDS = []  # "kuat." tutup muka (muka tinggi) – dibuang
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=44.4, name="Tali Dawai Ampaian", points=["Salut plastik", "Tak berkarat", "Karabiner"], text_up=260),
+    dict(at=12.2, name="Tali Dawai Ampaian", points=["Waterproof", "Tak payah simpul", "Kuat"]),
+]
 PHOTOS = [  # (mula, tamat, fail, x, y, lebar, sudut) – gambar listing owner, pop bila ayat sepadan disebut
     (0.72, 1.64, "tali_dawai_ampaian_assets/ampaian.jpg", 640, 1050, 360, 3.0),      # "buat ampaian" (y 770 kena dagu, orang jauh)
     (2.22, 3.52, "tali_dawai_ampaian_assets/panjang.jpg", 540, 770, 500, -2.5),      # "sangat panjang tali ni"
