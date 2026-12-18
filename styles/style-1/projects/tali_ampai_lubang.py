@@ -64,7 +64,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (24.50, 26.10, "murah ✓", 50, 260, 2.0),
 ]
 CIRCLES = []
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=32.4, name="Tali Ampai Berlubang", lines=["Tali Ampai", "Berlubang"], points=["tak merapat", "cepat kering", "sangat kuat"], text_up=-300),
+    dict(at=19.2, name="Tali Ampai Berlubang", lines=["Tali Ampai", "Berlubang"], points=["hanger tetap di tempat", "cepat kering", "murah"], text_up=-260),
+]
 PHOTOS = [  # (mula, tamat, fail, x, y, lebar, sudut) – gambar listing dari owner
     (13.62, 16.85, "tali_ampai_lubang_assets/hanger.jpg", 640, 770, 380, 3.0),     # "pakai yang banyak, dia tetap berada di tempat sama"
     (18.52, 20.20, "tali_ampai_lubang_assets/berlubang.jpg", 540, 770, 500, -2.5), # "tali ni dia berlubang"
