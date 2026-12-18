@@ -65,7 +65,12 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 ]
 CIRCLES = []
 COVERS = []
-PHOTOS = []
+PHOTOS = [  # (mula, tamat, fail, x, y, lebar, sudut) – gambar listing dari owner
+    (13.62, 16.85, "tali_ampai_lubang_assets/hanger.jpg", 640, 770, 380, 3.0),     # "pakai yang banyak, dia tetap berada di tempat sama"
+    (18.52, 20.20, "tali_ampai_lubang_assets/berlubang.jpg", 540, 770, 500, -2.5), # "tali ni dia berlubang"
+    (21.32, 23.75, "tali_ampai_lubang_assets/jemur.jpg", 560, 770, 480, 3.0),      # "pakaian akan lebih cepat kering"
+    (26.12, 26.84, "tali_ampai_lubang_assets/kuat.jpg", 540, 770, 500, -2.5),      # "tali sangat kuat"
+]
 BIG_WORDS = [(26.12, 26.84, "kuat.", True)]
 CTA = dict(title="murah", title_at=26.84, title_y=230, card_at=26.95, card_y=1180,
            card_label="Tali Ampai", name="Tali Ampai Berlubang", tags="tak merapat · cepat kering · kuat",
