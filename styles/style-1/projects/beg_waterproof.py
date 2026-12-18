@@ -73,7 +73,12 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (22.30, 25.40, "angin keluar ✓", 700, 340, -1.5),
 ]
 CIRCLES = []
-PHOTOS = []
+PHOTOS = [  # gambar listing owner – (mula, tamat, fail, x, y, lebar, sudut), y 830 sebab CAPTION_Y 740
+    (0.20, 0.92, "beg_waterproof_assets/kemping.jpg", 560, 830, 440, 3.0),   # "kaki kamping"
+    (9.58, 12.16, "beg_waterproof_assets/gulung.jpg", 640, 830, 360, -2.5),  # "gulung saja"
+    (19.74, 22.20, "beg_waterproof_assets/injap.jpg", 600, 830, 420, 3.0),   # "kita buka ni ... tekan"
+    (23.86, 25.40, "beg_waterproof_assets/mampat.jpg", 520, 830, 500, -2.5), # "saiz dia jadi lebih kecil"
+]
 BIG_WORDS = []  # "kecil." kena cermin mata – buang
 COVERS = [  # at = masa video ASAL
     dict(at=17.0, name="Beg Waterproof", points=["Penutup berpelekat", "Boleh buang angin", "Sangat senang"]),
