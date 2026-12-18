@@ -53,7 +53,12 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (14.62, 15.80, "sejuk 24 jam ✓", 80, 340, -1.5),
 ]
 CIRCLES = []
-PHOTOS = []
+PHOTOS = [  # gambar listing owner (logo TYESO dipotong) – di KIRI (jag sebenar di kanan), y 990 bawah kapsyen (CAPTION_Y 900)
+    (1.98, 3.50, "jag_air_assets/produk.jpg", 60, 990, 300, -2.5),   # "ini jag air ataupun teko"
+    (8.12, 9.70, "jag_air_assets/tuang.jpg", 60, 990, 440, 3.0),     # "tekan kat sini, baru air keluar"
+    (11.01, 12.70, "jag_air_assets/panas.jpg", 60, 990, 440, -2.5),  # "air panas sampai 12 jam"
+    (15.62, 16.62, "jag_air_assets/desain.jpg", 60, 990, 460, 3.0),  # "desain sangat menarik"
+]
 BIG_WORDS = []  # "menarik" di y≈340 tutup mata (muka tinggi di hujung) -> buang
 COVERS = [  # at = masa video ASAL
     dict(at=26.0, name="Jag Air", points=["2.5 liter", "Tak tumpah", "Panas 12 jam"]),
