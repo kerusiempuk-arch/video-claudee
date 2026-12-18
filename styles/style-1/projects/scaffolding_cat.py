@@ -76,7 +76,10 @@ PHOTOS = [  # gambar listing dari owner
     (26.42, 28.70, "scaffolding_cat_assets/dawai.jpg", 660, 770, 340, -3.0),   # "dia ada dawai, lebih stabil"
 ]
 BIG_WORDS = []  # "ringan." tutup muka (muka tinggi tengah) → buang
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=10.6, name="Scaffolding", points=["Ringan", "Kaki boleh laras", "Lebih stabil"]),
+    dict(at=31.0, name="Scaffolding", points=["Mudah mengecat", "Laras ketinggian", "Ada dawai"]),
+]
 CTA = dict(title="ringan", title_at=29.82, title_y=840, card_at=30.90, card_y=1180,
            card_label="Scaffolding", name="Scaffolding", tags="ringan · laras · stabil",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
