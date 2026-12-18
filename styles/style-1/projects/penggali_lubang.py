@@ -72,8 +72,8 @@ PHOTOS = [  # gambar produk owner (dari video Sekop) – (mula, tamat, fail, x, 
 ]
 BIG_WORDS = []
 COVERS = [  # at = masa video ASAL
-    dict(at=25.0, name="Penggali Lubang", points=["Ada stand pijak", "Hujung tajam", "Senang masuk"]),
-    dict(at=9.0, name="Penggali Lubang", points=["Besi tebal", "Melengkung", "Harga berbaloi"]),
+    dict(at=25.5, name="Penggali Lubang", points=["Ada stand pijak", "Hujung tajam", "Senang masuk"], text_up=150),
+    dict(at=8.5, name="Penggali Lubang", points=["Besi tebal", "Melengkung", "Harga berbaloi"]),
 ]
 CTA = dict(title="berbaloi", title_at=17.94, title_y=840, card_at=18.10, card_y=1460,
            card_label="Penggali Lubang", name="Cangkuk Penggali Lubang", tags="stand pijak · tajam · berbaloi",
