@@ -61,8 +61,8 @@ PHOTOS = [  # gambar listing owner (logo TYESO dipotong) – di KIRI (jag sebena
 ]
 BIG_WORDS = []  # "menarik" di y≈340 tutup mata (muka tinggi di hujung) -> buang
 COVERS = [  # at = masa video ASAL
-    dict(at=26.0, name="Jag Air", points=["2.5 liter", "Tak tumpah", "Panas 12 jam"]),
-    dict(at=14.5, name="Jag Air", points=["Tekan, air keluar", "Sejuk 24 jam", "Desain menarik"]),
+    dict(at=27.2, name="Jag Air", points=["2.5 liter", "Tak tumpah", "Panas 12 jam"], text_up=-560),  # jag di dada, muka atas -> teks bawah
+    dict(at=26.0, name="Jag Air", points=["Tekan, air keluar", "Sejuk 24 jam", "Desain menarik"], text_up=-560),
 ]
 CTA = dict(title="menarik", title_at=16.64, title_y=1240, card_at=16.90, card_y=1460,
            card_label="Jag Air", name="Jag Air 2.5 Liter", tags="2.5 liter · tak tumpah · tahan panas",
