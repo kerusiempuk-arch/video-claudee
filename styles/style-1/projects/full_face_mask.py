@@ -3,6 +3,7 @@
 REMOVE = [
     (4.25, 4.92),    # "ah ini" – ulang, ambil "mask ini, full mask"
     (6.45, 7.05),    # "okey"
+    (10.80, 11.60),  # "dekatlah sikit" (owner: buang)
     (13.75, 14.31),  # "ha"
     (15.44, 15.74),  # "aa"
     (16.80, 17.90),  # "okey … ha"
@@ -17,7 +18,7 @@ TAIL = 0.0            # tiada hujung senyap selepas "beg kuning" (owner, video s
 PUNCH_Y = 0.25        # punch-in fokus ke atas (muka); tiada muka (tangan + produk) → 0.5
 
 # ---------- overlay (build.py) – masa ikut video SELEPAS dipotong
-END = 24.86
+END = 24.26
 CAPTION_Y = 960       # atas, paras dada (pilihan user); kena muka -> 700–760 (duduk: 760; berdiri + kerap tunduk lihat produk: 740); muka rendah dalam frame / duduk atas produk (kerusi) -> 900
 CARD_Y = 1420       # kad hook rendah supaya produk tak tertutup
 ZOOM = 0.04
@@ -37,43 +38,42 @@ CAPTIONS = [  # masa SELEPAS dipotong
     (6.20, [("Bahagian", 5.20, False), ("pernafasan", 5.68, True)]),
     (6.80, [("bahagian", 6.36, False), ("hidung", 6.50, True)]),
     (7.44, [("bahagian", 6.82, False), ("mulut", 7.10, True)]),
-    (8.00, [("dekat", 7.50, False), ("sikit", 7.62, False)]),
-    (9.30, [("dia", 8.22, False), ("berlubang", 8.38, True), ("sikit", 8.92, False)]),
-    (9.80, [("Jadi", 9.36, False)]),
-    (10.62, [("untuk", 9.82, False), ("pernafasan", 9.92, False)]),
-    (11.40, [("lebih", 10.64, False), ("selesa", 10.80, True)]),
-    (12.76, [("Untuk", 11.70, False), ("bahagian", 11.86, False), ("muka", 12.20, True)]),
-    (14.02, [("bahagian", 13.00, False), ("mata", 13.26, True), ("kita", 13.66, False)]),
-    (14.84, [("dia", 14.20, False), ("ada", 14.28, False), ("tali", 14.44, True)]),
-    (15.30, [("macam", 14.92, False), ("ni", 15.14, False)]),
-    (16.62, [("Jadi", 15.36, False), ("boleh", 15.82, False), ("tarik", 16.00, True)]),
-    (17.80, [("untuk", 16.60, False), ("ketatkan", 17.10, True)]),
-    (18.64, [("Material", 17.86, True), ("dia", 18.26, False)]),
-    (19.62, [("sangat", 18.62, False), ("selesa", 19.10, True)]),
-    (20.46, [("sangat", 19.78, False), ("lembut", 20.02, True)]),
-    (21.16, [("dia", 20.56, False), ("sejuk", 20.70, True)]),
-    (22.20, [("tak", 21.32, False), ("panas", 21.44, True)]),
-    (23.12, [("Berminat", 22.50, False), ("dengan", 22.90, False)]),
-    (24.14, [("full", 23.10, False), ("face", 23.36, False), ("mask", 23.64, True)]),
-    (24.86, [("klik", 24.32, False), ("beg", 24.40, True), ("kuning", 24.56, True)]),
+    (8.70, [("dia", 7.62, False), ("berlubang", 7.78, True), ("sikit", 8.32, False)]),
+    (9.20, [("Jadi", 8.76, False)]),
+    (10.02, [("untuk", 9.22, False), ("pernafasan", 9.32, False)]),
+    (10.80, [("lebih", 10.04, False), ("selesa", 10.20, True)]),
+    (12.16, [("Untuk", 11.10, False), ("bahagian", 11.26, False), ("muka", 11.60, True)]),
+    (13.42, [("bahagian", 12.40, False), ("mata", 12.66, True), ("kita", 13.06, False)]),
+    (14.24, [("dia", 13.60, False), ("ada", 13.68, False), ("tali", 13.84, True)]),
+    (14.70, [("macam", 14.32, False), ("ni", 14.54, False)]),
+    (16.02, [("Jadi", 14.76, False), ("boleh", 15.22, False), ("tarik", 15.40, True)]),
+    (17.20, [("untuk", 16.00, False), ("ketatkan", 16.50, True)]),
+    (18.04, [("Material", 17.26, True), ("dia", 17.66, False)]),
+    (19.02, [("sangat", 18.02, False), ("selesa", 18.50, True)]),
+    (19.86, [("sangat", 19.18, False), ("lembut", 19.42, True)]),
+    (20.56, [("dia", 19.96, False), ("sejuk", 20.10, True)]),
+    (21.60, [("tak", 20.72, False), ("panas", 20.84, True)]),
+    (22.52, [("Berminat", 21.90, False), ("dengan", 22.30, False)]),
+    (23.54, [("full", 22.50, False), ("face", 22.76, False), ("mask", 23.04, True)]),
+    (24.26, [("klik", 23.72, False), ("beg", 23.80, True), ("kuning", 23.96, True)]),
 ]
 HOOK = dict(end=7.44, y=100,
             kicker="full face mask paling", title="sesuai",
             options=[("Pernafasan", "01"), ("Hidung", "02"), ("Mulut", "03")], select_at=[5.68, 6.50, 7.10])
 SECTIONS = [  # (mula, tamat, "kelebihan", "1 / 3", subtajuk)
-    (7.44, 11.50, "kelebihan", "1 / 3", "pernafasan selesa"),
-    (11.50, 17.82, "kelebihan", "2 / 3", "boleh ketatkan"),
-    (17.82, 22.30, "kelebihan", "3 / 3", "material"),
+    (7.44, 10.90, "kelebihan", "1 / 3", "pernafasan selesa"),
+    (10.90, 17.22, "kelebihan", "2 / 3", "boleh ketatkan"),
+    (17.22, 21.70, "kelebihan", "3 / 3", "material"),
 ]
 STICKERS = [  # (mula, tamat, teks, x, y, sudut)
-    (8.38, 11.45, "berlubang ✓", 50, 260, 2.0),
-    (10.80, 11.45, "lebih selesa ✓", 80, 340, -1.5),
-    (14.44, 17.78, "ada tali ✓", 720, 260, 2.0),
-    (16.00, 17.78, "boleh tarik ✓", 700, 340, -1.5),
-    (17.10, 17.78, "ketat ✓", 760, 420, 1.5),
-    (19.10, 22.25, "selesa ✓", 50, 260, 2.0),
-    (20.02, 22.25, "lembut ✓", 80, 340, -1.5),
-    (20.70, 22.25, "sejuk, tak panas ✓", 110, 420, 1.5),
+    (7.78, 10.85, "berlubang ✓", 50, 260, 2.0),
+    (10.20, 10.85, "lebih selesa ✓", 80, 340, -1.5),
+    (13.84, 17.18, "ada tali ✓", 720, 260, 2.0),
+    (15.40, 17.18, "boleh tarik ✓", 700, 340, -1.5),
+    (16.50, 17.18, "ketat ✓", 760, 420, 1.5),
+    (18.50, 21.65, "selesa ✓", 50, 260, 2.0),
+    (19.42, 21.65, "lembut ✓", 80, 340, -1.5),
+    (20.10, 21.65, "sejuk, tak panas ✓", 110, 420, 1.5),
 ]
 CIRCLES = []
 COVERS = [
@@ -83,6 +83,6 @@ COVERS = [
 PHOTOS = []
 BIG_WORDS = []
 CTA = dict(title="sesuai",
-           title_at=22.30, title_y=200, card_at=22.50, card_y=1460,
+           title_at=21.70, title_y=200, card_at=21.90, card_y=1460,
            card_label="Full Face Mask", name="Full Face Mask", tags="selesa · lembut · sejuk",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
