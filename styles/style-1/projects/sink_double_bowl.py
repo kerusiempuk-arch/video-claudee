@@ -80,4 +80,7 @@ CTA = dict(title="bowl",
            title_at=27.74, title_y=200, card_at=27.90, card_y=1460,
            card_label="Drain sink", name="Drain Sink Double Bowl", tags="anti bau · anti serangga · one way",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
-COVERS = []
+COVERS = [
+    dict(at=1.0, text_up=-380, name="Drain Sink Double Bowl", points=["Anti bau", "Anti serangga", "Valve one way"]),
+    dict(at=26.6, text_up=-540, name="Drain Sink Double Bowl", points=["Boleh panjang", "Boleh pendek", "Ikut jarak sink"]),
+]
