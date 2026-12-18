@@ -64,7 +64,12 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (16.88, 17.84, "harga berbaloi ✓", 50, 260, 2.0),
 ]
 CIRCLES = []
-PHOTOS = []
+PHOTOS = [  # gambar produk owner (dari video Sekop) – (mula, tamat, fail, x, y, lebar, sudut), masa SELEPAS dipotong
+    (1.20, 3.88, "cangkul_assets/ladang.jpg", 610, 770, 400, 3.0),    # "penggali lubang … orang kampung"
+    (6.50, 8.72, "cangkul_assets/pijak.jpg", 680, 770, 340, 3.0),     # "tempat kita nak pijak kaki"
+    (9.34, 11.00, "cangkul_assets/tebal.jpg", 530, 770, 500, -2.5),   # "besi dia tebal, hujung tajam"
+    (15.64, 17.10, "cangkul_assets/kuat.jpg", 520, 770, 520, -2.5),   # "senang masuk"
+]
 BIG_WORDS = []
 COVERS = [  # at = masa video ASAL
     dict(at=25.0, name="Penggali Lubang", points=["Ada stand pijak", "Hujung tajam", "Senang masuk"]),
