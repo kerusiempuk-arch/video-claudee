@@ -1,4 +1,4 @@
-# Pisau lipat (Drive 1-aeSap6DgAFJeuQ5yVieTG2FsS4XSDXe) — Style 1. Bina: python3 -I styles/style-1/build.py work/v1/raw.mp4 styles/style-1/projects/pisau_lipat.py work/v1/hf
+# Pisau pengupas (Drive 1-aeSap6DgAFJeuQ5yVieTG2FsS4XSDXe) — Style 1. Bina: python3 -I styles/style-1/build.py work/v1/raw.mp4 styles/style-1/projects/pisau_lipat.py work/v1/hf
 REMOVE = [
     (0.00, 0.66),    # senyap awal
     (2.35, 2.63),    # "haa"
@@ -41,7 +41,7 @@ CAPTIONS = [
     (16.02, [("beg", 15.66, True), ("kuning", 15.80, True)]),
 ]
 HOOK = dict(end=6.60, y=100,
-            kicker="pisau lipat", title="serbaguna",
+            kicker="pisau pengupas", title="serbaguna",
             options=[("Buka botol", "01"), ("Potong buah", "02")],
             select_at=[3.28, 5.37])
 SECTIONS = [
@@ -58,8 +58,13 @@ STICKERS = [
 ]
 CIRCLES = []
 COVERS = []
-PHOTOS = []
+PHOTOS = [  # gambar listing owner (asal penuh dalam pisau_lipat_assets/asal/)
+    (5.38, 6.60, "pisau_lipat_assets/kupas.jpg", 70, 990, 380, -3.0),        # "nak potong buah pun boleh"
+    (6.93, 9.00, "pisau_lipat_assets/tajam.jpg", 70, 990, 340, -2.5),        # "sangat tajam"
+    (9.75, 11.25, "pisau_lipat_assets/pegang.jpg", 70, 990, 340, 3.0),       # "pegang lagi selesa"
+    (12.73, 14.90, "pisau_lipat_assets/stainless.jpg", 70, 990, 400, -2.5),  # "besi tak berkarat, stainless steel"
+]
 BIG_WORDS = []
 CTA = dict(title="murah", title_at=14.95, title_y=165, card_at=14.95, card_y=1460,
-           card_label="Pisau lipat", name="Pisau lipat", tags="Tajam · Selesa · Stainless",
+           card_label="Pisau pengupas", name="Pisau pengupas", tags="Tajam · Selesa · Stainless",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
