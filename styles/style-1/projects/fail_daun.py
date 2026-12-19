@@ -68,7 +68,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []   # "selamat." di y≈340 tutup mata (muka tinggi)
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=37.6, name="Fail Daun A4", points=["Ada butang", "Ada label", "Tak basah"], text_up=-720, lines=["Fail Daun A4"]),
+    dict(at=17.0, name="Fail Daun A4", points=["Sekolah", "Buku nota", "Tuisyen"], text_up=-720, lines=["Fail Daun A4"]),
+]
 CTA = dict(title="selamat", title_at=24.42, title_y=840, card_at=24.70, card_y=1460,
            card_label="Fail Daun", name="Fail Daun A4", tags="ada butang · ada label · kalis air",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
