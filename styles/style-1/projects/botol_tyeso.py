@@ -61,7 +61,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut) — muka di kiri atas dalam sek
     (14.56, 15.0, "pelbagai saiz ✓", 80, 320, 1.5),
 ]
 CIRCLES = []
-COVERS = []
+COVERS = [  # A: pandang kamera + botol di dada (teks di bawah botol, -560); B: botol dipegang rendah (teks di bawah, -600)
+    dict(at=16.6, name="Water Bottle Tyeso", points=["Tekan, terus buka", "1500 ml", "Pelbagai warna"], text_up=-560),
+    dict(at=3.6, name="Water Bottle Tyeso", points=["Kerja seharian", "Anak sekolah", "Saiz besar"], text_up=-600),
+]
 PHOTOS = []
 BIG_WORDS = []
 CTA = dict(title="sesuai",  # muka tinggi (tajuk 230 tutup mata) -> title_y=840, card_y=1460
