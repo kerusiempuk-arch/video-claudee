@@ -96,8 +96,8 @@ PHOTOS = [  # gambar listing dari owner (asal penuh dalam kerusi_lipat_v2_assets
 ]
 BIG_WORDS = [(17.22, 18.90, "tebal", True), (32.26, 33.40, "jimat", True)]
 COVERS = [  # at = masa video ASAL
-    dict(at=0.5, name="Kerusi Lipat Serbaguna", points=["Sangat selesa", "Boleh baring", "Senang bawa"]),
-    dict(at=9.0, name="Kerusi Lipat Serbaguna", points=["Ada span", "Ada beg tepi", "Kain tebal"]),
+    dict(at=0.3, name="Kerusi Lipat Serbaguna", points=["Sangat selesa", "Boleh baring", "Senang bawa"]),
+    dict(at=6.5, name="Kerusi Lipat Serbaguna", points=["Ada span", "Ada beg tepi", "Kain tebal"], text_up=-400),
 ]
 CTA = dict(title="serbaguna", title_at=33.44, title_y=200, card_at=33.70, card_y=1460,
            card_label="Kerusi Lipat", name="Kerusi Lipat Serbaguna", tags="selesa · boleh baring · senang bawa",
