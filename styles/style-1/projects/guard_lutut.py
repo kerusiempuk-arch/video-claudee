@@ -65,7 +65,12 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 COVERS = [  # at = masa video ASAL
 ]
-PHOTOS = []
+PHOTOS = [  # gambar listing owner (logo RIMBUN dipotong); carta saiz / ikon ciri / gym tak dipakai (fakta tak disebut)
+    (0.70, 2.98, "guard_lutut_assets/produk.jpg", 660, 990, 260, 3.0),     # "guard lutut"
+    (3.44, 4.86, "guard_lutut_assets/dalam.jpg", 580, 990, 420, -2.5),     # "span tambahan kat dalam"
+    (6.76, 9.68, "guard_lutut_assets/bukit.jpg", 600, 990, 420, 2.5),      # "naik tangga … naik bukit"
+    (10.00, 12.92, "guard_lutut_assets/jogging.jpg", 600, 990, 420, -2.5), # "jogging, jalan-jalan"
+]
 BIG_WORDS = []
 CTA = dict(title="lutut", title_at=16.14, title_y=230, card_at=16.30, card_y=1460,
            card_label="Guard Lutut", name="Guard Lutut", tags="span tambahan · jogging · naik motor",
