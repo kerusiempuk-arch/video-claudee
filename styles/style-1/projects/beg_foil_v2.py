@@ -75,8 +75,8 @@ PHOTOS = [  # guna semula gambar listing projek beg_foil.py (produk sama)
 ]
 BIG_WORDS = []  # "bersih." @22.82 tutup muka (muka tinggi) -> dibuang, jadi tajuk CTA
 COVERS = [  # at = masa video ASAL
-    dict(at=32.0, name="Beg Aluminium Foil", points=["Tahan lama", "Susah bocor", "Lebih bersih"], text_up=-380),
-    dict(at=20.0, name="Beg Aluminium Foil", points=["Simpan sayur", "Lauk-pauk", "Ada zip"], text_up=-380),
+    dict(at=31.5, name="Beg Aluminium Foil", points=["Tahan lama", "Susah bocor", "Lebih bersih"], text_up=150),
+    dict(at=20.6, name="Beg Aluminium Foil", points=["Simpan sayur", "Lauk-pauk", "Ada zip"], text_up=-380),
 ]
 CTA = dict(title="bersih", title_at=23.68, title_y=840, card_at=23.90, card_y=1460,
            card_label="Beg Aluminium Foil", name="Beg Aluminium Foil", tags="tahan lama · susah bocor · bersih",
