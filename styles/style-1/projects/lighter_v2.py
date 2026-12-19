@@ -60,7 +60,13 @@ COVERS = [  # at = masa video ASAL
     dict(at=15.5, name="Lighter USB", points=["Tahan angin", "Tangan basah ✓", "Senang guna"]),
     dict(at=22.6, name="Lighter USB", points=["Design moden", "Tolak & menyala", "Cas USB"]),
 ]
-PHOTOS = []
+PHOTOS = [  # gambar listing owner – (mula, tamat, fail, x, y, lebar, sudut); y≈1000 sebab CAPTION_Y 900
+    (3.36, 5.40, "lighter_v2_assets/usb.jpg", 620, 990, 400, 3.0),         # "lighter USB"
+    (6.38, 7.30, "lighter_v2_assets/windproof.jpg", 60, 990, 260, -2.5),   # "udara berangin"
+    (11.74, 12.62, "lighter_v2_assets/slim.jpg", 370, 1000, 340, 2.5),     # "design lebih eksklusif"
+    (12.72, 13.60, "lighter_v2_assets/moden.jpg", 430, 1000, 230, -2.5),   # "lebih moden"
+    (15.96, 17.30, "lighter_v2_assets/tolak.jpg", 720, 990, 280, 3.0),     # "tolak ke belakang"
+]
 CTA = dict(title="murah", title_at=18.42, title_y=230, card_at=19.36, card_y=1460,
            card_label="Lighter USB", name="Lighter USB", tags="tahan angin · design moden · senang guna",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
