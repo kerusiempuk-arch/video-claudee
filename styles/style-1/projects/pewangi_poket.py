@@ -61,8 +61,8 @@ STICKERS = [  # (start, end, text, x, y, angle)
 ]
 CIRCLES = []
 COVERS = [
-    dict(at=30.0, name="Pewangi Poket", points=["pelbagai perisa", "tahan 30 hari", "harga murah"]),
-    dict(at=25.5, name="Pewangi Poket", points=["dalam poket", "dalam kereta", "bilik air"]),
+    dict(at=30.3, name="Pewangi Poket", points=["pelbagai perisa", "tahan 30 hari", "harga murah"], text_up=-380),
+    dict(at=25.0, name="Pewangi Poket", points=["dalam poket", "dalam kereta", "bilik air"], text_up=-540),
 ]
 PHOTOS = [  # gambar listing owner (pewangi_poket_assets/, asal penuh dalam pewangi_poket_assets/asal/)
     (6.10, 7.64, "pewangi_poket_assets/sea_breeze.jpg", 580, 770, 400, 3.0),       # "dalam bilik air"
