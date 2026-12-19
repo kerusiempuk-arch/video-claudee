@@ -27,7 +27,7 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)])
     (4.44, W_(("satu", 3.46, False), ("setiap", 3.88, False), ("side", 4.34, True))),
     (5.12, W_(("Sangat", 4.44, False), ("menarik", 4.68, True))),
     (5.86, W_(("mainan", 5.12, False), ("ni", 5.58, False))),
-    (6.98, W_(("bagi", 5.86, False), ("kakak", 6.22, False), ("anak-anak", 6.42, True))),
+    (6.98, W_(("bagi", 5.86, False), ("kat", 6.22, False), ("anak-anak", 6.42, True))),
     (7.58, W_(("Anak-anak", 6.98, False), ("akan", 7.38, False))),
     (8.70, W_(("lebih", 7.58, False), ("kreatif", 7.80, True))),
     (9.62, W_(("Aku", 8.70, False), ("baru", 8.88, False), ("dapat", 9.12, True))),
@@ -60,7 +60,7 @@ PHOTOS = [  # gambar listing dari owner (asal: kiub_rubik_assets/asal/)
 BIG_WORDS = []
 COVERS = [  # at = masa video ASAL
     dict(at=21.5, name="Kiub Rubik", points=["Satu warna", "Lebih kreatif", "Mainan anak"]),
-    dict(at=12.0, name="Kiub Rubik", points=["Pusing", "Sangat menarik", "Kreatif"]),
+    dict(at=9.0, name="Kiub Rubik", points=["Pusing", "Sangat menarik", "Kreatif"], text_up=-640),
 ]
 CTA = dict(title="kreatif", title_at=13.60, title_y=880, card_at=13.90, card_y=1460,
            card_label="Kiub Rubik", name="Kiub Rubik", tags="mainan · kreatif · anak-anak",
