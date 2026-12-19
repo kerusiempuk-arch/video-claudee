@@ -88,7 +88,12 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut) — seksyen 2 & 3 berdiri, muka
     (29.66, 32.20, "senang tutup & buka ✓", 580, 340, -1.5),
 ]
 CIRCLES = []
-PHOTOS = []
+PHOTOS = [  # gambar listing dari owner (asal penuh dalam kerusi_lipat_v2_assets/asal/)
+    (0.30, 2.80, "kerusi_lipat_v2_assets/hijau.jpg", 680, 330, 320, 3.0),     # "Kerusi lipat"
+    (10.94, 13.50, "kerusi_lipat_v2_assets/poket.jpg", 720, 280, 320, -2.5), # "siap ada beg dia lagi kat tepi"
+    (21.96, 23.90, "kerusi_lipat_v2_assets/butang.jpg", 600, 1150, 400, 3.0),# "ada butang ... adjust"
+    (29.40, 31.40, "kerusi_lipat_v2_assets/lipat.jpg", 560, 1150, 440, -2.5),# "nak tutup, nak buka, senang"
+]
 BIG_WORDS = [(17.22, 18.90, "tebal", True), (32.26, 33.40, "jimat", True)]
 COVERS = [  # at = masa video ASAL
     dict(at=0.5, name="Kerusi Lipat Serbaguna", points=["Sangat selesa", "Boleh baring", "Senang bawa"]),
