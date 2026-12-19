@@ -68,8 +68,8 @@ STICKERS = [
 ]
 CIRCLES = []
 COVERS = [  # at = masa video ASAL
-    dict(at=31.0, name="Ninjago Block Series", points=["lebih kreatif", "lebih fokus", "macam-macam binaan"]),
-    dict(at=12.0, name="Ninjago Block Series", points=["robot", "rumah", "superhero"]),
+    dict(at=30.7, name="Ninjago Block Series", points=["lebih kreatif", "lebih fokus", "macam-macam binaan"], text_up=150),
+    dict(at=12.0, name="Ninjago Block Series", points=["robot", "rumah", "superhero"], text_up=-540),
 ]
 PHOTOS = []
 BIG_WORDS = [(16.14, 17.30, "rumah", True)]
