@@ -58,7 +58,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=3.2, name="Beg Vakum", points=["Tak berhabuk", "Lebih selamat", "Tanpa udara"], text_up=150),
+    dict(at=21.0, name="Beg Vakum", points=["Simpan bantal", "Simpan selimut", "Pam vakum"], text_up=-540),
+]
 CTA = dict(title="vakum", title_at=16.36, title_y=840, card_at=16.60, card_y=1460,
            card_label="Beg Vakum", name="Beg Vakum", tags="tak berhabuk · selamat · tanpa udara",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
