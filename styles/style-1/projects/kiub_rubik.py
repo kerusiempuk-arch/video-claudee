@@ -51,7 +51,12 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (12.82, 13.55, "hadiah anak ✓", 50, 250, 2.0),
 ]
 CIRCLES = []
-PHOTOS = []
+PHOTOS = [  # gambar listing dari owner (asal: kiub_rubik_assets/asal/)
+    (0.20, 0.98, "kiub_rubik_assets/kiub.jpg", 600, 830, 400, 3.0),          # "Ni kiub rubik"
+    (0.98, 2.64, "kiub_rubik_assets/kiub_pusing.jpg", 600, 830, 400, -2.5),  # "pusing"
+    (2.64, 4.40, "kiub_rubik_assets/warna.jpg", 520, 830, 500, 2.5),         # "satu colour setiap side"
+    (6.98, 8.65, "kiub_rubik_assets/kanak_kanak.jpg", 560, 830, 460, -2.5),  # "anak-anak lebih kreatif"
+]
 BIG_WORDS = []
 COVERS = [  # at = masa video ASAL
     dict(at=21.5, name="Kiub Rubik", points=["Satu warna", "Lebih kreatif", "Mainan anak"]),
