@@ -63,5 +63,5 @@ PHOTOS = []
 BIG_WORDS = []
 COVERS = []
 CTA = dict(title="berbaloi", title_at=15.94, title_y=880, card_at=16.84, card_y=1460,  # "Harga sangat berbaloi"; muka tinggi (230 tutup kepala) -> 880 (CAPTION_Y 740), produk rendah -> kad 1460
-           card_label="Fail Jernih", name="Fail Jernih", tags="jernih · tebal · susah koyak",
+           card_label="Transparent Clear Holder File", name="Transparent Clear Holder File", tags="jernih · tebal · susah koyak",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
