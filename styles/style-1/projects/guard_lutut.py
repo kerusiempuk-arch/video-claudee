@@ -64,6 +64,8 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 ]
 CIRCLES = []
 COVERS = [  # at = masa video ASAL
+    dict(at=29.4, name="Guard Lutut", points=["span tambahan", "naik tangga & bukit", "jogging"], text_up=-560),
+    dict(at=4.0, name="Guard Lutut", points=["pakai lebih yakin", "jalan-jalan", "naik motor"], text_up=-560),
 ]
 PHOTOS = [  # gambar listing owner (logo RIMBUN dipotong); carta saiz / ikon ciri / gym tak dipakai (fakta tak disebut)
     (0.70, 2.98, "guard_lutut_assets/produk.jpg", 660, 990, 260, 3.0),     # "guard lutut"
