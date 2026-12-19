@@ -58,7 +58,10 @@ STICKERS = [  # muka di kiri/tengah atas -> sticker di kanan (ninjago_kapal.py)
     (16.34, 17.48, "simpel ✓", 700, 260, 2.0),
 ]
 CIRCLES = []
-COVERS = []
+COVERS = [  # produk dipegang di paras perut -> teks naik ke dada (text_up=260)
+    dict(at=1.0, name="Fail A4 Berzip", points=["Ada tali", "Tak basah", "Senang buka"], text_up=260),
+    dict(at=10.8, name="Fail A4 Berzip", points=["Barang selamat", "Tak basah", "Simpel"], text_up=260),
+]
 PHOTOS = []
 BIG_WORDS = []
 YELLOW = (255, 200, 40, 255)
