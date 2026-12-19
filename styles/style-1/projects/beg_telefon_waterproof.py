@@ -59,8 +59,8 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []   # "simpel." y≈340 tutup mata (muka tinggi) — buang
 COVERS = [  # at = masa video ASAL
-    dict(at=29.5, name="Beg Telefon Waterproof", points=["Takkan basah", "Tak jatuh", "Boleh charge"]),
-    dict(at=21.8, name="Beg Telefon Waterproof", points=["Hujan", "Ribut", "Lebih selamat"]),
+    dict(at=29.5, name="Beg Telefon Waterproof", points=["Takkan basah", "Tak jatuh", "Boleh charge"], text_up=-720),
+    dict(at=21.8, name="Beg Telefon Waterproof", points=["Hujan", "Ribut", "Lebih selamat"], text_up=-420),
 ]
 CTA = dict(title="selamat", title_at=20.48, title_y=840, card_at=21.64, card_y=1460,
            card_label="Beg Telefon", name="Beg Telefon Waterproof", tags="waterproof · tak jatuh · boleh charge",
