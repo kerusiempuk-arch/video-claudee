@@ -73,7 +73,14 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut) — muka di kiri atas → stick
     (27.00, 28.1, "penyedut ✓", 720, 420, 1.5),
 ]
 CIRCLES = []
-PHOTOS = []
+PHOTOS = [  # (mula, tamat, fail, x, y, lebar, sudut) – kanan atas (muka di kiri), antara sticker dan kapsyen
+    (1.50, 2.78, "soldering_iron_assets/set_lengkap.jpg", 600, 470, 420, 3.0),   # "complete set"
+    (11.54, 14.10, "soldering_iron_assets/stand.jpg", 640, 480, 380, -2.5),     # "spring … letak sebagai stand"
+    (16.82, 18.90, "soldering_iron_assets/pemotong.jpg", 640, 510, 380, 3.0),   # "potong … buang sisa-sisa"
+    (21.64, 22.84, "soldering_iron_assets/pencuci.jpg", 640, 480, 380, -2.5),   # "pencuci"
+    (24.08, 25.90, "soldering_iron_assets/mata.jpg", 660, 480, 360, 3.0),       # "ada 5 pieces, pelbagai jenis"
+    (27.00, 28.16, "soldering_iron_assets/penyedut.jpg", 640, 510, 380, -2.5),  # "sedut yang dah rosak"
+]
 BIG_WORDS = []
 COVERS = [  # at = masa video ASAL
     dict(at=46.3, name="Soldering Iron", points=["complete set", "siap ada case", "5 mata"]),
