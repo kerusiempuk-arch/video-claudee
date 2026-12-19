@@ -68,8 +68,8 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []   # "melekat." besar tutup mata (muka tinggi) -> jadi sticker
 COVERS = [  # at = masa video ASAL
-    dict(at=29.0, name="Display Pad Motor", points=["Span tebal", "Tak licin", "Sangat cantik"]),
-    dict(at=3.0, name="Display Pad Motor", points=["Alas motor", "Melekat", "Sangat menarik"]),
+    dict(at=30.0, name="Display Pad Motor", points=["Span tebal", "Tak licin", "Sangat cantik"], text_up=-600),  # produk di perut, muka di atas -> teks bawah
+    dict(at=1.5, name="Display Pad Motor", points=["Alas motor", "Melekat", "Sangat menarik"]),
 ]
 CTA = dict(title="motor", title_at=21.26, title_y=200, card_at=21.54, card_y=1460,
            card_label="Display Pad", name="Display Pad Motor", tags="span tebal · tak licin · cantik",
