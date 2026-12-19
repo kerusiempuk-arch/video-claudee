@@ -67,7 +67,10 @@ PHOTOS = [  # gambar listing owner (asal penuh dalam tisu_gantung_assets/asal/)
     (13.52, 16.25, "tisu_gantung_assets/gantung_tarik.jpg", 580, 770, 440, 2.5), # "letak kat rumah … tarik saja satu"
 ]
 BIG_WORDS = []  # "banyak." tutup muka (muka tinggi) -> buang
-COVERS = []
+COVERS = [  # produk di paras dada, muka di atas -> teks di bawah produk
+    dict(at=28.0, name="Tisu Gantung", points=["6 pek", "1,500 pieces", "tisu tebal"], text_up=-380),
+    dict(at=14.0, name="Tisu Gantung", points=["harga murah", "tarik satu", "muka · tangan · meja"], text_up=-540),
+]
 CTA = dict(title="berbaloi", title_at=22.46, title_y=780, card_at=22.82, card_y=1460,
            card_label="Tisu Gantung", name="Tisu Gantung", tags="6 pek · 1,500 pcs · tebal",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
