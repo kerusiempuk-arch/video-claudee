@@ -61,7 +61,11 @@ STICKERS = [
     (19.18, 20.55, "lap meja ✓", 740, 420, 1.5),
 ]
 CIRCLES = []
-PHOTOS = []
+PHOTOS = [  # gambar listing owner (asal penuh dalam tisu_gantung_assets/asal/)
+    (1.66, 3.70, "tisu_gantung_assets/enam_pek.jpg", 600, 770, 400, 2.5),       # "satu kotak ni 6 pek"
+    (3.72, 6.10, "tisu_gantung_assets/kuning_1500.jpg", 620, 770, 360, -2.5),   # "satu pek 1,500 pieces"
+    (13.52, 16.25, "tisu_gantung_assets/gantung_tarik.jpg", 580, 770, 440, 2.5), # "letak kat rumah … tarik saja satu"
+]
 BIG_WORDS = []  # "banyak." tutup muka (muka tinggi) -> buang
 COVERS = []
 CTA = dict(title="berbaloi", title_at=22.46, title_y=780, card_at=22.82, card_y=1460,
