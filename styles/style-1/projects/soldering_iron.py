@@ -83,8 +83,8 @@ PHOTOS = [  # (mula, tamat, fail, x, y, lebar, sudut) – kanan atas (muka di ki
 ]
 BIG_WORDS = []
 COVERS = [  # at = masa video ASAL
-    dict(at=46.3, name="Soldering Iron", points=["complete set", "siap ada case", "5 mata"]),
-    dict(at=29.5, name="Soldering Iron", points=["pengepit", "stand spring", "penyedut"]),
+    dict(at=45.8, name="Soldering Iron", points=["complete set", "siap ada case", "5 mata"]),
+    dict(at=44.6, name="Soldering Iron", points=["pengepit", "stand spring", "penyedut"], text_up=260),
 ]
 CTA = dict(title="berbaloi", title_at=28.18, title_y=230, card_at=28.3, card_y=1460,
            card_label="Soldering Iron Set", name="Soldering Iron Set", tags="complete set · ada case · 5 mata",
