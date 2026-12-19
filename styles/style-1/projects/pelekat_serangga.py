@@ -60,8 +60,8 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
 COVERS = [  # at = masa video ASAL
-    dict(at=6.0, name="Pelekat Serangga", points=["Tanpa racun", "Siap tali", "Gantung di pokok"]),
-    dict(at=22.0, name="Pelekat Serangga", points=["Serangga buah", "Pokok bunga", "Tanpa kimia"]),
+    dict(at=23.5, name="Pelekat Serangga", points=["Tanpa racun", "Siap tali", "Gantung di pokok"]),
+    dict(at=6.0, name="Pelekat Serangga", points=["Serangga buah", "Pokok bunga", "Tanpa kimia"], text_up=-380),
 ]
 CTA = dict(title="serangga", title_at=18.32, title_y=880, card_at=18.60, card_y=1460,
            card_label="Pelekat Serangga", name="Pelekat Serangga", tags="tanpa racun · siap tali · pokok buah",
