@@ -64,7 +64,15 @@ COVERS = [
     dict(at=30.0, name="Pewangi Poket", points=["pelbagai perisa", "tahan 30 hari", "harga murah"]),
     dict(at=25.5, name="Pewangi Poket", points=["dalam poket", "dalam kereta", "bilik air"]),
 ]
-PHOTOS = []
+PHOTOS = [  # gambar listing owner (pewangi_poket_assets/, asal penuh dalam pewangi_poket_assets/asal/)
+    (6.10, 7.64, "pewangi_poket_assets/sea_breeze.jpg", 580, 770, 400, 3.0),       # "dalam bilik air"
+    (7.80, 9.00, "pewangi_poket_assets/6_perisa.jpg", 520, 770, 500, -2.5),        # "ada pelbagai perisa"
+    (9.02, 9.50, "pewangi_poket_assets/rose_blossom.jpg", 580, 770, 400, 3.0),     # "tercampur
+    (9.50, 9.96, "pewangi_poket_assets/lavender_bloom.jpg", 580, 770, 400, -3.0),  #  macam-macam
+    (9.96, 10.42, "pewangi_poket_assets/berry_rush.jpg", 580, 770, 400, 3.0),      #  perisa"
+    (11.02, 12.84, "pewangi_poket_assets/jasmine_floral.jpg", 580, 770, 400, -3.0),# "letak dalam poket / kereta"
+    (14.64, 16.58, "pewangi_poket_assets/lemon_tangy.jpg", 580, 770, 400, 3.0),    # "tahan 30 hari"
+]
 BIG_WORDS = []  # "murah." tutup mata (muka tinggi) – digugurkan
 CTA = dict(title="murah", title_at=17.92, title_y=200, card_at=18.10, card_y=1460,
            card_label="Pewangi Poket", name="Pewangi Poket", tags="pelbagai perisa · tahan 30 hari · murah",
