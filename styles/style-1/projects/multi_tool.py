@@ -56,8 +56,8 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = [(8.54, 10.0, "pelbagai", True)]
 COVERS = [  # at = masa video ASAL
-    dict(at=1.0, name="Gadget Tools", points=["Spanar hidup", "Screwdriver", "Allen key"]),
-    dict(at=23.0, name="Gadget Tools", points=["Soket", "Senang bawa", "Masa kecemasan"]),
+    dict(at=0.8, name="Gadget Tools", points=["Spanar hidup", "Screwdriver", "Allen key"], text_up=-380),
+    dict(at=24.5, name="Gadget Tools", points=["Soket", "Senang bawa", "Masa kecemasan"], text_up=-380),
 ]
 CTA = dict(title="serbaguna", title_at=15.22, title_y=230, card_at=15.60, card_y=1180,
            card_label="Gadget Tools", name="Gadget Tools", tags="spanar · screwdriver · soket",
