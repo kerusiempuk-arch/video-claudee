@@ -7,7 +7,7 @@ REMOVE = [
     (19.30, 21.48),  # "Kalau nak buka, dekatlah" (ulangan pertama + 'dekatlah' tak jelas)
     (25.15, 25.45),  # bunyi "okay" pendek sebelum "Harga"
 ]
-SRC_END = 27.79        # potong TERUS selepas perkataan terakhir CTA ("… beg kuning") — owner tak mahu hujung senyap (atau orang keluar frame / kamera jatuh)
+SRC_END = 28.62        # potong TERUS selepas perkataan terakhir CTA ("… beg kuning") — owner tak mahu hujung senyap (atau orang keluar frame / kamera jatuh)
 TAIL = 0.0            # tiada hujung senyap selepas "beg kuning" (owner, video sekop)
 PUNCH_Y = 0.25        # punch-in fokus ke atas (muka); tiada muka (tangan + produk) → 0.5
 
