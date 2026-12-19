@@ -58,8 +58,8 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 BIG_WORDS = []
 COVERS = [  # at = masa video ASAL
-    dict(at=15.5, name="Lighter USB", points=["Tahan angin", "Tangan basah ✓", "Senang guna"]),
-    dict(at=22.6, name="Lighter USB", points=["Design moden", "Tolak & menyala", "Cas USB"]),
+    dict(at=9.0, name="Lighter USB", points=["Tahan angin", "Tangan basah ✓", "Senang guna"], text_up=-380),
+    dict(at=22.8, name="Lighter USB", points=["Design eksklusif", "Tolak ke belakang", "Terus menyala"], text_up=-540),
 ]
 PHOTOS = [  # gambar listing owner – (mula, tamat, fail, x, y, lebar, sudut); y≈1000 sebab CAPTION_Y 900
     (3.36, 5.40, "lighter_v2_assets/usb.jpg", 620, 990, 400, 3.0),         # "lighter USB"
