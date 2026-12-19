@@ -58,8 +58,8 @@ STICKERS = [  # (start, end, text, x, y, angle)
 ]
 CIRCLES = []
 COVERS = [
-    dict(at=25.0, name="Set Sudip", points=["5 pieces", "tak berkarat", "pemegang selesa"], text_up=-560),
-    dict(at=11.0, name="Set Sudip", points=["sudip nasi", "menggoreng", "masak sup"], text_up=-380),
+    dict(at=2.6, name="Set Sudip", points=["5 pieces", "tak berkarat", "pemegang selesa"], text_up=-600),
+    dict(at=11.3, name="Set Sudip", points=["sudip nasi", "menggoreng", "masak sup"], text_up=-700),
 ]
 PHOTOS = []
 BIG_WORDS = []
