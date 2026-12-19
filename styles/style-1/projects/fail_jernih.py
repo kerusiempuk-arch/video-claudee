@@ -61,7 +61,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut) — seksyen 1–2 di kanan (muk
 CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
-COVERS = []
+COVERS = [  # at = masa video ASAL; produk dipegang paras perut -> text_up 150 (260 kena dagu)
+    dict(at=23.2, name="Transparent Clear Holder File", points=["Jernih", "Plastik tebal", "Susah koyak"], text_up=150),
+    dict(at=21.0, name="Transparent Clear Holder File", points=["Lebih selamat", "Tak basah", "Harga berbaloi"], text_up=150),
+]
 CTA = dict(title="berbaloi", title_at=15.94, title_y=880, card_at=16.84, card_y=1460,  # "Harga sangat berbaloi"; muka tinggi (230 tutup kepala) -> 880 (CAPTION_Y 740), produk rendah -> kad 1460
            card_label="Transparent Clear Holder File", name="Transparent Clear Holder File", tags="jernih · tebal · susah koyak",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
