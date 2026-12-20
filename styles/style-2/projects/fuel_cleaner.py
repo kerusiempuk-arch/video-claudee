@@ -2,15 +2,15 @@
 REMOVE = [
     (0.00, 1.33),   # bunyi/nafas sebelum "4T Fuel"
     (3.30, 3.90),   # "ah"
-    (7.20, 7.57),   # "okay, aa"
+    (6.86, 7.57),   # sisa "aa" + "okay, aa"
     (14.70, 15.76), # "okey, aa"
-    (22.08, 22.69), # "okey"
+    (22.41, 22.69), # "okey" ("lancar" habis pada 22.38 – owner: sebut tak habis)
     (24.40, 25.20), # "aa"
 ]
 SRC_END = 30.45
 TAIL = 1.2
 # --- overlay, masa ikut video SELEPAS dipotong
-END = 24.06
+END = 24.28
 CAPTION_Y = 655
 
 CAPTIONS = [
@@ -19,39 +19,39 @@ CAPTIONS = [
     (2.53, [("Ini,", 2.00, "")]),
     (3.50, [("motor-motor,", 2.53, "box")]),
     (4.45, [("motosikal,", 3.50, "")]),
-    (5.04, [("motor bot.", 4.45, "serif")]),
-    (6.15, [("Mana-mana", 5.08, ""), ("motor", 5.70, "box")]),
-    (6.73, [("ya dah,", 6.15, "")]),
-    (7.55, [("yang", 6.73, ""), ("nampak", 7.10, "")]),
-    (8.86, [("prestasi", 7.55, "box"), ("dah merosot tu.", 8.02, "")]),
-    (10.40, [("Ini,", 8.86, ""), ("cuba", 9.36, ""), ("campur", 9.55, "box"), ("benda ni", 9.95, "")]),
-    (11.82, [("ke dalam", 10.56, ""), ("tangki minyak.", 11.00, "serif")]),
-    (12.85, [("Dia", 11.82, ""), ("akan", 12.00, ""), ("mencuci", 12.25, "box")]),
-    (14.11, [("sistem dalaman", 12.85, "serif")]),
-    (14.94, [("motor", 14.11, ""), ("kita,", 14.45, "")]),
-    (15.99, [("supaya", 14.94, "")]),
-    (16.85, [("motor", 15.99, ""), ("bakar api", 16.30, "box"), ("dia", 16.62, "")]),
-    (17.10, [("lebih lancar.", 16.85, "serif")]),
-    (18.81, [("Karbon-karbon", 17.12, "box"), ("dalam blok,", 18.15, "")]),
-    (19.75, [("dalam", 18.85, ""), ("mana-mana", 19.10, "")]),
-    (20.66, [("saluran", 19.75, "box"), ("tu", 20.30, "")]),
-    (21.83, [("akan", 20.66, ""), ("tertanggal.", 20.95, "serif")]),
-    (22.40, [("Berminat,", 21.83, "")]),
-    (24.06, [("dapatkan", 22.40, ""), ("beg kuning.", 22.75, "serif")]),
+    (4.93, [("motor bot.", 4.45, "serif")]),
+    (6.04, [("Mana-mana", 4.97, ""), ("motor", 5.59, "box")]),
+    (6.62, [("ya dah,", 6.04, "")]),
+    (7.44, [("yang", 6.62, ""), ("nampak", 6.99, "")]),
+    (8.75, [("prestasi", 7.44, "box"), ("dah merosot tu.", 7.91, "")]),
+    (10.29, [("Ini,", 8.75, ""), ("cuba", 9.25, ""), ("campur", 9.44, "box"), ("benda ni", 9.84, "")]),
+    (11.71, [("ke dalam", 10.45, ""), ("tangki minyak.", 10.89, "serif")]),
+    (12.74, [("Dia", 11.71, ""), ("akan", 11.89, ""), ("mencuci", 12.14, "box")]),
+    (14.00, [("sistem dalaman", 12.74, "serif")]),
+    (14.83, [("motor", 14.00, ""), ("kita,", 14.34, "")]),
+    (15.88, [("supaya", 14.83, "")]),
+    (16.74, [("motor", 15.88, ""), ("bahan api", 16.19, "box"), ("dia", 16.51, "")]),
+    (17.32, [("lebih lancar.", 16.74, "serif")]),
+    (19.03, [("Karbon-karbon", 17.34, "box"), ("dalam blok,", 18.37, "")]),
+    (19.97, [("dalam", 19.07, ""), ("mana-mana", 19.32, "")]),
+    (20.88, [("saluran", 19.97, "box"), ("tu", 20.52, "")]),
+    (22.05, [("akan", 20.88, ""), ("tertanggal.", 21.17, "serif")]),
+    (22.62, [("Berminat,", 22.05, "")]),
+    (24.28, [("dapatkan", 22.62, ""), ("beg kuning.", 22.97, "serif")]),
 ]
 
 HOOK = dict(start=0.15, end=2.50, text="review **4T fuel cleaner**", x=350, y=860)
 
 CARDS = [
-    dict(kind="check", start=2.53, end=6.73, kicker="SESUAI", title="Semua *motor*",
-         items=[("Motosikal", 3.50), ("Motor bot", 4.45), ("Mana-mana motor", 5.08)]),
-    dict(kind="icon", start=6.73, end=8.86, kicker="01 · ATASI", title="Prestasi *merosot*", icon="bolt"),
-    dict(kind="icon", start=8.86, end=11.82, kicker="02 · CARA", title="Campur *tangki minyak*", icon="tag"),
-    dict(kind="check", start=11.82, end=17.10, kicker="03 · CUCI", title="Sistem *dalaman*",
-         items=[("Cuci sistem dalaman", 12.85), ("Lebih lancar", 16.85)]),
-    dict(kind="check", start=17.10, end=20.66, kicker="04 · KARBON", title="Karbon *tertanggal*",
-         items=[("Dalam blok", 18.15), ("Mana-mana saluran", 19.75)]),
+    dict(kind="check", start=2.53, end=6.62, kicker="SESUAI", title="Semua *motor*",
+         items=[("Motosikal", 3.50), ("Motor bot", 4.45), ("Mana-mana motor", 4.97)]),
+    dict(kind="icon", start=6.62, end=8.75, kicker="01 · ATASI", title="Prestasi *merosot*", icon="bolt"),
+    dict(kind="icon", start=8.75, end=11.71, kicker="02 · CARA", title="Campur *tangki minyak*", icon="tag"),
+    dict(kind="check", start=11.71, end=17.32, kicker="03 · CUCI", title="Sistem *dalaman*",
+         items=[("Cuci sistem dalaman", 12.74), ("Lebih lancar", 16.74)]),
+    dict(kind="check", start=17.32, end=20.88, kicker="04 · KARBON", title="Karbon *tertanggal*",
+         items=[("Dalam blok", 18.37), ("Mana-mana saluran", 19.97)]),
 ]
-RAIL = dict(start=6.73, end=20.66, steps=[(6.73, "Prestasi"), (8.86, "Cara"), (11.82, "Cuci"), (17.10, "Karbon")])
-CTA = dict(start=20.66, button_at=21.83, button="Tekan *beg kuning*",
+RAIL = dict(start=6.62, end=20.88, steps=[(6.62, "Prestasi"), (8.75, "Cara"), (11.71, "Cuci"), (17.32, "Karbon")])
+CTA = dict(start=20.88, button_at=22.05, button="Tekan *beg kuning*",
            items=["Sesuai semua motor", "Cuci sistem dalaman", "Karbon tertanggal"])
