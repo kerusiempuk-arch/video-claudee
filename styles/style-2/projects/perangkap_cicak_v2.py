@@ -1,5 +1,6 @@
 # Perangkap Cicak v2 (Drive 1hYM9KqiTUXJMM05hQ6ONcXSbSmBnEr3_) — produk sama dengan perangkap_cicak.py (video lain)
 # Bina: python3 -I styles/style-2/build.py work/v1hY/raw.mp4 styles/style-2/projects/perangkap_cicak_v2.py work/v1hY/hf
+# Cover: python3 -I tools/cover/make_cover.py <raw> 2.0 cover.png --style 2 --kicker "cicak · lipas · umpan" --title "Perangkap cicak *senang*" --pills "Sepuluh pieces,Senang pasang" --y 700  (kotak paras pinggang → kad atas dada)
 
 REMOVE = [
     (0.00, 0.50),    # "Aa," pembuka
