@@ -1,7 +1,7 @@
 # Backpack naik motor waterproof (Drive 1iuXBYNFed8kSMiYx3JKcvgzL92SNblE4)
 REMOVE = [
     (5.48, 5.85),   # "okay" selepas "poket pun sangat banyak"
-    (6.62, 7.90),   # "naik, nak tengok ni" (arahan pada jurukamera)
+    (7.12, 7.90),   # "naik, nak tengok ni" (arahan pada jurukamera) – "atas" tamat 7.09 (owner: atas tak habis)
     (10.15, 11.95), # "aa, tengok"
     (15.20, 15.70), # "okay" selepas "selesa"
     (17.45, 17.88), # "aa"
@@ -10,7 +10,7 @@ REMOVE = [
 SRC_END = 29.0      # "kuning" tamat ~28.30, video habis 29.03
 TAIL = 1.2
 # --- overlay, masa ikut video SELEPAS dipotong
-END = 22.38
+END = 22.88
 CAPTION_Y = 655
 
 CAPTIONS = [
@@ -18,22 +18,22 @@ CAPTIONS = [
     (2.95, [("sangat", 1.62, ""), ("sesuai.", 2.20, "box")]),
     (4.03, [("Dia", 2.95, ""), ("waterproof.", 3.29, "box")]),
     (5.48, [("Poket", 4.03, "box"), ("pun", 4.34, ""), ("sangat", 4.55, ""), ("banyak,", 4.96, "serif")]),
-    (6.33, [("Daripada", 5.48, ""), ("atas", 5.88, "serif")]),
-    (7.36, [("sampai", 6.33, ""), ("ke", 6.71, ""), ("bawah.", 6.83, "box")]),
-    (8.60, [("Ada", 7.36, ""), ("poket", 7.61, "box"), ("dia.", 8.02, "")]),
-    (9.56, [("Tali", 8.70, "box"), ("dia", 8.97, ""), ("pun", 9.18, "")]),
-    (11.06, [("sangat", 9.56, ""), ("selesa.", 9.96, "serif")]),
-    (12.15, [("Macam", 11.06, ""), ("ni", 11.37, ""), ("tali", 11.51, ""), ("dia.", 11.78, "box")]),
-    (13.22, [("Ada", 12.15, ""), ("span.", 12.70, "box")]),
-    (13.83, [("Naik", 13.22, ""), ("motor", 13.45, "serif")]),
-    (14.57, [("hujan-hujan,", 13.83, "box")]),
-    (15.77, [("nak", 14.57, ""), ("ke", 14.85, ""), ("apa", 14.95, ""), ("semua.", 15.18, "serif")]),
-    (16.72, [("Barang", 15.77, "box"), ("kat", 16.17, ""), ("dalam", 16.37, "")]),
-    (17.18, [("selamat,", 16.72, "serif")]),
-    (18.14, [("dia", 17.18, ""), ("tak", 17.38, ""), ("basah.", 17.58, "box")]),
-    (19.31, [("Harga", 18.14, ""), ("sangat", 18.42, ""), ("murah.", 18.84, "serif")]),
-    (20.62, [("Berminat", 19.31, ""), ("dengan", 19.71, ""), ("backpack", 20.19, "box"), ("ni,", 20.51, "")]),
-    (22.38, [("dapatkan", 20.62, ""), ("di", 21.12, ""), ("beg kuning.", 21.19, "box")]),
+    (6.83, [("Daripada", 5.48, ""), ("atas", 5.88, "serif")]),
+    (7.86, [("sampai", 6.83, ""), ("ke", 7.21, ""), ("bawah.", 7.33, "box")]),
+    (9.10, [("Ada", 7.86, ""), ("poket", 8.11, "box"), ("dia.", 8.52, "")]),
+    (10.06, [("Tali", 9.20, "box"), ("dia", 9.47, ""), ("pun", 9.68, "")]),
+    (11.56, [("sangat", 10.06, ""), ("selesa.", 10.46, "serif")]),
+    (12.65, [("Macam", 11.56, ""), ("ni", 11.87, ""), ("tali", 12.01, ""), ("dia.", 12.28, "box")]),
+    (13.72, [("Ada", 12.65, ""), ("span.", 13.20, "box")]),
+    (14.33, [("Naik", 13.72, ""), ("motor", 13.95, "serif")]),
+    (15.07, [("hujan-hujan,", 14.33, "box")]),
+    (16.27, [("nak", 15.07, ""), ("ke", 15.35, ""), ("apa", 15.45, ""), ("semua.", 15.68, "serif")]),
+    (17.22, [("Barang", 16.27, "box"), ("kat", 16.67, ""), ("dalam", 16.87, "")]),
+    (17.68, [("selamat,", 17.22, "serif")]),
+    (18.64, [("dia", 17.68, ""), ("tak", 17.88, ""), ("basah.", 18.08, "box")]),
+    (19.81, [("Harga", 18.64, ""), ("sangat", 18.92, ""), ("murah.", 19.34, "serif")]),
+    (21.12, [("Berminat", 19.81, ""), ("dengan", 20.21, ""), ("backpack", 20.69, "box"), ("ni,", 21.01, "")]),
+    (22.88, [("dapatkan", 21.12, ""), ("di", 21.62, ""), ("beg kuning.", 21.69, "box")]),
 ]
 
 HOOK = dict(start=0.15, end=3.0, text="review **backpack**", x=350, y=860)
@@ -41,13 +41,13 @@ HOOK = dict(start=0.15, end=3.0, text="review **backpack**", x=350, y=860)
 CARDS = [
     dict(kind="check", start=0.15, end=4.03, kicker="01 · NAIK MOTOR", title="Sangat *sesuai*",
          items=[("Naik motor", 1.14), ("Waterproof", 3.29)]),
-    dict(kind="check", start=4.03, end=8.60, kicker="02 · POKET", title="Poket *banyak*",
-         items=[("Sangat banyak", 4.96), ("Atas sampai bawah", 6.83)]),
-    dict(kind="check", start=8.60, end=13.22, kicker="03 · TALI", title="Tali *selesa*",
-         items=[("Sangat selesa", 9.96), ("Ada span", 12.70)]),
-    dict(kind="check", start=13.22, end=18.14, kicker="04 · KALIS AIR", title="Barang *tak basah*",
-         items=[("Hujan-hujan", 13.83), ("Barang selamat", 16.72), ("Tak basah", 17.58)]),
+    dict(kind="check", start=4.03, end=9.10, kicker="02 · POKET", title="Poket *banyak*",
+         items=[("Sangat banyak", 4.96), ("Atas sampai bawah", 7.33)]),
+    dict(kind="check", start=9.10, end=13.72, kicker="03 · TALI", title="Tali *selesa*",
+         items=[("Sangat selesa", 10.46), ("Ada span", 13.20)]),
+    dict(kind="check", start=13.72, end=18.64, kicker="04 · KALIS AIR", title="Barang *tak basah*",
+         items=[("Hujan-hujan", 14.33), ("Barang selamat", 17.22), ("Tak basah", 18.08)]),
 ]
-RAIL = dict(start=0.15, end=18.14, steps=[(0.15, "Naik motor"), (4.03, "Poket"), (8.60, "Tali"), (13.22, "Kalis air")])
-CTA = dict(start=18.14, button_at=20.18, button="Tekan *beg kuning*",
+RAIL = dict(start=0.15, end=18.64, steps=[(0.15, "Naik motor"), (4.03, "Poket"), (9.10, "Tali"), (13.72, "Kalis air")])
+CTA = dict(start=18.64, button_at=20.68, button="Tekan *beg kuning*",
            items=["Sesuai naik motor", "Waterproof, tak basah", "Poket banyak", "Harga sangat murah"])
