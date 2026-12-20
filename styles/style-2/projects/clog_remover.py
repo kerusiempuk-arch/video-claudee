@@ -1,5 +1,6 @@
 # Clog remover / pembuka saluran tersumbat (Drive 1hBuk72KlOj1hYX1vYwe9yPxL76ytMURZ)
 # Bina: python3 -I styles/style-2/build.py work/v1hB/raw.mp4 styles/style-2/projects/clog_remover.py work/v1hB/hf
+# Cover: make_cover.py raw.mp4 37.5 --style 2 --kicker "PEMBUKA SALURAN · TERSUMBAT" --title "Clog *remover*" --pills "Buang kelodak,Air mengalir balik,Senang buat" --y 1300 (dril + spring paras dada, kad di kaki)
 REMOVE = [
     (0.00, 8.82),    # "dah, dah, dah… mengelupur lah" + "haa" (sebelum mula)
     (10.80, 12.32),  # "okey? untuk dia," selepas "remover" (owner: buang "untuk dia")
