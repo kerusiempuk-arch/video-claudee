@@ -53,7 +53,7 @@ CAPTIONS = [
     (30.72, [("beg kuning.", 29.68, "serif")]),
 ]
 
-HOOK = dict(start=0.15, end=3.0, text="review **Elephant Head grease**", x=350, y=860)
+HOOK = dict(start=0.15, end=3.0, text="review **Elephant Head grease**", x=230, y=860)
 
 CARDS = [
     dict(kind="vs", start=3.0, end=6.40, kicker="PINTU BERBUNYI", old="Krek krek", new="Minyak gris", new_at=5.32),
