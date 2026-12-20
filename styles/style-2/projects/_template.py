@@ -54,9 +54,7 @@ CARDS = [
 RAIL = dict(start=0, end=0, steps=[])   # steps=[(bila, "Label"), ...] — label langkah sebelah kepala
 CTA = dict(start=0, button_at=0,   # button_at dihadkan auto ke END - 2.2 s; video habis terus selepas "beg kuning" → mula CTA lebih awal (contoh detergent_diy.py)
            button="Tekan *beg kuning*", items=["...", "..."])
-IMAGES = [  # kad gambar produk (pilihan) bila owner hantar screenshot listing: crop dengan
-            #   python3 -I styles/style-2/scripts/crop-listing.py <ss.jpg> styles/style-2/projects/<nama>_assets/p1.jpg …
-            # tengah skrin (atas 780, lebar 560, bawah caption, atas kad bawah); footage di belakang blur. 1.8–2.3 s, padan dengan apa yang disebut
-    # dict(src="<nama>_assets/p2_produk.jpg", start=<bila nama produk disebut>, end=<+2 s>, kicker="MINYAK GRIS"),
-]   # contoh projects/minyak_gris.py
 # EXTRA_SFX = [(masa, "pop"|"whoosh-short"|"click"|"sparkle"|"ping", volume), ...]
+# IMAGES = [  # screenshot listing owner → scripts/crop-listing.py → assets/products/<produk>/ (contoh projects/fuel_cleaner.py); ~3 kad, ~1.4 s, padan dengan apa disebut
+#     dict(src="assets/products/<produk>/p1.jpg", start=<t>, end=<t + 1.4>),
+# ]

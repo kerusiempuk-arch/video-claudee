@@ -53,7 +53,7 @@ CAPTIONS = [
     (30.72, [("beg kuning.", 29.68, "serif")]),
 ]
 
-HOOK = dict(start=0.15, end=3.0, text="review **minyak gris**", x=350, y=860)
+HOOK = dict(start=0.15, end=3.0, text="review **Elephant Head grease**", x=350, y=860)
 
 CARDS = [
     dict(kind="vs", start=3.0, end=6.40, kicker="PINTU BERBUNYI", old="Krek krek", new="Minyak gris", new_at=5.32),
@@ -66,9 +66,8 @@ CARDS = [
 RAIL = dict(start=6.40, end=22.08, steps=[(6.40, "Jernih"), (8.40, "Karat"), (13.84, "Sesuai")])
 CTA = dict(start=22.08, button_at=28.52, button="Tekan *beg kuning*",
            items=["Minyak gris sintetik", "Warna jernih", "Tanggal karat & geseran", "Buka tutup lebih lancar"])
-IMAGES = [  # screenshot listing owner (scripts/crop-listing.py) dalam minyak_gris_assets/ — padan dengan apa yang disebut
-    dict(src="minyak_gris_assets/p2_produk.jpg", start=5.30, end=7.40, kicker="MINYAK GRIS"),       # "Ini gris, minyak gris, dia warna jernih"
-    dict(src="minyak_gris_assets/p3_kebaikan.jpg", start=11.54, end=13.80, kicker="KARAT HILANG"),  # "dia akan tanggal, dia akan hilang"
-    dict(src="minyak_gris_assets/p8_masalah.jpg", start=17.44, end=19.25, kicker="MACAM-MACAM"),    # "Macam-macam boleh buat"
-    dict(src="minyak_gris_assets/p9_tempat.jpg", start=20.20, end=22.05, kicker="BANYAK TEMPAT"),   # "banyak lagi tempat boleh buat"
-]   # tak guna: p1 listing, p4/p6 cara guna, p5 10 kelebihan, p7 krim
+IMAGES = [  # screenshot listing owner → scripts/crop-listing.py → assets/products/minyak_gris_elephant_head/ (semua 9 disimpan)
+    dict(src="assets/products/minyak_gris_elephant_head/p2_produk.jpg", start=5.32, end=6.75),     # "gris, minyak gris"
+    dict(src="assets/products/minyak_gris_elephant_head/p3_kebaikan.jpg", start=11.99, end=13.40), # "tanggal … hilang" (rust prevention)
+    dict(src="assets/products/minyak_gris_elephant_head/p9_tempat.jpg", start=20.20, end=21.60),   # "banyak lagi tempat"
+]   # tak guna: p1 listing, p4/p6 cara guna, p5 10 kelebihan (tak disebut), p7 krim, p8 masalah
