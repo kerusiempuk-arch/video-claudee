@@ -18,6 +18,7 @@ REMOVE = [
     (29.3, 29.5),     # jeda
     (34.02, 35.17),   # "okay, aa"
     (37.58, 38.17),   # jeda
+    (41.6, 42.12),    # "aa ni"
     (43.13, 43.36),   # jeda
 ]
 SRC_END = 46.65
@@ -25,7 +26,7 @@ TAIL = 1.2
 AUDIO_END = 46.08     # selepas "kuning" (tiada "ni" berasingan)
 
 # --- overlay, masa ikut video SELEPAS dipotong (cutd.json, whisper -dtw)
-END = 35.32
+END = 34.80
 CAPTION_Y = 655
 CAPTIONS = [
     (0.91, [("Massage", 0.12, "box"), ("gun,", 0.30, "")]),
@@ -56,11 +57,11 @@ CAPTIONS = [
     (28.10, [("sakit", 27.04, ""), ("leher,", 27.55, "serif")]),
     (29.04, [("lepas", 28.16, ""), ("drive", 28.45, ""), ("kereta", 28.70, "box")]),
     (29.90, [("jauh-jauh,", 29.04, "")]),
-    (31.04, [("itu", 29.90, ""), ("penat-penat.", 30.10, "box")]),
-    (32.00, [("Sangat", 31.04, ""), ("selesa.", 31.51, "serif")]),
-    (32.87, [("Berminat", 32.00, ""), ("dengan", 32.53, "")]),
-    (33.47, [("massage", 32.87, "box"), ("gun,", 33.12, "")]),
-    (34.88, [("dapatkan", 33.47, ""), ("di", 33.95, ""), ("beg kuning.", 34.06, "serif")]),
+    (30.59, [("itu", 29.90, ""), ("penat-penat.", 30.10, "box")]),
+    (31.55, [("Sangat", 30.59, ""), ("selesa.", 31.06, "serif")]),
+    (32.42, [("Berminat", 31.55, ""), ("dengan", 32.08, "")]),
+    (33.02, [("massage", 32.42, "box"), ("gun,", 32.67, "")]),
+    (34.43, [("dapatkan", 33.02, ""), ("di", 33.50, ""), ("beg kuning.", 33.61, "serif")]),
 ]
 HOOK = dict(start=0.15, end=3.0, text="review **massage gun**", x=350, y=1250)  # bawah produk (dipegang paras dada)
 CARDS = [
@@ -75,9 +76,9 @@ CARDS = [
          items=[("Enam kelajuan", 15.85), ("Ada vibrate", 18.96), ("Kelajuan 1 – 6", 24.16)]),
     dict(kind="check", start=24.60, end=28.10, kicker="05 · SESUAI", title="Pelbagai *sakit*",
          items=[("Lenguh otot", 24.60), ("Sakit-sakit badan", 25.76), ("Sakit leher", 27.04)]),
-    dict(kind="icon", start=28.10, end=32.00, kicker="SELESA", title="Sangat *selesa*", icon="heart"),
+    dict(kind="icon", start=28.10, end=31.55, kicker="SELESA", title="Sangat *selesa*", icon="heart"),
 ]
 RAIL = dict(start=3.40, end=28.10, steps=[(3.40, "4 kepala"), (7.88, "Lenguh"), (12.12, "Sendiri"),
                                          (15.40, "6 kelajuan"), (24.60, "Sakit")])
-CTA = dict(start=32.00, button_at=33.12, button="Tekan *beg kuning*",
+CTA = dict(start=31.55, button_at=32.67, button="Tekan *beg kuning*",
            items=["4 kepala urut", "6 kelajuan + vibrate", "Merah & hijau"])
