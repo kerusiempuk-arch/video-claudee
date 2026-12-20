@@ -1,4 +1,5 @@
 # Tali ampai berlubang windproof v2 (Drive 1U9GpxleO5IHbz0gyrbF1hK_KwIk5OFKG) — produk sama dengan projects/tali_ampai.py
+# Cover: python3 -I tools/cover/make_cover.py <raw> 32.5 cover.png --style 2 --kicker "windproof · tak merapat" --title "Tali ampai *berlubang*" --pills "Sangat kuat,Susah putus,Senang kering" --y 1250
 # Bina: python3 -I styles/style-2/build.py <raw.mp4> <fail ini> <work_dir>   (--plan / --cut-audio <wav>)
 REMOVE = [
     (3.80, 4.42),    # "okay" sebelum "specialnya"
