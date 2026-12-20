@@ -71,3 +71,4 @@ IMAGES = [  # screenshot listing owner → scripts/crop-listing.py → assets/pr
     dict(src="assets/products/minyak_gris_elephant_head/p3_kebaikan.jpg", start=11.99, end=13.40), # "tanggal … hilang" (rust prevention)
     dict(src="assets/products/minyak_gris_elephant_head/p9_tempat.jpg", start=20.20, end=21.60),   # "banyak lagi tempat"
 ]   # tak guna: p1 listing, p4/p6 cara guna, p5 10 kelebihan (tak disebut), p7 krim, p8 masalah
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 53.4 work/v1/cover.png --style 2 --kicker "Engsel pintu · Lebih lancar" --title "Minyak *gris*" --pills "Sintetik,Warna jernih,Karat hilang"
