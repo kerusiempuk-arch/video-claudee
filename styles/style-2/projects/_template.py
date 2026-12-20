@@ -55,3 +55,6 @@ RAIL = dict(start=0, end=0, steps=[])   # steps=[(bila, "Label"), ...] — label
 CTA = dict(start=0, button_at=0,   # button_at dihadkan auto ke END - 2.2 s; video habis terus selepas "beg kuning" → mula CTA lebih awal (contoh detergent_diy.py)
            button="Tekan *beg kuning*", items=["...", "..."])
 # EXTRA_SFX = [(masa, "pop"|"whoosh-short"|"click"|"sparkle"|"ping", volume), ...]
+# IMAGES = [  # screenshot listing owner → scripts/crop-listing.py → assets/products/<produk>/ (contoh projects/fuel_cleaner.py); ~3 kad, ~1.4 s, padan dengan apa disebut
+#     dict(src="assets/products/<produk>/p1.jpg", start=<t>, end=<t + 1.4>),
+# ]
