@@ -12,7 +12,7 @@ Automatik:
      segmen selang-seli punch-in PUNCH (origin atas, kepala tak terpotong). Masa overlay = masa SELEPAS potong.
   2. Suara utama sahaja: highpass + RNNoise (arnndn) + lowpass, −14 LUFS. Video dibisukan.
   3. Video gelap (YAVG < DARK_Y) dicerahkan melalui `hyperframes media-treatment`.
-  4. Overlay Style 2: pil hook, kad VS, kad kelebihan (ikon / senarai ✓ / saiz & warna), garis progress biru
+  4. Overlay Style 2: pil hook, kad gambar produk (IMAGES, footage di-blur), kad VS, kad kelebihan (ikon / senarai ✓ / saiz & warna), garis progress biru
      dengan label langkah, caption karaoke di dada, CTA (ringkasan ✓ + butang kuning), sound effect.
 Teks: *perkataan* = serif italik biru (dalam kad) ; **perkataan** = tebal (dalam pil hook).
 """
@@ -39,6 +39,9 @@ DENOISE = C.get("DENOISE", True)
 VOICE_BOOST = C.get("VOICE_BOOST", [])  # masa ASAL: [(mula, tamat, dB), ...] kuatkan perkataan yang disebut perlahan
 DARK_Y = C.get("DARK_Y", 105)
 BRIGHTEN = C.get("BRIGHTEN", "auto")
+PROJ_DIR = os.path.dirname(os.path.abspath(PROJ))
+IMG_W = C.get("IMG_W", 680)      # kad gambar produk (IMAGES): lebar; muat antara caption dada (655) dan kad bawah (1500)
+IMG_TOP = C.get("IMG_TOP", 750)
 esc = html.escape
 
 
@@ -284,6 +287,26 @@ def card_chips(cid, k):
     return card_frame(cid, 0, CARD_TOP + 250 - h + 30, h, inner, css, js, s, e)
 
 
+def build_image(cid, im, fname):
+    """Kad gambar produk (screenshot listing owner) di tengah; footage di belakang di-blur + digelapkan."""
+    s, e = im["start"], im["end"]
+    d = e - s
+    w, top = im.get("w", IMG_W), im.get("top", IMG_TOP)
+    body = (f'    <div id="{cid}-bg" class="clip" data-start="0" data-duration="{f2(d)}"></div>\n'
+            f'    <div id="{cid}-w" class="clip" data-start="0" data-duration="{f2(d)}" '
+            f'style="position:absolute;left:{(1080 - w) // 2}px;top:{top}px;width:{w}px">\n'
+            f'      <img id="{cid}-i" src="assets/img/{fname}" alt="">\n    </div>')
+    css = f"""
+    #{cid}-bg {{ position: absolute; inset: 0; background: rgba(16,18,24,.38); backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); opacity: 0; }}
+    #{cid}-i {{ display: block; width: {w}px; height: auto; border-radius: 30px; box-shadow: 0 24px 60px rgba(0,0,0,.45); opacity: 0; }}"""
+    js = (f'    tl.fromTo("#{cid}-bg", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.35, ease: "power2.out" }}, 0);\n'
+          f'    tl.fromTo("#{cid}-i", {{ opacity: 0, y: 60, scale: 0.9 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }}, 0.05);\n'
+          f'    tl.to("#{cid}-i", {{ opacity: 0, y: 30, scale: 0.96, duration: 0.3, ease: "power2.in" }}, {f2(d - 0.32)});\n'
+          f'    tl.to("#{cid}-bg", {{ opacity: 0, duration: 0.3, ease: "power2.in" }}, {f2(d - 0.3)});\n')
+    SFX.append((s + 0.05, "sparkle", 0.3))
+    return scene(cid, css, body, js)
+
+
 def build_hook(h):
     s, e = h.get("start", 0.15), h["end"]
     x, y = h.get("x", 350), h.get("y", 860)
@@ -478,6 +501,16 @@ def main():
         shutil.rmtree(comp)
     os.makedirs(comp)
     files, hosts = {}, []
+    for i, im in enumerate(C.get("IMAGES", [])):
+        cid = f"img{i + 1}"
+        src = im["src"] if os.path.isabs(im["src"]) else os.path.join(os.getcwd(), im["src"])
+        if not os.path.exists(src):
+            src = os.path.join(PROJ_DIR, im["src"])
+        os.makedirs(os.path.join(W, "assets", "img"), exist_ok=True)
+        fname = f"{cid}{os.path.splitext(src)[1].lower()}"
+        shutil.copyfile(src, os.path.join(W, "assets", "img", fname))
+        files[cid] = build_image(cid, im, fname)
+        hosts.append((cid, im["start"], im["end"] - im["start"], 5, 4))
     if C.get("HOOK"):
         files["hook"] = build_hook(C["HOOK"])
         hosts.append(("hook", 0, C["HOOK"]["end"], 2, 5))
