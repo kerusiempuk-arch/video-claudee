@@ -67,3 +67,10 @@ CARDS = [
 RAIL = dict(start=3.22, end=28.93, steps=[(3.22, "Sesuai"), (10.00, "Waterproof"), (14.32, "Warna"), (17.86, "Simpan"), (20.68, "Saiz")])
 CTA = dict(start=31.72, button_at=33.96, button="Tekan *beg kuning*",
            items=["Camping, sungai & pantai", "Waterproof – atas tak basah", "Hijau & kuning", "Besar untuk satu family"])
+
+# Gambar listing (semua 9 disimpan dalam assets/products/tikar_camping/ untuk video akan datang)
+IMAGES = [
+    dict(src="assets/products/tikar_camping/p3_family.jpg", start=7.59, end=8.99),             # "dengan satu family sangat sesuai"
+    dict(src="assets/products/tikar_camping/p5_lapisan_kalis_air.jpg", start=11.33, end=12.73), # "belah bawah basah, belah atas tak basah"
+    dict(src="assets/products/tikar_camping/p1_utama_hijau.jpg", start=18.22, end=19.62),      # "nak simpan pun senang, kita lipat"
+]
