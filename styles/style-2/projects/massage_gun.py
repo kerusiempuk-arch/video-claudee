@@ -8,7 +8,7 @@ REMOVE = [
     (0.0, 0.62),      # senyap awal
     (1.62, 2.04),     # "aa"
     (4.45, 4.86),     # jeda + "okay"
-    (5.82, 6.88), (7.5, 8.93), (9.58, 10.42),   # jeda panjang semasa kira kepala (tukar kepala)
+    (6.18, 6.88), (7.5, 8.93), (9.58, 10.42),   # jeda panjang semasa kira kepala (tukar kepala)
     (12.45, 12.84),   # "okay"
     (16.1, 16.62),    # "aa, ni"
     (18.82, 20.45),   # "okay, aa"
@@ -26,59 +26,59 @@ TAIL = 1.2
 AUDIO_END = 46.08     # selepas "kuning" (tiada "ni" berasingan)
 
 # --- overlay, masa ikut video SELEPAS dipotong (cutd.json, whisper -dtw)
-END = 34.80
+END = 35.16
 CAPTION_Y = 655
 CAPTIONS = [
     (0.91, [("Massage", 0.12, "box"), ("gun,", 0.30, "")]),
     (2.24, [("warna", 0.91, ""), ("merah", 1.29, "serif"), ("pun", 1.74, ""), ("ada,", 1.95, "")]),
     (3.40, [("warna", 2.24, ""), ("hijau", 2.59, "serif"), ("pun", 3.00, ""), ("ada.", 3.18, "")]),
-    (4.69, [("Kepala", 3.40, ""), ("dia", 3.95, ""), ("satu,", 4.23, "box")]),
-    (6.00, [("dua,", 4.69, "box"), ("tiga,", 5.15, "box"), ("empat", 5.68, "box")]),
-    (7.88, [("kepala,", 6.00, ""), ("ayam", 6.99, ""), ("cabang.", 7.19, "serif")]),
-    (8.55, [("Balik", 7.88, ""), ("kerja,", 8.16, "")]),
-    (9.60, [("lenguh-lenguh,", 8.55, "box")]),
-    (10.12, [("penat-penat,", 9.60, "")]),
-    (10.83, [("sakit", 10.12, ""), ("otot.", 10.43, "serif")]),
-    (12.12, [("Buat", 10.83, ""), ("sendiri", 11.12, "box"), ("saja.", 11.73, "")]),
-    (13.23, [("Tekan", 12.12, ""), ("kat", 12.65, ""), ("sini,", 12.78, "")]),
-    (14.36, [("tekan", 13.23, ""), ("kat", 13.50, ""), ("bahu.", 13.75, "box")]),
-    (15.40, [("Sangat", 14.36, ""), ("selesa.", 14.64, "serif")]),
-    (16.59, [("Dia", 15.40, ""), ("ada", 15.59, ""), ("enam", 15.85, "box"), ("kelajuan.", 16.05, "")]),
-    (18.24, [("Ini", 16.59, ""), ("baru", 16.78, ""), ("kelajuan", 17.14, ""), ("pertama.", 17.64, "serif")]),
-    (19.34, [("Tengok,", 18.24, ""), ("dia", 18.60, ""), ("ada", 18.78, ""), ("vibrate", 18.96, "box")]),
-    (20.16, [("dia", 19.34, ""), ("kat", 19.50, ""), ("sini.", 19.68, "")]),
-    (21.00, [("Kelajuan", 20.16, ""), ("kedua,", 20.69, "box")]),
-    (21.92, [("kelajuan", 21.00, ""), ("ketiga,", 21.42, "box")]),
-    (22.72, [("kelajuan", 21.92, ""), ("keempat,", 22.40, "box")]),
-    (23.75, [("kelajuan", 22.72, ""), ("kelima,", 23.20, "box")]),
-    (24.60, [("kelajuan", 23.75, ""), ("keenam.", 24.16, "serif")]),
-    (25.76, [("Lenguh-lenguh", 24.60, "box"), ("otot,", 25.50, "")]),
-    (27.04, [("sakit-sakit", 25.76, ""), ("badan,", 26.47, "box")]),
-    (28.10, [("sakit", 27.04, ""), ("leher,", 27.55, "serif")]),
-    (29.04, [("lepas", 28.16, ""), ("drive", 28.45, ""), ("kereta", 28.70, "box")]),
-    (29.90, [("jauh-jauh,", 29.04, "")]),
-    (30.59, [("itu", 29.90, ""), ("penat-penat.", 30.10, "box")]),
-    (31.55, [("Sangat", 30.59, ""), ("selesa.", 31.06, "serif")]),
-    (32.42, [("Berminat", 31.55, ""), ("dengan", 32.08, "")]),
-    (33.02, [("massage", 32.42, "box"), ("gun,", 32.67, "")]),
-    (34.43, [("dapatkan", 33.02, ""), ("di", 33.50, ""), ("beg kuning.", 33.61, "serif")]),
+    (5.05, [("Kepala", 3.40, ""), ("dia", 3.95, ""), ("satu,", 4.23, "box")]),
+    (6.36, [("dua,", 5.05, "box"), ("tiga,", 5.51, "box"), ("empat", 6.04, "box")]),
+    (8.24, [("kepala,", 6.36, ""), ("ayam", 7.35, ""), ("cabang.", 7.55, "serif")]),
+    (8.91, [("Balik", 8.24, ""), ("kerja,", 8.52, "")]),
+    (9.96, [("lenguh-lenguh,", 8.91, "box")]),
+    (10.48, [("penat-penat,", 9.96, "")]),
+    (11.19, [("sakit", 10.48, ""), ("otot.", 10.79, "serif")]),
+    (12.48, [("Buat", 11.19, ""), ("sendiri", 11.48, "box"), ("saja.", 12.09, "")]),
+    (13.59, [("Tekan", 12.48, ""), ("kat", 13.01, ""), ("sini,", 13.14, "")]),
+    (14.72, [("tekan", 13.59, ""), ("kat", 13.86, ""), ("bahu.", 14.11, "box")]),
+    (15.76, [("Sangat", 14.72, ""), ("selesa.", 15.00, "serif")]),
+    (16.95, [("Dia", 15.76, ""), ("ada", 15.95, ""), ("enam", 16.21, "box"), ("kelajuan.", 16.41, "")]),
+    (18.60, [("Ini", 16.95, ""), ("baru", 17.14, ""), ("kelajuan", 17.50, ""), ("pertama.", 18.00, "serif")]),
+    (19.70, [("Tengok,", 18.60, ""), ("dia", 18.96, ""), ("ada", 19.14, ""), ("vibrate", 19.32, "box")]),
+    (20.52, [("dia", 19.70, ""), ("kat", 19.86, ""), ("sini.", 20.04, "")]),
+    (21.36, [("Kelajuan", 20.52, ""), ("kedua,", 21.05, "box")]),
+    (22.28, [("kelajuan", 21.36, ""), ("ketiga,", 21.78, "box")]),
+    (23.08, [("kelajuan", 22.28, ""), ("keempat,", 22.76, "box")]),
+    (24.11, [("kelajuan", 23.08, ""), ("kelima,", 23.56, "box")]),
+    (24.96, [("kelajuan", 24.11, ""), ("keenam.", 24.52, "serif")]),
+    (26.12, [("Lenguh-lenguh", 24.96, "box"), ("otot,", 25.86, "")]),
+    (27.40, [("sakit-sakit", 26.12, ""), ("badan,", 26.83, "box")]),
+    (28.46, [("sakit", 27.40, ""), ("leher,", 27.91, "serif")]),
+    (29.40, [("lepas", 28.52, ""), ("drive", 28.81, ""), ("kereta", 29.06, "box")]),
+    (30.26, [("jauh-jauh,", 29.40, "")]),
+    (30.95, [("itu", 30.26, ""), ("penat-penat.", 30.46, "box")]),
+    (31.91, [("Sangat", 30.95, ""), ("selesa.", 31.42, "serif")]),
+    (32.78, [("Berminat", 31.91, ""), ("dengan", 32.44, "")]),
+    (33.38, [("massage", 32.78, "box"), ("gun,", 33.03, "")]),
+    (34.79, [("dapatkan", 33.38, ""), ("di", 33.86, ""), ("beg kuning.", 33.97, "serif")]),
 ]
 HOOK = dict(start=0.15, end=3.0, text="review **massage gun**", x=350, y=1250)  # bawah produk (dipegang paras dada)
 CARDS = [
     dict(kind="check", start=0.91, end=3.40, kicker="PILIHAN", title="Dua *warna*",
          items=[("Warna merah", 1.29), ("Warna hijau", 2.59)]),
-    dict(kind="icon", start=3.40, end=7.88, kicker="01 · KEPALA", title="4 *kepala*", icon="star"),
-    dict(kind="check", start=7.88, end=12.12, kicker="02 · BALIK KERJA", title="Lenguh & *penat*",
-         items=[("Lenguh-lenguh", 8.55), ("Penat-penat", 9.60), ("Sakit otot", 10.12)]),
-    dict(kind="check", start=12.12, end=15.40, kicker="03 · BUAT SENDIRI", title="Tekan *sendiri*",
-         items=[("Tekan kat sini", 12.12), ("Tekan kat bahu", 13.23), ("Sangat selesa", 14.36)]),
-    dict(kind="check", start=15.40, end=24.60, kicker="04 · KELAJUAN", title="6 *kelajuan*",
-         items=[("Enam kelajuan", 15.85), ("Ada vibrate", 18.96), ("Kelajuan 1 – 6", 24.16)]),
-    dict(kind="check", start=24.60, end=28.10, kicker="05 · SESUAI", title="Pelbagai *sakit*",
-         items=[("Lenguh otot", 24.60), ("Sakit-sakit badan", 25.76), ("Sakit leher", 27.04)]),
-    dict(kind="icon", start=28.10, end=31.55, kicker="SELESA", title="Sangat *selesa*", icon="heart"),
+    dict(kind="icon", start=3.40, end=8.24, kicker="01 · KEPALA", title="4 *kepala*", icon="star"),
+    dict(kind="check", start=8.24, end=12.48, kicker="02 · BALIK KERJA", title="Lenguh & *penat*",
+         items=[("Lenguh-lenguh", 8.91), ("Penat-penat", 9.96), ("Sakit otot", 10.48)]),
+    dict(kind="check", start=12.48, end=15.76, kicker="03 · BUAT SENDIRI", title="Tekan *sendiri*",
+         items=[("Tekan kat sini", 12.48), ("Tekan kat bahu", 13.59), ("Sangat selesa", 14.72)]),
+    dict(kind="check", start=15.76, end=24.96, kicker="04 · KELAJUAN", title="6 *kelajuan*",
+         items=[("Enam kelajuan", 16.21), ("Ada vibrate", 19.32), ("Kelajuan 1 – 6", 24.52)]),
+    dict(kind="check", start=24.96, end=28.46, kicker="05 · SESUAI", title="Pelbagai *sakit*",
+         items=[("Lenguh otot", 24.96), ("Sakit-sakit badan", 26.12), ("Sakit leher", 27.40)]),
+    dict(kind="icon", start=28.46, end=31.91, kicker="SELESA", title="Sangat *selesa*", icon="heart"),
 ]
-RAIL = dict(start=3.40, end=28.10, steps=[(3.40, "4 kepala"), (7.88, "Lenguh"), (12.12, "Sendiri"),
-                                         (15.40, "6 kelajuan"), (24.60, "Sakit")])
-CTA = dict(start=31.55, button_at=32.67, button="Tekan *beg kuning*",
+RAIL = dict(start=3.40, end=28.46, steps=[(3.40, "4 kepala"), (8.24, "Lenguh"), (12.48, "Sendiri"),
+                                         (15.76, "6 kelajuan"), (24.96, "Sakit")])
+CTA = dict(start=31.91, button_at=33.03, button="Tekan *beg kuning*",
            items=["4 kepala urut", "6 kelajuan + vibrate", "Merah & hijau"])
