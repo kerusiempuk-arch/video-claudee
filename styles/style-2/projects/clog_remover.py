@@ -3,7 +3,7 @@
 REMOVE = [
     (0.00, 8.82),    # "dah, dah, dah… mengelupur lah" + "haa" (sebelum mula)
     (10.80, 12.32),  # "okey? untuk dia," selepas "remover" (owner: buang "untuk dia")
-    (19.25, 26.88),  # "rumah kita" (owner: buang) + "haa, contoh ni, haa, rumah aku ni" (ambil yang kedua) + "hmm…" tak jelas
+    (19.37, 26.88),  # "rumah kita" (owner: buang; 19.25 potong "air" – owner: "air sebutan tak habis") + "haa, contoh ni, haa, rumah aku ni" (ambil yang kedua) + "hmm…" tak jelas
     (32.20, 32.56),  # "haa" sebelum "untuk nak"
     (35.03, 35.92),  # "okey? haa, a" selepas "pengaliran air"
     (36.80, 37.00),  # "a" sebelum "pakai"
@@ -12,7 +12,7 @@ SRC_END = 41.79       # klip habis terus selepas "beg kuning"
 TAIL = 1.2
 
 # --- overlay, masa ikut video SELEPAS dipotong
-END = 20.06
+END = 20.18
 CAPTION_Y = 655
 
 CAPTIONS = [
@@ -24,37 +24,37 @@ CAPTIONS = [
     (5.72, [("ataupun", 4.92, ""), ("apa-apa", 5.32, "")]),
     (6.52, [("yang", 5.72, ""), ("melekat", 5.94, "serif")]),
     (7.55, [("ke", 6.52, ""), ("dalam", 6.68, ""), ("saluran", 6.90, "box")]),
-    (7.89, [("air.", 7.55, "")]),
-    (9.19, [("Contoh", 7.91, ""), ("rumah", 8.38, ""), ("aku", 8.78, ""), ("ni,", 8.95, "")]),
-    (10.03, [("dah", 9.21, ""), ("tersumbat,", 9.58, "box")]),
-    (11.16, [("dah", 10.03, ""), ("saluran", 10.25, ""), ("air", 10.76, ""), ("ni.", 10.98, "")]),
-    (12.19, [("Aku", 11.18, ""), ("nak", 11.33, ""), ("menggunakan", 11.51, "")]),
-    (12.68, [("benda", 12.19, ""), ("ni", 12.47, "")]),
-    (13.85, [("untuk", 12.70, ""), ("nak", 13.02, ""), ("lancarkan", 13.27, "box")]),
-    (15.13, [("balik", 13.87, ""), ("pengaliran", 14.27, ""), ("air.", 14.85, "serif")]),
-    (16.03, [("Senang", 15.16, "box"), ("nak", 15.39, ""), ("buat,", 15.57, "")]),
-    (17.19, [("pakai", 16.05, ""), ("ni", 16.45, ""), ("saja.", 16.64, "serif")]),
-    (17.91, [("Terus", 17.21, ""), ("boleh", 17.43, ""), ("buat.", 17.63, "")]),
-    (18.63, [("Berminat,", 17.93, "")]),
-    (18.81, [("klik", 18.65, "")]),
-    (20.06, [("beg kuning", 18.81, "serif")]),
+    (8.01, [("air.", 7.55, "")]),
+    (9.31, [("Contoh", 8.03, ""), ("rumah", 8.50, ""), ("aku", 8.90, ""), ("ni,", 9.07, "")]),
+    (10.15, [("dah", 9.33, ""), ("tersumbat,", 9.70, "box")]),
+    (11.28, [("dah", 10.15, ""), ("saluran", 10.37, ""), ("air", 10.88, ""), ("ni.", 11.10, "")]),
+    (12.31, [("Aku", 11.30, ""), ("nak", 11.45, ""), ("menggunakan", 11.63, "")]),
+    (12.80, [("benda", 12.31, ""), ("ni", 12.59, "")]),
+    (13.97, [("untuk", 12.82, ""), ("nak", 13.14, ""), ("lancarkan", 13.39, "box")]),
+    (15.25, [("balik", 13.99, ""), ("pengaliran", 14.39, ""), ("air.", 14.97, "serif")]),
+    (16.15, [("Senang", 15.28, "box"), ("nak", 15.51, ""), ("buat,", 15.69, "")]),
+    (17.31, [("pakai", 16.17, ""), ("ni", 16.57, ""), ("saja.", 16.76, "serif")]),
+    (18.03, [("Terus", 17.33, ""), ("boleh", 17.55, ""), ("buat.", 17.75, "")]),
+    (18.75, [("Berminat,", 18.05, "")]),
+    (18.93, [("klik", 18.77, "")]),
+    (20.18, [("beg kuning", 18.93, "serif")]),
 ]
 
 HOOK = dict(start=0.15, end=1.96, text="review **clog remover**", x=350, y=860)
 
 CARDS = [
-    dict(kind="check", start=1.98, end=7.89, kicker="01 · FUNGSI", title="Buang *kelodak*",
+    dict(kind="check", start=1.98, end=8.01, kicker="01 · FUNGSI", title="Buang *kelodak*",
          items=[("Kelodak-kelodak", 3.98), ("Apa-apa yang melekat", 5.94), ("Dalam saluran air", 6.90)]),
-    dict(kind="vs", start=7.91, end=15.13, kicker="02 · CONTOH", old="Tersumbat", new="Mengalir", new_at=14.27),
-    dict(kind="icon", start=15.16, end=17.19, kicker="03 · SENANG", title="Senang *buat*", icon="bolt"),
+    dict(kind="vs", start=8.03, end=15.25, kicker="02 · CONTOH", old="Tersumbat", new="Mengalir", new_at=14.39),
+    dict(kind="icon", start=15.28, end=17.31, kicker="03 · SENANG", title="Senang *buat*", icon="bolt"),
 ]
-RAIL = dict(start=1.98, end=17.19, steps=[(1.98, "Fungsi"), (7.91, "Contoh"), (15.16, "Senang")])
-CTA = dict(start=17.21, button_at=17.86,  # klip habis terus selepas "beg kuning" – mula CTA pada "Terus boleh buat"
+RAIL = dict(start=1.98, end=17.31, steps=[(1.98, "Fungsi"), (8.03, "Contoh"), (15.28, "Senang")])
+CTA = dict(start=17.33, button_at=17.98,  # klip habis terus selepas "beg kuning" – mula CTA pada "Terus boleh buat"
            button="Tekan *beg kuning*",
            items=["Buang kelodak saluran", "Air mengalir balik", "Senang, terus boleh buat"])
 IMAGES = [  # screenshot listing owner → scripts/crop-listing.py → assets/products/clog_remover/ (semua 9 disimpan)
     dict(src="assets/products/clog_remover/p4_tandas.jpg", start=3.98, end=5.38),     # "buang kelodak-kelodak" (sumbatan paip rumah)
-    dict(src="assets/products/clog_remover/p3_tersumbat.jpg", start=9.58, end=10.98), # "dah tersumbat, dah saluran air ni"
-    dict(src="assets/products/clog_remover/p2_sinki.jpg", start=13.27, end=14.67),    # "lancarkan balik pengaliran air"
+    dict(src="assets/products/clog_remover/p3_tersumbat.jpg", start=9.70, end=11.10), # "dah tersumbat, dah saluran air ni"
+    dict(src="assets/products/clog_remover/p2_sinki.jpg", start=13.39, end=14.79),    # "lancarkan balik pengaliran air"
 ]   # tak guna: p1 listing (5M/10M, manganese tak disebut), p5 spring, p6 kepala putar (tahan karat tak disebut),
     # p7 pemasangan, p8 selekoh S, p9 maklumat (35–100 mm, 5/10 m tak disebut)
