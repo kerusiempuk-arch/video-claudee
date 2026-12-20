@@ -1,5 +1,6 @@
 # Seluar trek sekolah anak (Drive 1p-475rNlvmo7BZXrF5uCQl2gzakhCeR_)
 # Bina: python3 -I styles/style-2/build.py <raw.mp4> <fail ini> <work_dir>   (--plan / --cut-audio <wav>)
+# Cover: tools/cover/make_cover.py raw.mp4 31.0 cover.png --style 2 --kicker "seluar sekolah · anak" --title "Seluar *trek*" --pills "Banyak poket,Poket berzip,Kain tebal" --y 1450
 REMOVE = [
     (5.02, 5.44),    # "aa" selepas "sekolah"
     (6.98, 9.15),    # "poket pun dalam, okay, aa" (ulangan – kekal "poket dalam, kanan kiri…")
