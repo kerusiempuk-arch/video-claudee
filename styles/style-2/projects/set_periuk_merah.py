@@ -52,3 +52,4 @@ CARDS = [
 RAIL = dict(start=0.15, end=19.78, steps=[(0.15, "Pilihan"), (5.1, "Stainless"), (8.82, "Masak"), (14.22, "Sesuai")])
 CTA = dict(start=19.78, button_at=25.43, button="Tekan *beg kuning*",  # video habis terus selepas "beg kuning" → CTA mula pada "Dengan satu set"
            items=["Set periuk 5 pieces", "Stainless, tak berkarat", "Siap ada penutup", "Harga sangat berbaloi"])
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 31.5 work/v1/cover.png --style 2 --kicker "5 pieces · warna merah" --title "Set periuk *stainless*" --pills "Tak berkarat,Siap penutup,Sangat berbaloi" --y 1450
