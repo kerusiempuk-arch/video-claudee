@@ -1,5 +1,6 @@
 # Filter / penapis lubang air bilik mandi (Drive 1n4m2F0V3MeMRw4KlmhtaDzAoGviy5-1b)
 # Bina: python3 -I styles/style-2/build.py work/v1/raw.mp4 styles/style-2/projects/filter_lubang_air.py work/v1/hf
+# Cover: python3 -I tools/cover/make_cover.py <raw> 28.6 cover.png --style 2 --y 640 --kicker "tampal saja · tapis rambut" --title "Filter *lubang air*" --pills "Rambut tak masuk,Banyak pieces"
 
 REMOVE = [
     (4.33, 5.10),    # "ini si…" (tak jelas / mula semula) -> "bilik mandi, kita buka"
