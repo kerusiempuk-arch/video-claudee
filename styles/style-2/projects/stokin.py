@@ -52,3 +52,4 @@ CARDS = [
 RAIL = dict(start=1.50, end=17.70, steps=[(1.50, "Harga"), (6.60, "Warna"), (13.02, "Sesuai")])
 CTA = dict(start=17.70, button_at=17.95, button="Tekan *beg kuning*",
            items=["Harga tak masuk akal", "6 pilihan warna", "Sekolah & santai"])
+# Cover: python3 -I tools/cover/make_cover.py <raw> 24.6 cover.png --style 2 --kicker "stokin · harga murah" --title "Stokin *murah*" --pills "Pelbagai warna,Anak sekolah,Santai" --y 1350
