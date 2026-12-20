@@ -1,4 +1,4 @@
-# TOYO-G 4T Fuel System Cleaner motosikal (Drive 11i2ZxNEOBjcYbe_xAYavqjINtmNts2EH)
+# TOYO-G 4T Fuel System Cleaner motosikal (Drive 11i2ZxNEOBjcYbe_xAYavqjINtmNts2EH) — final + cover: make_cover.py raw 28.5 --style 2 --kicker "TOYO-G · 4T" --title "Fuel System *Cleaner*" --pills "Semua motor,Cuci sistem dalaman,Karbon tertanggal" --y 1250
 REMOVE = [
     (0.00, 1.33),   # bunyi/nafas sebelum "4T Fuel"
     (3.30, 3.90),   # "ah"
