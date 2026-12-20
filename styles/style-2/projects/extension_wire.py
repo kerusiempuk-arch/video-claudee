@@ -1,5 +1,6 @@
 # Extension wire 2 pin (Drive 1mxuV9kHXYug_McfrjyNcorjzSATkLrgn)
 # Bina: python3 -I styles/style-2/build.py work/v1/raw.mp4 styles/style-2/projects/extension_wire.py work/v1/hf
+# Cover: python3 -I tools/cover/make_cover.py <raw> 6.5 cover.png --style 2 --kicker "2 pin · lulus SIRIM" --title "Extension *wire*" --pills "Boleh cucuk 2 pin,Kelulusan SIRIM,Lebih selamat" --y 1380
 REMOVE = [
     (1.22, 1.74),    # "okay"
     (2.08, 3.62),    # "dua, empat," – kira, kekal "ada lima pin semua"
