@@ -1,4 +1,5 @@
 # Massage gun (Drive 1eb_qx9ORyN1PzYbIxT3LFR6_Ft_6ZPyi) — style 2
+# Cover: python3 -I tools/cover/make_cover.py work/v1eb/raw.mp4 44.2 work/v1eb/cover.png --style 2 --kicker "4 kepala · 6 kelajuan" --title "Massage *gun*" --pills "Ada vibrate,Merah & hijau,Sangat selesa" --y 1450
 # Bina: python3 -I styles/style-2/build.py work/v1eb/raw.mp4 styles/style-2/projects/massage_gun.py work/v1eb/hf
 
 # --- potongan, masa ikut video ASAL. Latar bising (hutan/angin, lantai bunyi ~-38 dB) → potongan senyap auto
