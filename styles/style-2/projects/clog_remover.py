@@ -1,6 +1,7 @@
 # Clog remover / spring pembersih saluran air dengan drill (Drive 1hBuk72KlOj1hYX1vYwe9yPxL76ytMURZ) — Style 2
 # Bina: python3 -I styles/style-2/build.py work/v1/raw.mp4 styles/style-2/projects/clog_remover.py work/v1/hf
 
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 37.5 work/v1/cover.png --style 2 --kicker "saluran air · tersumbat" --title "Clog *remover*" --pills "Buang kelodak,Lancar balik,Senang guna" --y 1300
 REMOVE = [
     (0.00, 8.84),    # "dah, dah, dah… dah mengelupur lah" (arahan kamera) + "haa"
     (10.80, 11.45),  # "okey"
