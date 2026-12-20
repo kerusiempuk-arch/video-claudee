@@ -1,4 +1,5 @@
 # Soldering iron set dalam beg (Drive 17vOpHy6NwSz0OXwkGdw7q0omj4O8gr-Q) — produk sama pernah diedit Style 1 (soldering_iron.py, video lain)
+# Cover: make_cover.py raw.mp4 39.3 --style 2 --kicker "SET LENGKAP · SIAP BEG" --title "Soldering *iron*" --pills "5 pieces mata,Vakum timah" --y 560
 # Bina: python3 -I styles/style-2/build.py <raw.mp4> <fail ini> <work_dir>
 REMOVE = [
     (5.70, 6.88),    # "sangat sesuai" (owner: potong)
