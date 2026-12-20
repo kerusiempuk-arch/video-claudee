@@ -12,7 +12,7 @@ Automatik:
      segmen selang-seli punch-in PUNCH (origin atas, kepala tak terpotong). Masa overlay = masa SELEPAS potong.
   2. Suara utama sahaja: highpass + RNNoise (arnndn) + lowpass, −14 LUFS. Video dibisukan.
   3. Video gelap (YAVG < DARK_Y) dicerahkan melalui `hyperframes media-treatment`.
-  4. Overlay Style 2: pil hook, kad VS, kad kelebihan (ikon / senarai ✓ / saiz & warna), garis progress biru
+  4. Overlay Style 2: kad gambar produk (IMAGES – screenshot listing owner, scripts/crop-listing.py), pil hook, kad VS, kad kelebihan (ikon / senarai ✓ / saiz & warna), garis progress biru
      dengan label langkah, caption karaoke di dada, CTA (ringkasan ✓ + butang kuning), sound effect.
 Teks: *perkataan* = serif italik biru (dalam kad) ; **perkataan** = tebal (dalam pil hook).
 """
@@ -38,6 +38,8 @@ CARD_TOP = C.get("CARD_TOP", 1500)
 DENOISE = C.get("DENOISE", True)
 VOICE_BOOST = C.get("VOICE_BOOST", [])  # masa ASAL: [(mula, tamat, dB), ...] kuatkan perkataan yang disebut perlahan
 DARK_Y = C.get("DARK_Y", 105)
+IMG_TOP = C.get("IMG_TOP", 780)   # atas kad gambar produk (bawah caption 655–765, atas kad bawah ~1450)
+IMG_W = C.get("IMG_W", 560)       # lebar gambar (segi empat sama → kad tamat ~1430, tak bertindih kad check 3 baris)
 BRIGHTEN = C.get("BRIGHTEN", "auto")
 esc = html.escape
 
@@ -284,6 +286,29 @@ def card_chips(cid, k):
     return card_frame(cid, 0, CARD_TOP + 250 - h + 30, h, inner, css, js, s, e)
 
 
+def build_image(cid, im, fname):
+    """Kad gambar produk (listing owner) di tengah: bingkai putih + label mono biru, footage di belakang blur + gelap sikit."""
+    s, e = im["start"], im["end"]
+    d = e - s
+    kick = f'<div class="ik">{esc(im["kicker"])}</div>' if im.get("kicker") else ""
+    body = (f'    <div id="{cid}-bg" class="clip" data-start="0" data-duration="{f2(d)}"></div>\n'
+            f'    <div id="{cid}-w" class="clip" data-start="0" data-duration="{f2(d)}" '
+            f'style="position:absolute;left:{(1080 - IMG_W - 36) // 2}px;top:{IMG_TOP}px;width:{IMG_W + 36}px">\n'
+            f'      <div id="{cid}-c" class="ic">{kick}<img src="assets/img/{fname}" alt=""></div>\n    </div>')
+    css = f"""
+    #{cid}-bg {{ position: absolute; inset: 0; background: rgba(14,22,52,.30); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); opacity: 0; }}
+    .ic {{ background: #fff; border-radius: 34px; padding: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.40); opacity: 0; }}
+    .ic img {{ display: block; width: {IMG_W}px; height: auto; border-radius: 22px; }}
+    .ik {{ height: 44px; margin: 0 0 12px 8px; display: flex; align-items: center; font: 700 28px "JetBrains Mono", monospace; color: #2F6BFF; letter-spacing: 2px; }}"""
+    js = (f'    tl.fromTo("#{cid}-bg", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, ease: "power2.out" }}, 0);\n'
+          f'    tl.fromTo("#{cid}-c", {{ opacity: 0, y: 50, scale: 0.9, rotation: -2 }}, {{ opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.6)" }}, 0.05);\n'
+          f'    tl.to("#{cid}-c", {{ opacity: 0, y: 24, scale: 0.96, duration: 0.28, ease: "power2.in" }}, {f2(d - 0.3)});\n'
+          f'    tl.to("#{cid}-bg", {{ opacity: 0, duration: 0.28, ease: "power2.in" }}, {f2(d - 0.28)});\n')
+    SFX.append((s + 0.05, "whoosh-short", 0.3))
+    SFX.append((s + 0.35, "pop", 0.3))
+    return scene(cid, css, body, js)
+
+
 def build_hook(h):
     s, e = h.get("start", 0.15), h["end"]
     x, y = h.get("x", 350), h.get("y", 860)
@@ -465,7 +490,8 @@ def main():
         print("->", out)
         return
     shutil.copyfile(RAW, os.path.join(W, "src.mp4"))
-    os.makedirs(os.path.join(W, "assets", "sfx"), exist_ok=True)
+    for d in ("sfx", "img"):
+        os.makedirs(os.path.join(W, "assets", d), exist_ok=True)
     sfx_dur = {}
     for f in os.listdir(os.path.join(HERE, "sfx")):
         shutil.copyfile(os.path.join(HERE, "sfx", f), os.path.join(W, "assets", "sfx", f))
@@ -486,6 +512,15 @@ def main():
         cid = f"card{i + 1}"
         files[cid] = kinds[k["kind"]](cid, k)
         hosts.append((cid, k["start"], k["end"] - k["start"], 2, 5))
+    for i, im in enumerate(C.get("IMAGES", [])):
+        cid = f"img{i + 1}"
+        src = im["src"] if os.path.isabs(im["src"]) else os.path.join(os.getcwd(), im["src"])
+        if not os.path.exists(src):
+            src = os.path.join(os.path.dirname(os.path.abspath(PROJ)), im["src"])
+        fname = f"{cid}{os.path.splitext(src)[1].lower()}"
+        shutil.copyfile(src, os.path.join(W, "assets", "img", fname))
+        files[cid] = build_image(cid, im, fname)
+        hosts.append((cid, im["start"], im["end"] - im["start"], 5, 4))  # z 4: blur di bawah kad (z 5) & caption (z 7)
     if C.get("RAIL"):
         r = C["RAIL"]
         files["rail"] = build_rail(r)

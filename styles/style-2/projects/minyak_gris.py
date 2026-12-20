@@ -66,3 +66,9 @@ CARDS = [
 RAIL = dict(start=6.40, end=22.08, steps=[(6.40, "Jernih"), (8.40, "Karat"), (13.84, "Sesuai")])
 CTA = dict(start=22.08, button_at=28.52, button="Tekan *beg kuning*",
            items=["Minyak gris sintetik", "Warna jernih", "Tanggal karat & geseran", "Buka tutup lebih lancar"])
+IMAGES = [  # screenshot listing owner (scripts/crop-listing.py) dalam minyak_gris_assets/ — padan dengan apa yang disebut
+    dict(src="minyak_gris_assets/p2_produk.jpg", start=5.30, end=7.40, kicker="MINYAK GRIS"),       # "Ini gris, minyak gris, dia warna jernih"
+    dict(src="minyak_gris_assets/p3_kebaikan.jpg", start=11.54, end=13.80, kicker="KARAT HILANG"),  # "dia akan tanggal, dia akan hilang"
+    dict(src="minyak_gris_assets/p8_masalah.jpg", start=17.44, end=19.25, kicker="MACAM-MACAM"),    # "Macam-macam boleh buat"
+    dict(src="minyak_gris_assets/p9_tempat.jpg", start=20.20, end=22.05, kicker="BANYAK TEMPAT"),   # "banyak lagi tempat boleh buat"
+]   # tak guna: p1 listing, p4/p6 cara guna, p5 10 kelebihan, p7 krim
