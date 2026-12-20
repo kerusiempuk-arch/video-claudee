@@ -34,7 +34,7 @@ CAPTIONS = [
     (18.44, [("dapatkan", 17.77, ""), ("di", 18.32, "")]),
     (19.60, [("beg kuning", 18.44, "serif")]),
 ]
-HOOK = dict(start=0.15, end=3.0, text="review **atap nipah**", x=350, y=860)
+HOOK = dict(start=0.15, end=3.0, text="review **atap nipah monoiqi**", x=350, y=860)
 CARDS = [
     dict(kind="check", start=4.75, end=9.2, kicker="01 · TAHAN", title="Tahan *cuaca*",
          items=[("Tahan panas", 6.16), ("Tahan hujan", 7.12), ("Susah nak mereput", 8.11)]),
@@ -46,3 +46,8 @@ CARDS = [
 RAIL = dict(start=4.75, end=15.95, steps=[(4.75, "Tahan"), (9.2, "Hiasan"), (11.95, "Saiz")])
 CTA = dict(start=15.95, button_at=17.75, button="Tekan *beg kuning*",
            items=["Tahan panas & hujan", "Panjang 3 meter"])
+IMAGES = [  # screenshot listing owner → assets/products/atap_nipah/ (simpan untuk video akan datang)
+    dict(src="assets/products/atap_nipah/p2_rumah.jpg", start=3.8, end=5.2),       # "nak buat hiasan"
+    dict(src="assets/products/atap_nipah/p4_hujan.jpg", start=6.85, end=8.25),     # "tahan hujan"
+    dict(src="assets/products/atap_nipah/p5_aplikasi.jpg", start=10.35, end=11.75),  # "gantung kat sini juga"
+]
