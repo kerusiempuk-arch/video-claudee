@@ -51,3 +51,4 @@ CARDS = [
 RAIL = dict(start=0.15, end=18.64, steps=[(0.15, "Naik motor"), (4.03, "Poket"), (9.10, "Tali"), (13.72, "Kalis air")])
 CTA = dict(start=18.64, button_at=20.68, button="Tekan *beg kuning*",
            items=["Sesuai naik motor", "Waterproof, tak basah", "Poket banyak", "Harga sangat murah"])
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 27.6 work/v1/cover.png --style 2 --kicker "naik motor · waterproof" --title "Backpack *kalis air*" --pills "Poket banyak,Tali selesa" --y 860
