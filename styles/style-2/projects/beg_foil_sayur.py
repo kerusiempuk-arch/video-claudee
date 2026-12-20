@@ -1,5 +1,6 @@
 # Beg aluminium foil simpan sayur (Drive 1jKPa0HqSAyiurAW9qKXEhx7EQxjqT5Vt) — Style 2 (produk sama: style-1 beg_foil.py / beg_foil_v2.py, style-3 beg_foil.py)
 # Bina: python3 -I styles/style-2/build.py work/v1/raw.mp4 styles/style-2/projects/beg_foil_sayur.py work/v1/hf
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 26.0 work/v1/cover.png --style 2 --kicker "simpan sayur · peti sejuk" --title "Beg aluminium *foil*" --pills "Tahan lebih lama,Ada zip,Susah bocor" --y 1450
 REMOVE = [
     (0.00, 0.80),    # "Aa,"
     (4.33, 5.20),    # "okay"
