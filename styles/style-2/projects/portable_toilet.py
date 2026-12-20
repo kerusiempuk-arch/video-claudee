@@ -1,4 +1,5 @@
 # Portable Toilet (Drive 1UC2rwulo0S6nxChuuG1qw6RRdsp-ZjO9)
+# Cover: make_cover.py raw.mp4 41.0 --style 2 --kicker "tandas · mudah alih" --title "Portable *toilet*" --pills "Ada baldi,Bawa ke mana-mana" --y 430
 REMOVE = [
     (12.78, 13.02),  # "okay"
     (15.32, 15.60),  # "aa"
