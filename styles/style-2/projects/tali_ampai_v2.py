@@ -43,7 +43,7 @@ CAPTIONS = [
     (31.04, [("di", 29.54, ""), ("beg kuning.", 29.81, "box")]),
 ]
 
-HOOK = dict(start=0.15, end=2.96, text="review **tali ampai**", x=350, y=860)
+HOOK = dict(start=0.15, end=2.04, text="review **tali ampai**", x=350, y=860)
 
 CARDS = [
     dict(kind="check", start=2.96, end=7.24, kicker="01 · KUAT", title="Kecil tapi *kuat*",
@@ -56,3 +56,10 @@ RAIL = dict(start=2.96, end=25.96, steps=[(2.96, "Kuat"), (7.24, "Berlubang"), (
 # raw habis ~0.9 s selepas "beg kuning" -> CTA mula pada "sebabnya", ciri terakhir jadi baris CTA (contoh kuali.py)
 CTA = dict(start=25.96, button_at=28.84, button="Tekan *beg kuning*",
            items=["Tali ampai berlubang", "Kuat, susah nak putus", "Udara tak terganggu"])
+
+# Gambar listing (assets/products/tali_ampai/, simpan untuk video akan datang) – padan dengan apa yang disebut
+IMAGES = [
+    dict(src="assets/products/tali_ampai/p1_windproof.jpg", start=2.10, end=3.50),        # "windproof"
+    dict(src="assets/products/tali_ampai/p4_sangkut_hanger.jpg", start=7.60, end=9.00),   # "kita sangkut hanger pada bahagian lubang-lubang"
+    dict(src="assets/products/tali_ampai/p7_six_column.jpg", start=23.10, end=24.50),     # "dia tak merapat"
+]
