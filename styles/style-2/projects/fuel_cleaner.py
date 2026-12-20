@@ -1,4 +1,4 @@
-# 4T Fuel System Cleaner motosikal (Drive 11i2ZxNEOBjcYbe_xAYavqjINtmNts2EH)
+# TOYO-G 4T Fuel System Cleaner motosikal (Drive 11i2ZxNEOBjcYbe_xAYavqjINtmNts2EH)
 REMOVE = [
     (0.00, 1.33),   # bunyi/nafas sebelum "4T Fuel"
     (3.30, 3.90),   # "ah"
@@ -40,7 +40,7 @@ CAPTIONS = [
     (24.28, [("dapatkan", 22.62, ""), ("beg kuning.", 22.97, "serif")]),
 ]
 
-HOOK = dict(start=0.15, end=2.50, text="review **4T fuel cleaner**", x=350, y=860)
+HOOK = dict(start=0.15, end=2.50, text="review **TOYO-G 4T fuel cleaner**", x=350, y=860)
 
 CARDS = [
     dict(kind="check", start=2.53, end=6.62, kicker="SESUAI", title="Semua *motor*",
@@ -55,3 +55,9 @@ CARDS = [
 RAIL = dict(start=6.62, end=20.88, steps=[(6.62, "Prestasi"), (8.75, "Cara"), (11.71, "Cuci"), (17.32, "Karbon")])
 CTA = dict(start=20.88, button_at=22.05, button="Tekan *beg kuning*",
            items=["Sesuai semua motor", "Cuci sistem dalaman", "Karbon tertanggal"])
+
+IMAGES = [  # screenshot listing owner (scripts/crop-listing.py) → assets/products/toyo_4t_fuel_cleaner/; 3 daripada 8 — yang sepadan dengan apa disebut
+    dict(src="assets/products/toyo_4t_fuel_cleaner/p5_semua_motor.jpg", start=5.00, end=6.40),     # "mana-mana motor"
+    dict(src="assets/products/toyo_4t_fuel_cleaner/p3_restore_power.jpg", start=7.30, end=8.70),  # "prestasi dah merosot"
+    dict(src="assets/products/toyo_4t_fuel_cleaner/p2_tuang.jpg", start=10.25, end=11.65),        # "ke dalam tangki minyak"
+]
