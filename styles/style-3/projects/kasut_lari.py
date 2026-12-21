@@ -25,3 +25,5 @@ HEADS = [
 ]
 IMAGES = []  # tiada screenshot listing dari owner
 CTA = dict(start=14.24, text="Beli di beg kuning")                       # "Berminat dengan kasut lari ni, dapatkan di beg kuning"
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 21.9 work/v1/cover.png --style 3 --title "Kasut Lari." \
+#   --kicker "Warna hitam · Tapak tebal" --pills "Anti-slip,Naik motor,Jalan-jalan" --pos bottom --y 760
