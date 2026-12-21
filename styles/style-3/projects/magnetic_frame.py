@@ -36,3 +36,5 @@ CTA = dict(start=21.84, text="Beli di beg kuning")
 #   W=work/v1; ffmpeg -v error -y -i $W/voice_nodn.m4a -i $W/voice_orig.m4a -filter_complex \
 #    "[0:a]atrim=0:1.80,asetpts=PTS-STARTPTS,afftdn=nf=-30,equalizer=f=3500:t=q:w=1.2:g=6,equalizer=f=200:t=q:w=1:g=-3,volume='if(lt(t,0.74),0.15,if(lt(t,0.97),2.6,if(lt(t,1.45),1.6,if(lt(t,1.55),0.3,1.3))))':eval=frame,alimiter=limit=0.79[a];[1:a]atrim=1.80,asetpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=0:a=1[o]" \
 #    -map "[o]" -ar 48000 -ac 2 -c:a aac -b:a 192k $W/hf/voice.m4a
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 28.6 work/v1/cover.png --style 3 --title "Frame A3." \
+#   --kicker "Magnetic · Senang tukar" --pills "Gambar · Lukisan · Poster,Lekat kat dinding,Harga murah" --pos bottom --y 1420   # bawah frame, muka & 2 frame jelas
