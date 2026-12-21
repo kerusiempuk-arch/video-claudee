@@ -32,3 +32,5 @@ HEADS = [
 IMAGES = []   # tiada gambar listing lagi — tanya owner
 # CTA pada "dia ada penyangga" (dari "berminat" < 2 s, video tamat terus selepas "beg kuning") → 2.35 s
 CTA = dict(start=26.10, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 39.3 work/v1/cover.png --style 3 --title "Scaffolding." \
+#   --kicker "Ringan · Boleh lipat" --pills "Boleh laras,Senang dibawa,Lebih stabil" --pos bottom --y 1380
