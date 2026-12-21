@@ -6,13 +6,13 @@ REMOVE = [
     (4.85, 5.45),    # "okey" selepas "dua sink"
     (24.35, 24.95),  # "okey" sebelum "lagi spesialnya"
 ]
-SRC_END = 44.45      # selepas "…dapatkan di beg kuning"
-TAIL = 0.1
+SRC_END = 44.75      # selepas "…dapatkan di beg kuning ni" (suara habis ~44.24)
+TAIL = 0.5           # owner: "beg kuning terputus" — fade-out audio 0.4 s di segmen akhir makan "kuning"; hujung dibiar sampai 44.75 supaya fade lepas perkataan
 
 # Kepala di atas/tengah-atas frame (dalam jalur tajuk), produk di tengah-bawah → tajuk, CTA & gradien di BAWAH (macam drain_double).
 POSITION = "bottom"
 
-END = 35.99
+END = 36.40
 HEADS = [
     dict(start=0.0, end=3.95, kicker="Sinki rumah", title="Dua sinki.",
          pills=[(2.14, "Double bowl")]),                                       # "ini sinki rumah aku, double bowl, dua sink"
