@@ -1,4 +1,4 @@
-# Kasut sekolah (Drive 1FjP7kZ_XGePLMjx5Dnnqwwmhb2deJ3T3) — Style 3
+# Kasut sekolah Abaro (Drive 1FjP7kZ_XGePLMjx5Dnnqwwmhb2deJ3T3) — Style 3
 # Bina: python3 -I styles/style-3/build.py work/v1/raw.mp4 styles/style-3/projects/kasut_sekolah.py work/v1/hf
 
 REMOVE = [
@@ -15,7 +15,7 @@ POSITION = "top"
 
 END = 21.78
 HEADS = [
-    dict(start=0.0, end=1.99, kicker="Kasut", title="Sekolah."),
+    dict(start=0.0, end=1.99, kicker="Kasut sekolah", title="Abaro."),
     dict(start=1.99, end=7.20, kicker="Water", title="Resistant.",
          pills=[(4.02, "Air terpecik"), (5.43, "Dalam tak basah")]),
     dict(start=7.20, end=8.70, kicker="Tapak dia", title="Sangat tebal."),
@@ -26,3 +26,5 @@ HEADS = [
 ]
 IMAGES = []  # tiada screenshot listing lagi
 CTA = dict(start=19.12, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 25.4 work/v1/cover.png --style 3 --title "Kasut Abaro." \
+#   --kicker "Kasut sekolah · Water resistant" --pills "Tapak tebal,Pantul cahaya,Lembut · Selesa" --pos bottom --y 600
