@@ -12,13 +12,13 @@ REMOVE = [
     (33.82, 34.78),  # "okey"
     (35.90, 39.08),  # "aki aku nak … okey" (tak jelas)
 ]
-SRC_END = 43.55      # selepas "…beg kuning ni" (audio habis ~43.38)
-TAIL = 0.1
+SRC_END = 43.85      # suara habis 43.38 ("…kuning ni"); +0.45 s senyap supaya fade-out 0.4 s klip terakhir tak potong "kuning ni" (owner: "beg kuning terputus")
+TAIL = 0.45
 
 # Kepala di atas frame (y 10–28 %) hampir sepanjang video + batang diangkat ke langit → tajuk di BAWAH.
 POSITION = "bottom"
 
-END = 23.77
+END = 24.18
 HEADS = [
     dict(start=0.0, end=3.05, kicker="Pengelap sawang", title="Labah-labah.", pills=[(1.92, "Batang panjang")]),
     dict(start=3.05, end=5.3, kicker="Batang", title="Boleh sambung.", pills=[(3.80, "Sampai ke hujung")]),
