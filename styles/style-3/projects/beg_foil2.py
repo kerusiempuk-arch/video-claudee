@@ -25,3 +25,5 @@ HEADS = [
 ]
 IMAGES = []   # tiada screenshot listing dihantar (beg foil kosong, lain dari listing beg_foil lama yang bercorak)
 CTA = dict(start=16.44, text="Beli di beg kuning")   # mula pada "lebih bersih" supaya CTA >= 2 s
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 0.4 work/v1/cover.png --style 3 --title "Beg Foil." \
+#   --kicker "Aluminium · Peti sejuk" --pills "Sayur · Lauk-pauk,Pelbagai saiz,Lebih bersih" --pos bottom --y 600
