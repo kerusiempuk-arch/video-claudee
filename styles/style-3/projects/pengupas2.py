@@ -1,5 +1,6 @@
 # Pengupas kulit buah (Drive 1QgTS5R8HO40tg5owVUzPTeJcUH924U3V) — Style 3. Produk sama pernah diedit: projects/pengupas.py
 # Bina: python3 -I styles/style-3/build.py work/v1/raw.mp4 styles/style-3/projects/pengupas2.py work/v1/hf
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 30.0 work/v1/cover.png --style 3 --title "Pengupas." --kicker "Kulit buah · Lagi senang" --pills "Sangat tajam,Potongan sekata,Selesa · tak licin" --pos bottom --y 1440
 
 REMOVE = [
     (1.76, 2.27),    # "aa"
