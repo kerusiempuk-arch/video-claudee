@@ -28,3 +28,11 @@ HEADS = [
 ]
 IMAGES = []   # tiada screenshot listing lagi — minta dari owner
 CTA = dict(start=21.84, text="Beli di beg kuning")
+
+# "Frame Magnetic" di awal tenggelam oleh RNNoise (~35 dB lebih perlahan; owner: "sebutan tak jelas").
+# SELEPAS build.py (rebuild tulis ganti voice.m4a), sambung audio TANPA denoise untuk 0–0.81 s (masa potong):
+#   W=work/v1; cp --update=none $W/hf/voice.m4a $W/voice_orig.m4a
+#   ffmpeg -v error -y -i $W/raw.mp4 -vn -af "highpass=f=80,lowpass=f=12000,loudnorm=I=-14:TP=-2" -ar 48000 -ac 2 -c:a aac -b:a 192k $W/voice_nodn.m4a
+#   ffmpeg -v error -y -i $W/voice_nodn.m4a -i $W/voice_orig.m4a -filter_complex \
+#    "[0:a]asplit[n1][n2];[n1]atrim=0.74:1.43,asetpts=PTS-STARTPTS,volume='if(lt(t,0.05),0.2,1.5)':eval=frame[a1];[n2]atrim=1.60:1.72,asetpts=PTS-STARTPTS,volume=1.5[a2];[a1][a2]concat=n=2:v=0:a=1,alimiter=limit=0.79[a];[1:a]atrim=0.81,asetpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=0:a=1[o]" \
+#    -map "[o]" -ar 48000 -ac 2 -c:a aac -b:a 192k $W/hf/voice.m4a
