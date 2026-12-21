@@ -1,5 +1,6 @@
 # Rod welding (Drive 10A41Vw-CwuqXpNI7vmyBbVUzmpRAmJj1) — kepala di atas frame, rod dipegang paras dada–pinggang → POSITION bottom
 # Bina: python3 -I styles/style-3/build.py work/v10a/raw.mp4 styles/style-3/projects/rod_welding.py work/v10a/hf
+# Cover: python3 -I tools/cover/make_cover.py work/v10a/raw.mp4 16.2 work/v10a/cover.png --style 3 --title "Rod Welding." --kicker "Harga murah · Berkualiti" --pills "Sangat banyak,Rod · Ubat,Bekas tak berterabur" --pos bottom --y 1300
 
 REMOVE = [
     (0.0, 0.56),    # "Aa"
