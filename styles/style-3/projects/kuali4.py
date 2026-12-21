@@ -27,3 +27,5 @@ HEADS = [
 ]
 IMAGES = []  # tiada screenshot listing lagi — minta owner
 CTA = dict(start=22.92, text="Beli di beg kuning")   # mula pada "Berminat dengan kuali…"
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 33.2 work/v1/cover.png --style 3 --title "Non-Stick." \
+#   --kicker "Kuali · Ada penutup" --pills "Pemegang panjang,Ada ruangan wap,Kuali tebal" --pos bottom --y 1200
