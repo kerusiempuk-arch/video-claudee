@@ -30,3 +30,6 @@ HEADS = [
 ]
 IMAGES = []   # tiada screenshot listing lagi
 CTA = dict(start=20.6, text="Beli di beg kuning")   # "berminat … beg kuning ni" 20.37–23.77
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 42.3 work/v1/cover.png --style 3 --title "Pengelap." \
+#   --kicker "Sawang · Batang panjang" --pills "Boleh sambung,Bulu renda,Siling · Dinding tinggi" --pos bottom --y 1180
+#   (t 42.3 paling tajam, muka ke kamera, kepala bulu di dada; "Pengelap Sawang." kena tepi frame → 1 perkataan)
