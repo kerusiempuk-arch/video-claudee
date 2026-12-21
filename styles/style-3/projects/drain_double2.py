@@ -32,3 +32,6 @@ IMAGES = [  # produk/drain_sink_double_bowl/crop (listing owner)
     dict(src="work/v1Kk/img/injap_c.jpg", start=22.8, end=24.2),   # "valve dia, one way" → injap tutup automatik (tajuk "INJAP ANTI-BAU" dipotong — anti-bau tak disebut)
 ]
 CTA = dict(start=33.0, text="Beli di beg kuning")   # dari "sangat berkualiti" → "berminat dapatkan di beg kuning" (CTA >= 2 s)
+# Cover: python3 -I tools/cover/make_cover.py work/v1Kk/raw.mp4 43.4 work/v1Kk/cover.png --style 3 --title "Drain Sinki." \
+#   --kicker "Double bowl · Flexible" --pills "Ada valve,Tabung cerah,Sangat murah" --pos bottom --y 1580
+#   (muka pandang kamera, drain dipegang dada–pinggang → teks di lantai bawah produk)
