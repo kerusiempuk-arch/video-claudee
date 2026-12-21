@@ -29,6 +29,10 @@ HEADS = [
 IMAGES = []   # tiada screenshot listing lagi — minta dari owner
 CTA = dict(start=21.84, text="Beli di beg kuning")
 
-# "Frame Magnetic" di awal tenggelam oleh RNNoise (~35 dB lebih perlahan; owner: "sebutan tak jelas").
-# SELEPAS build.py (rebuild tulis ganti voice.m4a; voice.m4a ikut masa ASAL):
-#   bash styles/style-3/scripts/boost-start.sh work/v1 1.80 0.78 1.45 1.6
+# "Frame Magnetic" di awal tenggelam oleh RNNoise (~35 dB lebih perlahan; owner 2× "sebutan tak jelas").
+# SELEPAS build.py (rebuild tulis ganti voice.m4a; voice.m4a ikut masa ASAL): 0–1.80 dari audio tanpa RNNoise,
+# afftdn ringan + EQ 3.5 kHz +6 dB, "Fr" (0.74–0.97) ×2.6, "…ame Magnetic" ×1.6:
+#   bash styles/style-3/scripts/boost-start.sh work/v1 1.80 0.78 1.45 1.6   # (buat voice_orig.m4a + voice_nodn.m4a)
+#   W=work/v1; ffmpeg -v error -y -i $W/voice_nodn.m4a -i $W/voice_orig.m4a -filter_complex \
+#    "[0:a]atrim=0:1.80,asetpts=PTS-STARTPTS,afftdn=nf=-30,equalizer=f=3500:t=q:w=1.2:g=6,equalizer=f=200:t=q:w=1:g=-3,volume='if(lt(t,0.74),0.15,if(lt(t,0.97),2.6,if(lt(t,1.45),1.6,if(lt(t,1.55),0.3,1.3))))':eval=frame,alimiter=limit=0.79[a];[1:a]atrim=1.80,asetpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=0:a=1[o]" \
+#    -map "[o]" -ar 48000 -ac 2 -c:a aac -b:a 192k $W/hf/voice.m4a
