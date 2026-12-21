@@ -1,5 +1,6 @@
 # Tikar camping kalis air (Drive 1JGRTLgyrwqH3Inzaua2H0sHwXcgt0h-D)
 # Bina: python3 -I styles/style-2/build.py work/v1jg/raw.mp4 styles/style-2/projects/tikar_camping.py work/v1jg/hf
+# Cover: make_cover.py raw.mp4 25.8 --style 2 --kicker "WATERPROOF · SAIZ BESAR" --title "Tikar *camping*" --pills "Atas tak basah,Hijau & kuning,Satu family" --y 1300 (tikar besar terbuka di tengah)
 REMOVE = [
     (3.34, 5.07),   # "aa, tengok, aa" selepas "sangat besar"
     (9.47, 9.77),   # "aa" selepas "pantai"
