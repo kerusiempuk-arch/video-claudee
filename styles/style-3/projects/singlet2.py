@@ -31,3 +31,6 @@ HEADS = [
 ]
 IMAGES = []
 CTA = dict(start=18.72, text="Beli di beg kuning")   # mula pada "agak sangat murah" supaya CTA >= 2 s
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 22.6 work/v1/cover.png --style 3 --title "Singlet Perut." \
+#   --kicker "Jaga perut · Badan tegap" --pills "Bergetah,Elastik,Hitam · Putih" --pos bottom --y 1500
+#   (singlet putih dibuka di dada, muka ke kamera → teks di bawah atas gradien gelap)
