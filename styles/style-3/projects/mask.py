@@ -26,3 +26,5 @@ HEADS = [
 ]
 IMAGES = []   # tiada gambar listing lagi
 CTA = dict(start=27.81, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 3.2 work/v1/cover.png --style 3 --title "Mask Muka." \
+#   --kicker "Sangat selesa · Elak panas" --pills "Ada lubang udara,Pernafasan lancar,Tali boleh laras" --pos bottom --y 960   # kepala di atas, teks di dada bawah mask
