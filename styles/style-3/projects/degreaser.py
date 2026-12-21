@@ -26,3 +26,6 @@ HEADS = [
 ]
 IMAGES = []  # tiada screenshot listing lagi
 CTA = dict(start=16.31, text="Beli di beg kuning")   # mula pada "tengok video aku seterusnya" (dari "berminat" CTA cuma 1.4 s)
+
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 26.3 work/v1/cover.png --style 3 --title "Degreaser." \
+#   --kicker "Engine kereta · Cuci engine" --pills "Engine berminyak,Habuk melekat,Siap ada berus" --pos bottom --y 1180   # botol di dada, teks bawah tangan
