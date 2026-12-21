@@ -26,3 +26,5 @@ HEADS = [
 IMAGES = []  # tiada screenshot listing lagi
 # "Berminat… beg kuning" terlalu lewat (CTA < 2 s) → CTA mula pada "agak memang tak masuk akal" (contoh sudip2)
 CTA = dict(start=20.47, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 24.0 work/v1/cover.png --style 3 --title "Beg Guni." \
+#   --kicker "Warna cerah · Ada zip" --pills "Pemegang kuat,Zip hujung ke hujung,Senang masuk barang" --pos bottom --y 640
