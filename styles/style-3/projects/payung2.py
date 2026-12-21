@@ -1,5 +1,8 @@
 # Payung auto besar (Drive 1RsP_zweXANqmdxk44CNZeNj5C4kq2eTr) — Style 3
-# Bina: python3 -I styles/style-3/build.py work/v1/raw.mp4 styles/style-3/projects/payung2.py work/v1/hf
+# Plat kereta (biru 'VDA…' 2–6 s & 16–26 s, perak 0–2.5 s) dikaburkan dulu:
+#   python3 -I styles/style-3/projects/payung2_tools/blur_plate_tm.py work/v1/raw.mp4 work/v1/rawb.mp4 work/v1/tm.log 1.1,450,1032,25,9,0,3.0
+#   (kereta perak: template-match; kereta biru: kesan warna biru, kabur dari atas bumper — plat di situ)
+# Bina: python3 -I styles/style-3/build.py work/v1/rawb.mp4 styles/style-3/projects/payung2.py work/v1/hf
 
 REMOVE = [
     (7.74, 8.00),    # "aa" sebelum "tengok aku tutup"
@@ -29,3 +32,5 @@ HEADS = [
 ]
 IMAGES = []   # belum ada screenshot listing dari owner
 CTA = dict(start=17.20, text="Beli di beg kuning")   # "Berminat, klik beg kuning"
+# Cover: python3 -I tools/cover/make_cover.py work/v1/rawb.mp4 1.1 work/v1/cover.png --style 3 --title "Payung Auto." \
+#   --kicker "Sangat besar · Lipat sendiri" --pills "Musim hujan,Senang ikat,Design menarik" --pos bottom --y 1180
