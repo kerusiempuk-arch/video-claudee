@@ -1,4 +1,6 @@
 # Scaffolding / staging (Drive 1yr2FMGdI0kz7xu5AqJfgXkfNCSx9O3A_)
+# Label JOTUN pada tong dikaburkan dahulu: .venv-style1/bin/python -I styles/style-4/projects/scaffolding_staging_assets/blur_label.py raw.mp4 raw_blur.mp4 check.jpg
+# → raw_blur.mp4 = RAW untuk build.py dan cover.py
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (2.12, 2.70),    # "okay"
