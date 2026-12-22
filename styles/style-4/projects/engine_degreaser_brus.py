@@ -82,7 +82,7 @@ PANELS = [
 CTA = dict(at=34.25, y=1150, kicker="ENJIN BERSINAR", name=[G(("Engine", False)), G(("Degreaser", True))],
            desc=G(("Minyak & kelodak tanggal. ", False), ("Siap berus", True), (".", False)),
            button="Tekan beg kuning", button_at=35.36,
-           photo_y=330)   # langit kanan atas – paras dada tutup botol yang dipegang
+           photo_y=1480, photo_right=110)   # kanan bawah – muka bergerak ke kanan di hujung, botol sebenar di dada
 COVERS = [  # at = masa ASAL
     dict(at=59.0, label="enjin kereta & motor", kicker="Enjin kelodak?", name=[G(("Engine", False)), G(("Degreaser", True))],
          points=[G(("Bersinar ", False), ("seperti baru", True))]),
