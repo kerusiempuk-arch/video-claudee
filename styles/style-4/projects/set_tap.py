@@ -1,4 +1,5 @@
 # Set Mata Tap (Drive 1qb-vhUim-qcw2i2mn77YsCB7XYpmdrde)
+# RAW untuk build.py + cover.py = work/set_tap/raw_blur.mp4 (tulisan baju dikaburkan: tools/blur_shirt_set_tap.py)
 REMOVE = [
     (0.0, 2.60),     # senyap + "Haa" sebelum "Thread dah loose" (plat motor pun hanya nampak di sini)
     (16.44, 16.98),  # "Haa," sebelum "dia dah bagi"
