@@ -4,14 +4,14 @@ REMOVE = [
     (5.05, 5.64),    # "okay"
     (6.95, 11.32),   # "okay … dekat belah dalam" (ulang "belah dalam kita tengok") + bunyi gerak kamera
     (18.32, 19.26),  # "aku lipat" ambilan pertama – simpan yang terus ke "dia akan lurus"
-    (32.15, 33.58),  # gagap "getah," sebelum "getah dia pun"
+    (32.42, 33.58),  # gagap "getah," sebelum "getah dia pun"
 ]
 SRC_END = 40.12      # bunyi klik 40.15
 TAIL = 0.5
 PUNCH_Y = 0.25
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
-END = 28.64
+END = 28.89
 HEAD_Y = 740          # duduk, kepala di atas frame → tajuk di dada (atas produk)
 LABEL_Y = 46
 CAPTION_Y = 1640      # bawah produk
@@ -41,9 +41,9 @@ CAPTIONS = [
     (21.22, [("naik", 20.18, False), ("motor", 20.30, True), ("ke,", 20.72, False)]),
     (21.88, [("naik", 21.28, False), ("tangga,", 21.44, True)]),
     (22.90, [("turun", 21.94, False), ("tangga", 22.14, True), ("tu", 22.56, False)]),
-    (23.60, [("sangat", 22.96, False), ("sesuai", 23.18, True)]),
-    (24.50, [("Getah", 23.64, True), ("dia", 23.90, False), ("pun", 24.14, False)]),
-    (25.64, [("elastik,", 24.56, True), ("tebal", 25.12, True)]),
+    (23.87, [("sangat", 22.96, False), ("sesuai", 23.18, True)]),
+    (24.77, [("Getah", 23.91, True), ("dia", 24.17, False), ("pun", 24.41, False)]),
+    (25.91, [("elastik,", 24.83, True), ("tebal", 25.39, True)]),
 ]
 HOOK = dict(end=3.92, x=40, y=1290, kicker="Guard lutut ni", title="spesial.", title_at=0.30,
             sub=[(G(("Ada ", False), ("span tambahan", True), (".", False)), 2.74)])
@@ -64,18 +64,18 @@ HEADLINES = [
     (20.18, 21.24, G(("Naik ", False), ("motor", True), (" ✓", False))),
     (21.28, 21.90, G(("Naik ", False), ("tangga", True), (" ✓", False))),
     (21.94, 22.92, G(("Turun ", False), ("tangga", True), (" ✓", False))),
-    (22.96, 23.60, G(("Sangat ", False), ("sesuai.", True))),
-    (23.64, 25.08, G(("Getah ", False), ("elastik.", True))),
-    (25.12, 25.64, G(("Getah ", False), ("tebal.", True))),
+    (22.96, 23.87, G(("Sangat ", False), ("sesuai.", True))),
+    (23.91, 25.35, G(("Getah ", False), ("elastik.", True))),
+    (25.39, 25.91, G(("Getah ", False), ("tebal.", True))),
 ]
 PANELS = [
     dict(start=15.24, end=18.94, label="bila pakai", title=("Lebih", "meyakinkan."),
          items=[(15.80, "01", "Span tambahan"), (16.40, "02", "Tetulang di tepi"),
                 (17.10, "03", G(("Lurus ", False), ("dengan sendiri", True)))]),
 ]
-CTA = dict(at=25.68, y=1150, photo_y=330, kicker="SPAN TAMBAHAN", name=[G(("Guard", False)), G(("Lutut", True))],
+CTA = dict(at=25.95, y=1150, photo_y=330, kicker="SPAN TAMBAHAN", name=[G(("Guard", False)), G(("Lutut", True))],
            desc=G(("Getah elastik. ", False), ("Tebal", True), (".", False)),
-           button="Tekan beg kuning", button_at=26.25)
+           button="Tekan beg kuning", button_at=26.52)
 COVERS = [
     dict(at=38.0, y=1140, label="lebih meyakinkan", kicker="Span tambahan", name=[G(("Guard", False)), G(("Lutut", True))],
          points=[G(("Getah ", False), ("elastik & tebal", True))]),
