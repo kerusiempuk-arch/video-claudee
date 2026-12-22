@@ -1,4 +1,4 @@
-# Stand peti sejuk beroda boleh laras, ada span (Drive 1TWe5bVUv_moUGrfNJoNgI0BK6M0cwwZQ) — produk serupa: stand_peti.py (Style 3)
+# Stand peti sejuk beroda boleh laras, ada span (Drive 1TWe5bVUv_moUGrfNJoNgI0BK6M0cwwZQ) — produk serupa: stand_peti.py (Style 3) — final dihantar
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (2.22, 6.10),    # "ni… letak kat bawah ni…" ambilan pertama – simpan yang kedua
