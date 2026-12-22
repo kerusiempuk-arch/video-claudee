@@ -3,6 +3,7 @@ REMOVE = [
     (8.44, 8.84),    # "okay"
     (11.46, 12.74),  # "okay, tengok"
     (16.30, 17.56),  # "okay, tengok"
+    (18.28, 19.90),  # "alah kok ni la pulok" (owner: buang)
     (21.30, 21.98),  # "okay" selepas "tengok"
     (31.46, 35.92),  # "okay, nanti dulu…" + "haa" (sampingan)
     (39.38, 42.66),  # "kita tengok" (ulang – simpan "kita tengok hasil dia") + "okay"
@@ -14,13 +15,13 @@ TAIL = 0.65
 PUNCH_Y = 0.35
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
-END = 38.29
+END = 36.75
 HEAD_Y = 165          # tajuk hanya semasa demo enjin (tiada muka); babak muka guna hook + panel
 LABEL_Y = 46
 CAPTION_Y = 1640      # bawah botol / tangan
 PHOTO = dict(at=59.0, crop=(430, 870, 640, 480))
 G = lambda *p: list(p)
-CAPTIONS = [  # perkataan tak jelas ("alah kau… buruk" 14.4–15.4) tiada kapsyen
+CAPTIONS = [
     (1.40, [("Engine", 0.05, False), ("degreaser", 0.54, True)]),
     (2.45, [("Masalah", 1.54, False)]),
     (3.40, [("enjin", 2.56, False), ("kereta,", 2.82, True)]),
@@ -35,43 +36,43 @@ CAPTIONS = [  # perkataan tak jelas ("alah kau… buruk" 14.4–15.4) tiada kaps
     (11.32, [("Senang", 10.50, False), ("saja", 10.92, False)]),
     (12.42, [("menggunakan", 11.36, False), ("berus", 12.08, False)]),
     (13.65, [("yang", 12.44, False), ("dia", 12.56, False), ("beri", 12.78, False), ("ni saja.", 13.10, False)]),
-    (14.36, [("Kelodak", 13.70, False)]),
-    (16.45, [("Tengok,", 15.82, False)]),
-    (17.60, [("kehitaman", 16.90, False), ("tu", 17.46, False)]),
-    (18.60, [("dah", 17.62, False), ("keluar", 17.74, False), ("dah.", 18.14, False)]),
-    (19.66, [("Jadinya,", 18.74, False), ("lepas", 19.44, False), ("tu", 19.60, False)]),
-    (21.38, [("kita", 19.68, False), ("siram", 20.36, False), ("dengan", 20.76, False), ("air,", 21.00, False)]),
-    (22.14, [("lepas", 21.42, False), ("kita", 21.50, False), ("buat", 21.74, False), ("ni", 21.98, False)]),
-    (23.92, [("kita", 22.18, False), ("akan", 22.48, False), ("nampak", 22.70, False), ("hasil dia.", 23.28, False)]),
-    (25.05, [("Lepas", 23.94, False), ("aku", 24.16, False), ("cuci,", 24.44, False)]),
-    (26.75, [("aku", 25.26, False), ("siram", 25.54, False), ("dengan", 25.96, False), ("air", 26.16, False), ("pula.", 26.48, False)]),
-    (28.18, [("Kita", 27.02, False), ("tengok", 27.24, False), ("hasil dia,", 27.58, False)]),
-    (29.14, [("ini", 28.22, False), ("baru", 28.54, False), ("sikit,", 28.76, False)]),
-    (30.20, [("baru", 29.16, False), ("aku", 29.40, False), ("buat", 29.62, False), ("ni.", 30.10, False)]),
-    (31.06, [("Warna", 30.24, False), ("dia,", 30.64, False)]),
-    (31.88, [("kulit", 31.08, False), ("enjin", 31.40, False)]),
-    (32.94, [("dah", 31.96, False), ("bersinar", 32.18, False)]),
-    (34.20, [("seperti", 32.96, False), ("baru", 33.32, False), ("kembali.", 33.66, False)]),
+    (14.22, [("Kelodak", 13.70, False)]),
+    (14.91, [("Tengok,", 14.28, False)]),
+    (16.06, [("kehitaman", 15.36, False), ("tu", 15.92, False)]),
+    (17.06, [("dah", 16.08, False), ("keluar", 16.20, False), ("dah.", 16.60, False)]),
+    (18.12, [("Jadinya,", 17.20, False), ("lepas", 17.90, False), ("tu", 18.06, False)]),
+    (19.84, [("kita", 18.14, False), ("siram", 18.82, False), ("dengan", 19.22, False), ("air,", 19.46, False)]),
+    (20.60, [("lepas", 19.88, False), ("kita", 19.96, False), ("buat", 20.20, False), ("ni", 20.44, False)]),
+    (22.38, [("kita", 20.64, False), ("akan", 20.94, False), ("nampak", 21.16, False), ("hasil dia.", 21.74, False)]),
+    (23.51, [("Lepas", 22.40, False), ("aku", 22.62, False), ("cuci,", 22.90, False)]),
+    (25.21, [("aku", 23.72, False), ("siram", 24.00, False), ("dengan", 24.42, False), ("air", 24.62, False), ("pula.", 24.94, False)]),
+    (26.64, [("Kita", 25.48, False), ("tengok", 25.70, False), ("hasil dia,", 26.04, False)]),
+    (27.60, [("ini", 26.68, False), ("baru", 27.00, False), ("sikit,", 27.22, False)]),
+    (28.66, [("baru", 27.62, False), ("aku", 27.86, False), ("buat", 28.08, False), ("ni.", 28.56, False)]),
+    (29.52, [("Warna", 28.70, False), ("dia,", 29.10, False)]),
+    (30.34, [("kulit", 29.54, False), ("enjin", 29.86, False)]),
+    (31.40, [("dah", 30.42, False), ("bersinar", 30.64, False)]),
+    (32.66, [("seperti", 31.42, False), ("baru", 31.78, False), ("kembali.", 32.12, False)]),
 ]
 HOOK = dict(end=4.50, x=370, y=790, kicker="Enjin kelodak?", title="Degreaser.", title_at=0.54,
             sub=[(G(("Enjin ", False), ("kereta", True)), 2.56),
                  (G((" · enjin ", False), ("motor", True)), 3.48)])
 LABELS = [
     (8.12, 10.40, "pakai benda ni"),
-    (10.50, 18.60, "cara guna"),
-    (27.02, 34.10, "hasil"),
+    (10.50, 17.06, "cara guna"),
+    (25.48, 32.56, "hasil"),
 ]
 HEADLINES = [
     (10.50, 12.05, G(("Senang ", False), ("saja.", True))),
     (12.08, 13.62, G(("Berus ", False), ("diberi", True), (" ✓", False))),
-    (13.70, 15.50, G(("Kelodak", True), (" ✗", False))),
-    (16.90, 18.65, G(("Hitam dah ", False), ("keluar.", True))),
-    (19.44, 21.38, G(("Lepas tu ", False), ("siram.", True))),
-    (22.18, 23.92, G(("Nampak ", False), ("hasil.", True))),
-    (25.26, 26.85, G(("Siram ", False), ("air", True), (" ✓", False))),
-    (27.02, 28.18, G(("Tengok ", False), ("hasil.", True))),
-    (30.24, 32.92, G(("Dah ", False), ("bersinar", True), (" ✓", False))),
-    (32.96, 34.18, G(("Seperti ", False), ("baru", True), (" ✓", False))),
+    (13.70, 15.30, G(("Kelodak", True), (" ✗", False))),
+    (15.36, 17.11, G(("Hitam dah ", False), ("keluar.", True))),
+    (17.90, 19.84, G(("Lepas tu ", False), ("siram.", True))),
+    (20.64, 22.38, G(("Nampak ", False), ("hasil.", True))),
+    (23.72, 25.31, G(("Siram ", False), ("air", True), (" ✓", False))),
+    (25.48, 26.64, G(("Tengok ", False), ("hasil.", True))),
+    (28.70, 31.38, G(("Dah ", False), ("bersinar", True), (" ✓", False))),
+    (31.42, 32.64, G(("Seperti ", False), ("baru", True), (" ✓", False))),
 ]
 PANELS = [
     dict(start=4.55, end=8.05, label="masalah enjin", title=("Air saja", "tak tanggal."),
@@ -79,9 +80,9 @@ PANELS = [
                 (5.46, "02", G(("Dah ", False), ("berkelodak", True))),
                 (6.68, "03", G(("Basuh air ", False), ("✗", True)))]),
 ]
-CTA = dict(at=34.25, y=1150, kicker="ENJIN BERSINAR", name=[G(("Engine", False)), G(("Degreaser", True))],
+CTA = dict(at=32.71, y=1150, kicker="ENJIN BERSINAR", name=[G(("Engine", False)), G(("Degreaser", True))],
            desc=G(("Minyak & kelodak tanggal. ", False), ("Siap berus", True), (".", False)),
-           button="Tekan beg kuning", button_at=35.36,
+           button="Tekan beg kuning", button_at=33.82,
            photo_y=1480, photo_right=110)   # kanan bawah – muka bergerak ke kanan di hujung, botol sebenar di dada
 COVERS = [  # at = masa ASAL
     dict(at=59.0, label="enjin kereta & motor", kicker="Enjin kelodak?", name=[G(("Engine", False)), G(("Degreaser", True))],
