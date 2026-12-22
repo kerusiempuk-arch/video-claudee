@@ -35,8 +35,8 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)])
     (23.50, [("dia", 22.28, False), ("bergrip", 22.44, True), ("macam", 22.92, False), ("ni.", 23.22, False)]),
     (24.24, [("Lebih", 23.56, False), ("selamat.", 23.86, True)]),
     (25.20, [("Dia", 24.28, False), ("ada", 24.44, False), ("dua", 24.58, True), ("jenis,", 24.76, True)]),
-    (26.25, [("yang", 25.26, False), ("mata", 25.42, False), ("leper", 25.64, True)]),
-    (27.52, [("dan", 26.20, False), ("yang", 26.38, False), ("mata", 26.55, False), ("bunga.", 26.82, True)]),
+    (26.25, [("mata", 25.42, False), ("leper", 25.64, True)]),
+    (27.52, [("mata", 26.55, False), ("bunga.", 26.82, True)]),
     (28.80, [("Harga", 27.58, False), ("sangat", 28.06, False), ("murah.", 28.44, True)]),
 ]
 HOOK = dict(end=3.28, x=40, y=800, kicker="Sentuh suis saja", title="Tester Pen.", title_at=0.0,
