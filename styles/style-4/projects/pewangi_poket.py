@@ -6,7 +6,7 @@ REMOVE = [
     (11.38, 11.76),  # "haa" selepas "delight"
     (14.64, 15.04),  # bunyi/nafas selepas "kereta"
     (18.20, 18.86),  # "okay"
-    (23.68, 24.28),  # "okay"
+    (23.68, 25.38),  # "okay" + "menyegar…" (owner minta buang)
 ]
 SRC_END = 32.85       # bunyi di hujung video dibuang
 TAIL = 0.65
@@ -17,12 +17,12 @@ DARK_Y = 110          # footage malam YAVG 104 -> cerahkan sikit
 VIDEO_AT = {3.54: 2.92, 5.22: 4.25, 6.64: 5.62, 8.36: 7.66, 27.12: 26.52}
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
-END = 23.74
+END = 23.00
 HEAD_Y = 165
 LABEL_Y = 46
 PHOTO = dict(at=1.0, crop=(0, 400, 1080, 860))
 G = lambda *p: list(p)   # [("teks", hijau?)]
-CAPTIONS = [  # 15.9–16.6: perkataan tak jelas – suara kekal, tiada kapsyen
+CAPTIONS = [
     (1.05, [("Tengok", 0.05, False), ("pewangi", 0.48, True)]),
     (2.36, [("Ini", 1.10, False), ("pewangi", 1.34, True), ("poket", 1.78, True)]),
     (2.90, [("Lemon", 2.34, True)]),
@@ -40,9 +40,9 @@ CAPTIONS = [  # 15.9–16.6: perkataan tak jelas – suara kekal, tiada kapsyen
     (14.08, [("Ketahanan", 13.16, False), ("bau", 13.70, False), ("dia", 13.90, False)]),
     (15.16, [("30", 14.12, True), ("hari", 14.52, True)]),
     (15.84, [("Sangat", 15.24, False), ("lama", 15.48, True)]),
-    (18.06, [("dengan", 16.66, False), ("ada", 17.06, False), ("benda ni", 17.58, False)]),
-    (19.40, [("rasa", 18.12, False), ("lebih", 18.64, False), ("segar", 18.92, True)]),
-    (20.21, [("lebih", 19.48, False), ("nyaman", 19.64, True)]),
+    (17.32, [("dengan", 15.92, False), ("ada", 16.32, False), ("benda ni", 16.84, False)]),
+    (18.66, [("rasa", 17.38, False), ("lebih", 17.90, False), ("segar", 18.18, True)]),
+    (19.47, [("lebih", 18.74, False), ("nyaman", 18.90, True)]),
 ]
 HOOK = dict(end=2.30, x=40, y=60, kicker="Tengok ni", title="Pewangi.", title_at=0.10,
             sub=[(G(("Ini pewangi ", False), ("poket", True), (".", False)), 1.10)])
@@ -61,17 +61,17 @@ HEADLINES = [
     (9.02, 9.96, G(("Dalam ", False), ("bilik", True), (" ✓", False))),
     (10.00, 10.82, G(("Bilik ", False), ("air", True), (" ✓", False))),
     (10.86, 11.92, G(("Ruang ", False), ("tamu", True), (" ✓", False))),
-    (18.12, 19.42, G(("Lebih ", False), ("segar.", True))),
-    (19.48, 20.24, G(("Lebih ", False), ("nyaman.", True))),
+    (17.38, 18.68, G(("Lebih ", False), ("segar.", True))),
+    (18.74, 19.50, G(("Lebih ", False), ("nyaman.", True))),
 ]
 PANELS = [
     dict(start=11.96, end=15.86, label="pewangi poket", title=("Murah &", "tahan lama."),
          items=[(12.68, "01", G(("Harga ", False), ("murah", True))), (14.12, "02", G(("Bau ", False), ("30 hari", True))),
                 (15.24, "03", "Sangat lama")]),
 ]
-CTA = dict(at=20.28, y=1150, kicker="LEBIH SEGAR", name=[G(("Pewangi", False)), G(("Poket", True))],
+CTA = dict(at=19.54, y=1150, kicker="LEBIH SEGAR", name=[G(("Pewangi", False)), G(("Poket", True))],
            desc=G(("5 pilihan bau. ", False), ("Tahan 30 hari", True), (".", False)),
-           button="Tekan beg kuning", button_at=20.86, photo_y=780)
+           button="Tekan beg kuning", button_at=20.12, photo_y=780)
 COVERS = [  # at = masa ASAL
     dict(at=1.0, label="pilihan bau", kicker="Tahan 30 hari", name=[G(("Pewangi", False)), G(("Poket", True))],
          points=[G(("5 pilihan ", False), ("bau", True)), G(("Harga ", False), ("murah", True))]),
