@@ -3,14 +3,14 @@ REMOVE = [
     (4.55, 6.58),    # bunyi pendek + "Ini kalau tumpah" (owner: berulang; terus "kalau dia terbalik, dia tak tumpah")
     (14.20, 15.32),  # "aa" sebelum "picu dia"
     (19.06, 20.18),  # "okay" selepas "baru air akan keluar"
-    (35.50, 40.84),  # "Nah, ni dia macam ada pusingan dia kat bawah ni. Okay?" (ulang "tapak dia berpusing")
+    (35.50, 42.07),  # "Nah, ni dia macam ada pusingan…" (ulang) + "Ada pelbagai saiz" (owner: buang)
 ]
 SRC_END = 50.28      # bunyi butang kamera selepas ini
 TAIL = 0.45
 PUNCH_Y = 0.25
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
-END = 34.35
+END = 33.12
 HEAD_Y = 90           # kepala dekat atas, tiada pil label (bertindih tajuk)
 CAPTION_Y = 1640      # bawah produk
 PHOTO = dict(at=49.0, crop=(280, 735, 800, 610))
@@ -40,8 +40,7 @@ CAPTIONS = [  # perkataan selepas "teko" / "ini" tak jelas (style/versi) → tak
     (24.06, [("tak", 23.42, True), ("boleh", 23.52, True)]),
     (25.26, [("Sebab", 24.18, False), ("tapak", 24.42, True), ("dia", 24.86, False)]),
     (26.64, [("rata", 25.48, True), ("macam", 25.74, False), ("tu", 26.10, False), ("saja", 26.36, False)]),
-    (28.36, [("Ada", 26.78, False), ("pelbagai", 27.28, False), ("saiz", 27.78, True)]),
-    (29.62, [("ada", 28.46, False), ("pelbagai", 28.62, False), ("warna", 29.00, True)]),
+    (28.39, [("Ada", 27.23, False), ("pelbagai", 27.39, False), ("warna", 27.77, True)]),
 ]
 HOOK = dict(end=4.24, x=40, y=1270, kicker="Teko lama vs baru", title="Teko.", title_at=0.15,
             sub=[(G(("Yang ", False), ("lama", True)), 2.00), (G(("vs yang ", False), ("baru", True), (".", False)), 3.64)])
@@ -57,20 +56,19 @@ HEADLINES = [
     (21.76, 22.62, G(("Berpusing", True), (" ✓", False))),
     (22.90, 24.12, G(("Yang ini ", False), ("tak boleh", True), (" ✗", False))),
     (24.18, 26.68, G(("Tapak ", False), ("rata", True), (" ✗", False))),
-    (26.78, 28.40, G(("Pelbagai ", False), ("saiz", True), (" ✓", False))),
-    (28.46, 29.62, G(("Pelbagai ", False), ("warna", True), (" ✓", False))),
+    (27.23, 28.39, G(("Pelbagai ", False), ("warna", True), (" ✓", False))),
 ]
 PANELS = [
     dict(start=9.58, end=14.60, label="sebabnya", title=("Kenapa tak", "tumpah?"),
          items=[(10.86, "01", G(("Ada ", False), ("picu", True))), (12.68, "02", G(("Tekan", True), (" untuk tuang", False))),
                 (13.50, "03", "Baru air keluar")]),
 ]
-CTA = dict(at=29.66, y=1150, kicker="TERBALIK TAK TUMPAH", name=[G(("Teko", False)), G(("Berpusing", True))],
-           desc=G(("Pelbagai saiz. ", False), ("Pelbagai warna", True), (".", False)), button="Tekan beg kuning", button_at=30.46,
+CTA = dict(at=28.43, y=1150, kicker="TERBALIK TAK TUMPAH", name=[G(("Teko", False)), G(("Berpusing", True))],
+           desc=G(("Ada picu. ", False), ("Pelbagai warna", True), (".", False)), button="Tekan beg kuning", button_at=29.23,
            photo_y=200)
 COVERS = [
     dict(at=49.0, label="teko baru", kicker="Terbalik tak tumpah", name=[G(("Teko", False)), G(("Berpusing", True))],
-         points=[G(("Pelbagai ", False), ("saiz & warna", True))]),
+         points=[G(("Pelbagai ", False), ("warna", True))]),
     dict(at=6.7, label="terbalik", kicker="Tak tumpah", name=[G(("Teko", False)), G(("Berpusing", True))],
          points=[G(("Tekan ", False), ("baru air keluar", True)), G(("Tapak ", False), ("berpusing", True))]),
 ]
