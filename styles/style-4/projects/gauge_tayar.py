@@ -18,7 +18,7 @@ CAPTIONS = [
     (1.30, [("Gauge,", 0.04, True)]),
     (2.12, [("kepala", 1.30, False), ("untuk", 1.74, False), ("nak", 2.00, False)]),
     (2.78, [("isi", 2.12, False), ("angin.", 2.34, True)]),
-    (3.74, [("Siap", 3.04, False), ("ada", 3.22, False), ("meter", 3.40, True)]),
+    (3.74, [("Tengok,", 2.82, False), ("siap", 3.04, False), ("ada", 3.22, False), ("meter", 3.40, True)]),
     (4.50, [("lagi", 3.74, False), ("kat", 3.92, False), ("sini.", 4.06, False)]),
     (5.24, [("PSI.", 4.68, True)]),
     (6.50, [("Ini", 5.36, False), ("heavy", 5.72, True), ("duty.", 6.00, True)]),
