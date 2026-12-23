@@ -1,56 +1,38 @@
-"""Kaburkan logo/tulisan baju dalam video Set Mata Tap (projek styles/style-4/projects/set_tap.py).
-Guna: .venv-style1/bin/python -I tools/blur_shirt_set_tap.py <raw.mp4> <out.mp4> <track.json> [--track]
---track: jejak logo dahulu (SIFT, ~1 minit) dan simpan track.json. Tangan (warna kulit) dan mata tap (KEYS) kekal tajam.
-Koordinat dalam 540x960; masa = video ASAL.
+"""Style 4 – kaburkan logo/tulisan pada baju dalam video mentah (jejak logo setiap frame), SEBELUM build.py.
+Kawasan logo diisi dengan warna baju (kabur besar); tangan (warna kulit) dan produk di depan baju (keys) kekal tajam.
+
+Guna (dari root repo): .venv-style1/bin/python -I styles/style-4/tools/blur_shirt.py <raw.mp4> <projects/nama.py> <out.mp4> [--track]
+  --track   jejak logo (SIFT, ~1 minit) → <out>.track.json; tak perlu ulang bila hanya keys/manual/zoom diubah.
+Lepas itu guna <out.mp4> sebagai RAW untuk build.py dan cover.py. Rujukan: projects/set_tap.py.
+
+BLUR_SHIRT dalam config (koordinat dalam 540x960, masa = video ASAL):
+  refs    [(masa, (cx, cy, rx, ry)), …] 1–3 frame di mana logo jelas + elips yang menutup SELURUH logo (saiz/sudut berbeza)
+  start   mula kabur (saat); end pilihan
+  track_from  padanan sebelum masa ini diabaikan (padanan palsu); lalai = start
+  manual  {masa: (cx, cy, rx, ry)} bila logo masuk/keluar frame dan jejak gagal
+  gaps    [(a, b)] logo tiada dalam frame (close-up produk) → elips ikut gerakan keluar/masuk
+  zoom    pembesaran elips (lalai 1.12); zooms [(a, b, z)] ikut masa (tulisan masih terkeluar → besarkan)
+  keys    {masa: (x1,y1, x2,y2, x3,y3, lebar1, lebar2) | None} produk panjang di depan logo: hujung, tengah, pangkal +
+          separuh lebar setiap bahagian. Setiap ~0.2 s (0.03–0.1 s bila gerak laju); antara keys dijejak auto. None = tiada produk.
+  arm_edge  [(a, b)] tulisan gelap melekat di tepi lengan
 """
-import cv2, json, os, subprocess, sys
+import cv2, json, os, runpy, subprocess, sys
 import numpy as np
 from multiprocessing import Pool
-RAW, OUT, TJ = sys.argv[1:4]
+RAW, PROJ, OUT = sys.argv[1:4]
+B = runpy.run_path(PROJ)["BLUR_SHIRT"]
+TJ = OUT + ".track.json"
 FPS = 30
 cv2.setNumThreads(1)   # elak kebuntuan fork dalam Pool
-REFS = [(25.8, (312, 396, 128, 146)), (13.4, (277, 581, 160, 196)), (12.8, (379, 641, 170, 200))]
-MAN = {8.1: (800, 560, 165, 200), 8.3: (660, 560, 170, 200), 8.4: (610, 625, 175, 260), 8.47: (550, 640, 180, 255), 8.535: (497, 645, 178, 245), 11.45: (610, 600, 150, 185), 11.65: (645, 590, 150, 185), 11.8: (610, 600, 150, 190)}
-# masa: hujung mata tap, mula chuck, hujung chuck, separuh lebar (batang, chuck)
-K = lambda a, b, c, w=9, v=14: (*a, *b, *c, w, v)
-KEYS = {
- 8.7: K((250,505),(410,535),(520,550),14,20), 8.8: K((190,508),(348,540),(460,551),13,19), 9.0: K((109,519),(247,555),(358,590),11,17),
- 9.2: K((87,455),(214,482),(309,511)), 9.4: K((72,485),(191,505),(286,529)), 9.6: K((84,489),(205,506),(290,526)),
- 9.8: K((106,475),(218,492),(305,508)), 10.0: K((116,476),(237,497),(312,510)), 10.2: K((122,497),(220,511),(302,525)),
- 10.4: K((160,524),(260,540),(340,548)), 10.6: K((220,504),(321,520),(406,529)), 10.8: K((302,487),(408,504),(495,514)),
- 11.0: K((429,501),(545,519),(640,535)), 11.1: K((500,505),(610,525),(700,535)), 11.12: None,
- 13.1: None, 13.13: K((500,565),(620,610),(700,630)), 13.2: K((444,548),(560,590),(640,615)), 13.4: K((337,477),(459,519),(533,541),10,16),
- 13.6: K((299,517),(423,541),(500,560),10,16), 13.8: K((283,532),(408,562),(503,578),10,16), 14.0: K((223,456),(354,479),(452,496),10,16),
- 14.2: K((143,501),(277,493),(365,486),10,15), 14.4: K((73,522),(208,514),(264,511)), 14.6: K((40,498),(144,499),(218,495)),
- 14.8: K((44,503),(156,511),(214,512)), 15.0: K((32,491),(164,496),(222,497)),
- 15.0333: K((70,490),(163,486),(230,484)), 15.0667: K((73,491),(168,482),(231,473)), 15.1: K((84,487),(178,471),(241,462)),
- 15.1333: K((94,462),(189,444),(252,434)), 15.1667: K((94,424),(194,415),(262,410)), 15.2: K((110,383),(208,380),(285,377)),
- 15.4: K((164,342),(273,347),(342,350)), 15.6: K((172,391),(278,387),(341,383)), 15.8: K((167,473),(265,457),(328,450)),
- 16.0: K((163,554),(258,520),(319,508)), 16.2: K((164,525),(257,507),(321,493)), 16.4: K((174,599),(267,581),(325,570)),
- 16.6: K((228,726),(302,676),(341,646)), 16.8: K((330,747),(341,689),(356,631)), 16.8667: K((364,760),(358,687),(356,637)),
- 17.0: K((362,757),(349,668),(341,621)), 17.0667: K((348,741),(342,655),(330,595)), 17.2: K((343,745),(342,665),(341,605)), 17.35: K((340,710),(340,620),(340,540)), 17.37: None,
- 22.13: None, 22.15: K((330,215),(700,195),(800,190),30,40), 22.2: K((245,180),(650,162),(800,155),30,40), 22.3: K((100,350),(420,285),(560,258),22,45),
- 22.4: K((0,385),(300,338),(490,320),18,38), 22.5: K((0,482),(230,435),(400,388),26,40), 22.6: K((0,515),(216,475),(410,430),26,40),
- 22.7: K((0,510),(211,475),(403,427),26,40), 22.8: K((0,365),(202,354),(398,338),24,40), 22.9: K((0,410),(196,375),(392,355),26,40),
- 23.0: K((0,378),(184,362),(386,343),24,40), 23.1: K((0,450),(196,415),(386,383),26,40), 23.2: K((0,480),(193,444),(380,408),26,40),
- 23.3: K((0,550),(193,497),(362,456),24,38), 23.4: K((90,620),(210,568),(344,527),18,36), 23.5: K((150,650),(249,604),(344,562),18,34), 23.6: K((110,690),(275,612),(375,570),18,34),
- 23.8: K((188,625),(345,560),(440,530),16,28), 23.9: K((242,602),(400,540),(500,520),16,26), 24.0: K((285,590),(415,540),(505,518),14,26),
- 24.1: K((318,567),(445,520),(560,495),14,25), 24.2: K((342,508),(470,480),(600,465),13,24), 24.3: K((350,482),(475,457),(600,445),13,24),
- 24.4: K((365,516),(492,483),(610,465),13,24), 24.5: K((362,473),(487,448),(600,440),13,23), 24.6: K((355,466),(480,448),(590,440),12,22),
- 24.7: K((328,466),(453,454),(530,447),12,20), 24.8: K((310,473),(432,462),(480,455),11,16),
- 24.9: K((302,461),(412,455),(470,450),11,16), 25.0: K((309,444),(412,441),(463,437)), 25.2: K((326,456),(415,449),(498,441)),
- 25.4: K((318,480),(401,473),(481,465)), 25.6: K((313,510),(388,494),(459,484)), 25.8: K((303,543),(369,528),(463,512)),
- 26.3: K((292,608),(326,604),(376,598)), 26.4: K((283,622),(331,621),(397,615)), 26.65: K((299,599),(330,594),(376,594)),
- 26.9: K((272,600),(348,591),(391,586),7,12), 27.15: K((268,604),(342,593),(384,591),7,12), 27.4: K((272,589),(355,584),(389,582),7,12),
- 27.65: K((254,581),(337,581),(376,581),7,12), 27.9: K((272,581),(348,581),(391,583),7,12), 28.15: K((289,579),(369,584),(406,585),7,12),
- 28.4: K((301,596),(373,602),(415,602),7,12), 28.65: K((302,585),(381,595),(418,598),7,12), 28.9: K((309,596),(382,612),(423,615),7,12),
- 28.9333: K((314,604),(383,620),(425,624),8,12), 29.0: K((317,621),(375,631),(425,639),8,12), 29.0333: K((320,634),(377,644),(422,649),8,12),
- 29.0667: K((330,650),(381,657),(421,663),8,12), 29.1: K((341,665),(381,669),(419,672),8,12), 29.1333: K((320,674),(388,680),(425,683),8,12),
- 29.1667: K((327,684),(388,687),(430,687),8,12), 29.3: K((327,684),(388,687),(430,687),8,12)}
+REFS, MAN, KEYS = B["refs"], B.get("manual", {}), B.get("keys", {})
+_n, _d = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", RAW], text=True).strip().strip(",").split("/")
+CFR30 = abs(int(_n) / int(_d) - FPS) < .1   # sudah 30 fps → guna frame asal; selain itu tukar ke 30 fps
+START, END = B.get("start", 0.0), B.get("end", 1e9)
+within = lambda t, spans: any(a < t < b for a, b in spans)
 
 
 def reader(w, h):
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", RAW, "-fps_mode", "passthrough", "-vf", f"scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", RAW, *(["-fps_mode", "passthrough"] if CFR30 else []), "-vf", ("" if CFR30 else f"fps={FPS},") + f"scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
     while True:
         b = p.stdout.read(w * h * 3)
         if len(b) < w * h * 3: return
@@ -116,14 +98,15 @@ def fit(job):
 def main():
     if "--track" in sys.argv: track()
     tr = json.load(open(TJ)); n = len(tr)
-    good = {i: v[1] for i, v in enumerate(tr) if v[0] >= 14 and i >= 8.5 * FPS}
+    good = {i: v[1] for i, v in enumerate(tr) if v[0] >= 14 and i >= B.get("track_from", START) * FPS}
     for t, (cx, cy, rx, ry) in MAN.items(): good[int(t * FPS)] = [cx, cy, rx, 0, 0, ry]
     xs = sorted(good); E = np.array([[np.interp(i, xs, [good[x][k] for x in xs]) for k in range(6)] for i in range(n)])
     E = np.stack([np.median(E[max(0, i - 2):i + 3], axis=0) for i in range(n)])
-    # logo keluar bingkai (tapak tangan close-up)
-    a, b = max(x for x in xs if x < 19 * FPS), min(x for x in xs if x > 21 * FPS)
-    for i in range(a + 1, b):
-        E[i] = E[a] + (E[a] - E[a - 6]) / 6 * (i - a) if i - a < b - i else E[b] + (E[b] - E[b + 6]) / 6 * (b - i)
+    # logo keluar bingkai (close-up produk)
+    for g0, g1 in B.get("gaps", []):
+        a, b = max(x for x in xs if x < g0 * FPS), min(x for x in xs if x > g1 * FPS)
+        for i in range(a + 1, b):
+            E[i] = E[a] + (E[a] - E[a - 6]) / 6 * (i - a) if i - a < b - i else E[b] + (E[b] - E[b + 6]) / 6 * (b - i)
     kt = sorted(KEYS); small = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in reader(540, 960)]; jobs = {}
     for i in range(n):
         t = i / FPS; lo = [x for x in kt if x <= t + 1e-6]; hi = [x for x in kt if x > t + 1e-6]
@@ -155,8 +138,8 @@ ANG = np.linspace(0, 2 * np.pi, 72)
 
 
 def blur(t, f, e, k):
-    if t < 8.1 or e[1] + abs(e[5]) * 1.2 < 0 or e[0] - abs(e[2]) * 1.2 > 540: return f
-    s = cv2.resize(f, (540, 960), interpolation=cv2.INTER_AREA); z = 1.07 if t < 11.2 else 1.26 if 23.2 < t < 25 else 1.17 if 22.1 < t < 23.3 else 1.12
+    if t < START or t > END or e[1] + abs(e[5]) * 1.2 < 0 or e[0] - abs(e[2]) * 1.2 > 540: return f
+    s = cv2.resize(f, (540, 960), interpolation=cv2.INTER_AREA); z = next((z for a, b, z in B.get("zooms", []) if a <= t < b), B.get("zoom", 1.12))
     m = np.zeros((960, 540), np.uint8); q = e[:2] + z * (np.outer(np.cos(ANG), e[2:4]) + np.outer(np.sin(ANG), e[4:6]))
     cv2.fillPoly(m, [q.astype(np.int32)], 255)
     ycc = cv2.cvtColor(cv2.GaussianBlur(s, (5, 5), 0), cv2.COLOR_BGR2YCrCb).astype(int)
@@ -165,7 +148,7 @@ def blur(t, f, e, k):
     occ = np.zeros_like(skin)   # tangan sahaja (kawasan besar), lubang dalam diisi
     for c in cv2.findContours(skin, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0]:
         if cv2.contourArea(c) > 2500: cv2.drawContours(occ, [c], -1, 255, -1)
-    if 16.9 < t < 18.2:   # tulisan gelap melekat di tepi lengan bukan kulit
+    if within(t, B.get("arm_edge", [])):   # tulisan gelap melekat di tepi lengan bukan kulit
         edge = cv2.dilate(occ, np.ones((3, 3), np.uint8)) - cv2.erode(occ, np.ones((23, 23), np.uint8))
         occ[(edge > 0) & (ycc[..., 1] - ycc[..., 2] < 34) & (ycc[..., 0] < 75)] = 0
     if k is not None:
