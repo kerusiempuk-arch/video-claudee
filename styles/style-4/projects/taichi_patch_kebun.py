@@ -40,11 +40,11 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)])
 HOOK = dict(end=5.15, x=40, y=1010, kicker="Wellness patch", title="Tai Chi.", title_at=0.0,
             sub=[(G(("Satu ", False), ("paket", True), (",", False)), 2.30), (G(("ada ", False), ("5 patch", True), (".", False)), 3.40)])
 LABELS = [  # (mula, tamat, teks)
-    (5.24, 8.49, "cepat lenguh"),
+    (6.12, 8.49, "cepat lenguh"),
     (15.82, 20.72, "patch ni"),
 ]
 HEADLINES = [  # (mula, tamat, [("teks", hijau?)])
-    (5.24, 8.49, G(("Cepat ", False), ("lenguh?", True))),
+    (6.12, 8.49, G(("Cepat ", False), ("lenguh?", True))),
     (8.59, 10.58, G(("Pakai ", False), ("ini.", True))),
     (10.60, 11.42, G(("Sangat ", False), ("membantu", True))),
     (15.82, 18.34, G(("Guna ", False), ("banyak kali", True))),
