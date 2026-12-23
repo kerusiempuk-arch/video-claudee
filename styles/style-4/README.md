@@ -122,3 +122,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Berdiri, kepala di atas frame, beg besar dipegang di dada**: tajuk di paras dada `HEAD_Y≈800`, kad hook kiri `HOOK x=40, y≈620`. Semak snapshot.
 2. **Perkataan terpotong sebelum titik potong** ("bantal" → "ban…"): Whisper boleh tamatkan perkataan terlalu awal. Semak tenaga bunyi (RMS, langkah 0.05 s) dan mulakan `REMOVE` selepas hujung sebenar perkataan (di sini +0.3 s), kemudian transkrip semula klip potongan.
 3. **Video pendek, butang CTA < 2 s**: `TAIL = 1.5` dan mula CTA (`at` + `button_at`) sebaik ayat terakhir sebelum "Berminat…" tamat, supaya butang kelihatan ≥ 2 s.
+
+## Pelajaran (Gauge Tayar – `projects/gauge_tayar.py`)
+1. **Baju hijau (sama warna dengan aksen lime), kepala di atas frame, produk dipegang di pinggang**: tajuk di dada `HEAD_Y≈720`, **putih sahaja** (semua bahagian `False` dalam `HEADLINES`) – kata hijau hilang di atas baju. Kad hook kiri `HOOK x=40, y≈640`, kapsyen `CAPTION_Y≈1640` (kata hijau kekal di kapsyen, panel dan CTA).
+2. **Senarai panjang yang ditutup "Semua boleh."** (kereta / lori / kenderaan berat / basikal / motor) bila tajuk ✓ akan menutup produk: masukkan semuanya dalam **satu panel** "Semua **boleh.**" (sehingga 5 item muat, `01`–`05` ikut sebutan), bukan tajuk ✓ satu-satu.
+3. **Close-up produk di paras tajuk** (meter PSI): jangan letak tajuk – guna pil label ("meter psi") + kapsyen sahaja supaya produk tak tertutup.
