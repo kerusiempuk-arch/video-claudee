@@ -37,10 +37,12 @@ CAPTION_Y_PANEL = C.get("CAPTION_Y_PANEL", 1730)
 HEAD_Y = C.get("HEAD_Y", 105)
 ZOOM = C.get("ZOOM", 0.04)
 DENOISE = C.get("DENOISE", True)
-DARK_Y = C.get("DARK_Y", 100)
+DARK_Y = C.get("DARK_Y", 110)
 BRIGHTEN = C.get("BRIGHTEN", "auto")
 CAPTION_PILL = C.get("CAPTION_PILL", False)   # produk cerah/pucat → kapsyen dalam pil gelap
 CTA_DARK = C.get("CTA_DARK", False)           # produk cerah/pucat → bahagian bawah CTA lebih gelap
+SHADE = C.get("SHADE", False)                 # latar cerah/hijau → bayang gelap lembut di belakang tajuk & kapsyen (hilang semasa CTA)
+VIDEO_AT = C.get("VIDEO_AT", {})              # tiada muka: {mula segmen ASAL: mula gambar} – anjak gambar sahaja, audio kekal
 
 GREEN = "#8FD43A"
 NAVY_TOP, NAVY_BOT = "#111826", "#05090F"
@@ -388,14 +390,43 @@ def sfx_events(end):
 SFX_DUR = {}
 
 
+def video_start(a, d):
+    """Mula gambar bagi segmen yang bermula pada masa ASAL a (VIDEO_AT), kalau tiada → sama dengan audio."""
+    for k, v in VIDEO_AT.items():
+        if abs(k - a) < 0.015:
+            if v < 0 or v + d > duration(RAW):
+                sys.exit(f"VIDEO_AT {k}: gambar {v}–{v + d:.2f} di luar video")
+            return v
+    return a
+
+
+def shade_html():
+    """SHADE: jalur gelap lembut di belakang tajuk (HEAD_Y) dan kapsyen (CAPTION_Y)."""
+    if not SHADE:
+        return "", ""
+    c = lambda o: f"rgba(5,9,15,{o})"
+    h, k = HEAD_Y, CAPTION_Y
+    if h < 400:
+        head = f"linear-gradient(to bottom,{c(.78)} 0,{c(.62)} {h + 95}px,{c(0)} {h + 315}px)"
+    else:
+        head = f"linear-gradient(to bottom,{c(0)} {h - 120}px,{c(.55)} {h - 10}px,{c(.55)} {h + 110}px,{c(0)} {h + 250}px)"
+    cap = f"linear-gradient(to bottom,{c(0)} {k - 120}px,{c(.5)} {k - 10}px,{c(.5)} {k + 80}px,{c(0)} {k + 220}px)"
+    return (f'\n        <div id="shade" style="position:absolute;inset:0;background:{head},{cap}"></div>',
+            f'      tl.to("#shade", {{ opacity: 0, duration: 0.3 }}, {C["CTA"]["at"]});\n')
+
+
 def build_index(keep, end):
+    lost = [k for k in VIDEO_AT if not any(abs(k - a) < 0.015 for a, _ in keep)]
+    if lost:
+        sys.exit(f"VIDEO_AT: tiada segmen yang bermula pada {lost} – lihat senarai keep (--plan)")
+    shade, shade_js = shade_html()
     segs, auds, at = [], [], 0.0
     for i, (a, b) in enumerate(keep):
         d = round(b - a, 3)
         punch = i % 2 == 1 and PUNCH != 1.0
         style = f' style="transform:scale({PUNCH});transform-origin:50% {PUNCH_Y * 100:.0f}%"' if punch else ""
         segs.append(f'        <video id="seg{i}" class="clip seg" src="src.mp4" muted playsinline data-start="{f2(at)}" '
-                    f'data-media-start="{a}" data-duration="{d}" data-track-index="0"{style}></video>')
+                    f'data-media-start="{video_start(a, d)}" data-duration="{d}" data-track-index="0"{style}></video>')
         last = i == len(keep) - 1
         auds.append(f'      <audio id="vo{i}" src="voice.m4a" data-start="{f2(at)}" data-media-start="{a}" data-duration="{d}" '
                     f'data-volume="1" data-fade-in="0.015" data-fade-out="{0.4 if last else 0.015}" data-track-index="1"></audio>')
@@ -439,7 +470,7 @@ def build_index(keep, end):
     <!-- Style 4 (HyperFrames) – dijana oleh styles/style-4/build.py. Jangan edit tangan; ubah config projek dan bina semula. -->
     <div id="root" data-composition-id="main" data-start="0" data-duration="{f2(end)}" data-width="1080" data-height="1920">
       <div id="bg">
-{chr(10).join(segs)}
+{chr(10).join(segs)}{shade}
       </div>
 {chr(10).join(panels)}
 {host_html}
@@ -451,7 +482,7 @@ def build_index(keep, end):
     <script>
       const tl = gsap.timeline({{ paused: true }});
       tl.fromTo("#bg", {{ scale: 1 }}, {{ scale: {1 + ZOOM}, duration: {f2(end)}, ease: "none" }}, 0);
-{pjs}      window.__timelines["main"] = tl;
+{pjs}{shade_js}      window.__timelines["main"] = tl;
     </script>
   </body>
 </html>

@@ -66,6 +66,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # shot dekat tangan + produk (cara guna) → tiada HEADLINES masa itu, hanya LABELS "cara guna" + kapsyen
 # produk lutsinar → PHOTO masa produk depan baju (latar sekata); tajuk panel jangan ulang item 01
 # CAPTION_PILL = True   # produk cerah/pucat (kapsyen susah dibaca) → kapsyen dalam pil gelap
+# SHADE = True          # latar cerah/hijau di belakang tajuk & kapsyen → bayang gelap lembut (hilang semasa CTA)
+# VIDEO_AT = {5.22: 4.25}   # TIADA MUKA sahaja: {mula segmen ASAL (--plan): mula gambar} – produk yang nampak = yang disebut; audio kekal
 # CTA_DARK = True       # produk cerah/pucat → bahagian bawah CTA lebih gelap
 # kepala bergerak naik ke tajuk → tamatkan tajuk (dan pil label) awal / lewatkan tajuk seterusnya; kapsyen teruskan
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel

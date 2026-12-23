@@ -191,3 +191,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 2. **Jeda boleh berada di TENGAH perkataan** ("ba-sah", "da-patkan"): Whisper masih menulis "basah" walaupun "-sah" dah terpotong. Semak RMS (0.02 s) di setiap titik potong, termasuk potongan auto; kalau auto memotong suku kata → `MIN_SILENCE = 0.6` dan buang jeda secara manual dalam `REMOVE`.
 3. **Sebutan berulang** ("haa… tengok-tengok"): buang bunyi yang terputus dan ulangannya, simpan **satu** sebutan yang jelas (bandingkan transkrip setiap versi); kemas kini kapsyen ("Tengok,").
 4. **Kepala bergerak naik ke tajuk**: semak tajuk pada beberapa frame (bukan satu sahaja); tamatkan tajuk awal / lewatkan tajuk seterusnya, kapsyen teruskan. Potongan berubah → punch-in bertukar segmen, jadi semak semula semua tajuk.
+
+## Pelajaran (Pewangi Poket 5 bau – `projects/pewangi_poket.py`)
+1. **Tiada muka, produk bertukar sambil disebut** (sebut "rose" tapi pek seterusnya dah nampak): `VIDEO_AT = {mula segmen ASAL: mula gambar}` anjak gambar sahaja, suara kekal – pek yang nampak = bau yang disebut. Cari masa pek jelas di depan (semak frame setiap ~0.2 s). Boleh juga untuk segmen akhir kalau produk turun dari frame sebelum CTA tamat. **Jangan guna bila muka nampak** (bibir tak sepadan).
+2. **Latar cerah / hijau di belakang teks** (bekas hijau, meja cerah): `SHADE = True` – bayang gelap lembut di belakang tajuk & kapsyen ikut `HEAD_Y`/`CAPTION_Y`, hilang semasa CTA. Lalai mati.
+3. **Footage malam YAVG 104 masih nampak kusam**: had cerah auto `DARK_Y` kini 110 (dulu 100). Terlalu pudar → `DARK_Y = 100` atau `BRIGHTEN` dalam config projek.

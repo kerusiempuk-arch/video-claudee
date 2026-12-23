@@ -11,9 +11,8 @@ REMOVE = [
 SRC_END = 32.85       # bunyi di hujung video dibuang
 TAIL = 0.65
 PUNCH_Y = 0.5         # tiada muka (tangan + produk)
-DARK_Y = 110          # footage malam YAVG 104 -> cerahkan sikit
+SHADE = True          # latar ada bekas hijau/putih, meja cerah
 # Gambar dianjak (audio kekal) supaya pek yang nampak = bau yang disebut; {mula segmen ASAL: mula gambar}.
-# Dipakai oleh pewangi_poket_video.py SELEPAS build.py
 VIDEO_AT = {3.54: 2.92, 5.22: 4.25, 6.64: 5.62, 8.36: 7.66, 27.12: 26.52}
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
