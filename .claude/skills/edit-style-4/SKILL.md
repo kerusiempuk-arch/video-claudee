@@ -80,6 +80,10 @@ Then fill (all overlay times = CUT times):
 - Green shirt (same colour as the lime accent), head at the top, product held at the waist → headlines on the chest `HEAD_Y≈720` in **white only** (every part `False` in `HEADLINES`; lime words vanish on the shirt), `HOOK x=40, y≈640`, `CAPTION_Y≈1640`.
 - Long list closed by "Semua boleh." (kereta / lori / kenderaan berat / basikal / motor) where ✓ headlines would cover the product → put it all in ONE panel "Semua **boleh.**" (up to 5 items fit), not one ✓ headline each.
 - Close-up where the headline would cover the product (e.g. the meter face) → no headline there; label pill + caption only.
+- Close-up of hands + product (showing how to use it) → no `HEADLINES` during that shot, only the "cara guna" label pill + captions, so buttons/seal stay visible.
+- Standing, head near the top, product held at waist level → `HEAD_Y≈640`, `HOOK x=40, y≈640`, `CAPTION_Y≈1500`; show label pills only when the head isn't in the top-left corner.
+- Transparent product → take `PHOTO` while it is held in front of the shirt (plain background), ~4:3 crop with the whole product inside; leaves/ground behind it hide its shape.
+- Panel title must not repeat item 01: title = the result ("Boleh **cas.**"), items = the details (Tak payah buka / Kabel belah bawah / Ada seal).
 - A sentence repeated with a different ending ("Dia ada dua jenis. Dia lepe, dekatlah." / "…dia leper dan dia bunga.") → keep the complete take.
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf

@@ -61,6 +61,9 @@ LABEL_Y = 46          # pil mono kiri atas
 # kepala di kiri/tengah, ruang atas sempit → HOOK x≈560 y≈14 (tajuk pendek sahaja)
 # kepala naik kemudian dalam video → tamatkan pil label sebelum itu (jangan kena rambut)
 # kad/produk putih dibuka di riba → CAPTION_Y≈1740 (1640 bertindih kad)
+# berdiri, kepala dekat atas, produk di paras pinggang → HEAD_Y≈640, HOOK x=40 y≈640, CAPTION_Y≈1500
+# shot dekat tangan + produk (cara guna) → tiada HEADLINES masa itu, hanya LABELS "cara guna" + kapsyen
+# produk lutsinar → PHOTO masa produk depan baju (latar sekata); tajuk panel jangan ulang item 01
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
 PHOTO = dict(at=0.0, crop=(40, 830, 1000, 760))   # gambar produk (masa ASAL, crop dalam 1080×1920); sepasang tegak (kasut) → ≈900×1000
 G = lambda *p: list(p)   # [("teks", hijau?)]

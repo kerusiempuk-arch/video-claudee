@@ -179,3 +179,9 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Baju cerah (biru/putih) + tajuk di dada**: kecerahan auto (exposure) buat kata hijau pudar → `BRIGHTEN = dict(shadows=0.30, blacks=0.08)` (cerahkan bahagian gelap sahaja) bila footage hanya gelap sedikit (YAVG ~90–100).
 2. **Produk putih / kad dibuka di riba** (sampai y ~1700): `CAPTION_Y≈1740` supaya kapsyen kurang bertindih dengan kad. Semak snapshot.
 3. **Produk dipegang di kanan semasa CTA**: naikkan gambar produk `photo_y≈560` supaya kurang menutup produk di tangan – pastikan tak kena muka.
+
+## Pelajaran (Sarung Telefon kalis hujan – `projects/sarung_telefon_hujan.py`)
+1. **Shot dekat tangan + produk (tunjuk cara guna)**: tiada `HEADLINES` semasa shot itu – hanya pil label "cara guna" + kapsyen, supaya butang/seal tak tertutup.
+2. **Berdiri, kepala dekat atas frame, produk dipegang di paras pinggang**: tajuk di dada `HEAD_Y≈640`, kad hook kiri `HOOK x=40, y≈640`, kapsyen `CAPTION_Y≈1500`. Pil label hanya bila kepala tiada di bucu kiri atas. Semak snapshot.
+3. **Produk lutsinar**: ambil `PHOTO` masa produk dipegang depan baju (latar sekata), crop ~4:3 dengan seluruh produk di dalam – latar daun/tanah buat bentuknya hilang.
+4. **Tajuk panel jangan ulang item 01**: tajuk = hasil ("Boleh **cas.**"), senarai = butiran ("Tak payah **buka**" / "Kabel **belah bawah**" / "Ada **seal**").
