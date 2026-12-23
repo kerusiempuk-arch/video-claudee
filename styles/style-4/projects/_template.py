@@ -1,6 +1,8 @@
 # <Nama produk> (Drive <id>)
+# jenama lain di latar (baldi cat, botol) → kaburkan dahulu: styles/style-4/tools/blur_label.py
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
+    # arahan kepada jurukamera di awal ("dekat… fokus") → buang, mula pada ayat produk pertama
     # bunyi angin luar rumah → jeda senyap tak dikesan auto: buang jeda secara manual di sini
     # bunyi barang berlaga antara ayat ("BUNYI PENDEK?", tiada perkataan dalam transkrip ASAL) → buang di sini
     # CTA diulang beberapa kali → simpan ambilan TERAKHIR yang terus ke "dapatkan di beg kuning"
@@ -43,6 +45,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # duduk atas produk, kepala di atas frame → HEAD_Y≈640, HOOK x=40 y≈880 (y 1150 kena kapsyen 1380)
 # berdiri, kepala di atas, produk dipegang ke kanan + punch-in (dagu ~780) → HEAD_Y≈870, HOOK x=40 y≈880
 # kepala di bucu atas + produk dipegang di dada → HEAD_Y≈1450 (bawah produk), CAPTION_Y≈1640, HOOK x=40 y≈1250
+# berdiri di KANAN, produk besar di kiri → HOOK x=40 y≈470, HEAD_Y≈560 (bawah dagu)
+# babak akhir diambil dari jauh → CTA photo_y≈1130 (paras pinggang, tak kena dagu)
 # berdiri, alat kecil dipegang di dada/pinggang → HEAD_Y≈1400, CAPTION_Y≈1580, HOOK x=40 y≈1120, CTA photo_y≈860
 # hook pendek terus senarai kegunaan → 2 kegunaan pertama dalam HOOK sub, seterusnya tajuk ✓
 # kepala di tengah frame + ada ruang atas → HOOK x≈300 y≈30 (tengah atas; x 560 tajuk terkeluar skrin)

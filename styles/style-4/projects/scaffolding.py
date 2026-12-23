@@ -1,6 +1,8 @@
 # Scaffolding / staging (Drive 12y9SeyfVTCNGWE0e0B1WzEJQ_z7uiyQ6)
 # DILULUSKAN & dirender akhir (final.mp4 + cover.png + cover2.png)
-# Label jenama pada baldi cat dikaburkan dahulu (raw_blur.mp4): ASAL 33.0–34.9 s & 41.65 s–tamat
+# Label jenama pada baldi cat dikaburkan dahulu → raw_blur.mp4 jadi RAW build.py & cover.py:
+#   blur_label.py raw.mp4 raw_blur.mp4 chk.jpg --scene 33.0,34.9,34.23:200,1420,330,330:165,1812,600,220 \
+#     --scene 41.45,99,42.5:285,1440,300,130:280,1600,310,270 --fix 41.64,41.74:200,1700,420,330
 REMOVE = [
     (0.00, 14.36),   # arahan kepada jurukamera ("dekat… fokus") + "nah"
     (21.05, 21.72),  # "okey"

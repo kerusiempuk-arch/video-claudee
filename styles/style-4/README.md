@@ -168,3 +168,9 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 2. **Kepala di kiri/tengah, ruang atas sempit**: kad hook kanan atas `HOOK x≈560, y≈14` (tajuk pendek sahaja). Semak saat pertama.
 3. **Kepala naik kemudian dalam video**: tamatkan pil label sebelum itu supaya tak kena rambut.
 4. **Masih bercakap selepas "beg kuning"**: senyapkan audio selepas perkataan itu dalam salinan video mentah (`raw_m.mp4`, arahan dalam config) sebelum build.
+
+## Pelajaran (Scaffolding / Staging – `projects/scaffolding.py`)
+1. **Jenama lain di latar** (baldi cat): kaburkan tanpa perlu disuruh – `tools/blur_label.py` (jejak objek itu sendiri), kemudian guna fail kabur sebagai RAW untuk build + cover. Semak setiap babak yang disimpan, PiP panel, cover dan saat kamera zoom (`--fix`).
+2. **Arahan kepada jurukamera di awal** ("dekat… fokus"): buang terus, video bermula pada ayat produk pertama.
+3. **Berdiri di kanan, produk besar di kiri**: kad hook kiri paras dada `HOOK x=40, y≈470`, tajuk bawah dagu `HEAD_Y≈560`. Di `y=110` kad hook kena cermin mata bila kamera bergerak.
+4. **Babak akhir diambil dari jauh**: gambar produk CTA pada 680 kena dagu → `photo_y≈1130` (paras pinggang).
