@@ -174,3 +174,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 2. **Arahan kepada jurukamera di awal** ("dekat… fokus"): buang terus, video bermula pada ayat produk pertama.
 3. **Berdiri di kanan, produk besar di kiri**: kad hook kiri paras dada `HOOK x=40, y≈470`, tajuk bawah dagu `HEAD_Y≈560`. Di `y=110` kad hook kena cermin mata bila kamera bergerak.
 4. **Babak akhir diambil dari jauh**: gambar produk CTA pada 680 kena dagu → `photo_y≈1130` (paras pinggang).
+
+## Pelajaran (Pelekat Cicak – `projects/pelekat_cicak.py`)
+1. **Baju cerah (biru/putih) + tajuk di dada**: kecerahan auto (exposure) buat kata hijau pudar → `BRIGHTEN = dict(shadows=0.30, blacks=0.08)` (cerahkan bahagian gelap sahaja) bila footage hanya gelap sedikit (YAVG ~90–100).
+2. **Produk putih / kad dibuka di riba** (sampai y ~1700): `CAPTION_Y≈1740` supaya kapsyen kurang bertindih dengan kad. Semak snapshot.
+3. **Produk dipegang di kanan semasa CTA**: naikkan gambar produk `photo_y≈560` supaya kurang menutup produk di tangan – pastikan tak kena muka.
