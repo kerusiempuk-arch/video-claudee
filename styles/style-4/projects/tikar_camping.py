@@ -1,5 +1,4 @@
 # Tikar Camping (Drive 1wVNyzt2ygCl9j3NlNm9ksjXYnrWQpAKM)
-# Selepas build.py, jalankan projects/tikar_camping_post.sh <work_dir> (kapsyen berlatar gelap – kain hijau pucat)
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (0.0, 2.08),     # sebelum mula + "haa" sebelum "tikar"
@@ -22,6 +21,8 @@ PUNCH_Y = 0.12       # kepala dekat atas: punch-in jangan naikkan kepala ke taju
 # ---------- overlay – masa ikut video SELEPAS dipotong
 END = 21.23
 HEAD_Y = 86
+CAPTION_PILL = True  # kain hijau pucat → kapsyen berlatar gelap
+CTA_DARK = True
 PHOTO = dict(at=16.0, crop=(0, 200, 1080, 820))   # owner + tikar terbentang (masa ASAL)
 G = lambda *p: list(p)
 CAPTIONS = [

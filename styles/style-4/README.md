@@ -122,3 +122,72 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Berdiri, kepala di atas frame, beg besar dipegang di dada**: tajuk di paras dada `HEAD_Y≈800`, kad hook kiri `HOOK x=40, y≈620`. Semak snapshot.
 2. **Perkataan terpotong sebelum titik potong** ("bantal" → "ban…"): Whisper boleh tamatkan perkataan terlalu awal. Semak tenaga bunyi (RMS, langkah 0.05 s) dan mulakan `REMOVE` selepas hujung sebenar perkataan (di sini +0.3 s), kemudian transkrip semula klip potongan.
 3. **Video pendek, butang CTA < 2 s**: `TAIL = 1.5` dan mula CTA (`at` + `button_at`) sebaik ayat terakhir sebelum "Berminat…" tamat, supaya butang kelihatan ≥ 2 s.
+
+## Pelajaran (Gauge Tayar – `projects/gauge_tayar.py`)
+1. **Baju hijau (sama warna dengan aksen lime), kepala di atas frame, produk dipegang di pinggang**: tajuk di dada `HEAD_Y≈720`, **putih sahaja** (semua bahagian `False` dalam `HEADLINES`) – kata hijau hilang di atas baju. Kad hook kiri `HOOK x=40, y≈640`, kapsyen `CAPTION_Y≈1640` (kata hijau kekal di kapsyen, panel dan CTA).
+2. **Senarai panjang yang ditutup "Semua boleh."** (kereta / lori / kenderaan berat / basikal / motor) bila tajuk ✓ akan menutup produk: masukkan semuanya dalam **satu panel** "Semua **boleh.**" (sehingga 5 item muat, `01`–`05` ikut sebutan), bukan tajuk ✓ satu-satu.
+3. **Close-up produk di paras tajuk** (meter PSI): jangan letak tajuk – guna pil label ("meter psi") + kapsyen sahaja supaya produk tak tertutup.
+
+## Pelajaran (Drain Sink Double Bowl – `projects/drain_double_bowl.py`)
+1. **Berdiri, kepala dekat atas frame, produk panjang dipegang di pinggang** (dada kosong): tajuk di dada `HEAD_Y≈640`, kad hook di bawah produk `HOOK x=40, y≈1220`, kapsyen `CAPTION_Y≈1640`. Semak snapshot.
+2. **Cover bila produk di pinggang**: turunkan blok teks ke `y≈1180` dalam dict `COVERS` supaya seluruh produk nampak.
+3. **"Okay" sebelum perkataan lain** ("okay, lutsinar"): perkataan boleh bermula lebih awal daripada masa Whisper ("lut-" hampir terbuang). Uji klip pendek dari 2–3 titik mula + RMS, tamatkan `REMOVE` sebelum mula sebenar perkataan, kemudian transkrip semula klip potongan.
+
+## Pelajaran (Tisu Gantung – `projects/tisu_gantung.py`)
+1. **Berdiri, kepala dekat atas frame, produk dipegang di kedua-dua tangan (paras pinggang)**: tajuk di dada `HEAD_Y≈720` (atas produk), kad hook kiri `HOOK x=40, y≈700`, kapsyen di bawah produk `CAPTION_Y≈1640`. Semak snapshot.
+2. **Cover bila produk di paras pinggang**: turunkan blok teks ke `y≈1180` dalam dict `COVERS` (lalai 1090) supaya produk lebih nampak; jangan lebih rendah – terkeluar zon 3:4.
+3. **Banding kuantiti dengan produk biasa** ("tisu biasa satu pek 1,000 saja"): tajuk "Tisu **biasa?**" → "**1,000** saja ✗", kemudian panel "Sangat **berbaloi.**" menjawab dengan kuantiti produk kita (Harga murah / Satu pek 1,500 pieces / Satu kotak 6 pek).
+
+## Pelajaran (Portable Toilet baldi – `projects/portable_toilet_baldi.py`)
+1. **Potongan jangan terlalu rapat** (owner: "sangat sesuai sebutan tak habis"): templat kini `PAD = 0.12`, `MIN_SILENCE = 0.36`; `REMOVE` selepas hujung ayat bermula ~0.2 s selepas perkataan terakhir supaya ada nafas sebelum ayat baru. Projek lama kekal dengan nilai lalai build.py (0.06 / 0.30).
+2. **SFX jangan tutup ayat penting**: `SFX_QUIET = [(mula, tamat)]` – tiada whoosh/pop bermula dalam julat itu.
+3. **Bayang teks tajuk + kapsyen lebih gelap** (lalai build.py) – terbaca atas produk putih / latar cerah. Ubah per video dengan `TXT_SHADOW`.
+4. **Pil label di bawah tajuk**: mencangkung, kepala di kanan dengan sedikit ruang di atas → `HEAD_Y≈80`, `LABEL_Y≈160`, `HOOK x=20, y≈110`, `CAPTION_Y≈1640`. Semak snapshot.
+5. **Dua kereta di latar**: `tools/blur_plates.py` (ulang `--box` untuk setiap plat) – jejak latar, semua plat kabur serentak.
+6. **Bunyi selepas "beg kuning"** boleh jadi kamera dipegang sahaja → semak transkrip klip pendek, potong dengan `SRC_END`.
+
+## Pelajaran (Atap Nipah Tiruan – `projects/atap_tiruan.py`)
+1. **Bunyi pendek selepas jeda kecil boleh jadi suku kata, bukan "nah/ha/okay"**: "me-**ter**" (3 meter, 0.5 meter) dan "**gan**-tung" terpotong kerana jeda ~0.15 s sebelum "t"/"g". Sebelum buang, semak spektrogram video ASAL (`ffmpeg showspectrumpic`): letusan jalur lebar tegak di awal bunyi = konsonan t/k/g, jadi mungkin sambungan perkataan. Banding juga transkrip klip pendek **dengan** dan **tanpa** bunyi itu; perkataan mesti lengkap selepas dipotong. Ragu-ragu → jangan potong.
+2. **Baju hijau (atau latar hijau terang) di belakang tajuk**: teks hijau lime tenggelam → tajuk putih, **✓ sahaja hijau** (`G(("Gazebo", False), (" ✓", True))`). Kapsyen atas barang biru/terang pun putih.
+3. **Produk tergantung di pagar / paras pinggang, orang berdiri**: tajuk di bawah produk `HEAD_Y≈1450`, kapsyen `CAPTION_Y≈1640`, kad hook kiri bawah `HOOK x=40, y≈1290`, CTA `y≈1230`. Pil label dibuang pada shot kepala tinggi (pil kena kepala).
+
+## Pelajaran (Tai Chi Wellness Patch di kebun – `projects/taichi_patch_kebun.py`)
+1. **Berdiri di luar rumah (seluruh badan), produk dipegang di paras perut**: tajuk di dada `HEAD_Y≈520` (640 bertindih produk), kad hook kiri bawah `HOOK x=40, y≈1010`, kapsyen kekal 1380. Semak snapshot.
+2. **Kepala lebih rendah dalam satu shot** (tajuk kena dagu): mulakan tajuk + pil label pada potongan shot berikutnya, bukan pada perkataan pertama ayat. Semak pratonton setiap 0.5 s, bukan beberapa snapshot sahaja.
+3. **Kapsyen atas rumput / ranting**: kata kunci hijau susah dibaca → guna putih (`False`) untuk perkataan yang jatuh di atas latar itu; hijau hanya di atas baju / seluar / panel.
+4. **Perkataan tergantung separuh** ("Wellne– Wellness"): Whisper gabungkan jadi satu perkataan [PANJANG] → semak RMS / spektrogram video ASAL, buang yang separuh, simpan yang penuh.
+5. **Hujung perkataan sebelum "okey"** ("memban-tu, okey"): jeda pendek sebelum suku kata akhir bukan hujung perkataan → semak RMS dan mula `REMOVE` selepas suku kata akhir.
+
+## Pelajaran (Pisau Pengupas – `projects/pisau_pengupas.py`)
+1. **Berdiri, alat kecil dipegang di dada DAN pinggang (y ~550–1330)**: tajuk dan kapsyen di bawah tangan – `HEAD_Y≈1400`, `CAPTION_Y≈1580`, kad hook `HOOK x=40, y≈1120`. Di `HEAD_Y` 1190 tajuk menutup alat bila ia diturunkan ke pinggang. Semak snapshot.
+2. **Gambar produk CTA menutup alat yang dipegang** (lalai `photo_y` 680): turunkan ke `photo_y≈860`.
+3. **Hook pendek (~2.7 s) yang terus menyebut senarai kegunaan**: dua kegunaan pertama masuk `sub` kad hook ("Kupas **kulit** · potong **buah**"), kegunaan seterusnya jadi tajuk ✓ ("Buka **botol** ✓"), ditutup "Semua **boleh.**" kalau disebut.
+
+## Pelajaran (Fail A4 Berzip – `projects/fail_zip.py`)
+1. **Perkataan pertama video**: bunyi pendek dan perlahan di awal boleh jadi nama produk ("Fail"), bukan "haa" – Whisper kadang-kadang tak menulisnya. Jangan buang berdasarkan RMS sahaja; tanya owner kalau tak pasti. Kalau perlahan, kuatkan dalam salinan video mentah (+9 dB pada perkataan itu) dan letak `HOOK title_at` dalam jeda selepasnya supaya "pop" tak menutupnya.
+2. **Kepala di kiri/tengah, ruang atas sempit**: kad hook kanan atas `HOOK x≈560, y≈14` (tajuk pendek sahaja). Semak saat pertama.
+3. **Kepala naik kemudian dalam video**: tamatkan pil label sebelum itu supaya tak kena rambut.
+4. **Masih bercakap selepas "beg kuning"**: senyapkan audio selepas perkataan itu dalam salinan video mentah (`raw_m.mp4`, arahan dalam config) sebelum build.
+
+## Pelajaran (Scaffolding / Staging – `projects/scaffolding.py`)
+1. **Jenama lain di latar** (baldi cat): kaburkan tanpa perlu disuruh – `tools/blur_label.py` (jejak objek itu sendiri), kemudian guna fail kabur sebagai RAW untuk build + cover. Semak setiap babak yang disimpan, PiP panel, cover dan saat kamera zoom (`--fix`).
+2. **Arahan kepada jurukamera di awal** ("dekat… fokus"): buang terus, video bermula pada ayat produk pertama.
+3. **Berdiri di kanan, produk besar di kiri**: kad hook kiri paras dada `HOOK x=40, y≈470`, tajuk bawah dagu `HEAD_Y≈560`. Di `y=110` kad hook kena cermin mata bila kamera bergerak.
+4. **Babak akhir diambil dari jauh**: gambar produk CTA pada 680 kena dagu → `photo_y≈1130` (paras pinggang).
+
+## Pelajaran (Pelekat Cicak – `projects/pelekat_cicak.py`)
+1. **Baju cerah (biru/putih) + tajuk di dada**: kecerahan auto (exposure) buat kata hijau pudar → `BRIGHTEN = dict(shadows=0.30, blacks=0.08)` (cerahkan bahagian gelap sahaja) bila footage hanya gelap sedikit (YAVG ~90–100).
+2. **Produk putih / kad dibuka di riba** (sampai y ~1700): `CAPTION_Y≈1740` supaya kapsyen kurang bertindih dengan kad. Semak snapshot.
+3. **Produk dipegang di kanan semasa CTA**: naikkan gambar produk `photo_y≈560` supaya kurang menutup produk di tangan – pastikan tak kena muka.
+
+## Pelajaran (Sarung Telefon kalis hujan – `projects/sarung_telefon_hujan.py`)
+1. **Shot dekat tangan + produk (tunjuk cara guna)**: tiada `HEADLINES` semasa shot itu – hanya pil label "cara guna" + kapsyen, supaya butang/seal tak tertutup.
+2. **Berdiri, kepala dekat atas frame, produk dipegang di paras pinggang**: tajuk di dada `HEAD_Y≈640`, kad hook kiri `HOOK x=40, y≈640`, kapsyen `CAPTION_Y≈1500`. Pil label hanya bila kepala tiada di bucu kiri atas. Semak snapshot.
+3. **Produk lutsinar**: ambil `PHOTO` masa produk dipegang depan baju (latar sekata), crop ~4:3 dengan seluruh produk di dalam – latar daun/tanah buat bentuknya hilang.
+4. **Tajuk panel jangan ulang item 01**: tajuk = hasil ("Boleh **cas.**"), senarai = butiran ("Tak payah **buka**" / "Kabel **belah bawah**" / "Ada **seal**").
+
+## Pelajaran (Tikar Camping – `projects/tikar_camping.py`)
+1. **Produk cerah/pucat memenuhi frame** (tulisan putih/hijau susah dibaca): `CAPTION_PILL = True` (kapsyen dalam pil gelap) dan `CTA_DARK = True` (bahagian bawah CTA lebih gelap). Lalai kedua-duanya mati – video biasa kekal rupa asal.
+2. **Jeda boleh berada di TENGAH perkataan** ("ba-sah", "da-patkan"): Whisper masih menulis "basah" walaupun "-sah" dah terpotong. Semak RMS (0.02 s) di setiap titik potong, termasuk potongan auto; kalau auto memotong suku kata → `MIN_SILENCE = 0.6` dan buang jeda secara manual dalam `REMOVE`.
+3. **Sebutan berulang** ("haa… tengok-tengok"): buang bunyi yang terputus dan ulangannya, simpan **satu** sebutan yang jelas (bandingkan transkrip setiap versi); kemas kini kapsyen ("Tengok,").
+4. **Kepala bergerak naik ke tajuk**: semak tajuk pada beberapa frame (bukan satu sahaja); tamatkan tajuk awal / lewatkan tajuk seterusnya, kapsyen teruskan. Potongan berubah → punch-in bertukar segmen, jadi semak semula semua tajuk.
