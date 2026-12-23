@@ -192,6 +192,8 @@ def fade_js(sel, a0, a1, fin, fout, extra_from="", extra_to=""):
 
 
 TXT_SHADOW = "0 2px 10px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.6)"
+# tajuk + kapsyen atas footage: lebih gelap supaya terbaca atas produk putih / latar cerah
+FOOT_SHADOW = C.get("TXT_SHADOW", "0 0 5px rgba(0,0,0,.95), 0 2px 16px rgba(0,0,0,.9)")
 
 
 def build_overlays(end):
@@ -210,7 +212,7 @@ def build_overlays(end):
       color: #fff; white-space: nowrap; }}
     .lab i {{ width: 10px; height: 10px; border-radius: 5px; background: {GREEN}; }}
     .hl {{ position: absolute; left: 0; width: 1080px; top: {HEAD_Y - 60}px; height: 120px; display: flex; justify-content: center;
-      align-items: center; font: 800 {C.get('HEAD_PX', 84)}px "S4 Sans"; letter-spacing: -2px; color: #fff; white-space: nowrap; text-shadow: {TXT_SHADOW}; }}"""
+      align-items: center; font: 800 {C.get('HEAD_PX', 84)}px "S4 Sans"; letter-spacing: -2px; color: #fff; white-space: nowrap; text-shadow: {FOOT_SHADOW}; }}"""
     # hook
     sub_html = " ".join(f'<span id="hk-s{i}">{rich(p)}</span>' for i, (p, _) in enumerate(H["sub"]))
     body.append(f'    <div id="hk" class="clip" data-start="0" data-duration="{f2(H["end"])}">'
@@ -238,7 +240,7 @@ def build_captions(caps, panels):
     css = f"""
     .cap {{ position: absolute; left: 0; width: 1080px; height: 90px; display: flex; justify-content: center;
       align-items: center; gap: 0.28em; font: 700 52px "S4 Sans"; white-space: nowrap; }}
-    .cw {{ display: inline-block; color: #fff; text-shadow: {TXT_SHADOW}; }}
+    .cw {{ display: inline-block; color: #fff; text-shadow: {FOOT_SHADOW}; }}
     .cw.hi {{ color: {GREEN}; }}"""
     for i, (g_end, words) in enumerate(caps):
         g0 = words[0][1]
@@ -364,6 +366,9 @@ def sfx_events(end):
         ev += [(p["start"], wh, 0.55)] + [(at, "click", 0.6) for at, *_ in p["items"]]
     ev += [(CTA["at"], wh, 0.5), (CTA.get("button_at", CTA["at"] + 0.6), "ding", 0.5)]
     ev += [tuple(e) for e in C.get("EXTRA_SFX", [])]
+    # SFX_QUIET = [(mula, tamat)]: ayat penting → tiada SFX bermula di situ
+    quiet = C.get("SFX_QUIET", [])
+    ev = [e for e in ev if not any(q0 <= e[0] < q1 for q0, q1 in quiet)]
     ev = sorted((max(0.0, t), n, v) for t, n, v in ev if t < end)
     out = []   # buang SFX yang terlalu rapat (< 0.12 s)
     for e in ev:
