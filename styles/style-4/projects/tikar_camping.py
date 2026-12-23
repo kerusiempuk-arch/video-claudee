@@ -45,7 +45,7 @@ CAPTIONS = [
 HOOK = dict(end=2.59, x=40, y=640, kicker="Untuk camping", title="Tikar.", title_at=0.05,
             sub=[(G(("Sangat ", False), ("besar", True), (" saiz dia.", False)), 1.37)])
 LABELS = [
-    (11.76, 15.02, "sesuai"),
+    (11.76, 14.60, "sesuai"),
 ]
 HEADLINES = [
     (2.63, 3.91, G(("Hujung ", False), ("minggu.", True))),
@@ -53,8 +53,8 @@ HEADLINES = [
     (5.07, 6.13, G(("Bawa ", False), ("keluarga", True), (" ✓", False))),
     (6.17, 7.97, G(("Sangat ", False), ("senang.", True))),
     (11.76, 13.52, G(("Hidangan", True), (" ✓", False))),
-    (13.56, 15.02, G(("Anak-anak", True), (" ✓", False))),
-    (15.06, 16.58, G(("Senang ", False), ("kemas", True), (" ✓", False))),
+    (13.56, 14.60, G(("Anak-anak", True), (" ✓", False))),
+    (15.42, 16.66, G(("Senang ", False), ("kemas", True), (" ✓", False))),
     (16.72, 18.08, G(("Pelbagai ", False), ("warna.", True))),
 ]
 PANELS = [
