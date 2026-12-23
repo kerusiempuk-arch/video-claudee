@@ -1,7 +1,5 @@
 # Portable Toilet – baldi + penutup (Drive 1dn4OVq-42mHhvHlqVZnmVqWSIZL4Wh1X)
-# RAW = raw_blur.mp4: plat kereta biru + perak di latar dikaburkan (jejak ORB) sebelum build
-# Selepas build (video ni sahaja – tandas putih/simen cerah): gelapkan bayang teks tajuk + kapsyen
-#   sed -i 's/text-shadow: 0 2px 10px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.6)/text-shadow: 0 0 5px rgba(0,0,0,.95), 0 2px 16px rgba(0,0,0,.9)/' <hf>/compositions/{captions,overlays}.html
+# RAW = raw_blur.mp4 – plat kereta biru + perak di latar: tools/blur_plates.py --ref 24.5 --bg 40,60,600,390 --box 459,339,64,30 --box 226,367,42,30
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (6.58, 7.34),    # "haa"
@@ -71,7 +69,7 @@ PANELS = [
 CTA = dict(at=25.62, y=1150, kicker="TANDAS MUDAH ALIH", name=[G(("Portable", False)), G(("Toilet", True))],
            desc=G(("Siap ", False), ("baldi", True), (" · sesuai untuk orang uzur.", False)),
            button="Tekan beg kuning", button_at=26.36, photo_w=300, photo_h=290)
-EXTRA_SFX = [(9.15, "click", 0.0)]   # senyapkan whoosh atas "sangat sesuai" (SFX < 0.12 s selepasnya dibuang)
+SFX_QUIET = [(9.10, 9.90)]   # tiada whoosh atas "sangat sesuai"
 COVERS = [  # at = masa video ASAL
     dict(at=34.5, label="tandas mudah alih", kicker="Sesuai untuk orang uzur", name=[G(("Portable", False)), G(("Toilet", True))],
          points=[G(("Siap ", False), ("baldi", True)), G(("Mudah ", False), ("alih", True))]),

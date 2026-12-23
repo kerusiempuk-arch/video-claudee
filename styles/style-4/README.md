@@ -137,3 +137,11 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Berdiri, kepala dekat atas frame, produk dipegang di kedua-dua tangan (paras pinggang)**: tajuk di dada `HEAD_Y≈720` (atas produk), kad hook kiri `HOOK x=40, y≈700`, kapsyen di bawah produk `CAPTION_Y≈1640`. Semak snapshot.
 2. **Cover bila produk di paras pinggang**: turunkan blok teks ke `y≈1180` dalam dict `COVERS` (lalai 1090) supaya produk lebih nampak; jangan lebih rendah – terkeluar zon 3:4.
 3. **Banding kuantiti dengan produk biasa** ("tisu biasa satu pek 1,000 saja"): tajuk "Tisu **biasa?**" → "**1,000** saja ✗", kemudian panel "Sangat **berbaloi.**" menjawab dengan kuantiti produk kita (Harga murah / Satu pek 1,500 pieces / Satu kotak 6 pek).
+
+## Pelajaran (Portable Toilet baldi – `projects/portable_toilet_baldi.py`)
+1. **Potongan jangan terlalu rapat** (owner: "sangat sesuai sebutan tak habis"): templat kini `PAD = 0.12`, `MIN_SILENCE = 0.36`; `REMOVE` selepas hujung ayat bermula ~0.2 s selepas perkataan terakhir supaya ada nafas sebelum ayat baru. Projek lama kekal dengan nilai lalai build.py (0.06 / 0.30).
+2. **SFX jangan tutup ayat penting**: `SFX_QUIET = [(mula, tamat)]` – tiada whoosh/pop bermula dalam julat itu.
+3. **Bayang teks tajuk + kapsyen lebih gelap** (lalai build.py) – terbaca atas produk putih / latar cerah. Ubah per video dengan `TXT_SHADOW`.
+4. **Pil label di bawah tajuk**: mencangkung, kepala di kanan dengan sedikit ruang di atas → `HEAD_Y≈80`, `LABEL_Y≈160`, `HOOK x=20, y≈110`, `CAPTION_Y≈1640`. Semak snapshot.
+5. **Dua kereta di latar**: `tools/blur_plates.py` (ulang `--box` untuk setiap plat) – jejak latar, semua plat kabur serentak.
+6. **Bunyi selepas "beg kuning"** boleh jadi kamera dipegang sahaja → semak transkrip klip pendek, potong dengan `SRC_END`.

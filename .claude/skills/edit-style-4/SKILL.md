@@ -10,7 +10,7 @@ Cutting, voice cleaning (RNNoise, −14 LUFS) and brightness are the same as Sty
 
 ## Standing rules
 - Cut fillers ("aa", "okay", "emm"), stutters, repeated sentences (keep the opening/complete take); pauses > 0.3 s auto. Stuttered repeated word ("pokok, pokok") → check the RMS energy first and keep the **first complete** word, cut the second (cutting the first can clip the end of the sentence: "Gantung pada pok…").
-- Keep only the main voice; brighten dark footage (auto); cover number plates (`styles/style-1/tools/blur_plate.py`) before build.
+- Keep only the main voice; brighten dark footage (auto); cover number plates (`styles/style-1/tools/blur_plate.py`; parked cars in the background, one or several plates at once: `styles/style-4/tools/blur_plates.py`, repeat `--box`) before build.
 - Don't invent product facts; brand names only if visible AND confirmed by the owner. A brand only *spoken* (not confirmed) → generic name chosen by the owner in hook/CTA/cover; captions keep the spoken word but not green.
 - Draft frames → preview → "okay render" → final (`-q high`) + cover photos.
 - Style 4 is protected on `main`; per-video tweaks only in `styles/style-4/projects/<name>.py`. After the final, ask whether to save changes into the style.
@@ -40,6 +40,9 @@ Then fill (all overlay times = CUT times):
 - Outdoor wind noise → auto silence detection keeps the pauses: remove them by hand in `REMOVE` (check RMS / re-transcribe short pieces), and check words split by a long pause ("pakai … USB") with a short-clip transcript before cutting.
 - "# BUNYI PENDEK?" suggestions can be the start of a word — check the word times in the ORIGINAL transcript before adding them to `REMOVE`, and re-listen to the last sentence of the preview. Real clatter between sentences (utensils knocking, e.g. after "tak berkarat") → when the original transcript has no word there, remove it by hand in `REMOVE`.
 - Word right before a cut sounds clipped ("ban…" for "bantal") → the transcript can end a word early: check RMS (0.05 s steps) and start the `REMOVE` after the real end of the word, then re-transcribe the cut clip.
+- Keep cuts loose (owner: "sangat sesuai" sounded cut off): keep the template's `PAD = 0.12`, `MIN_SILENCE = 0.36`, and start a `REMOVE` after a sentence end ~0.2 s after its last word so there is a breath before the next sentence.
+- SFX must not cover a key phrase: a headline whoosh starting right on it ("sangat sesuai") → `SFX_QUIET = [(start, end)]`.
+- Squatting beside the product, head on the right with a little room above → `HEAD_Y≈80`, label pill BELOW the headline `LABEL_Y≈160`, `HOOK x=20, y≈110`, `CAPTION_Y≈1640`.
 - Standing, head at the top, big bag held at the chest → `HEAD_Y≈800`, `HOOK x=40, y≈620`.
 - Standing, head near the top, long product held at the waist (chest free, chin ~530, product from ~720) → `HEAD_Y≈640` (chest), `HOOK x=40, y≈1220` (below the product), `CAPTION_Y≈1640`. Example `projects/drain_double_bowl.py`.
 - Standing, head near the top, product held in both hands at the waist (tissue packs) → `HEAD_Y≈720` (chest, above the product), `HOOK x=40, y≈700`, `CAPTION_Y≈1640` (below the product). Example `projects/tisu_gantung.py`.
