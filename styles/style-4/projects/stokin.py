@@ -1,4 +1,5 @@
 # Stokin (Drive 1QrKt8zfdjFHdf_V53n5ZZ2Y6jfEKoRep)
+# Render akhir dihantar
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (0.00, 0.55),    # "haa" ("s" stokin bermula 0.56)
