@@ -196,3 +196,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Tiada muka, produk bertukar sambil disebut** (sebut "rose" tapi pek seterusnya dah nampak): `VIDEO_AT = {mula segmen ASAL: mula gambar}` anjak gambar sahaja, suara kekal – pek yang nampak = bau yang disebut. Cari masa pek jelas di depan (semak frame setiap ~0.2 s). Boleh juga untuk segmen akhir kalau produk turun dari frame sebelum CTA tamat. **Jangan guna bila muka nampak** (bibir tak sepadan).
 2. **Latar cerah / hijau di belakang teks** (bekas hijau, meja cerah): `SHADE = True` – bayang gelap lembut di belakang tajuk & kapsyen ikut `HEAD_Y`/`CAPTION_Y`, hilang semasa CTA. Lalai mati.
 3. **Footage malam YAVG 104 masih nampak kusam**: had cerah auto `DARK_Y` kini 110 (dulu 100). Terlalu pudar → `DARK_Y = 100` atau `BRIGHTEN` dalam config projek.
+
+## Pelajaran (Set Mata Tap – `projects/set_tap.py`)
+1. **Kabur tulisan/logo pada baju** (bila owner minta): `tools/blur_shirt.py` + dict `BLUR_SHIRT` dalam config projek. Logo dijejak setiap frame dan diisi warna baju; tangan dan produk di depan baju kekal tajam. Produk panjang di depan logo perlu `keys` (hujung, tengah, pangkal) setiap ~0.2 s, lebih rapat bila gerak laju. Semak ~6 frame/saat, frame pertama/terakhir, dan semasa logo masuk/keluar frame. Guna hasilnya sebagai RAW untuk build.py dan cover.py.
+2. **Kepala di atas frame, tajuk di dada** (`HEAD_Y≈640`): pil label di bawah tajuk `LABEL_Y≈730` – di 46 pil kena rambut/muka.
+3. **Julat saiz disebut** ("pelbagai saiz, dari saiz 6 sampai M12"): tajuk panel dari ciri itu ("Pelbagai **saiz.**"), item = mula julat / hujung julat / kualiti ("Dari saiz **6**" / "Sampai saiz **M12**" / "Heavy **duty**").

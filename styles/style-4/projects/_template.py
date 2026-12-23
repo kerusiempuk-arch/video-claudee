@@ -28,6 +28,7 @@ PUNCH_Y = 0.25        # tiada muka (tangan + produk) → 0.5
 END = 0.0
 HEAD_Y = 105          # tajuk atas (di atas kepala; naikkan/turunkan ikut snapshot)
 LABEL_Y = 46          # pil mono kiri atas
+# kepala di atas frame + tajuk di dada (HEAD_Y≈640) → LABEL_Y≈730 (pil di bawah tajuk, tak kena rambut/muka)
 # ada ruang atas kepala (tajuk bertindih pil label pada 80/105) → HEAD_Y≈165
 # mencangkung, ada sedikit ruang atas kepala + kepala di kanan → HEAD_Y≈80, LABEL_Y≈160 (pil DI BAWAH tajuk, kiri), HOOK x=20 y≈110, CAPTION_Y≈1640
 # tiada muka (badan + produk sahaja) → HEAD_Y≈165, PUNCH_Y 0.5
@@ -94,3 +95,4 @@ COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/
     # produk dipegang di pinggang → y≈1180 (teks turun, seluruh produk nampak)
     # dict(at=, label="…", kicker="…", name=[G(("Nama", False)), G(("Produk", True))], points=[...]),
 ]
+# BLUR_SHIRT = dict(...)   # owner minta kabur tulisan baju → tools/blur_shirt.py (contoh: projects/set_tap.py)
