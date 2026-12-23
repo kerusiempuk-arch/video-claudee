@@ -132,3 +132,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Berdiri, kepala dekat atas frame, produk panjang dipegang di pinggang** (dada kosong): tajuk di dada `HEAD_Y≈640`, kad hook di bawah produk `HOOK x=40, y≈1220`, kapsyen `CAPTION_Y≈1640`. Semak snapshot.
 2. **Cover bila produk di pinggang**: turunkan blok teks ke `y≈1180` dalam dict `COVERS` supaya seluruh produk nampak.
 3. **"Okay" sebelum perkataan lain** ("okay, lutsinar"): perkataan boleh bermula lebih awal daripada masa Whisper ("lut-" hampir terbuang). Uji klip pendek dari 2–3 titik mula + RMS, tamatkan `REMOVE` sebelum mula sebenar perkataan, kemudian transkrip semula klip potongan.
+
+## Pelajaran (Tisu Gantung – `projects/tisu_gantung.py`)
+1. **Berdiri, kepala dekat atas frame, produk dipegang di kedua-dua tangan (paras pinggang)**: tajuk di dada `HEAD_Y≈720` (atas produk), kad hook kiri `HOOK x=40, y≈700`, kapsyen di bawah produk `CAPTION_Y≈1640`. Semak snapshot.
+2. **Cover bila produk di paras pinggang**: turunkan blok teks ke `y≈1180` dalam dict `COVERS` (lalai 1090) supaya produk lebih nampak; jangan lebih rendah – terkeluar zon 3:4.
+3. **Banding kuantiti dengan produk biasa** ("tisu biasa satu pek 1,000 saja"): tajuk "Tisu **biasa?**" → "**1,000** saja ✗", kemudian panel "Sangat **berbaloi.**" menjawab dengan kuantiti produk kita (Harga murah / Satu pek 1,500 pieces / Satu kotak 6 pek).

@@ -42,6 +42,7 @@ Then fill (all overlay times = CUT times):
 - Word right before a cut sounds clipped ("ban…" for "bantal") → the transcript can end a word early: check RMS (0.05 s steps) and start the `REMOVE` after the real end of the word, then re-transcribe the cut clip.
 - Standing, head at the top, big bag held at the chest → `HEAD_Y≈800`, `HOOK x=40, y≈620`.
 - Standing, head near the top, long product held at the waist (chest free, chin ~530, product from ~720) → `HEAD_Y≈640` (chest), `HOOK x=40, y≈1220` (below the product), `CAPTION_Y≈1640`. Example `projects/drain_double_bowl.py`.
+- Standing, head near the top, product held in both hands at the waist (tissue packs) → `HEAD_Y≈720` (chest, above the product), `HOOK x=40, y≈700`, `CAPTION_Y≈1640` (below the product). Example `projects/tisu_gantung.py`.
 - Squatting with the head at the very top of the frame (wide + punch-in) → `HEAD_Y≈800`; the hook card can stay top-right if it doesn't cover the face.
 - Words still unclear after re-transcribing a short clip → keep the voice, leave them out of `CAPTIONS` (never guess).
 - `COVERS` A (looking at camera, the WHOLE product visible – check the cover image before sending) + B (other angle / uses). Product that lights up (lamp, LED, tester) → pick a B frame where the light is clearly on (check a few nearby frames). Product held on the lap (text block covers it) → raise the cover text to the chest with `y≈600` in that cover's dict (default 1090), below the chin. Product held at the waist → lower the cover text to `y≈1180` so the whole product shows.
@@ -53,6 +54,7 @@ Then fill (all overlay times = CUT times):
 - A sentence repeated straight away, both complete ("Berbanding asyik pakai slipper saja" ×2) → keep the SECOND, smoother take.
 - Restart mid-sentence ("Harga, memang ber-…" → "Harga memang sangat murah") → remove the hanging take; odd transcript there → check a short-clip transcript of the ORIGINAL first.
 - Comparison said in one sentence only (slipper / ordinary product) → one ✗ headline ("Asyik **slipper** ✗", label "berbanding") then straight to the panel.
+- Quantity compared with the ordinary product ("tisu biasa satu pek 1,000 saja") → headlines "Tisu **biasa?**" → "**1,000** saja ✗" (label "tisu biasa"), then the panel "Sangat **berbaloi.**" answers with our product's quantities (Harga murah / Satu pek 1,500 pieces / Satu kotak 6 pek).
 - Panel with no specs → title from a praise line ("Nampak **kemas.**"), 3 items from the praise said (Nampak kemas / Lagi smart / Harga murah).
 - Green shirt (same colour as the lime accent), head at the top, product held at the waist → headlines on the chest `HEAD_Y≈720` in **white only** (every part `False` in `HEADLINES`; lime words vanish on the shirt), `HOOK x=40, y≈640`, `CAPTION_Y≈1640`.
 - Long list closed by "Semua boleh." (kereta / lori / kenderaan berat / basikal / motor) where ✓ headlines would cover the product → put it all in ONE panel "Semua **boleh.**" (up to 5 items fit), not one ✓ headline each.
