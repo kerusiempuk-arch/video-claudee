@@ -5,6 +5,7 @@ REMOVE = [
     # bunyi barang berlaga antara ayat ("BUNYI PENDEK?", tiada perkataan dalam transkrip ASAL) → buang di sini
     # CTA diulang beberapa kali → simpan ambilan TERAKHIR yang terus ke "dapatkan di beg kuning"
     # hujung perkataan sebelum potongan terpotong ("ban…") → semak RMS, mula REMOVE selepas hujung sebenar perkataan
+    # "okay" sebelum perkataan lain ("okay, lutsinar") → uji klip pendek dari 2–3 titik mula, tamatkan REMOVE sebelum mula sebenar perkataan
     # gagap perkataan berulang ("pokok, pokok") → simpan perkataan PERTAMA yang lengkap (semak RMS), buang yang kedua
     # (mula, tamat),  # "aa" / "okay" / ayat ulang (simpan ayat pembuka/lengkap)
 ]
@@ -25,6 +26,7 @@ LABEL_Y = 46          # pil mono kiri atas
 # duduk bersila, kepala di bucu atas + produk di riba → HEAD_Y≈640, HOOK x=40 y≈420, CAPTION_Y≈1640
 # berdiri, kepala di atas frame (shot lebar + close-up) → HEAD_Y≈800, HOOK x=40 y≈620
 # berdiri, kepala di atas, beg besar dipegang di dada → HEAD_Y≈800, HOOK x=40 y≈620
+# berdiri, kepala dekat atas, produk panjang dipegang di pinggang (dada kosong) → HEAD_Y≈640, HOOK x=40 y≈1220, CAPTION_Y≈1640
 # mencangkung, kepala di bucu atas (shot lebar + punch-in) → HEAD_Y≈800 (hook kanan atas OK kalau tak tutup muka)
 # duduk atas produk, kepala di atas frame → HEAD_Y≈640, HOOK x=40 y≈880 (y 1150 kena kapsyen 1380)
 # berdiri, kepala di atas, produk dipegang ke kanan + punch-in (dagu ~780) → HEAD_Y≈870, HOOK x=40 y≈880
@@ -53,5 +55,6 @@ CTA = dict(at=0.0, y=1150, kicker="<KICKER>", name=[G(("Nama", False)), G(("Prod
 # CTA pilihan: photo_y=680, photo_right=40, photo_w=340, photo_h=255 (gambar produk paras dada kanan – jangan tutup muka)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
     # produk di riba tertutup teks → y≈600 (blok teks naik ke paras dada, bawah dagu; lalai 1090)
+    # produk dipegang di pinggang → y≈1180 (teks turun, seluruh produk nampak)
     # dict(at=, label="…", kicker="…", name=[G(("Nama", False)), G(("Produk", True))], points=[...]),
 ]
