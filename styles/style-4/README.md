@@ -158,6 +158,11 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 4. **Perkataan tergantung separuh** ("Wellne– Wellness"): Whisper gabungkan jadi satu perkataan [PANJANG] → semak RMS / spektrogram video ASAL, buang yang separuh, simpan yang penuh.
 5. **Hujung perkataan sebelum "okey"** ("memban-tu, okey"): jeda pendek sebelum suku kata akhir bukan hujung perkataan → semak RMS dan mula `REMOVE` selepas suku kata akhir.
 
+## Pelajaran (Pisau Pengupas – `projects/pisau_pengupas.py`)
+1. **Berdiri, alat kecil dipegang di dada DAN pinggang (y ~550–1330)**: tajuk dan kapsyen di bawah tangan – `HEAD_Y≈1400`, `CAPTION_Y≈1580`, kad hook `HOOK x=40, y≈1120`. Di `HEAD_Y` 1190 tajuk menutup alat bila ia diturunkan ke pinggang. Semak snapshot.
+2. **Gambar produk CTA menutup alat yang dipegang** (lalai `photo_y` 680): turunkan ke `photo_y≈860`.
+3. **Hook pendek (~2.7 s) yang terus menyebut senarai kegunaan**: dua kegunaan pertama masuk `sub` kad hook ("Kupas **kulit** · potong **buah**"), kegunaan seterusnya jadi tajuk ✓ ("Buka **botol** ✓"), ditutup "Semua **boleh.**" kalau disebut.
+
 ## Pelajaran (Fail A4 Berzip – `projects/fail_zip.py`)
 1. **Perkataan pertama video**: bunyi pendek dan perlahan di awal boleh jadi nama produk ("Fail"), bukan "haa" – Whisper kadang-kadang tak menulisnya. Jangan buang berdasarkan RMS sahaja; tanya owner kalau tak pasti. Kalau perlahan, kuatkan dalam salinan video mentah (+9 dB pada perkataan itu) dan letak `HOOK title_at` dalam jeda selepasnya supaya "pop" tak menutupnya.
 2. **Kepala di kiri/tengah, ruang atas sempit**: kad hook kanan atas `HOOK x≈560, y≈14` (tajuk pendek sahaja). Semak saat pertama.
