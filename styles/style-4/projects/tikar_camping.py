@@ -2,66 +2,70 @@
 # Selepas build.py, jalankan projects/tikar_camping_post.sh <work_dir> (kapsyen berlatar gelap – kain hijau pucat)
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
-    (0.0, 1.58),     # sebelum mula bercakap
-    (5.56, 5.95),    # jeda
-    (12.02, 12.28),  # jeda (bunyi luar rumah)
-    (9.52, 10.12),   # "haa" sebelum "sangat senang"
+    (0.0, 2.08),     # sebelum mula + "haa" sebelum "tikar"
+    (3.02, 3.27),    # "haa" terputus sebelum "tengok" (owner)
+    (3.56, 3.90),    # "tengok" kedua (ulangan)
+    (5.26, 5.95),    # "okay?" selepas "saiz dia" + jeda
+    (9.50, 10.12),   # "haa" sebelum "sangat senang"
+    (12.02, 12.28),  # jeda
     (13.18, 13.76),  # jeda
-    (14.84, 15.27),  # jeda
     (16.54, 17.22),  # "haa" sebelum "nak buat"
+    (20.48, 20.80),  # jeda
     (24.64, 25.00),  # jeda "dengan … tikar"
+    (26.00, 26.13),  # jeda; "da-" dalam "dapatkan" mula 26.15
 ]
+MIN_SILENCE = 0.6    # potongan automatik memotong suku kata ("ba-sah", "da-patkan") → semua jeda dibuang secara manual
 SRC_END = 27.60
 TAIL = 0.6
 PUNCH_Y = 0.12       # kepala dekat atas: punch-in jangan naikkan kepala ke tajuk
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
-END = 22.14
+END = 21.23
 HEAD_Y = 86
 PHOTO = dict(at=16.0, crop=(0, 200, 1080, 820))   # owner + tikar terbentang (masa ASAL)
 G = lambda *p: list(p)
 CAPTIONS = [
-    (1.55, [("Tikar", 0.10, True), ("camping.", 0.88, True)]),
-    (2.45, [("Tengok-tengok,", 1.60, False)]),
-    (3.90, [("sangat", 2.46, False), ("besar", 2.66, True), ("saiz", 3.05, True), ("dia.", 3.46, False)]),
-    (5.30, [("Hujung-hujung", 4.02, False), ("minggu", 4.88, True)]),
-    (6.42, [("nak", 5.32, False), ("pergi", 5.50, False), ("camping", 5.80, True)]),
-    (7.50, [("bersama", 6.46, False), ("keluarga,", 6.94, True)]),
-    (8.30, [("sangat", 7.56, False), ("senang,", 7.88, True)]),
-    (9.40, [("sangat", 8.32, False), ("memudahkan.", 8.60, True)]),
-    (10.24, [("Dia", 9.48, False), ("waterproof.", 9.76, True)]),
-    (11.36, [("Lantai", 10.30, False), ("bawah", 10.74, False), ("basah,", 11.06, True)]),
-    (12.60, [("belah", 11.42, False), ("atas", 11.76, False), ("tak", 12.12, True), ("basah.", 12.28, True)]),
-    (13.50, [("Nak", 12.66, False), ("buat", 12.82, False), ("hidangan", 13.00, True)]),
-    (14.42, [("bersama", 13.52, False), ("keluarga,", 13.94, True)]),
-    (15.92, [("anak-anak", 14.46, True), ("sangat", 15.04, False), ("sesuai.", 15.38, False)]),
-    (17.45, [("Nak", 15.96, False), ("kemas", 16.18, True), ("pun", 16.54, False), ("senang.", 16.90, True)]),
-    (18.98, [("Ada", 17.74, False), ("pelbagai", 17.94, False), ("warna.", 18.36, True)]),
+    (0.94, [("Tikar", 0.00, True), ("camping.", 0.38, True)]),
+    (1.36, [("Tengok,", 0.94, False)]),
+    (2.59, [("sangat", 1.37, False), ("besar", 1.57, True), ("saiz", 1.96, True), ("dia.", 2.37, False)]),
+    (3.91, [("Hujung-hujung", 2.63, False), ("minggu", 3.49, True)]),
+    (5.03, [("nak", 3.93, False), ("pergi", 4.11, False), ("camping", 4.41, True)]),
+    (6.11, [("bersama", 5.07, False), ("keluarga,", 5.55, True)]),
+    (6.91, [("sangat", 6.17, False), ("senang,", 6.49, True)]),
+    (8.01, [("sangat", 6.93, False), ("memudahkan.", 7.21, True)]),
+    (8.85, [("Dia", 8.09, False), ("waterproof.", 8.37, True)]),
+    (10.46, [("Lantai", 8.97, False), ("bawah", 9.41, False), ("basah,", 9.73, True)]),
+    (11.70, [("belah", 10.52, False), ("atas", 10.86, False), ("tak", 11.22, True), ("basah.", 11.38, True)]),
+    (12.60, [("Nak", 11.76, False), ("buat", 11.92, False), ("hidangan", 12.10, True)]),
+    (13.52, [("bersama", 12.62, False), ("keluarga,", 13.04, True)]),
+    (15.02, [("anak-anak", 13.56, True), ("sangat", 14.14, False), ("sesuai.", 14.48, False)]),
+    (16.55, [("Nak", 15.06, False), ("kemas", 15.28, True), ("pun", 15.64, False), ("senang.", 16.00, True)]),
+    (18.08, [("Ada", 16.84, False), ("pelbagai", 17.04, False), ("warna.", 17.46, True)]),
 ]
-HOOK = dict(end=3.92, x=40, y=640, kicker="Untuk camping", title="Tikar.", title_at=0.1,
-            sub=[(G(("Sangat ", False), ("besar", True), (" saiz dia.", False)), 2.46)])
+HOOK = dict(end=2.59, x=40, y=640, kicker="Untuk camping", title="Tikar.", title_at=0.05,
+            sub=[(G(("Sangat ", False), ("besar", True), (" saiz dia.", False)), 1.37)])
 LABELS = [
-    (12.66, 15.92, "sesuai"),
+    (11.76, 15.02, "sesuai"),
 ]
 HEADLINES = [
-    (4.02, 5.30, G(("Hujung ", False), ("minggu.", True))),
-    (5.32, 6.44, G(("Pergi ", False), ("camping", True), (" ✓", False))),
-    (6.46, 7.52, G(("Bawa ", False), ("keluarga", True), (" ✓", False))),
-    (7.56, 9.36, G(("Sangat ", False), ("senang.", True))),
-    (12.66, 14.42, G(("Hidangan", True), (" ✓", False))),
-    (14.46, 15.92, G(("Anak-anak", True), (" ✓", False))),
-    (15.96, 17.48, G(("Senang ", False), ("kemas", True), (" ✓", False))),
-    (17.62, 18.98, G(("Pelbagai ", False), ("warna.", True))),
+    (2.63, 3.91, G(("Hujung ", False), ("minggu.", True))),
+    (3.93, 5.05, G(("Pergi ", False), ("camping", True), (" ✓", False))),
+    (5.07, 6.13, G(("Bawa ", False), ("keluarga", True), (" ✓", False))),
+    (6.17, 7.97, G(("Sangat ", False), ("senang.", True))),
+    (11.76, 13.52, G(("Hidangan", True), (" ✓", False))),
+    (13.56, 15.02, G(("Anak-anak", True), (" ✓", False))),
+    (15.06, 16.58, G(("Senang ", False), ("kemas", True), (" ✓", False))),
+    (16.72, 18.08, G(("Pelbagai ", False), ("warna.", True))),
 ]
 PANELS = [
-    dict(start=9.42, end=12.64, label="kelebihan", title=("Dia", "waterproof."),
-         items=[(9.76, "01", G(("Tikar ", False), ("waterproof", True))),
-                (10.30, "02", G(("Lantai bawah ", False), ("basah", True))),
-                (11.42, "03", G(("Belah atas ", False), ("tak basah", True)))]),
+    dict(start=8.03, end=11.74, label="kelebihan", title=("Dia", "waterproof."),
+         items=[(8.37, "01", G(("Tikar ", False), ("waterproof", True))),
+                (8.97, "02", G(("Lantai bawah ", False), ("basah", True))),
+                (10.52, "03", G(("Belah atas ", False), ("tak basah", True)))]),
 ]
-CTA = dict(at=19.02, y=1150, kicker="WATERPROOF", name=[G(("Tikar", False)), G(("Camping", True))],
+CTA = dict(at=18.12, y=1150, kicker="WATERPROOF", name=[G(("Tikar", False)), G(("Camping", True))],
            desc=G(("Saiz besar. ", False), ("Senang kemas", True), (".", False)),
-           button="Tekan beg kuning", button_at=19.45)
+           button="Tekan beg kuning", button_at=18.55)
 COVERS = [  # masa ASAL
     dict(at=16.0, label="waterproof", kicker="Sangat besar", name=[G(("Tikar", False)), G(("Camping", True))],
          points=[G(("Belah atas ", False), ("tak basah", True)), G(("Senang ", False), ("kemas", True))]),
