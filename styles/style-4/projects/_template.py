@@ -16,6 +16,7 @@ REMOVE = [
     # masih bercakap selepas "beg kuning" → senyapkan hujung dalam raw_m.mp4 (lihat fail_zip.py)
     # (mula, tamat),  # "aa" / "okay" / ayat ulang (simpan ayat pembuka/lengkap)
 ]
+# MIN_SILENCE = 0.6  # potongan auto memotong suku kata ("ba-sah", "da-patkan") → naikkan + buang jeda manual dalam REMOVE
 # SRC_END = 0.0      # potong selepas ni (pilihan)
 PAD = 0.12            # nafas di tepi jeda – 0.06 bunyi awal/hujung perkataan terpotong ("sangat sesuai")
 MIN_SILENCE = 0.36
@@ -64,6 +65,9 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri, kepala dekat atas, produk di paras pinggang → HEAD_Y≈640, HOOK x=40 y≈640, CAPTION_Y≈1500
 # shot dekat tangan + produk (cara guna) → tiada HEADLINES masa itu, hanya LABELS "cara guna" + kapsyen
 # produk lutsinar → PHOTO masa produk depan baju (latar sekata); tajuk panel jangan ulang item 01
+# CAPTION_PILL = True   # produk cerah/pucat (kapsyen susah dibaca) → kapsyen dalam pil gelap
+# CTA_DARK = True       # produk cerah/pucat → bahagian bawah CTA lebih gelap
+# kepala bergerak naik ke tajuk → tamatkan tajuk (dan pil label) awal / lewatkan tajuk seterusnya; kapsyen teruskan
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
 PHOTO = dict(at=0.0, crop=(40, 830, 1000, 760))   # gambar produk (masa ASAL, crop dalam 1080×1920); sepasang tegak (kasut) → ≈900×1000
 G = lambda *p: list(p)   # [("teks", hijau?)]

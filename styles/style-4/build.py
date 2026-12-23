@@ -39,6 +39,8 @@ ZOOM = C.get("ZOOM", 0.04)
 DENOISE = C.get("DENOISE", True)
 DARK_Y = C.get("DARK_Y", 100)
 BRIGHTEN = C.get("BRIGHTEN", "auto")
+CAPTION_PILL = C.get("CAPTION_PILL", False)   # produk cerah/pucat → kapsyen dalam pil gelap
+CTA_DARK = C.get("CTA_DARK", False)           # produk cerah/pucat → bahagian bawah CTA lebih gelap
 
 GREEN = "#8FD43A"
 NAVY_TOP, NAVY_BOT = "#111826", "#05090F"
@@ -242,6 +244,10 @@ def build_captions(caps, panels):
       align-items: center; gap: 0.28em; font: 700 52px "S4 Sans"; white-space: nowrap; }}
     .cw {{ display: inline-block; color: #fff; text-shadow: {FOOT_SHADOW}; }}
     .cw.hi {{ color: {GREEN}; }}"""
+    if CAPTION_PILL:
+        css += """
+    .cap { width: max-content; left: 50%; transform: translateX(-50%); padding: 0 34px; border-radius: 24px;
+      background: rgba(20,24,30,.78); }"""
     for i, (g_end, words) in enumerate(caps):
         g0 = words[0][1]
         nxt = caps[i + 1][1][0][1] if i + 1 < len(caps) else 1e9
@@ -261,9 +267,10 @@ def build_captions(caps, panels):
 
 def build_cta(cta, end):
     t0 = cta["at"]
+    s1, s2, s2_at, s3 = (.12, .66, 58, .80) if CTA_DARK else (.05, .45, 62, .70)
     css = f"""
-    .shade {{ position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,.05) 40%,
-      rgba(0,0,0,.45) 62%, rgba(0,0,0,.70) 100%); }}
+    .shade {{ position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,{s1}) 40%,
+      rgba(0,0,0,{s2}) {s2_at}%, rgba(0,0,0,{s3}) 100%); }}
     .ph {{ position: absolute; right: {cta.get('photo_right', 40)}px; top: {cta.get('photo_y', 680)}px; width: {cta.get('photo_w', 340)}px; height: {cta.get('photo_h', 255)}px; border-radius: 20px; overflow: hidden;
       border: 4px solid rgba(255,255,255,.9); box-shadow: 0 18px 40px rgba(0,0,0,.45); transform: rotate(3deg); }}
     .ph img {{ width: 100%; height: 100%; object-fit: cover; }}

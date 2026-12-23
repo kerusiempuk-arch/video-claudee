@@ -185,3 +185,9 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 2. **Berdiri, kepala dekat atas frame, produk dipegang di paras pinggang**: tajuk di dada `HEAD_Y≈640`, kad hook kiri `HOOK x=40, y≈640`, kapsyen `CAPTION_Y≈1500`. Pil label hanya bila kepala tiada di bucu kiri atas. Semak snapshot.
 3. **Produk lutsinar**: ambil `PHOTO` masa produk dipegang depan baju (latar sekata), crop ~4:3 dengan seluruh produk di dalam – latar daun/tanah buat bentuknya hilang.
 4. **Tajuk panel jangan ulang item 01**: tajuk = hasil ("Boleh **cas.**"), senarai = butiran ("Tak payah **buka**" / "Kabel **belah bawah**" / "Ada **seal**").
+
+## Pelajaran (Tikar Camping – `projects/tikar_camping.py`)
+1. **Produk cerah/pucat memenuhi frame** (tulisan putih/hijau susah dibaca): `CAPTION_PILL = True` (kapsyen dalam pil gelap) dan `CTA_DARK = True` (bahagian bawah CTA lebih gelap). Lalai kedua-duanya mati – video biasa kekal rupa asal.
+2. **Jeda boleh berada di TENGAH perkataan** ("ba-sah", "da-patkan"): Whisper masih menulis "basah" walaupun "-sah" dah terpotong. Semak RMS (0.02 s) di setiap titik potong, termasuk potongan auto; kalau auto memotong suku kata → `MIN_SILENCE = 0.6` dan buang jeda secara manual dalam `REMOVE`.
+3. **Sebutan berulang** ("haa… tengok-tengok"): buang bunyi yang terputus dan ulangannya, simpan **satu** sebutan yang jelas (bandingkan transkrip setiap versi); kemas kini kapsyen ("Tengok,").
+4. **Kepala bergerak naik ke tajuk**: semak tajuk pada beberapa frame (bukan satu sahaja); tamatkan tajuk awal / lewatkan tajuk seterusnya, kapsyen teruskan. Potongan berubah → punch-in bertukar segmen, jadi semak semula semua tajuk.
