@@ -1,4 +1,5 @@
 # Scaffolding / staging (Drive 12y9SeyfVTCNGWE0e0B1WzEJQ_z7uiyQ6)
+# DILULUSKAN & dirender akhir (final.mp4 + cover.png + cover2.png)
 # Label jenama pada baldi cat dikaburkan dahulu (raw_blur.mp4): ASAL 33.0–34.9 s & 41.65 s–tamat
 REMOVE = [
     (0.00, 14.36),   # arahan kepada jurukamera ("dekat… fokus") + "nah"
