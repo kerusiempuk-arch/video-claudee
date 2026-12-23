@@ -1,5 +1,6 @@
 # <Nama produk> (Drive <id>)
 # jenama lain di latar (baldi cat, botol) → kaburkan dahulu: styles/style-4/tools/blur_label.py
+# "beg kuning" di hujung tak jelas (angin / berpaling) → tools/replace_end.py (owner setuju dahulu), build guna raw_fix.mp4
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     # arahan kepada jurukamera di awal ("dekat… fokus") → buang, mula pada ayat produk pertama
@@ -38,6 +39,7 @@ LABEL_Y = 46          # pil mono kiri atas
 # kepala di bucu atas frame (tiada ruang) → HEAD_Y≈640, HOOK y≈420, CAPTION_Y≈1640
 # duduk bersila, kepala di bucu atas + produk di riba → HEAD_Y≈640, HOOK x=40 y≈420, CAPTION_Y≈1640
 # berdiri, kepala di atas frame (shot lebar + close-up) → HEAD_Y≈800, HOOK x=40 y≈620
+# sticker / khat panjang melintang → HEAD_Y≈150, HOOK x=40 y≈1170, CAPTION_Y≈1500, CTA y≈1230, cover y≈1130–1195 (jangan tutup tulisan)
 # berdiri, kepala di atas, beg besar dipegang di dada → HEAD_Y≈800, HOOK x=40 y≈620
 # berdiri, kepala dekat atas, produk panjang dipegang di pinggang (dada kosong) → HEAD_Y≈640, HOOK x=40 y≈1220, CAPTION_Y≈1640
 # berdiri, kepala dekat atas, produk di kedua-dua tangan paras pinggang → HEAD_Y≈720, HOOK x=40 y≈700, CAPTION_Y≈1640
