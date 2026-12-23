@@ -17,7 +17,7 @@ General style notes from the first reference video: `STYLE_GUIDE.md`.
 - **Check for duplicates first** (before downloading): run `tools/check_dup.sh "<drive link>"` — it fetches and searches the Drive ID in the project configs of **every style on `main` and on every remote branch** (other sessions), not just this checkout (a session branch can be behind `main`). **Same ID in any style = video already edited → tell the owner which project/style it was and cancel straight away** (no download, no edit, no new config — owner wants no duplicate videos in any style). If two project configs on `main` share the same Drive ID, delete the later one — **only exception: `boxer.py` in Style 1 and Style 2 (approved reference examples, keep both)**. Different ID but same product (e.g. `taichi_patch.py` exists) → tell the owner the product was edited before (name the project) before starting. Always put the Drive ID in the first line of each project config so this check works.
 - Remove every filler ("aaa", "emm", "okay"), repeated phrases and stutters; shorten pauses > 0.3 s.
 - **Keep only the main voice**: remove background noise / unwanted sounds (RNNoise denoise, −14 LUFS).
-- **Brighten dark footage** (mean luma < 100 → `hyperframes media-treatment` exposure/shadows).
+- **Brighten dark footage** (mean luma < 100, Style 4 < 110 → `hyperframes media-treatment` exposure/shadows).
 - **Cover vehicle number plates** (Style 1: `styles/style-1/tools/blur_plate.py`; Style 2 / tiny background plates: `styles/style-2/scripts/blur-plate.py` — before build).
 - Add fitting sound effects.
 - Send draft frames → draft preview video → final render after approval.
