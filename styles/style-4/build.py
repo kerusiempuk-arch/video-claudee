@@ -37,8 +37,12 @@ CAPTION_Y_PANEL = C.get("CAPTION_Y_PANEL", 1730)
 HEAD_Y = C.get("HEAD_Y", 105)
 ZOOM = C.get("ZOOM", 0.04)
 DENOISE = C.get("DENOISE", True)
-DARK_Y = C.get("DARK_Y", 100)
+DARK_Y = C.get("DARK_Y", 110)
 BRIGHTEN = C.get("BRIGHTEN", "auto")
+CAPTION_PILL = C.get("CAPTION_PILL", False)   # produk cerah/pucat → kapsyen dalam pil gelap
+CTA_DARK = C.get("CTA_DARK", False)           # produk cerah/pucat → bahagian bawah CTA lebih gelap
+SHADE = C.get("SHADE", False)                 # latar cerah/hijau → bayang gelap lembut di belakang tajuk & kapsyen (hilang semasa CTA)
+VIDEO_AT = C.get("VIDEO_AT", {})              # tiada muka: {mula segmen ASAL: mula gambar} – anjak gambar sahaja, audio kekal
 
 GREEN = "#8FD43A"
 NAVY_TOP, NAVY_BOT = "#111826", "#05090F"
@@ -139,8 +143,13 @@ def brighten_patch(y):
 
 
 def product_photo(out):
-    """PHOTO = dict(at=<masa ASAL>, crop=(x, y, w, h) dalam 1080×1920) → PNG gambar produk."""
+    """PHOTO = dict(at=<masa ASAL>, crop=(x, y, w, h) dalam 1080×1920) → PNG gambar produk.
+    Atau PHOTO = dict(file="styles/…/gambar.jpg") (dari root repo) → gambar listing owner."""
     P = C["PHOTO"]
+    if P.get("file"):
+        src = os.path.join(HERE, "..", "..", P["file"])
+        sh(["ffmpeg", "-v", "error", "-y", "-i", src, "-frames:v", "1", out])
+        return
     x, y, w, h = P["crop"]
     sh(["ffmpeg", "-v", "error", "-y", "-ss", str(P["at"]), "-i", RAW, "-frames:v", "1",
         "-vf", f"scale=1080:1920,crop={w}:{h}:{x}:{y}", out])
@@ -192,6 +201,8 @@ def fade_js(sel, a0, a1, fin, fout, extra_from="", extra_to=""):
 
 
 TXT_SHADOW = "0 2px 10px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.6)"
+# tajuk + kapsyen atas footage: lebih gelap supaya terbaca atas produk putih / latar cerah
+FOOT_SHADOW = C.get("TXT_SHADOW", "0 0 5px rgba(0,0,0,.95), 0 2px 16px rgba(0,0,0,.9)")
 
 
 def build_overlays(end):
@@ -210,7 +221,7 @@ def build_overlays(end):
       color: #fff; white-space: nowrap; }}
     .lab i {{ width: 10px; height: 10px; border-radius: 5px; background: {GREEN}; }}
     .hl {{ position: absolute; left: 0; width: 1080px; top: {HEAD_Y - 60}px; height: 120px; display: flex; justify-content: center;
-      align-items: center; font: 800 {C.get('HEAD_PX', 84)}px "S4 Sans"; letter-spacing: -2px; color: #fff; white-space: nowrap; text-shadow: {TXT_SHADOW}; }}"""
+      align-items: center; font: 800 {C.get('HEAD_PX', 84)}px "S4 Sans"; letter-spacing: -2px; color: #fff; white-space: nowrap; text-shadow: {FOOT_SHADOW}; }}"""
     # hook
     sub_html = " ".join(f'<span id="hk-s{i}">{rich(p)}</span>' for i, (p, _) in enumerate(H["sub"]))
     body.append(f'    <div id="hk" class="clip" data-start="0" data-duration="{f2(H["end"])}">'
@@ -238,8 +249,12 @@ def build_captions(caps, panels):
     css = f"""
     .cap {{ position: absolute; left: 0; width: 1080px; height: 90px; display: flex; justify-content: center;
       align-items: center; gap: 0.28em; font: 700 52px "S4 Sans"; white-space: nowrap; }}
-    .cw {{ display: inline-block; color: #fff; text-shadow: {TXT_SHADOW}; }}
+    .cw {{ display: inline-block; color: #fff; text-shadow: {FOOT_SHADOW}; }}
     .cw.hi {{ color: {GREEN}; }}"""
+    if CAPTION_PILL:
+        css += """
+    .cap { width: max-content; left: 50%; transform: translateX(-50%); padding: 0 34px; border-radius: 24px;
+      background: rgba(20,24,30,.78); }"""
     for i, (g_end, words) in enumerate(caps):
         g0 = words[0][1]
         nxt = caps[i + 1][1][0][1] if i + 1 < len(caps) else 1e9
@@ -259,9 +274,10 @@ def build_captions(caps, panels):
 
 def build_cta(cta, end):
     t0 = cta["at"]
+    s1, s2, s2_at, s3 = (.12, .66, 58, .80) if CTA_DARK else (.05, .45, 62, .70)
     css = f"""
-    .shade {{ position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,.05) 40%,
-      rgba(0,0,0,.45) 62%, rgba(0,0,0,.70) 100%); }}
+    .shade {{ position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,{s1}) 40%,
+      rgba(0,0,0,{s2}) {s2_at}%, rgba(0,0,0,{s3}) 100%); }}
     .ph {{ position: absolute; right: {cta.get('photo_right', 40)}px; top: {cta.get('photo_y', 680)}px; width: {cta.get('photo_w', 340)}px; height: {cta.get('photo_h', 255)}px; border-radius: 20px; overflow: hidden;
       border: 4px solid rgba(255,255,255,.9); box-shadow: 0 18px 40px rgba(0,0,0,.45); transform: rotate(3deg); }}
     .ph img {{ width: 100%; height: 100%; object-fit: cover; }}
@@ -364,6 +380,9 @@ def sfx_events(end):
         ev += [(p["start"], wh, 0.55)] + [(at, "click", 0.6) for at, *_ in p["items"]]
     ev += [(CTA["at"], wh, 0.5), (CTA.get("button_at", CTA["at"] + 0.6), "ding", 0.5)]
     ev += [tuple(e) for e in C.get("EXTRA_SFX", [])]
+    # SFX_QUIET = [(mula, tamat)]: ayat penting → tiada SFX bermula di situ
+    quiet = C.get("SFX_QUIET", [])
+    ev = [e for e in ev if not any(q0 <= e[0] < q1 for q0, q1 in quiet)]
     ev = sorted((max(0.0, t), n, v) for t, n, v in ev if t < end)
     out = []   # buang SFX yang terlalu rapat (< 0.12 s)
     for e in ev:
@@ -376,14 +395,43 @@ def sfx_events(end):
 SFX_DUR = {}
 
 
+def video_start(a, d):
+    """Mula gambar bagi segmen yang bermula pada masa ASAL a (VIDEO_AT), kalau tiada → sama dengan audio."""
+    for k, v in VIDEO_AT.items():
+        if abs(k - a) < 0.015:
+            if v < 0 or v + d > duration(RAW):
+                sys.exit(f"VIDEO_AT {k}: gambar {v}–{v + d:.2f} di luar video")
+            return v
+    return a
+
+
+def shade_html():
+    """SHADE: jalur gelap lembut di belakang tajuk (HEAD_Y) dan kapsyen (CAPTION_Y)."""
+    if not SHADE:
+        return "", ""
+    c = lambda o: f"rgba(5,9,15,{o})"
+    h, k = HEAD_Y, CAPTION_Y
+    if h < 400:
+        head = f"linear-gradient(to bottom,{c(.78)} 0,{c(.62)} {h + 95}px,{c(0)} {h + 315}px)"
+    else:
+        head = f"linear-gradient(to bottom,{c(0)} {h - 120}px,{c(.55)} {h - 10}px,{c(.55)} {h + 110}px,{c(0)} {h + 250}px)"
+    cap = f"linear-gradient(to bottom,{c(0)} {k - 120}px,{c(.5)} {k - 10}px,{c(.5)} {k + 80}px,{c(0)} {k + 220}px)"
+    return (f'\n        <div id="shade" style="position:absolute;inset:0;background:{head},{cap}"></div>',
+            f'      tl.to("#shade", {{ opacity: 0, duration: 0.3 }}, {C["CTA"]["at"]});\n')
+
+
 def build_index(keep, end):
+    lost = [k for k in VIDEO_AT if not any(abs(k - a) < 0.015 for a, _ in keep)]
+    if lost:
+        sys.exit(f"VIDEO_AT: tiada segmen yang bermula pada {lost} – lihat senarai keep (--plan)")
+    shade, shade_js = shade_html()
     segs, auds, at = [], [], 0.0
     for i, (a, b) in enumerate(keep):
         d = round(b - a, 3)
         punch = i % 2 == 1 and PUNCH != 1.0
         style = f' style="transform:scale({PUNCH});transform-origin:50% {PUNCH_Y * 100:.0f}%"' if punch else ""
         segs.append(f'        <video id="seg{i}" class="clip seg" src="src.mp4" muted playsinline data-start="{f2(at)}" '
-                    f'data-media-start="{a}" data-duration="{d}" data-track-index="0"{style}></video>')
+                    f'data-media-start="{video_start(a, d)}" data-duration="{d}" data-track-index="0"{style}></video>')
         last = i == len(keep) - 1
         auds.append(f'      <audio id="vo{i}" src="voice.m4a" data-start="{f2(at)}" data-media-start="{a}" data-duration="{d}" '
                     f'data-volume="1" data-fade-in="0.015" data-fade-out="{0.4 if last else 0.015}" data-track-index="1"></audio>')
@@ -427,7 +475,7 @@ def build_index(keep, end):
     <!-- Style 4 (HyperFrames) – dijana oleh styles/style-4/build.py. Jangan edit tangan; ubah config projek dan bina semula. -->
     <div id="root" data-composition-id="main" data-start="0" data-duration="{f2(end)}" data-width="1080" data-height="1920">
       <div id="bg">
-{chr(10).join(segs)}
+{chr(10).join(segs)}{shade}
       </div>
 {chr(10).join(panels)}
 {host_html}
@@ -439,7 +487,7 @@ def build_index(keep, end):
     <script>
       const tl = gsap.timeline({{ paused: true }});
       tl.fromTo("#bg", {{ scale: 1 }}, {{ scale: {1 + ZOOM}, duration: {f2(end)}, ease: "none" }}, 0);
-{pjs}      window.__timelines["main"] = tl;
+{pjs}{shade_js}      window.__timelines["main"] = tl;
     </script>
   </body>
 </html>
