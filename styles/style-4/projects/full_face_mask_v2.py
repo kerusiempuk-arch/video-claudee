@@ -1,4 +1,4 @@
-# Full face mask v2 (Drive 1Dgy-6xf_7U-T6_HsAGt7XQ7s-VMrns5l)
+# Full face mask v2 (Drive 1Dgy-6xf_7U-T6_HsAGt7XQ7s-VMrns5l) – final dihantar
 # Plat 2 kereta di latar (0–1.7, 24.5–26.2, 29.1–29.5) dikaburkan dulu: projects/full_face_mask_v2_blur.py <raw> <raw_blur> <check.jpg> → guna raw_blur sebagai RAW
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
