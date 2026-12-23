@@ -15,6 +15,7 @@ REMOVE = [
     # bunyi pendek selepas jeda kecil boleh jadi suku kata ("me-TER", "GAN-tung") → semak spektrogram ASAL; ragu-ragu jangan potong
     # bunyi pendek/perlahan di awal video boleh jadi nama produk ("Fail"), bukan "haa" → jangan buang; kuatkan dalam raw_m.mp4
     # masih bercakap selepas "beg kuning" → senyapkan hujung dalam raw_m.mp4 (lihat fail_zip.py)
+    # "okay" rapat dengan perkataan seterusnya ("okay, harga") → semak klip pendek + RMS 0.02 s dulu
     # (mula, tamat),  # "aa" / "okay" / ayat ulang (simpan ayat pembuka/lengkap)
 ]
 # MIN_SILENCE = 0.6  # potongan auto memotong suku kata ("ba-sah", "da-patkan") → naikkan + buang jeda manual dalam REMOVE
@@ -73,6 +74,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # VIDEO_AT = {5.22: 4.25}   # TIADA MUKA sahaja: {mula segmen ASAL (--plan): mula gambar} – produk yang nampak = yang disebut; audio kekal
 # CTA_DARK = True       # produk cerah/pucat → bahagian bawah CTA lebih gelap
 # kepala bergerak naik ke tajuk → tamatkan tajuk (dan pil label) awal / lewatkan tajuk seterusnya; kapsyen teruskan
+# produk putih/cerah besar (dada–pinggang) → CAPTION_Y≈1700 + mula panel awal kalau kapsyen jatuh atas putih
+# ada langit atas kepala, dada tertutup produk → HEAD_Y≈80, HOOK x=40 y=40, LABELS kosong
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
 # duduk, produk di riba, ada ruang atas kepala → HEAD_Y≈165, CAPTION_Y≈1690 (bawah produk)
 # senarai perisa/warna → satu HEADLINES ✓ setiap item, TIADA kapsyen semasa senarai (ulang tajuk + kena produk)

@@ -98,6 +98,8 @@ Then fill (all overlay times = CUT times):
 - Standing, head near the top, product held at waist level → `HEAD_Y≈640`, `HOOK x=40, y≈640`, `CAPTION_Y≈1500`; show label pills only when the head isn't in the top-left corner.
 - Transparent product → take `PHOTO` while it is held in front of the shirt (plain background), ~4:3 crop with the whole product inside; leaves/ground behind it hide its shape.
 - Panel title must not repeat item 01: title = the result ("Boleh **cas.**"), items = the details (Tak payah buka / Kabel belah bawah / Ada seal).
+- Big white/bright product covering chest to waist → white captions unreadable on it: `CAPTION_Y≈1700` (below the product), and if a caption still lands on the white area start the navy panel earlier, on that sentence. Sky above the head → `HOOK x=40, y=40`, `HEAD_Y≈80`, no label pills.
+- "Okay" running straight into the next word ("okay, harga") → Whisper can place "okay" over the start of that word: test short clips with different start points + RMS (0.02 s steps) before cutting, then check the word is still in the cut transcript.
 - A sentence repeated with a different ending ("Dia ada dua jenis. Dia lepe, dekatlah." / "…dia leper dan dia bunga.") → keep the complete take.
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf

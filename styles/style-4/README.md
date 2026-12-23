@@ -211,3 +211,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Ada gambar listing produk** (dihantar owner, atau dalam `styles/*/projects/<produk>_assets/`): guna dalam panel + CTA dengan `PHOTO = dict(file="styles/…/gambar.jpg")` (laluan dari root repo), bukan potongan dari video.
 2. **Senarai perisa / warna** ("Berry ada, jasmine ada…"): satu tajuk ✓ setiap item ("**Berry** ✓", "Sea **breeze** ✓"), **tiada kapsyen** semasa senarai – ia mengulang tajuk dan bertindih dengan produk.
 3. **Duduk, produk dipegang di riba, ada ruang atas kepala**: tajuk kekal di atas `HEAD_Y≈165`, kapsyen di bawah produk `CAPTION_Y≈1690`, kad hook `x=40, y≈60`. Semak snapshot.
+
+## Pelajaran (Stiker Hilux – `projects/stiker_hilux.py`)
+1. **Produk putih/cerah yang besar menutup dada sampai pinggang**: kapsyen putih tak terbaca atas produk → turunkan ke bawah produk `CAPTION_Y≈1700`; kalau masih jatuh atas bahagian putih, mulakan panel navy lebih awal (pada ayat itu). Semak snapshot setiap kapsyen.
+2. **Ada langit di atas kepala, dada tertutup produk**: kad hook bucu kiri atas `HOOK x=40, y=40`, tajuk `HEAD_Y≈80`, tiada pil label (`LABELS` kosong).
+3. **"Okay" rapat dengan perkataan seterusnya** ("okay, harga pun…"): Whisper boleh letak hujung "okay" atas awal perkataan itu. Semak beberapa klip pendek dengan titik mula berbeza + RMS (langkah 0.02 s) sebelum potong – potong lewat 0.17 s sahaja menghilangkan "harga".
