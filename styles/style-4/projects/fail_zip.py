@@ -1,69 +1,69 @@
 # Fail A4 Berzip (Drive 1EnlynGed7ME3YAomOMneeGAPuJx3R2AY)
 REMOVE = [
-    (0.00, 0.80),    # "haa"
+    (0.00, 0.34),    # senyap (bunyi 0.40–0.75 = "Fail", jangan buang)
     (2.32, 2.99),    # "haa"
     (5.18, 6.18),    # "okey, haa"
     (9.08, 10.02),   # "okey, haa"
     (15.68, 16.30),  # "haa"
     (18.72, 19.66),  # "haa"
 ]
-# video mentah: senyapkan bunyi selepas 26.62 dahulu (orang bercakap lagi selepas "kuning"):
-#   ffmpeg -i raw.mp4 -c:v copy -af "volume=0:enable='gte(t,26.62)'" -c:a aac raw_m.mp4
+# video mentah: kuatkan "Fail" (perlahan) + senyapkan bunyi selepas 26.62 dahulu (orang bercakap lagi selepas "kuning"):
+#   ffmpeg -i raw.mp4 -c:v copy -af "volume=9dB:enable='between(t,0.36,0.80)',volume=0:enable='gte(t,26.62)'" -c:a aac raw_m.mp4
 SRC_END = 27.60
 TAIL = 1.0
 PUNCH_Y = 0.25
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
-END = 20.55
+END = 21.01
 HEAD_Y = 800          # kepala di atas frame → tajuk paras dada
 CAPTION_Y = 1640
 LABEL_Y = 46
 PHOTO = dict(at=9.9, crop=(340, 720, 740, 560))   # gambar produk (masa ASAL)
 G = lambda *p: list(p)   # [("teks", hijau?)]
 CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)])
-    (1.54, [("Fail", 0.03, False), ("A4", 0.25, False), ("berzip", 0.90, True)]),
-    (2.40, [("Warna", 1.56, False), ("cerah", 1.98, True)]),
-    (3.62, [("Boleh", 2.43, False), ("nampak", 2.62, True), ("kat dalam", 3.10, False)]),
-    (4.26, [("Nak", 3.64, False), ("buka", 3.83, True)]),
-    (5.42, [("Zip", 4.31, True), ("saja", 4.62, False), ("macam ni", 4.98, False)]),
-    (6.30, [("Nak", 5.51, False), ("tutup", 5.66, True), ("ni", 6.04, False)]),
-    (7.98, [("Nak letak", 6.34, False), ("kertas kerja", 6.96, True), ("ke", 7.74, False)]),
-    (9.02, [("Nota", 8.06, True), ("ke", 8.70, False)]),
-    (10.60, [("Apa-apa", 9.22, False), ("buku sekolah", 9.68, True), ("ke", 10.44, False)]),
-    (11.54, [("Sangat", 10.63, False), ("sesuai", 10.96, True)]),
-    (13.10, [("Untuk", 11.62, False), ("kegunaan", 12.11, False), ("pejabat", 12.60, True)]),
-    (13.60, [("pun", 13.04, False), ("boleh", 13.20, True)]),
-    (14.42, [("Dia", 13.62, False), ("plastik", 13.83, True)]),
-    (15.22, [("waterproof", 14.43, True)]),
-    (16.38, [("Hujan", 15.23, False), ("tak basah", 15.80, True)]),
-    (18.16, [("Harga", 16.50, False), ("memang", 16.97, False), ("tak masuk akal", 17.32, True)]),
+    (2.00, [("Fail", 0.05, False), ("A4", 0.50, False), ("berzip", 1.36, True)]),
+    (2.86, [("Warna", 2.02, False), ("cerah", 2.44, True)]),
+    (4.08, [("Boleh", 2.89, False), ("nampak", 3.08, True), ("kat dalam", 3.56, False)]),
+    (4.72, [("Nak", 4.10, False), ("buka", 4.29, True)]),
+    (5.88, [("Zip", 4.77, True), ("saja", 5.08, False), ("macam ni", 5.44, False)]),
+    (6.76, [("Nak", 5.97, False), ("tutup", 6.12, True), ("ni", 6.50, False)]),
+    (8.44, [("Nak letak", 6.80, False), ("kertas kerja", 7.42, True), ("ke", 8.20, False)]),
+    (9.48, [("Nota", 8.52, True), ("ke", 9.16, False)]),
+    (11.06, [("Apa-apa", 9.68, False), ("buku sekolah", 10.14, True), ("ke", 10.90, False)]),
+    (12.00, [("Sangat", 11.09, False), ("sesuai", 11.42, True)]),
+    (13.56, [("Untuk", 12.08, False), ("kegunaan", 12.57, False), ("pejabat", 13.06, True)]),
+    (14.06, [("pun", 13.50, False), ("boleh", 13.66, True)]),
+    (14.88, [("Dia", 14.08, False), ("plastik", 14.29, True)]),
+    (15.68, [("waterproof", 14.89, True)]),
+    (16.84, [("Hujan", 15.69, False), ("tak basah", 16.26, True)]),
+    (18.62, [("Harga", 16.96, False), ("memang", 17.43, False), ("tak masuk akal", 17.78, True)]),
 ]
-HOOK = dict(end=3.60, x=540, y=60, kicker="Fail plastik A4", title="Berzip.", title_at=0.30,
-            sub=[(G(("Warna ", False), ("cerah", True), (",", False)), 1.56),
-                 (G(("nampak ", False), ("dalam", True), (".", False)), 2.62)])
+HOOK = dict(end=4.06, x=560, y=14, kicker="Fail plastik A4", title="Berzip.", title_at=0.44,
+            sub=[(G(("Warna ", False), ("cerah", True), (",", False)), 2.02),
+                 (G(("nampak ", False), ("dalam", True), (".", False)), 3.08)])
 LABELS = [  # (mula, tamat, teks)
-    (3.64, 6.30, "buka tutup"),
-    (6.34, 8.03, "sesuai untuk"),   # tamat awal: pil kena rambut bila kepala naik
+    (4.10, 6.76, "buka tutup"),
+    (6.80, 8.49, "sesuai untuk"),   # tamat awal: pil kena rambut bila kepala naik
 ]
 HEADLINES = [  # (mula, tamat, [("teks", hijau?)])
-    (3.64, 4.28, G(("Nak ", False), ("buka?", True))),
-    (4.31, 5.46, G(("Zip ", False), ("saja.", True))),
-    (5.51, 6.30, G(("Nak ", False), ("tutup", True), (" ✓", False))),
-    (6.96, 8.03, G(("Kertas ", False), ("kerja", True), (" ✓", False))),
-    (8.06, 9.18, G(("Nota", True), (" ✓", False))),
-    (9.68, 10.60, G(("Buku ", False), ("sekolah", True), (" ✓", False))),
-    (10.63, 11.58, G(("Sangat ", False), ("sesuai.", True))),
-    (12.11, 13.55, G(("Kegunaan ", False), ("pejabat", True), (" ✓", False))),
+    (4.10, 4.74, G(("Nak ", False), ("buka?", True))),
+    (4.77, 5.92, G(("Zip ", False), ("saja.", True))),
+    (5.97, 6.76, G(("Nak ", False), ("tutup", True), (" ✓", False))),
+    (7.42, 8.49, G(("Kertas ", False), ("kerja", True), (" ✓", False))),
+    (8.52, 9.64, G(("Nota", True), (" ✓", False))),
+    (10.14, 11.06, G(("Buku ", False), ("sekolah", True), (" ✓", False))),
+    (11.09, 12.04, G(("Sangat ", False), ("sesuai.", True))),
+    (12.57, 14.01, G(("Kegunaan ", False), ("pejabat", True), (" ✓", False))),
 ]
 PANELS = [
-    dict(start=13.62, end=18.20, label="kelebihan", title=("Plastik", "waterproof."),
-         items=[(13.95, "01", G(("Fail ", False), ("plastik", True))),
-                (15.23, "02", G(("Hujan ", False), ("tak basah", True))),
-                (16.97, "03", G(("Harga ", False), ("tak masuk akal", True)))]),
+    dict(start=14.08, end=18.66, label="kelebihan", title=("Plastik", "waterproof."),
+         items=[(14.41, "01", G(("Fail ", False), ("plastik", True))),
+                (15.69, "02", G(("Hujan ", False), ("tak basah", True))),
+                (17.43, "03", G(("Harga ", False), ("tak masuk akal", True)))]),
 ]
-CTA = dict(at=18.22, y=1150, kicker="TAK BASAH", name=[G(("Fail A4", False)), G(("Berzip", True))],
+CTA = dict(at=18.68, y=1150, kicker="TAK BASAH", name=[G(("Fail A4", False)), G(("Berzip", True))],
            desc=G(("Plastik ", False), ("waterproof", True), (" · nampak dalam.", False)),
-           button="Tekan beg kuning", button_at=18.50)
+           button="Tekan beg kuning", button_at=18.96)
 COVERS = [  # at = masa ASAL
     dict(at=24.2, label="saiz a4", kicker="Waterproof", name=[G(("Fail A4", False)), G(("Berzip", True))],
          points=[G(("Hujan ", False), ("tak basah", True))]),
