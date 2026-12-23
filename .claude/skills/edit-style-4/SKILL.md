@@ -52,6 +52,9 @@ Then fill (all overlay times = CUT times):
 - Restart mid-sentence ("Harga, memang ber-…" → "Harga memang sangat murah") → remove the hanging take; odd transcript there → check a short-clip transcript of the ORIGINAL first.
 - Comparison said in one sentence only (slipper / ordinary product) → one ✗ headline ("Asyik **slipper** ✗", label "berbanding") then straight to the panel.
 - Panel with no specs → title from a praise line ("Nampak **kemas.**"), 3 items from the praise said (Nampak kemas / Lagi smart / Harga murah).
+- Green shirt (same colour as the lime accent), head at the top, product held at the waist → headlines on the chest `HEAD_Y≈720` in **white only** (every part `False` in `HEADLINES`; lime words vanish on the shirt), `HOOK x=40, y≈640`, `CAPTION_Y≈1640`.
+- Long list closed by "Semua boleh." (kereta / lori / kenderaan berat / basikal / motor) where ✓ headlines would cover the product → put it all in ONE panel "Semua **boleh.**" (up to 5 items fit), not one ✓ headline each.
+- Close-up where the headline would cover the product (e.g. the meter face) → no headline there; label pill + caption only.
 - A sentence repeated with a different ending ("Dia ada dua jenis. Dia lepe, dekatlah." / "…dia leper dan dia bunga.") → keep the complete take.
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf
