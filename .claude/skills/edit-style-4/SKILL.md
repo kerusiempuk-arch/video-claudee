@@ -10,7 +10,7 @@ Cutting, voice cleaning (RNNoise, −14 LUFS) and brightness are the same as Sty
 
 ## Standing rules
 - Cut fillers ("aa", "okay", "emm"), stutters, repeated sentences (keep the opening/complete take); pauses > 0.3 s auto. Stuttered repeated word ("pokok, pokok") → check the RMS energy first and keep the **first complete** word, cut the second (cutting the first can clip the end of the sentence: "Gantung pada pok…").
-- Keep only the main voice; brighten dark footage (auto); cover number plates (`styles/style-1/tools/blur_plate.py`) before build.
+- Keep only the main voice; brighten dark footage (auto); cover number plates (`styles/style-1/tools/blur_plate.py`; parked cars in the background, one or several plates at once: `styles/style-4/tools/blur_plates.py`, repeat `--box`) before build.
 - Don't invent product facts; brand names only if visible AND confirmed by the owner. A brand only *spoken* (not confirmed) → generic name chosen by the owner in hook/CTA/cover; captions keep the spoken word but not green.
 - Draft frames → preview → "okay render" → final (`-q high`) + cover photos.
 - Style 4 is protected on `main`; per-video tweaks only in `styles/style-4/projects/<name>.py`. After the final, ask whether to save changes into the style.
@@ -40,18 +40,28 @@ Then fill (all overlay times = CUT times):
 - Outdoor wind noise → auto silence detection keeps the pauses: remove them by hand in `REMOVE` (check RMS / re-transcribe short pieces), and check words split by a long pause ("pakai … USB") with a short-clip transcript before cutting.
 - "# BUNYI PENDEK?" suggestions can be the start of a word — check the word times in the ORIGINAL transcript before adding them to `REMOVE`, and re-listen to the last sentence of the preview. Real clatter between sentences (utensils knocking, e.g. after "tak berkarat") → when the original transcript has no word there, remove it by hand in `REMOVE`.
 - Word right before a cut sounds clipped ("ban…" for "bantal") → the transcript can end a word early: check RMS (0.05 s steps) and start the `REMOVE` after the real end of the word, then re-transcribe the cut clip.
+- Keep cuts loose (owner: "sangat sesuai" sounded cut off): keep the template's `PAD = 0.12`, `MIN_SILENCE = 0.36`, and start a `REMOVE` after a sentence end ~0.2 s after its last word so there is a breath before the next sentence.
+- SFX must not cover a key phrase: a headline whoosh starting right on it ("sangat sesuai") → `SFX_QUIET = [(start, end)]`.
+- Squatting beside the product, head on the right with a little room above → `HEAD_Y≈80`, label pill BELOW the headline `LABEL_Y≈160`, `HOOK x=20, y≈110`, `CAPTION_Y≈1640`.
 - Standing, head at the top, big bag held at the chest → `HEAD_Y≈800`, `HOOK x=40, y≈620`.
+- Standing, head near the top, long product held at the waist (chest free, chin ~530, product from ~720) → `HEAD_Y≈640` (chest), `HOOK x=40, y≈1220` (below the product), `CAPTION_Y≈1640`. Example `projects/drain_double_bowl.py`.
+- Standing, head near the top, product held in both hands at the waist (tissue packs) → `HEAD_Y≈720` (chest, above the product), `HOOK x=40, y≈700`, `CAPTION_Y≈1640` (below the product). Example `projects/tisu_gantung.py`.
 - Squatting with the head at the very top of the frame (wide + punch-in) → `HEAD_Y≈800`; the hook card can stay top-right if it doesn't cover the face.
 - Words still unclear after re-transcribing a short clip → keep the voice, leave them out of `CAPTIONS` (never guess).
-- `COVERS` A (looking at camera, the WHOLE product visible – check the cover image before sending) + B (other angle / uses). Product that lights up (lamp, LED, tester) → pick a B frame where the light is clearly on (check a few nearby frames). Product held on the lap (text block covers it) → raise the cover text to the chest with `y≈600` in that cover's dict (default 1090), below the chin.
+- `COVERS` A (looking at camera, the WHOLE product visible – check the cover image before sending) + B (other angle / uses). Product that lights up (lamp, LED, tester) → pick a B frame where the light is clearly on (check a few nearby frames). Product held on the lap (text block covers it) → raise the cover text to the chest with `y≈600` in that cover's dict (default 1090), below the chin. Product held at the waist → lower the cover text to `y≈1180` so the whole product shows.
 - Sitting cross-legged, head at the very top of the frame, product held on the lap → `HEAD_Y≈640` (chest), `HOOK x=40, y≈420`, `CAPTION_Y≈1640` (below the product).
 - No face in frame (torso + product only) → headlines stay at the top with `HEAD_Y≈165` (clear of the label pill), `PUNCH_Y 0.5`.
 - A "haa" right before a word can be the start of that word ("ta-" of "tapak") → check with a short-clip transcript + RMS before adding it to `REMOVE`.
+- "Okay" right before another word ("okay, lutsinar") → the next word can start earlier than Whisper says: compare short clips started at 2–3 different points (+ RMS) and end the `REMOVE` before the real start of the word, then re-transcribe the cut clip ("lutsinar" lost its "lut-" at first).
 - Many short features → one headline each ("Tapak **span.**", "Kotor? **Berbau?**", "Boleh **cuci** ✓"); the panel takes one main feature with 3 items from the same sentence ("Memang **anti-slip.**": Anti-slip / Lantai basah / Lebih selamat).
 - A sentence repeated straight away, both complete ("Berbanding asyik pakai slipper saja" ×2) → keep the SECOND, smoother take.
 - Restart mid-sentence ("Harga, memang ber-…" → "Harga memang sangat murah") → remove the hanging take; odd transcript there → check a short-clip transcript of the ORIGINAL first.
 - Comparison said in one sentence only (slipper / ordinary product) → one ✗ headline ("Asyik **slipper** ✗", label "berbanding") then straight to the panel.
+- Quantity compared with the ordinary product ("tisu biasa satu pek 1,000 saja") → headlines "Tisu **biasa?**" → "**1,000** saja ✗" (label "tisu biasa"), then the panel "Sangat **berbaloi.**" answers with our product's quantities (Harga murah / Satu pek 1,500 pieces / Satu kotak 6 pek).
 - Panel with no specs → title from a praise line ("Nampak **kemas.**"), 3 items from the praise said (Nampak kemas / Lagi smart / Harga murah).
+- Green shirt (same colour as the lime accent), head at the top, product held at the waist → headlines on the chest `HEAD_Y≈720` in **white only** (every part `False` in `HEADLINES`; lime words vanish on the shirt), `HOOK x=40, y≈640`, `CAPTION_Y≈1640`.
+- Long list closed by "Semua boleh." (kereta / lori / kenderaan berat / basikal / motor) where ✓ headlines would cover the product → put it all in ONE panel "Semua **boleh.**" (up to 5 items fit), not one ✓ headline each.
+- Close-up where the headline would cover the product (e.g. the meter face) → no headline there; label pill + caption only.
 - A sentence repeated with a different ending ("Dia ada dua jenis. Dia lepe, dekatlah." / "…dia leper dan dia bunga.") → keep the complete take.
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf
