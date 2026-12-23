@@ -6,6 +6,8 @@ REMOVE = [
     # CTA diulang beberapa kali → simpan ambilan TERAKHIR yang terus ke "dapatkan di beg kuning"
     # hujung perkataan sebelum potongan terpotong ("ban…") → semak RMS, mula REMOVE selepas hujung sebenar perkataan
     # "okay" sebelum perkataan lain ("okay, lutsinar") → uji klip pendek dari 2–3 titik mula, tamatkan REMOVE sebelum mula sebenar perkataan
+    # perkataan tergantung separuh ("Wellne– Wellness", ditanda [PANJANG]) → semak RMS ASAL, buang yang separuh
+    # suku kata akhir sebelum "okey" ("memban-tu, okey") → mula REMOVE selepas suku kata akhir
     # gagap perkataan berulang ("pokok, pokok") → simpan perkataan PERTAMA yang lengkap (semak RMS), buang yang kedua
     # bunyi pendek selepas jeda kecil boleh jadi suku kata ("me-TER", "GAN-tung") → semak spektrogram ASAL; ragu-ragu jangan potong
     # (mula, tamat),  # "aa" / "okay" / ayat ulang (simpan ayat pembuka/lengkap)
@@ -32,6 +34,9 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri, kepala di atas, beg besar dipegang di dada → HEAD_Y≈800, HOOK x=40 y≈620
 # berdiri, kepala dekat atas, produk panjang dipegang di pinggang (dada kosong) → HEAD_Y≈640, HOOK x=40 y≈1220, CAPTION_Y≈1640
 # berdiri, kepala dekat atas, produk di kedua-dua tangan paras pinggang → HEAD_Y≈720, HOOK x=40 y≈700, CAPTION_Y≈1640
+# berdiri di luar rumah (seluruh badan), produk di paras perut → HEAD_Y≈520, HOOK x=40 y≈1010
+# kepala rendah dalam satu shot (tajuk kena dagu) → mula tajuk + label pada potongan shot berikutnya
+# kapsyen atas rumput/ranting → kata kunci putih (False), bukan hijau
 # mencangkung, kepala di bucu atas (shot lebar + punch-in) → HEAD_Y≈800 (hook kanan atas OK kalau tak tutup muka)
 # duduk atas produk, kepala di atas frame → HEAD_Y≈640, HOOK x=40 y≈880 (y 1150 kena kapsyen 1380)
 # berdiri, kepala di atas, produk dipegang ke kanan + punch-in (dagu ~780) → HEAD_Y≈870, HOOK x=40 y≈880

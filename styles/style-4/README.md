@@ -150,3 +150,10 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Bunyi pendek selepas jeda kecil boleh jadi suku kata, bukan "nah/ha/okay"**: "me-**ter**" (3 meter, 0.5 meter) dan "**gan**-tung" terpotong kerana jeda ~0.15 s sebelum "t"/"g". Sebelum buang, semak spektrogram video ASAL (`ffmpeg showspectrumpic`): letusan jalur lebar tegak di awal bunyi = konsonan t/k/g, jadi mungkin sambungan perkataan. Banding juga transkrip klip pendek **dengan** dan **tanpa** bunyi itu; perkataan mesti lengkap selepas dipotong. Ragu-ragu → jangan potong.
 2. **Baju hijau (atau latar hijau terang) di belakang tajuk**: teks hijau lime tenggelam → tajuk putih, **✓ sahaja hijau** (`G(("Gazebo", False), (" ✓", True))`). Kapsyen atas barang biru/terang pun putih.
 3. **Produk tergantung di pagar / paras pinggang, orang berdiri**: tajuk di bawah produk `HEAD_Y≈1450`, kapsyen `CAPTION_Y≈1640`, kad hook kiri bawah `HOOK x=40, y≈1290`, CTA `y≈1230`. Pil label dibuang pada shot kepala tinggi (pil kena kepala).
+
+## Pelajaran (Tai Chi Wellness Patch di kebun – `projects/taichi_patch_kebun.py`)
+1. **Berdiri di luar rumah (seluruh badan), produk dipegang di paras perut**: tajuk di dada `HEAD_Y≈520` (640 bertindih produk), kad hook kiri bawah `HOOK x=40, y≈1010`, kapsyen kekal 1380. Semak snapshot.
+2. **Kepala lebih rendah dalam satu shot** (tajuk kena dagu): mulakan tajuk + pil label pada potongan shot berikutnya, bukan pada perkataan pertama ayat. Semak pratonton setiap 0.5 s, bukan beberapa snapshot sahaja.
+3. **Kapsyen atas rumput / ranting**: kata kunci hijau susah dibaca → guna putih (`False`) untuk perkataan yang jatuh di atas latar itu; hijau hanya di atas baju / seluar / panel.
+4. **Perkataan tergantung separuh** ("Wellne– Wellness"): Whisper gabungkan jadi satu perkataan [PANJANG] → semak RMS / spektrogram video ASAL, buang yang separuh, simpan yang penuh.
+5. **Hujung perkataan sebelum "okey"** ("memban-tu, okey"): jeda pendek sebelum suku kata akhir bukan hujung perkataan → semak RMS dan mula `REMOVE` selepas suku kata akhir.
