@@ -53,6 +53,9 @@ Then fill (all overlay times = CUT times):
 - No face in frame (torso + product only) → headlines stay at the top with `HEAD_Y≈165` (clear of the label pill), `PUNCH_Y 0.5`.
 - A "haa" right before a word can be the start of that word ("ta-" of "tapak") → check with a short-clip transcript + RMS before adding it to `REMOVE`.
 - "Okay" right before another word ("okay, lutsinar") → the next word can start earlier than Whisper says: compare short clips started at 2–3 different points (+ RMS) and end the `REMOVE` before the real start of the word, then re-transcribe the cut clip ("lutsinar" lost its "lut-" at first).
+- **Short sound after a tiny pause may be a syllable, not "nah/ha/okay"** ("me-**ter**" in "3 meter"/"0.5 meter", "**gan**-tung") → before adding it to `REMOVE`, look at a spectrogram of the ORIGINAL (`ffmpeg … -lavfi showspectrumpic`): a vertical broadband burst at the onset = t/k/g, possibly the rest of a word. Transcribe short clips with and without the sound; the word must stay complete. In doubt → don't cut.
+- Green shirt / bright green behind the headline → white headline with only the ✓ green (`G(("Gazebo", False), (" ✓", True))`); captions over bright blue/light objects white too.
+- Standing, product hanging on a fence / at waist level → `HEAD_Y≈1450` (below the product), `CAPTION_Y≈1640`, `HOOK x=40, y≈1290`, CTA `y≈1230`; no label pill in shots where the head reaches the top-left.
 - Many short features → one headline each ("Tapak **span.**", "Kotor? **Berbau?**", "Boleh **cuci** ✓"); the panel takes one main feature with 3 items from the same sentence ("Memang **anti-slip.**": Anti-slip / Lantai basah / Lebih selamat).
 - A sentence repeated straight away, both complete ("Berbanding asyik pakai slipper saja" ×2) → keep the SECOND, smoother take.
 - Restart mid-sentence ("Harga, memang ber-…" → "Harga memang sangat murah") → remove the hanging take; odd transcript there → check a short-clip transcript of the ORIGINAL first.

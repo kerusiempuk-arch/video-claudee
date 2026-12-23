@@ -145,3 +145,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 4. **Pil label di bawah tajuk**: mencangkung, kepala di kanan dengan sedikit ruang di atas → `HEAD_Y≈80`, `LABEL_Y≈160`, `HOOK x=20, y≈110`, `CAPTION_Y≈1640`. Semak snapshot.
 5. **Dua kereta di latar**: `tools/blur_plates.py` (ulang `--box` untuk setiap plat) – jejak latar, semua plat kabur serentak.
 6. **Bunyi selepas "beg kuning"** boleh jadi kamera dipegang sahaja → semak transkrip klip pendek, potong dengan `SRC_END`.
+
+## Pelajaran (Atap Nipah Tiruan – `projects/atap_tiruan.py`)
+1. **Bunyi pendek selepas jeda kecil boleh jadi suku kata, bukan "nah/ha/okay"**: "me-**ter**" (3 meter, 0.5 meter) dan "**gan**-tung" terpotong kerana jeda ~0.15 s sebelum "t"/"g". Sebelum buang, semak spektrogram video ASAL (`ffmpeg showspectrumpic`): letusan jalur lebar tegak di awal bunyi = konsonan t/k/g, jadi mungkin sambungan perkataan. Banding juga transkrip klip pendek **dengan** dan **tanpa** bunyi itu; perkataan mesti lengkap selepas dipotong. Ragu-ragu → jangan potong.
+2. **Baju hijau (atau latar hijau terang) di belakang tajuk**: teks hijau lime tenggelam → tajuk putih, **✓ sahaja hijau** (`G(("Gazebo", False), (" ✓", True))`). Kapsyen atas barang biru/terang pun putih.
+3. **Produk tergantung di pagar / paras pinggang, orang berdiri**: tajuk di bawah produk `HEAD_Y≈1450`, kapsyen `CAPTION_Y≈1640`, kad hook kiri bawah `HOOK x=40, y≈1290`, CTA `y≈1230`. Pil label dibuang pada shot kepala tinggi (pil kena kepala).

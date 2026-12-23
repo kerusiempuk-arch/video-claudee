@@ -7,6 +7,7 @@ REMOVE = [
     # hujung perkataan sebelum potongan terpotong ("ban…") → semak RMS, mula REMOVE selepas hujung sebenar perkataan
     # "okay" sebelum perkataan lain ("okay, lutsinar") → uji klip pendek dari 2–3 titik mula, tamatkan REMOVE sebelum mula sebenar perkataan
     # gagap perkataan berulang ("pokok, pokok") → simpan perkataan PERTAMA yang lengkap (semak RMS), buang yang kedua
+    # bunyi pendek selepas jeda kecil boleh jadi suku kata ("me-TER", "GAN-tung") → semak spektrogram ASAL; ragu-ragu jangan potong
     # (mula, tamat),  # "aa" / "okay" / ayat ulang (simpan ayat pembuka/lengkap)
 ]
 # SRC_END = 0.0      # potong selepas ni (pilihan)
@@ -41,6 +42,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # baju hijau, kepala di atas, produk di pinggang → HEAD_Y≈720 + HEADLINES putih sahaja (semua False), HOOK x=40 y≈640, CAPTION_Y≈1640
 # close-up produk di paras tajuk → tiada tajuk, pil label + kapsyen sahaja
 # senarai panjang + "Semua boleh." → satu PANEL (sehingga 5 item)
+# berdiri, produk tergantung di pagar / paras pinggang → HEAD_Y≈1450, CAPTION_Y≈1640, HOOK x=40 y≈1290, CTA y≈1230
+# baju/latar hijau di belakang tajuk → tajuk putih, ✓ sahaja hijau: G(("Gazebo", False), (" ✓", True))
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
 PHOTO = dict(at=0.0, crop=(40, 830, 1000, 760))   # gambar produk (masa ASAL, crop dalam 1080×1920); sepasang tegak (kasut) → ≈900×1000
 G = lambda *p: list(p)   # [("teks", hijau?)]
