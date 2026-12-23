@@ -1,9 +1,13 @@
 # Sticker Bismillah – cermin kereta (Drive 1ipQD-P2P1Czp3ufR_01E5DsX6nsBQM-k)
+# SUARA HUJUNG (owner setuju): "di beg kuning" asal tenggelam dalam bunyi angin (berpaling) → diganti sebutan owner dari
+# video Paip singki fleksibel (id 1-8MzIwqtz2IqNgi-bLRygMId2j5RBzAJ): audio asal 0–30.14 s + klip bermula 9.06 s dalam
+# 10 s terakhir video paip (panjang 0.68 s, gain ~0 dB, crossfade 20 ms, fade out 80 ms), selepas itu senyap.
+# Build guna raw_fix.mp4 (video asal + audio ini), bukan raw.mp4.
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (4.96, 5.76),    # okay
     (11.33, 11.86),  # okay
-    (12.98, 14.20),  # "sebagai tanda" (ambilan pertama)
+    (12.70, 14.20),  # "sebagai tanda" (ambilan pertama)
     (20.72, 24.34),  # "kalau lekat kat belakang, orang ba…" (tergantung)
 ]
 TAIL = 1.5
