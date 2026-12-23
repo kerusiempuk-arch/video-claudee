@@ -19,6 +19,7 @@ PAD = 0.12            # nafas di tepi jeda – 0.06 bunyi awal/hujung perkataan 
 MIN_SILENCE = 0.36
 TAIL = 1.0            # video pendek, butang CTA < 2 s → 1.5 + CTA mula sebaik ayat terakhir tamat
 PUNCH_Y = 0.25        # tiada muka (tangan + produk) → 0.5
+# BRIGHTEN = dict(shadows=0.30, blacks=0.08)   # baju cerah (biru/putih) + tajuk di dada → cerahkan bahagian gelap sahaja, tajuk hijau kekal jelas
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
 END = 0.0
@@ -55,6 +56,7 @@ LABEL_Y = 46          # pil mono kiri atas
 # baju/latar hijau di belakang tajuk → tajuk putih, ✓ sahaja hijau: G(("Gazebo", False), (" ✓", True))
 # kepala di kiri/tengah, ruang atas sempit → HOOK x≈560 y≈14 (tajuk pendek sahaja)
 # kepala naik kemudian dalam video → tamatkan pil label sebelum itu (jangan kena rambut)
+# kad/produk putih dibuka di riba → CAPTION_Y≈1740 (1640 bertindih kad)
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
 PHOTO = dict(at=0.0, crop=(40, 830, 1000, 760))   # gambar produk (masa ASAL, crop dalam 1080×1920); sepasang tegak (kasut) → ≈900×1000
 G = lambda *p: list(p)   # [("teks", hijau?)]
@@ -72,6 +74,7 @@ PANELS = [  # panel navy skrin penuh + senarai 01/02/03 + gambar produk + PiP
 # SFX_QUIET = [(mula, tamat)]   # ayat penting (cth. "sangat sesuai") → tiada whoosh/pop menutup suara
 CTA = dict(at=0.0, y=1150, kicker="<KICKER>", name=[G(("Nama", False)), G(("Produk", True))],
            desc=G(("Ciri 1. ", False), ("Ciri 2", True), (".", False)), button="Tekan beg kuning", button_at=0.0)
+# produk dipegang di kanan semasa CTA → photo_y≈560 (kurang menutup produk di tangan)
 # CTA pilihan: photo_y=680, photo_right=40, photo_w=340, photo_h=255 (gambar produk paras dada kanan – jangan tutup muka)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
     # produk di riba tertutup teks → y≈600 (blok teks naik ke paras dada, bawah dagu; lalai 1090)

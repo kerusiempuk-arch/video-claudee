@@ -53,6 +53,9 @@ Then fill (all overlay times = CUT times):
 - Whisper merges a half-said word with its full repeat ("Wellne– Wellness" → one [PANJANG] word) → check RMS/spectrogram of the ORIGINAL, remove the half, keep the full one. A last syllable after a tiny gap before "okey" ("memban-tu, okey") belongs to the word → start `REMOVE` after it.
 - Squatting with the head at the very top of the frame (wide + punch-in) → `HEAD_Y≈800`; the hook card can stay top-right if it doesn't cover the face.
 - Words still unclear after re-transcribing a short clip → keep the voice, leave them out of `CAPTIONS` (never guess).
+- Light/bright shirt (blue, white) with headlines on the chest and footage only slightly dark (YAVG ~90–100) → auto-brighten washes out the green words: use `BRIGHTEN = dict(shadows=0.30, blacks=0.08)` (lift the dark parts only, no exposure).
+- White product/card opened on the lap (reaches y ~1700) → `CAPTION_Y≈1740` so captions overlap the card less (1640 lands on it).
+- Product held on the right during the CTA → raise the CTA photo with `photo_y≈560` so it covers less of the product in the hand (check it doesn't cover the face).
 - `COVERS` A (looking at camera, the WHOLE product visible – check the cover image before sending) + B (other angle / uses). Product that lights up (lamp, LED, tester) → pick a B frame where the light is clearly on (check a few nearby frames). Product held on the lap (text block covers it) → raise the cover text to the chest with `y≈600` in that cover's dict (default 1090), below the chin. Product held at the waist → lower the cover text to `y≈1180` so the whole product shows.
 - Sitting cross-legged, head at the very top of the frame, product held on the lap → `HEAD_Y≈640` (chest), `HOOK x=40, y≈420`, `CAPTION_Y≈1640` (below the product).
 - No face in frame (torso + product only) → headlines stay at the top with `HEAD_Y≈165` (clear of the label pill), `PUNCH_Y 0.5`.

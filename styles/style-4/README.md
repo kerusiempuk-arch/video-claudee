@@ -168,3 +168,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 2. **Kepala di kiri/tengah, ruang atas sempit**: kad hook kanan atas `HOOK x≈560, y≈14` (tajuk pendek sahaja). Semak saat pertama.
 3. **Kepala naik kemudian dalam video**: tamatkan pil label sebelum itu supaya tak kena rambut.
 4. **Masih bercakap selepas "beg kuning"**: senyapkan audio selepas perkataan itu dalam salinan video mentah (`raw_m.mp4`, arahan dalam config) sebelum build.
+
+## Pelajaran (Pelekat Cicak – `projects/pelekat_cicak.py`)
+1. **Baju cerah (biru/putih) + tajuk di dada**: kecerahan auto (exposure) buat kata hijau pudar → `BRIGHTEN = dict(shadows=0.30, blacks=0.08)` (cerahkan bahagian gelap sahaja) bila footage hanya gelap sedikit (YAVG ~90–100).
+2. **Produk putih / kad dibuka di riba** (sampai y ~1700): `CAPTION_Y≈1740` supaya kapsyen kurang bertindih dengan kad. Semak snapshot.
+3. **Produk dipegang di kanan semasa CTA**: naikkan gambar produk `photo_y≈560` supaya kurang menutup produk di tangan – pastikan tak kena muka.
