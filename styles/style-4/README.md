@@ -122,3 +122,18 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Berdiri, kepala di atas frame, beg besar dipegang di dada**: tajuk di paras dada `HEAD_Y≈800`, kad hook kiri `HOOK x=40, y≈620`. Semak snapshot.
 2. **Perkataan terpotong sebelum titik potong** ("bantal" → "ban…"): Whisper boleh tamatkan perkataan terlalu awal. Semak tenaga bunyi (RMS, langkah 0.05 s) dan mulakan `REMOVE` selepas hujung sebenar perkataan (di sini +0.3 s), kemudian transkrip semula klip potongan.
 3. **Video pendek, butang CTA < 2 s**: `TAIL = 1.5` dan mula CTA (`at` + `button_at`) sebaik ayat terakhir sebelum "Berminat…" tamat, supaya butang kelihatan ≥ 2 s.
+
+## Pelajaran (Gauge Tayar – `projects/gauge_tayar.py`)
+1. **Baju hijau (sama warna dengan aksen lime), kepala di atas frame, produk dipegang di pinggang**: tajuk di dada `HEAD_Y≈720`, **putih sahaja** (semua bahagian `False` dalam `HEADLINES`) – kata hijau hilang di atas baju. Kad hook kiri `HOOK x=40, y≈640`, kapsyen `CAPTION_Y≈1640` (kata hijau kekal di kapsyen, panel dan CTA).
+2. **Senarai panjang yang ditutup "Semua boleh."** (kereta / lori / kenderaan berat / basikal / motor) bila tajuk ✓ akan menutup produk: masukkan semuanya dalam **satu panel** "Semua **boleh.**" (sehingga 5 item muat, `01`–`05` ikut sebutan), bukan tajuk ✓ satu-satu.
+3. **Close-up produk di paras tajuk** (meter PSI): jangan letak tajuk – guna pil label ("meter psi") + kapsyen sahaja supaya produk tak tertutup.
+
+## Pelajaran (Drain Sink Double Bowl – `projects/drain_double_bowl.py`)
+1. **Berdiri, kepala dekat atas frame, produk panjang dipegang di pinggang** (dada kosong): tajuk di dada `HEAD_Y≈640`, kad hook di bawah produk `HOOK x=40, y≈1220`, kapsyen `CAPTION_Y≈1640`. Semak snapshot.
+2. **Cover bila produk di pinggang**: turunkan blok teks ke `y≈1180` dalam dict `COVERS` supaya seluruh produk nampak.
+3. **"Okay" sebelum perkataan lain** ("okay, lutsinar"): perkataan boleh bermula lebih awal daripada masa Whisper ("lut-" hampir terbuang). Uji klip pendek dari 2–3 titik mula + RMS, tamatkan `REMOVE` sebelum mula sebenar perkataan, kemudian transkrip semula klip potongan.
+
+## Pelajaran (Tisu Gantung – `projects/tisu_gantung.py`)
+1. **Berdiri, kepala dekat atas frame, produk dipegang di kedua-dua tangan (paras pinggang)**: tajuk di dada `HEAD_Y≈720` (atas produk), kad hook kiri `HOOK x=40, y≈700`, kapsyen di bawah produk `CAPTION_Y≈1640`. Semak snapshot.
+2. **Cover bila produk di paras pinggang**: turunkan blok teks ke `y≈1180` dalam dict `COVERS` (lalai 1090) supaya produk lebih nampak; jangan lebih rendah – terkeluar zon 3:4.
+3. **Banding kuantiti dengan produk biasa** ("tisu biasa satu pek 1,000 saja"): tajuk "Tisu **biasa?**" → "**1,000** saja ✗", kemudian panel "Sangat **berbaloi.**" menjawab dengan kuantiti produk kita (Harga murah / Satu pek 1,500 pieces / Satu kotak 6 pek).
