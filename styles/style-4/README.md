@@ -122,3 +122,9 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Berdiri, kepala di atas frame, beg besar dipegang di dada**: tajuk di paras dada `HEAD_Y≈800`, kad hook kiri `HOOK x=40, y≈620`. Semak snapshot.
 2. **Perkataan terpotong sebelum titik potong** ("bantal" → "ban…"): Whisper boleh tamatkan perkataan terlalu awal. Semak tenaga bunyi (RMS, langkah 0.05 s) dan mulakan `REMOVE` selepas hujung sebenar perkataan (di sini +0.3 s), kemudian transkrip semula klip potongan.
 3. **Video pendek, butang CTA < 2 s**: `TAIL = 1.5` dan mula CTA (`at` + `button_at`) sebaik ayat terakhir sebelum "Berminat…" tamat, supaya butang kelihatan ≥ 2 s.
+
+## Pelajaran (Fail A4 Berzip – `projects/fail_zip.py`)
+1. **Perkataan pertama video**: bunyi pendek dan perlahan di awal boleh jadi nama produk ("Fail"), bukan "haa" – Whisper kadang-kadang tak menulisnya. Jangan buang berdasarkan RMS sahaja; tanya owner kalau tak pasti. Kalau perlahan, kuatkan dalam salinan video mentah (+9 dB pada perkataan itu) dan letak `HOOK title_at` dalam jeda selepasnya supaya "pop" tak menutupnya.
+2. **Kepala di kiri/tengah, ruang atas sempit**: kad hook kanan atas `HOOK x≈560, y≈14` (tajuk pendek sahaja). Semak saat pertama.
+3. **Kepala naik kemudian dalam video**: tamatkan pil label sebelum itu supaya tak kena rambut.
+4. **Masih bercakap selepas "beg kuning"**: senyapkan audio selepas perkataan itu dalam salinan video mentah (`raw_m.mp4`, arahan dalam config) sebelum build.

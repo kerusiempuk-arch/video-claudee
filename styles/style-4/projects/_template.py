@@ -6,6 +6,8 @@ REMOVE = [
     # CTA diulang beberapa kali → simpan ambilan TERAKHIR yang terus ke "dapatkan di beg kuning"
     # hujung perkataan sebelum potongan terpotong ("ban…") → semak RMS, mula REMOVE selepas hujung sebenar perkataan
     # gagap perkataan berulang ("pokok, pokok") → simpan perkataan PERTAMA yang lengkap (semak RMS), buang yang kedua
+    # bunyi pendek/perlahan di awal video boleh jadi nama produk ("Fail"), bukan "haa" → jangan buang; kuatkan dalam raw_m.mp4
+    # masih bercakap selepas "beg kuning" → senyapkan hujung dalam raw_m.mp4 (lihat fail_zip.py)
     # (mula, tamat),  # "aa" / "okay" / ayat ulang (simpan ayat pembuka/lengkap)
 ]
 # SRC_END = 0.0      # potong selepas ni (pilihan)
@@ -31,6 +33,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # kepala di bucu atas + produk dipegang di dada → HEAD_Y≈1450 (bawah produk), CAPTION_Y≈1640, HOOK x=40 y≈1250
 # kepala di tengah frame + ada ruang atas → HOOK x≈300 y≈30 (tengah atas; x 560 tajuk terkeluar skrin)
 # banding "lama vs baru" → hook sub "Yang lama vs yang baru.", label "frame lama" + senarai ✗, panel "frame baru" menjawabnya
+# kepala di kiri/tengah, ruang atas sempit → HOOK x≈560 y≈14 (tajuk pendek sahaja)
+# kepala naik kemudian dalam video → tamatkan pil label sebelum itu (jangan kena rambut)
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
 PHOTO = dict(at=0.0, crop=(40, 830, 1000, 760))   # gambar produk (masa ASAL, crop dalam 1080×1920); sepasang tegak (kasut) → ≈900×1000
 G = lambda *p: list(p)   # [("teks", hijau?)]
