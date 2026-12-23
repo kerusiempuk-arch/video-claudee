@@ -1,4 +1,4 @@
-# Pelekat Cicak & Lipas (Drive 1y84zFIM6Cxobf2TZ0ADjtL1oJ-gTFAcV)
+# Pelekat Cicak & Lipas (Drive 1y84zFIM6Cxobf2TZ0ADjtL1oJ-gTFAcV) – diluluskan, render akhir siap
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (5.05, 5.57),    # okay
