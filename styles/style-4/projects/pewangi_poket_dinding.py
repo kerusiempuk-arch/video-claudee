@@ -15,7 +15,7 @@ MIN_SILENCE = 0.36
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
 END = 18.80
-HEAD_Y = 955          # kepala di atas (punch-in), belang kuning di dada → tajuk atas kain hitam, atas pek
+HEAD_Y = 920          # kepala di atas (punch-in), belang kuning di dada → tajuk atas kain hitam, atas pek
 LABEL_Y = 46
 CAPTION_Y = 1690      # bawah pek
 PHOTO = dict(file="styles/style-1/projects/pewangi_poket_assets/6_perisa.jpg")   # gambar listing owner
