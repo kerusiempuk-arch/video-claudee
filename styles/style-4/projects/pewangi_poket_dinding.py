@@ -61,8 +61,8 @@ CTA = dict(at=15.88, y=1150, kicker="PELBAGAI PERISA", name=[G(("Pewangi", False
            desc=G(("Sangat menyegarkan. ", False), ("Tahan 30 hari", True), (".", False)),
            button="Tekan beg kuning", button_at=16.30)
 COVERS = [  # at = masa video ASAL
-    dict(at=24.0, y=600, label="pelbagai perisa", kicker="Tahan 30 hari", name=[G(("Pewangi", False)), G(("Poket", True))],
-         points=[G(("Sangat ", False), ("menyegarkan", True))]),
-    dict(at=5.4, y=600, label="letak di mana", kicker="Tahan 30 hari", name=[G(("Pewangi", False)), G(("Poket", True))],
+    dict(at=24.0, y=640, label="pelbagai perisa", kicker="", name=[G(("Pewangi", False)), G(("Poket", True))],
+         points=[G(("Tahan ", False), ("30 hari", True))]),
+    dict(at=5.4, y=1290, label="letak di mana", kicker="Tahan 30 hari", name=[G(("Pewangi", False)), G(("Poket", True))],
          points=[G(("Bilik · bilik air · ", False), ("kereta", True))]),
 ]
