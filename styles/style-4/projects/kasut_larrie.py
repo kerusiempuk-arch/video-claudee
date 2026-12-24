@@ -1,4 +1,4 @@
-# Kasut Larrie hitam (Drive 13g1L23RtzEWaJ2l0zzVB2tVzVinFDkLh)
+# Kasut Larrie hitam (Drive 13g1L23RtzEWaJ2l0zzVB2tVzVinFDkLh) — final dihantar
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (0.00, 0.75),    # "haa" sebelum "kasut Larrie"
