@@ -18,7 +18,7 @@ END = 13.26
 HEAD_Y = 130
 LABEL_Y = 46
 CAPTION_Y = 1640      # bawah stiker putih
-PHOTO = dict(at=4.0, crop=(0, 880, 1080, 800))
+PHOTO = dict(file="styles/style-4/projects/stiker_trooper_assets/listing.jpg")   # gambar listing owner (rekaan + dah dipasang)
 G = lambda *p: list(p)
 CAPTIONS = [
     (1.60, [("Stiker", 0.30, False), ("Trooper", 0.90, False)]),
