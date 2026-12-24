@@ -3,9 +3,7 @@
 #   ffmpeg -i raw.mp4 -c:v copy -af "volume=0:enable='gte(t,30.60)'" -c:a aac -b:a 192k raw_m.mp4
 REMOVE = [
     (2.66, 3.62),    # "okey"
-    (12.60, 13.52),  # "nah" + bunyi paip dibuka
-    (13.96, 14.32),  # jeda (bunyi air, tak dikesan auto)
-    (15.36, 15.78),  # jeda
+    (12.60, 15.78),  # "nah" + "Air … sikit" (sebutan tak jelas – owner minta potong)
     (17.50, 17.82),  # jeda
     (20.45, 21.55),  # "nah"
 ]
@@ -16,7 +14,7 @@ PUNCH_Y = 0.5
 # 8.40 ("ti-ga ratus") dan 10.35 ("ki-ta") = suku kata, bukan "okey" → jangan potong
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
-END = 23.61
+END = 22.13
 HEAD_Y = 165          # hampir tiada muka (tangan + paip) → tajuk atas dinding
 LABEL_Y = 46
 SHADE = True          # dinding jubin putih → bayang di belakang tajuk & kapsyen
@@ -32,36 +30,35 @@ CAPTIONS = [
     (8.15, [("360", 6.34, True), ("darjah", 7.46, True)]),
     (9.26, [("Kita", 8.32, False), ("tengok", 8.82, False)]),
     (10.00, [("air", 9.36, True), ("keluar", 9.54, True)]),
-    # 10.18–11.40 "Air … sikit" tak jelas → suara kekal, tiada kapsyen
-    (13.30, [("Air", 11.66, False), ("ke", 11.94, False), ("seluruh", 12.16, True), ("lubang", 12.52, True)]),
-    (13.96, [("Dan", 13.38, False), ("ini", 13.58, False)]),
-    (15.60, [("air", 14.00, False), ("yang", 14.24, False), ("lubang", 14.42, True), ("tengah", 14.70, True), ("saja", 15.06, False)]),
-    (17.02, [("Tengok", 15.80, False), ("sangat", 16.20, False), ("senang", 16.50, True)]),
-    (18.30, [("sangat", 17.05, False), ("memudahkan", 17.28, True)]),
+    (11.82, [("Air", 10.18, False), ("ke", 10.46, False), ("seluruh", 10.68, True), ("lubang", 11.04, True)]),
+    (12.48, [("Dan", 11.90, False), ("ini", 12.10, False)]),
+    (14.12, [("air", 12.52, False), ("yang", 12.76, False), ("lubang", 12.94, True), ("tengah", 13.22, True), ("saja", 13.58, False)]),
+    (15.54, [("Tengok", 14.32, False), ("sangat", 14.72, False), ("senang", 15.02, True)]),
+    (16.82, [("sangat", 15.57, False), ("memudahkan", 15.80, True)]),
 ]
 HOOK = dict(end=3.18, x=40, y=40, kicker="Satu paip, dua kepala", title="Paip sinki.", title_at=0.10,
             sub=[(G(("Yang ", False), ("double", True), (".", False)), 1.24)])
 LABELS = [
     (3.22, 8.20, "boleh laras"),
-    (8.32, 15.65, "cara air keluar"),
+    (8.32, 14.17, "cara air keluar"),
 ]
 HEADLINES = [
     (3.22, 4.14, G(("Nak ", False), ("tinggi", True), (" ✓", False))),
     (4.18, 4.80, G(("Nak ", False), ("rendah", True), (" ✓", False))),
     (4.84, 6.28, G(("Pusing ", False), ("kanan kiri", True), (" ✓", False))),
     (6.34, 8.20, G(("360", True), (" darjah.", False))),
-    (12.16, 13.32, G(("Seluruh", True), (" lubang ✓", False))),
-    (14.42, 15.65, G(("Lubang ", False), ("tengah", True), (" ✓", False))),
+    (10.68, 11.84, G(("Seluruh", True), (" lubang ✓", False))),
+    (12.94, 14.17, G(("Lubang ", False), ("tengah", True), (" ✓", False))),
 ]
 PANELS = [
-    dict(start=15.74, end=18.32, label="paip sinki double", title=("Sangat", "senang."),
-         items=[(16.20, "01", G(("Laras ", False), ("tinggi & rendah", True))),
-                (16.70, "02", G(("Pusing ", False), ("360 darjah", True))),
-                (17.20, "03", G(("Dua ", False), ("cara air keluar", True)))]),
+    dict(start=14.26, end=16.84, label="paip sinki double", title=("Sangat", "senang."),
+         items=[(14.72, "01", G(("Laras ", False), ("tinggi & rendah", True))),
+                (15.22, "02", G(("Pusing ", False), ("360 darjah", True))),
+                (15.72, "03", G(("Dua ", False), ("cara air keluar", True)))]),
 ]
-CTA = dict(at=18.32, y=1170, kicker="SANGAT MEMUDAHKAN", name=[G(("Paip Sinki", False)), G(("Double", True))],
+CTA = dict(at=16.84, y=1170, kicker="SANGAT MEMUDAHKAN", name=[G(("Paip Sinki", False)), G(("Double", True))],
            desc=G(("Boleh laras. ", False), ("Pusing 360 darjah", True), (".", False)),
-           button="Tekan beg kuning", button_at=19.20,
+           button="Tekan beg kuning", button_at=17.72,
            photo_y=600, photo_right=590, photo_w=430, photo_h=327)   # atas dinding kosong di kiri (orang di kanan)
 COVERS = [  # at = masa video ASAL
     dict(at=2.5, y=1180, label="dua kepala", kicker="Sangat memudahkan", name=[G(("Paip Sinki", False)), G(("Double", True))],
