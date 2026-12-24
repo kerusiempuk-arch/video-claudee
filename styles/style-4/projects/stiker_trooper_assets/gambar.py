@@ -1,14 +1,9 @@
-"""Khas video stiker_trooper – jalankan SELEPAS build.py dan cover.py:
-  python3 -I styles/style-4/projects/stiker_trooper_assets/gambar.py <hf> <cover_dir>
-CTA guna pintu.jpg (tulisan TROOPER dekat); cover ditambah kad kereta.jpg / listing.jpg di ruang langit."""
-import glob, os, shutil, subprocess, sys
+"""Khas video stiker_trooper – jalankan SELEPAS cover.py:
+  python3 -I styles/style-4/projects/stiker_trooper_assets/gambar.py <cover_dir>
+Cover ditambah kad kereta.jpg / listing.jpg di ruang langit."""
+import os, subprocess, sys
 A = os.path.dirname(os.path.abspath(__file__))
-hf, cov = map(os.path.abspath, sys.argv[1:3])
-shutil.copy(f"{A}/pintu.jpg", f"{hf}/assets/pintu.jpg")
-f = f"{hf}/compositions/cta.html"
-s = open(f).read()
-assert "product.png" in s or "pintu.jpg" in s
-open(f, "w").write(s.replace("product.png", "pintu.jpg"))
+cov = os.path.abspath(sys.argv[1])
 JS = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();"
       "const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+process.argv[1]);"
       "await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);"

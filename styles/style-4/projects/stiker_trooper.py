@@ -1,5 +1,5 @@
 # Stiker Trooper (Drive 1HAwC-pneEHfDRdmU3TjibX8nFfoODroU)
-# selepas build + cover: python3 -I styles/style-4/projects/stiker_trooper_assets/gambar.py <hf> <cover_dir>  (gambar listing di CTA + cover)
+# selepas cover.py: python3 -I styles/style-4/projects/stiker_trooper_assets/gambar.py <cover_dir>  (kad gambar listing pada cover)
 # RAW = raw_m.mp4: ayat akhir ditutup angin (jalur 600–1000 Hz) → tapis + kuatkan; senyap selepas "beg kuning":
 #   ffmpeg -i raw.mp4 -c:v copy -af "equalizer=f=800:t=h:w=500:g=-14:enable='gte(t,12.98)',volume=9dB:enable='gte(t,12.98)',volume=0:enable='gte(t,14.64)'" -c:a aac -b:a 192k raw_m.mp4
 # ---------- potongan (build.py) – masa ikut video ASAL
