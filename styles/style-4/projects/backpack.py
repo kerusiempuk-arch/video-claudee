@@ -62,7 +62,7 @@ PANELS = [
     dict(start=10.36, end=13.62, label="muat apa?", title=("Semua", "boleh."),
          items=[(10.55, "01", "Ada ruangan dalam"), (10.90, "02", "Letak laptop"), (11.90, "03", "Letak buku-buku")]),
 ]
-SFX_QUIET = [(18.40, 19.30)]
+SFX_QUIET = [(16.25, 16.50), (18.40, 19.30)]   # "Naik", "sangat sesuai"
 CTA_DARK = True
 CTA = dict(at=19.42, y=1150, kicker="BERMINAT?", name=[G(("Backpack", False)), G(("Waterproof", True))],
            desc=G(("Banyak poket. ", False), ("Hujan tak basah", True), (".", False)), button="Tekan beg kuning", button_at=20.6)
