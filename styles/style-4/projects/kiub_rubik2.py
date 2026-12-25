@@ -40,7 +40,7 @@ CAPTIONS = [
 ]
 HOOK = dict(end=4.34, x=40, y=1070, kicker="Mainan kiub", title="Rubik.", title_at=0.40,
             sub=[(G(("Tambah lagi", False)), 2.04), (G(("kreativiti", True), (" anak.", False)), 3.20)])
-LABELS = [(5.62, 7.38, "untuk anak"), (7.44, 10.60, "belum pandai")]
+LABELS = [(5.62, 7.38, "untuk anak"), (7.44, 10.60, "belum belajar")]
 HEADLINES = [
     (5.62, 7.38, G(("Senang ", False), ("belajar", True), (" ✓", True))),
     (7.56, 9.22, G(("Macam ", False), ("mana?", True))),
