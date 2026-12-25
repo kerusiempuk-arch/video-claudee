@@ -48,7 +48,7 @@ CAPTIONS = [
     (25.38, [("lagi", 24.38, False), ("memudahkan", 24.62, True)]),
     (27.34, [("Harga", 25.42, False), ("memang sangat", 25.96, False), ("berbaloi", 26.46, True)]),
 ]
-HOOK = dict(end=3.62, x=40, y=560, kicker="Beg simpanan serbaguna", title="Storage Bag.", title_at=0.20,
+HOOK = dict(end=3.62, x=40, y=560, kicker="Beg simpanan", title="Storage Bag.", title_at=0.20,
             sub=[(G(("Sekali dapat ", False), ("3 pieces", True), (".", False)), 2.10)])
 LABELS = [
     (3.68, 5.80, "3 pieces"),
