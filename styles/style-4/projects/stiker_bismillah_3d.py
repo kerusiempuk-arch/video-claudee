@@ -7,14 +7,14 @@ REMOVE = [
     (0.00, 1.78),    # "dekat ini, dekat-dekat" (arahan kamera)
     (23.90, 24.62),  # "okay"
 ]
-SRC_END = 31.10
+SRC_END = 30.85     # kepala terkeluar frame selepas ini
 PAD = 0.12
 MIN_SILENCE = 0.36
 TAIL = 1.0
 PUNCH_Y = 0.25
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
-END = 27.34
+END = 27.09
 HEAD_Y = 1580         # bawah stiker (jangan tutup tulisan)
 LABEL_Y = 46
 CAPTION_Y = 1700
