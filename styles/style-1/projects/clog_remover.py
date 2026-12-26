@@ -79,7 +79,7 @@ COVERS = [
     dict(at=43.6, text_up=-380, name="Clog Remover", points=["masuk sendiri", "air jalan", "senang"]),
     dict(at=8.6, text_up=-380, name="Clog Remover", points=["saluran tersumbat", "masuk sendiri", "boleh reverse"]),
 ]
-# title_y 1230: bawah drill, atas kad (880 bertindih drill)
-CTA = dict(title="senang", title_at=24.76, title_y=1230, card_at=25.18, card_y=1460,
+# title_y 1110: atas baju (1230 tenggelam atas seluar hitam, 880 tutup drill)
+CTA = dict(title="senang", title_at=25.18, title_y=1110, card_at=25.18, card_y=1460,
            card_label="Clog Remover", name="Clog Remover", tags="masuk sendiri · air jalan · senang",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
