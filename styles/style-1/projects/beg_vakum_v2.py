@@ -62,7 +62,7 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
 COVERS = [
-    dict(at=26.4, name="Beg Vakum", points=["Bantal", "Toto", "Selimut"], text_up=-420),
+    dict(at=26.4, name="Beg Vakum", points=["Bantal", "Toto", "Selimut"], text_up=-540),
     dict(at=13.4, name="Beg Vakum", points=["Sedut udara", "Pam diberi", "Simpan lebih lama"], text_up=-540),
 ]
 CTA = dict(title="vakum", title_at=17.88, title_y=200, card_at=18.32, card_y=1460,
