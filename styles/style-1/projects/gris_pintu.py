@@ -74,7 +74,7 @@ COVERS = [
     dict(at=9.0, name="Minyak Gris", points=["Pintu lancar", "Tak ada karat", "Harga murah"], text_up=-540),
 ]
 PHOTOS = []
-BIG_WORDS = [(25.96, 27.44, "murah", True)]
+BIG_WORDS = [(25.96, 26.70, "murah", True)]  # tamat sebelum muka masuk frame (26.72)
 CTA = dict(title="lancar", title_at=27.56, title_y=1290, card_at=27.95, card_y=1460,
            card_label="Minyak Gris", name="Minyak Gris", tags="lancar · tak karat · murah",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
