@@ -4,7 +4,7 @@
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (1.30, 1.61),    # "okey"
-    (10.46, 10.90),  # "okey" / bunyi garau selepas "guna"
+    (9.12, 12.44),   # "Kalau tak nak guna, baldi ni tak di sini" – ulangan, owner minta buang yang pertama
     (17.28, 17.99),  # bunyi barang berlaga selepas "jamban"
     (19.36, 20.20),  # "ok" + "okey"
     (24.98, 27.25),  # bunyi kuat di latar
@@ -17,7 +17,7 @@ TAIL = 0.84
 PUNCH_Y = 0.25
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
-END = 31.13
+END = 28.65
 HEAD_Y = 600           # berdiri: tajuk di dada (atas produk)
 LABEL_Y = 46
 CAPTION_Y = 1640
@@ -25,7 +25,7 @@ CAPTION_PILL = True    # tandas putih di belakang kapsyen
 CTA_DARK = True
 # membongkok (kepala rendah, langit kosong di atas) → tajuk 0–3 di langit; HEAD_Y sama untuk semua, jadi ubah ikut id
 TXT_SHADOW = ("0 0 5px rgba(0,0,0,.95), 0 2px 16px rgba(0,0,0,.9); } "
-              "#hl0 .hl, #hl1 .hl, #hl2 .hl { top: 90px; } #hl4 .hl { top: 40px")
+              "#hl0 .hl, #hl1 .hl { top: 90px; } #hl2 .hl, #hl4 .hl { top: 30px")
 PHOTO = dict(at=15.0, crop=(0, 760, 1080, 830))   # tandas penuh + baldi
 G = lambda *p: list(p)   # [("teks", hijau?)]
 CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)])  – "… boleh guna": perkataan pertama tak jelas → tiada kapsyen
@@ -35,53 +35,51 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)])  – "… boleh guna": 
     (4.99, [("sarung", 3.81, False), ("plastik", 4.13, True), ("dulu", 4.49, False)]),
     (6.63, [("boleh", 5.34, False), ("guna", 5.51, False), ("supaya", 6.07, False)]),
     (8.23, [("senang", 6.71, True), ("nak", 7.09, False), ("cuci", 7.27, True), ("kotoran", 7.55, False)]),
-    (9.35, [("Kalau", 8.33, False), ("tak", 8.57, False), ("nak", 8.77, False), ("guna", 8.91, False)]),
-    (10.69, [("baldi", 9.70, True), ("ni", 10.05, False), ("tak", 10.19, False), ("di", 10.35, False), ("sini", 10.45, False)]),
-    (11.77, [("Kalau", 10.79, False), ("tak", 10.97, False), ("nak", 11.17, False), ("guna", 11.31, False)]),
-    (12.63, [("kita", 11.81, False), ("boleh", 11.97, False), ("buka", 12.17, True)]),
-    (13.47, [("dan", 12.65, False), ("kita", 13.07, False)]),
-    (14.21, [("letak", 13.47, False), ("ni", 13.77, False), ("ke", 14.03, False)]),
-    (15.13, [("atas", 14.21, False), ("lubang", 14.35, False), ("jamban", 14.61, True)]),
-    (16.50, [("terus", 15.52, True), ("boleh", 15.78, False), ("guna", 16.02, True)]),
-    (17.75, [("Sesuai", 16.58, True), ("untuk", 17.18, False), ("orang", 17.44, False)]),
-    (19.05, [("sakit", 17.84, False), ("lutut", 18.48, True)]),
-    (19.98, [("orang", 19.20, False), ("tua", 19.46, True)]),
-    (21.28, [("orang", 20.08, False), ("susah", 20.28, False), ("nak", 20.64, False), ("bergerak", 20.80, True)]),
-    (22.03, [("Dia", 21.35, False), ("kuat", 21.61, True)]),
-    (23.25, [("Ada", 22.17, False), ("tempat", 22.41, False), ("sandar", 22.63, True)]),
-    (24.19, [("tempat", 23.37, False), ("letak", 23.47, False), ("tangan", 23.71, True)]),
-    (25.03, [("tempat", 24.19, False), ("tisu", 24.43, True)]),
-    (26.05, [("Bahagian", 25.15, False), ("bawah", 25.37, False), ("ni", 25.67, False)]),
-    (27.20, [("dia", 26.09, False), ("anti-slip", 26.39, True)]),
-    (28.59, [("jadinya", 27.27, False), ("dia", 27.59, False), ("tak", 27.83, False), ("licin", 28.03, True)]),
+    (9.29, [("Kalau", 8.31, False), ("tak", 8.49, False), ("nak", 8.69, False), ("guna", 8.83, False)]),
+    (10.15, [("kita", 9.33, False), ("boleh", 9.49, False), ("buka", 9.69, True)]),
+    (10.99, [("dan", 10.17, False), ("kita", 10.59, False)]),
+    (11.73, [("letak", 10.99, False), ("ni", 11.29, False), ("ke", 11.55, False)]),
+    (12.65, [("atas", 11.73, False), ("lubang", 11.87, False), ("jamban", 12.13, True)]),
+    (14.02, [("terus", 13.04, True), ("boleh", 13.30, False), ("guna", 13.54, True)]),
+    (15.27, [("Sesuai", 14.10, True), ("untuk", 14.70, False), ("orang", 14.96, False)]),
+    (16.57, [("sakit", 15.36, False), ("lutut", 16.00, True)]),
+    (17.50, [("orang", 16.72, False), ("tua", 16.98, True)]),
+    (18.80, [("orang", 17.60, False), ("susah", 17.80, False), ("nak", 18.16, False), ("bergerak", 18.32, True)]),
+    (19.55, [("Dia", 18.87, False), ("kuat", 19.13, True)]),
+    (20.77, [("Ada", 19.69, False), ("tempat", 19.93, False), ("sandar", 20.15, True)]),
+    (21.71, [("tempat", 20.89, False), ("letak", 20.99, False), ("tangan", 21.23, True)]),
+    (22.55, [("tempat", 21.71, False), ("tisu", 21.95, True)]),
+    (23.57, [("Bahagian", 22.67, False), ("bawah", 22.89, False), ("ni", 23.19, False)]),
+    (24.72, [("dia", 23.61, False), ("anti-slip", 23.91, True)]),
+    (26.11, [("jadinya", 24.79, False), ("dia", 25.11, False), ("tak", 25.35, False), ("licin", 25.55, True)]),
 ]
 HOOK = dict(end=2.59, x=40, y=40, kicker="Tandas mudah alih", title="Portable.", title_at=0.30,
             sub=[(G(("Siap ", False), ("baldi", True), (".", False)), 0.76)])
 LABELS = [  # (mula, tamat, teks)
     (2.71, 4.27, "cara guna"),
-    (16.58, 21.28, "sesuai untuk"),
-    (26.09, 28.59, "bahagian bawah"),
+    (14.10, 18.80, "sesuai untuk"),
+    (23.61, 26.11, "bahagian bawah"),
 ]
 HEADLINES = [  # baju biru muda → putih, ✓/hijau hanya di langit
     (4.74, 6.19, G(("Sarung ", False), ("plastik", True), (" ✓", False))),
     (6.71, 8.23, G(("Senang ", False), ("cuci.", True))),
-    (8.33, 10.71, G(("Tak nak ", False), ("guna?", True))),
-    (13.55, 15.13, G(("Atas ", False), ("jamban", False), (" ✓", True))),
-    (15.18, 16.09, G(("Terus ", False), ("guna.", True))),
-    (17.84, 19.20, G(("Sakit ", False), ("lutut", False), (" ✓", True))),
-    (19.20, 20.08, G(("Orang ", False), ("tua", False), (" ✓", True))),
-    (20.08, 21.28, G(("Susah ", False), ("bergerak", False), (" ✓", True))),
-    (26.39, 27.55, G(("Anti-", False), ("slip", False), (" ✓", True))),
-    (27.55, 28.59, G(("Tak ", False), ("licin", False), (" ✓", True))),
+    (8.31, 9.39, G(("Tak nak ", False), ("guna?", True))),
+    (11.07, 12.65, G(("Atas ", False), ("jamban", False), (" ✓", True))),
+    (12.70, 13.61, G(("Terus ", False), ("guna.", True))),
+    (15.36, 16.72, G(("Sakit ", False), ("lutut", False), (" ✓", True))),
+    (16.72, 17.60, G(("Orang ", False), ("tua", False), (" ✓", True))),
+    (17.60, 18.80, G(("Susah ", False), ("bergerak", False), (" ✓", True))),
+    (23.91, 25.07, G(("Anti-", False), ("slip", False), (" ✓", True))),
+    (25.07, 26.11, G(("Tak ", False), ("licin", False), (" ✓", True))),
 ]
 PANELS = [
-    dict(start=21.28, end=25.11, label="kelebihan", title=("Dia", "kuat."),
-         items=[(22.45, "01", G(("Tempat ", False), ("sandar", True))), (23.39, "02", G(("Letak ", False), ("tangan", True))),
-                (24.19, "03", G(("Tempat ", False), ("tisu", True)))]),
+    dict(start=18.80, end=22.63, label="kelebihan", title=("Dia", "kuat."),
+         items=[(19.97, "01", G(("Tempat ", False), ("sandar", True))), (20.91, "02", G(("Letak ", False), ("tangan", True))),
+                (21.71, "03", G(("Tempat ", False), ("tisu", True)))]),
 ]
-CTA = dict(at=28.59, y=1150, kicker="TANDAS MUDAH ALIH", name=[G(("Portable", False)), G(("Toilet", True))],
+CTA = dict(at=26.11, y=1150, kicker="TANDAS MUDAH ALIH", name=[G(("Portable", False)), G(("Toilet", True))],
            desc=G(("Ada ", False), ("tempat sandar", True), (" · anti-slip · senang cuci.", False)),
-           button="Tekan beg kuning", button_at=29.03)
+           button="Tekan beg kuning", button_at=26.55)
 COVERS = [  # at = masa video ASAL
     dict(at=20.9, y=1180, label="tandas mudah alih", kicker="Sesuai untuk orang tua", name=[G(("Portable", False)), G(("Toilet", True))],
          points=[G(("Ada ", False), ("tempat sandar", True)), G(("Anti-", False), ("slip", True))]),
