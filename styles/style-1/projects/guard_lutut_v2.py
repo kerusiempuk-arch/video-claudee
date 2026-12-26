@@ -52,7 +52,7 @@ SECTIONS = [
 STICKERS = [  # muka di kiri/tengah frame → sticker di kanan
     (8.08, 10.12, "span tambahan ✓", 700, 260, 2.0),
     (9.26, 10.12, "lebih tebal ✓", 730, 340, -1.5),
-    (11.14, 14.70, "travel ✓", 740, 260, 2.0),
+    (11.14, 12.55, "travel ✓", 820, 260, 2.0),
     (15.44, 17.80, "lebih sokongan ✓", 700, 260, 2.0),
     (18.60, 22.50, "trekking ✓", 740, 260, 2.0),
     (19.64, 22.50, "naik gunung ✓", 720, 340, -1.5),
