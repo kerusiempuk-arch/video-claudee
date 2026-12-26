@@ -2,9 +2,10 @@
 # botol berjenama di rak kiri bawah dikaburkan dahulu: projects/storage_bag_assets/blur_rak.py <raw> <raw_b> <check.jpg> → build + cover guna raw_b.mp4
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
-    (13.82, 14.68),  # jeda + "haa"
-    (15.30, 15.64),  # jeda "kita … nak"
+    (5.60, 6.45),    # "senang" (owner minta buang)
+    (13.82, 15.96),  # "haa" + "kita nak" (owner minta buang)
     (18.97, 19.48),  # "haa" sebelum "ada tangkai"
+    (23.22, 24.90),  # "jadinya bukaan dia" (owner minta buang)
     (28.04, 30.12),  # "harga memang sangat…" tergantung → simpan ayat lengkap seterusnya
     (32.74, 33.14),  # bunyi beg bergesel antara "dengan" dan "storage"
 ]
@@ -16,7 +17,7 @@ PUNCH_Y = 0.25
 BRIGHTEN = dict(shadows=0.30, blacks=0.08)   # dinding cerah, baju/rak gelap → cerahkan bahagian gelap sahaja
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
-END = 30.91
+END = 28.02
 HEAD_Y = 800          # dada bawah corak kuning baju (dinding hijau lime di atas kepala)
 LABEL_Y = 46
 CAPTION_Y = 1640
@@ -28,50 +29,48 @@ CAPTIONS = [
     (2.02, [("Tengok,", 1.38, False), ("sekali", 1.80, False)]),
     (3.60, [("aku dapat", 2.04, False), ("3", 2.70, True), ("pieces", 3.10, True)]),
     (4.56, [("Ini", 3.68, False), ("2", 3.86, True), ("pieces", 4.06, True)]),
-    (5.80, [("ini", 4.68, False), ("1", 4.80, True), ("piece", 5.02, True)]),
-    (6.62, [("Senang", 5.95, True)]),
-    (7.66, [("Nak", 6.68, False), ("balik", 6.82, False), ("kampung", 7.04, True)]),
-    (8.86, [("letak", 7.72, False), ("pakaian", 7.96, True), ("anak-anak", 8.46, True)]),
-    (9.66, [("dalam", 8.88, False), ("ni", 9.14, False)]),
-    (11.08, [("letak", 9.74, False), ("dalam", 10.00, False), ("kereta", 10.24, True)]),
-    (12.54, [("Jadinya", 11.18, False), ("lebih", 11.56, False), ("kemas", 12.06, True)]),
-    (13.58, [("lebih", 12.60, False), ("tersusun", 12.84, True)]),
-    (14.92, [("Kita", 13.66, False), ("nak", 13.96, False), ("simpan", 14.42, True)]),
-    (16.12, [("bag ni", 14.98, False), ("pun", 15.32, False), ("senang", 15.46, True)]),
-    (17.44, [("just kita", 16.18, False), ("lipat", 16.62, True), ("saja", 17.04, False)]),
-    (19.16, [("Ada", 17.52, False), ("tangkai", 17.74, True), ("kanan", 18.20, False), ("dan kiri", 18.52, False)]),
-    (20.24, [("Zip", 19.24, True), ("pun", 19.54, False), ("ada", 19.62, False), ("dua", 19.80, True)]),
-    (21.32, [("kanan", 20.30, False), ("dan", 20.58, False), ("kiri", 20.72, False)]),
-    (22.52, [("Jadinya", 21.38, False), ("bukaan", 21.66, True), ("dia", 22.16, False)]),
-    (23.72, [("jadinya", 22.56, False), ("kita nak", 22.92, False), ("buka", 23.36, True)]),
-    (24.36, [("lagi", 23.76, False), ("senang", 23.94, True)]),
-    (25.38, [("lagi", 24.38, False), ("memudahkan", 24.62, True)]),
-    (27.34, [("Harga", 25.42, False), ("memang sangat", 25.96, False), ("berbaloi", 26.46, True)]),
+    (5.58, [("ini", 4.68, False), ("1", 4.80, True), ("piece", 5.02, True)]),
+    (6.81, [("Nak", 5.83, False), ("balik", 5.97, False), ("kampung", 6.19, True)]),
+    (8.01, [("letak", 6.87, False), ("pakaian", 7.11, True), ("anak-anak", 7.61, True)]),
+    (8.81, [("dalam", 8.03, False), ("ni", 8.29, False)]),
+    (10.23, [("letak", 8.89, False), ("dalam", 9.15, False), ("kereta", 9.39, True)]),
+    (11.69, [("Jadinya", 10.33, False), ("lebih", 10.71, False), ("kemas", 11.21, True)]),
+    (12.73, [("lebih", 11.75, False), ("tersusun", 11.99, True)]),
+    (13.23, [("simpan", 12.73, True)]),
+    (14.43, [("bag ni", 13.29, False), ("pun", 13.63, False), ("senang", 13.77, True)]),
+    (15.75, [("just kita", 14.49, False), ("lipat", 14.93, True), ("saja", 15.35, False)]),
+    (17.47, [("Ada", 15.83, False), ("tangkai", 16.05, True), ("kanan", 16.51, False), ("dan kiri", 16.83, False)]),
+    (18.55, [("Zip", 17.55, True), ("pun", 17.85, False), ("ada", 17.93, False), ("dua", 18.11, True)]),
+    (19.43, [("kanan", 18.61, False), ("dan", 18.89, False), ("kiri", 19.03, False)]),
+    (20.83, [("jadinya", 19.67, False), ("kita nak", 20.03, False), ("buka", 20.47, True)]),
+    (21.47, [("lagi", 20.87, False), ("senang", 21.05, True)]),
+    (22.49, [("lagi", 21.49, False), ("memudahkan", 21.73, True)]),
+    (24.45, [("Harga", 22.53, False), ("memang sangat", 23.07, False), ("berbaloi", 23.57, True)]),
 ]
 HOOK = dict(end=3.62, x=40, y=560, kicker="Beg simpanan", title="Storage Bag.", title_at=0.20,
             sub=[(G(("Sekali dapat ", False), ("3 pieces", True), (".", False)), 2.10)])
 LABELS = [
-    (3.68, 5.80, "3 pieces"),
-    (6.68, 11.08, "sesuai untuk"),
+    (3.68, 5.58, "3 pieces"),
+    (5.83, 10.23, "sesuai untuk"),
 ]
 HEADLINES = [
-    (6.70, 7.66, G(("Balik ", False), ("kampung", True), (" ✓", True))),
-    (7.72, 9.66, G(("Pakaian ", False), ("anak", True), (" ✓", True))),
-    (9.74, 11.08, G(("Dalam ", False), ("kereta", True), (" ✓", True))),
-    (11.56, 12.54, G(("Lebih ", False), ("kemas.", True))),
-    (12.60, 13.60, G(("Lebih ", False), ("tersusun.", True))),
-    (16.18, 17.40, G(("Lipat ", False), ("saja.", True))),
-    (22.60, 25.36, G(("Lagi ", False), ("senang buka.", True))),
-    (25.44, 27.34, G(("Sangat ", False), ("berbaloi.", True))),
+    (5.85, 6.81, G(("Balik ", False), ("kampung", True), (" ✓", True))),
+    (6.87, 8.81, G(("Pakaian ", False), ("anak", True), (" ✓", True))),
+    (8.89, 10.23, G(("Dalam ", False), ("kereta", True), (" ✓", True))),
+    (10.71, 11.69, G(("Lebih ", False), ("kemas.", True))),
+    (11.75, 12.75, G(("Lebih ", False), ("tersusun.", True))),
+    (14.49, 15.71, G(("Lipat ", False), ("saja.", True))),
+    (19.71, 22.47, G(("Lagi ", False), ("senang buka.", True))),
+    (22.55, 24.45, G(("Sangat ", False), ("berbaloi.", True))),
 ]
 PANELS = [
-    dict(start=17.46, end=21.60, label="ciri beg", title=("Lagi", "memudahkan."),
-         items=[(17.74, "01", G(("Tangkai ", False), ("kanan & kiri", True))), (19.24, "02", G(("Zip ada ", False), ("dua", True))),
-                (20.30, "03", G(("Zip ", False), ("kanan & kiri", True)))]),
+    dict(start=15.77, end=19.50, label="ciri beg", title=("Lagi", "memudahkan."),
+         items=[(16.05, "01", G(("Tangkai ", False), ("kanan & kiri", True))), (17.55, "02", G(("Zip ada ", False), ("dua", True))),
+                (18.61, "03", G(("Zip ", False), ("kanan & kiri", True)))]),
 ]
-CTA = dict(at=27.38, y=1150, kicker="SEKALI DAPAT 3 PIECES", name=[G(("Storage", False)), G(("Bag", True))],
+CTA = dict(at=24.49, y=1150, kicker="SEKALI DAPAT 3 PIECES", name=[G(("Storage", False)), G(("Bag", True))],
            desc=G(("Senang lipat. ", False), ("Harga berbaloi", True), (".", False)),
-           button="Tekan beg kuning", button_at=28.0, photo_y=50)
+           button="Tekan beg kuning", button_at=25.11, photo_y=50)
 COVERS = [  # at = masa ASAL
     dict(at=11.5, y=1180, label="storage bag", kicker="Sekali dapat 3 pieces", name=[G(("Storage", False)), G(("Bag", True))],
          points=[G(("Zip & tangkai ", False), ("kanan kiri", True))]),
