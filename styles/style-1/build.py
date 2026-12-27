@@ -261,8 +261,10 @@ def build_hook(H, end):
     y = H.get("y", 112)
     body.append(f'    <div id="hk" class="clip" data-start="0" data-duration="{f2(end)}">')
     body.append(f'      <div id="hk-in">')
-    body.append(f'        <div class="kick" style="top:{y - 25}px">{esc(H["kicker"])}</div>')
-    body.append("        " + big_title_html("hk-title", H["title"], y + 103, 150))
+    hc = H.get("title_color")   # tajuk + kicker atas baju gelap -> cth. (255, 255, 255); lalai hitam
+    kc = f";color:{rgb(hc)};text-shadow:0 2px 10px rgba(0,0,0,.6)" if hc else ""
+    body.append(f'        <div class="kick" style="top:{y - 25}px{kc}">{esc(H["kicker"])}</div>')
+    body.append("        " + big_title_html("hk-title", H["title"], y + 103, 150, hc))
     body.append("      </div>")
     opts = ""
     for i, (txt, num) in enumerate(H["options"]):
