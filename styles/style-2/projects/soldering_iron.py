@@ -20,11 +20,8 @@ TAIL = 1.2
 
 # --- overlay (build.py), masa ikut video SELEPAS dipotong
 END = 52.92
-# Muka rendah (duduk, dagu sampai ~910 px) → kapsyen di dada, 900. Masa CTA kapsyen balik ke 655 supaya tak
-# bertindih senarai ✓ (top 760). Nilai ini masuk terus ke CSS `.cap { top: …px }`, jadi peraturan kedua untuk kapsyen CTA.
-_CTA_CAPS = "#cp35, #cp36, #cp37"   # 3 kumpulan kapsyen terakhir
-CAPTION_Y = ("900px; width: 840px; height: 110px; z-index: 1; display: flex; align-items: center; justify-content: center; } "
-             + _CTA_CAPS + " { top: 655")
+CAPTION_Y = 900       # duduk dekat kamera, dagu sampai ~910 px → kapsyen di dada
+CAPTION_Y_CTA = 655   # masa CTA balik ke atas supaya tak bertindih senarai ✓ (top 760)
 
 CAPTIONS = [
     (1.62, [("Nak", 0.04, ""), ("solder", 0.28, "box"), ("barang-barang", 0.72, "")]),
