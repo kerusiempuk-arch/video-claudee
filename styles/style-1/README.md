@@ -186,3 +186,9 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 
 ## Cover: produk di paras perut, orang berdiri
 - `text_up=-560` masih kena bawah produk → `text_up=-620`, `projects/set_sudu_travel.py` (A 36.2 s).
+
+## Video lelong sangat pendek (`projects/stokin.py`)
+- **Video siap < ~10 s tanpa ciri produk disebut** → `SECTIONS = []` (tiada "kelebihan n / 3"): hook → 1–2 sticker "… ✓" bila disebut → terus CTA. Jangan reka kelebihan untuk isi seksyen.
+- **Gaya melelong**: "lelong, lelong, lelong, lelong" dan "stokin murah, stokin murah" **dikekalkan** — itu laungan jualan, bukan gagap/ulangan. "Haa", frasa berulang dalam ayat biasa dan CTA cubaan pertama tetap dibuang.
+- **Berdiri jauh di awal, kemudian mendekat** (dagu ~y 740 di awal, muka tinggi di hujung) → `CAPTION_Y = 800`, `CTA title_y=930, card_y=1460`.
+- **Muka naik tinggi di tengah hook** (tajuk `y=100` tutup mata) → tamatkan `HOOK.end` sebelum muka naik; ayat seterusnya jadi sticker di **kanan** (x 735, y 420, bawah paras telinga), bukan pilihan kad ke-3. Semak still di hujung hook.
