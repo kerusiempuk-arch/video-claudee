@@ -35,8 +35,8 @@ CAPTIONS = [
 ]
 # Muka rendah dalam bingkai (dagu sampai ~840 px) → caption 870 di atas jaring lutsinar;
 # masa CTA orang berdiri → 655 supaya tak bertindih senarai CTA (top 760).
-_CTA_CAPS = ", ".join(f"#cp{i}" for i, (_, w) in enumerate(CAPTIONS) if w[0][1] >= 21.33)
-CAPTION_Y = f"870px; }} {_CTA_CAPS} {{ top: 655px !important; }} .cap {{ min-height: 110"
+CAPTION_Y = 870
+CAPTION_Y_CTA = 655
 
 HOOK = dict(start=0.15, end=3.0, text="review **jaring tingkap**", x=330, y=1250)
 

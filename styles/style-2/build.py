@@ -34,6 +34,7 @@ PUNCH = C.get("PUNCH", 1.07)
 TAIL = C.get("TAIL", 0.0)
 AUDIO_END = C.get("AUDIO_END")  # masa ASAL: suara dibisukan selepas ni (bunyi lepas perkataan terakhir), video/CTA kekal
 CAPTION_Y = C.get("CAPTION_Y", 655)
+CAPTION_Y_CTA = C.get("CAPTION_Y_CTA")  # caption semasa CTA (cth 655) bila CAPTION_Y rendah (870) – elak tindih senarai CTA (top 760); None = sama
 CARD_TOP = C.get("CARD_TOP", 1500)
 DENOISE = C.get("DENOISE", True)
 VOICE_BOOST = C.get("VOICE_BOOST", [])  # masa ASAL: [(mula, tamat, dB), ...] kuatkan perkataan yang disebut perlahan
@@ -402,7 +403,9 @@ def build_captions(caps):
         nxt = caps[i + 1][1][0][1] - 0.05 if i + 1 < len(caps) else 1e9
         g1 = min(g_end, nxt)
         spans = " ".join(f'<span class="w {st or ""}" id="cp{i}w{j}">{esc(w)}</span>' for j, (w, ws, st) in enumerate(words))
-        body.append(f'    <div id="cp{i}" class="clip cap" data-start="{f2(g0)}" data-duration="{f2(g1 - g0)}"><div class="cl">{spans}</div></div>')
+        low = CAPTION_Y_CTA is not None and C.get("CTA") and words[0][1] >= C["CTA"]["start"]
+        pos = f' style="top:{CAPTION_Y_CTA}px"' if low else ""
+        body.append(f'    <div id="cp{i}" class="clip cap"{pos} data-start="{f2(g0)}" data-duration="{f2(g1 - g0)}"><div class="cl">{spans}</div></div>')
         for j, (w, ws, st) in enumerate(words):
             js += f'    tl.fromTo("#cp{i}w{j}", {{ opacity: 0.3 }}, {{ opacity: 1, duration: 0.1, ease: "none" }}, {f2(max(g0, ws - 0.03))});\n'
     return scene("captions", css, "\n".join(body), js)
