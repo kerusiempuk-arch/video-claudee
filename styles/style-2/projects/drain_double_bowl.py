@@ -1,5 +1,6 @@
 # Drain Sink Double Bowl (Drive 1qu27Yg3TGZ-eAlUb_XgW5-ewcFo6zo_l)
 # Bina: python3 -I styles/style-2/build.py work/new/raw.mp4 styles/style-2/projects/drain_double_bowl.py work/new/hf && python3 -I styles/style-2/projects/drain_double_bowl_post.py work/new/hf
+# Cover: python3 -I tools/cover/make_cover.py work/new/raw.mp4 36.4 work/new/cover.png --style 2 --kicker "anti bau · anti serangga" --title "Drain sink *double bowl*" --pills "Flexible,Warna jernih,Senang ubah" --y 1430
 
 REMOVE = [
     (0.00, 0.47),    # "aa" sebelum "ini drain sink"
