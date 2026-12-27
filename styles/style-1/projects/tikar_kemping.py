@@ -76,9 +76,9 @@ STICKERS = [
     (20.37, 22.05, "keluarga ✓", 80, 330, 1.5),
 ]
 CIRCLES = []
-COVERS = [
-    dict(at=0.4, name="Tikar Kemping", points=["Waterproof", "Saiz besar", "Senang simpan"]),
-    dict(at=32.9, name="Tikar Kemping", points=["Waterproof", "Ada pelekat", "Sangat luas"]),
+COVERS = [  # A: pandang kamera + angkat tikar (CTA); B: tunjuk pelekat masa lipat (teks di bawah pelekat)
+    dict(at=32.9, name="Tikar Kemping", points=["Waterproof", "Saiz besar", "Senang simpan"]),
+    dict(at=22.3, name="Tikar Kemping", points=["Boleh lipat", "Ada pelekat", "Senang simpan"], text_up=-480),
 ]
 PHOTOS = []
 BIG_WORDS = []
