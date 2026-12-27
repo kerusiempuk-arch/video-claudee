@@ -1,5 +1,6 @@
 # Pelekat Lipas & Cicak (Drive 1hl2TjWFZGNBgS9E1Mo7Q31uYZgOfuxhl)
 # Bina: python3 -I styles/style-2/build.py work/pelekat_lipas/raw.mp4 styles/style-2/projects/pelekat_lipas.py work/pelekat_lipas/hf
+# Cover: python3 -I tools/cover/make_cover.py <raw> 6.3 cover.png --style 2 --kicker "lipas · cicak" --title "Pelekat lipas & *cicak*" --pills "10 pieces,Umpan disediakan,Harga murah" --y 1350
 
 REMOVE = [
     (0.00, 0.42),    # senyap pembuka
