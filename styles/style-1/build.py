@@ -250,8 +250,10 @@ TITLE_CSS = """
     .big b { position: absolute; right: -34px; bottom: 0.13em; width: 26px; height: 26px; background: rgb(229,72,77); }"""
 
 
-def big_title_html(id_, word, y, size):
-    return f'<div class="big" style="top:{y - 110}px"><span id="{id_}" style="font-size:{size}px">{esc(word)}<b></b></span></div>'
+def big_title_html(id_, word, y, size, color=None):
+    # color (pilihan): tajuk cerah atas latar gelap -> tambah bayang lembut
+    extra = f";color:{rgb(color)};text-shadow:0 4px 18px rgba(0,0,0,.45)" if color else ""
+    return f'<div class="big" style="top:{y - 110}px"><span id="{id_}" style="font-size:{size}px{extra}">{esc(word)}<b></b></span></div>'
 
 
 def build_hook(H, end):
@@ -412,7 +414,7 @@ def build_cta(cta, end):
     .btn {{ position: absolute; left: 20px; top: 160px; width: 580px; height: 70px; border-radius: 35px; background: {rgb(bc)};
       display: flex; align-items: center; justify-content: center; font: 700 36px "S1 Inter"; color: {rgb(tc)}; }}"""
     body.append(f'    <div id="ct-t" class="clip" data-start="{f2(t0)}" data-duration="{f2(end - t0)}">'
-                + big_title_html("ct-title", cta["title"], cta.get("title_y", 250), 170) + "</div>")
+                + big_title_html("ct-title", cta["title"], cta.get("title_y", 250), 170, cta.get("title_color")) + "</div>")
     inner = (f'        <div class="nm">{esc(cta["name"])}</div>\n        <div class="tg">{esc(cta["tags"])}</div>\n'
              f'        <div class="btn">{esc(cta["button"])}</div>')
     body.append(f'    <div id="ct-c" class="clip" data-start="{f2(c0)}" data-duration="{f2(end - c0)}">'
