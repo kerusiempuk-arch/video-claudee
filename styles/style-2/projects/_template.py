@@ -12,11 +12,16 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 # PUNCH = 1.07        # punch-in pada segmen selang-seli (origin atas, kepala tak terpotong)
 # BRIGHTEN = "auto"   # video gelap (YAVG < 105) dicerahkan auto; atau {"exposure": 0.4, "shadows": 0.25, "blacks": 0.08}; None = matikan
 # VOICE_BOOST = [(15.22, 16.06, 10)]  # masa ASAL: kuatkan perkataan yang disebut perlahan (dB) – contoh projects/wire_rope.py
+#   Pembuka aksi (jag tumbang, contoh projects/jag_tyeso.py): dB negatif membisukan hentakan + "ah", aksi kekal:
+#   VOICE_BOOST = [(0.0, 1.60, -80)] + EXTRA_SFX = [(<masa hentakan, selepas potong>, "pop", 0.5)]
 # DENOISE = True      # buang bunyi latar, kekalkan suara utama sahaja
 
 # --- overlay (build.py), masa ikut video SELEPAS dipotong (transkripsi cut.wav dari --cut-audio)
 END = 0.0             # dari --plan
 CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai CTA (top 760). Produk dipegang paras dada → 545 (contoh kain_lap_buluh.py)
+# CAPTION_Y_CTA = 655 # muka rendah dalam bingkai (dagu ~700–840): CAPTION_Y = 870 (atau 760 bila dagu ~700, drain_double_bowl.py), caption naik ke 655 masa CTA (contoh jaring_tingkap.py); dagu sampai ~910 → 900 + HOOK y=1330 (soldering_iron.py)
+# CAPTION_Y_CTA = "below"  # caption masa CTA di bawah butang kuning (tak tutup muka) – contoh drain_double_bowl2.py
+# CAPTION_YS = [(0, 655), (2.92, 930)]  # kamera naik turun: [(mula, y), ...] letak bawah dagu ikut masa (contoh drain_double_bowl2.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
 CAPTIONS = [  # (tamat_kumpulan, [(perkataan, mula, gaya)]) — gaya "" / "box" (kotak putih) / "serif" (serif italik). Max ~4 perkataan
@@ -36,21 +41,37 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="PILIHAN", title="Warna & *saiz*", items=[("Warna hitam", <t>), ("Saiz pelbagai", <t>)]),
     # Atau kad "SEMUA DALAM SATU" bila produk senarai fungsi satu-satu ("pelembut pun ada, pewangi pun ada…", contoh projects/fgdas.py)
     # dict(kind="check", start=, end=, kicker="01 · SEMUA DALAM SATU", title="Semua *ada*", items=[("Pelembut", <t>), ("Pewangi", <t>), ...]),
+    # Produk sesuai untuk dua barang ("untuk peti sejuk, boleh juga untuk mesin basuh", contoh projects/stand_peti.py)
+    # dict(kind="check", start=, end=, kicker="01 · SESUAI", title="Dua *kegunaan*", items=[("Peti sejuk", <t>), ("Mesin basuh", <t>)]),
+    # Jag / botol dengan picu (contoh projects/jag_tyeso.py): terbalik tak tumpah → tekan picu baru keluar
+    # dict(kind="check", start=, end=, kicker="01 · TERBALIK", title="Air *tak keluar*", items=[("Jag terbalik", <t>), ("Air tak keluar", <t>)]),
+    # dict(kind="check", start=, end=, kicker="02 · PICU", title="Tekan, *baru keluar*", items=[("Nak tuang", <t>), ("Tekan picu", <t>), ("Air keluar", <t>)]),
     # Atau kad "SELAMAT" bila tiada perbandingan tapi disebut "tanpa X" (contoh projects/pelekat_tikus.py)
     # dict(kind="check", start=, end=, kicker="SELAMAT", title="Tanpa *racun*", items=[("Tanpa bahan kimia", <t>), ("Tanpa racun", <t>)]),
     # dict(kind="vs", start=, end=, kicker="ZAMAN SEKARANG", old="<lama>", new="<produk>", new_at=<bila nama produk disebut>),
     #      kicker "SEBELUM NI" bila dibuka dengan "sebelum ni pakai X" (contoh projects/kain_lap_buluh.py)
+    #      kicker "TUKAR <BARANG>", old="Yang lama", new="Yang ini" bila dibuka dengan barang lama yang nak ditukar (contoh projects/drain_double_bowl.py)
+    #      "Ini yang lama… ini special" (tunjuk barang lama dulu): "SEBELUM NI", old "Paip gam" → new "Drain sink", new_at bila produk baru ditunjuk (drain_double_bowl2.py)
     #      old/new pendek (1–2 perkataan, cth "Nipis" → "Tebal") supaya tak jadi dua baris
     # Masalah → tanda (contoh projects/pet_chews.py): 01 ATASI tanda tiap masalah, 02 TANDA tanda tiap simptom, lepas tu kad kelebihan
     # dict(kind="check", start=, end=, kicker="01 · ATASI", title="Cacing & *kutu*", items=[("Cacing", <t>), ("Kutu", <t>), ("Parasit", <t>)]),
     # dict(kind="check", start=, end=, kicker="02 · TANDA", title="Kucing *tak sihat*", items=[("Asyik garu-garu", <t>), ("Tak sihat", <t>), ("Tak bermaya", <t>)]),
+    # Masalah → selamat → harga (contoh projects/jaring_tingkap.py): kad MASALAH tanda tiap masalah, lepas tu kad ikon jawapan, kemudian harga
+    # dict(kind="check", start=, end=, kicker="03 · MASALAH", title="Nyamuk *masuk rumah*", items=[("Ada lubang di rumah", <t>), ("Serangga masuk", <t>), ("Nyamuk masuk", <t>)]),
+    # dict(kind="icon", start=, end=, kicker="04 · SELAMAT", title="Lagi *selamat*", icon="shield"),
     # Tengah video (pilihan): kad "check" untuk barang yang dapat bersama produk, cth (projects/colgate.py)
     # dict(kind="check", start=, end=, kicker="02 · DAPAT SEKALI", title="Bonus *berus gigi*", items=[("Ubat gigi Colgate", <t>), ("Berus gigi", <t>)]),
+    # Tahap disebut satu-satu (contoh projects/soldering_iron.py): satu kad, tanda tiap warna + tahap bila disebut
+    # dict(kind="check", start=, end=, kicker="03 · 3 TAHAP", title="Tahap *kepanasan*", items=[("Hijau – low", <t>), ("Biru – medium", <t>), ("Merah – high", <t>)]),
+    # Isi set > 3 barang (contoh projects/soldering_iron.py): pecah dua kad, "SATU SET" (barang) lepas tu "SIMPAN" (manual, kotak, tersusun)
     # dict(kind="icon", start=, end=, kicker="01 · <KELEBIHAN>", title="Lebih *<kata>*", icon="heart"),  # heart wind star shield bolt tag
     # dict(kind="check", start=, end=, kicker="02 · ...", title="...", items=[("<teks>", <bila ✓>), ...]),
     # dict(kind="chips", start=, end=, kicker="03 · PILIHAN", title="Pelbagai saiz & warna",
     #      chips=[...], chips_at=, colors=["#hex", ...], colors_at=),   # JANGAN reka saiz/warna – sahkan dengan user
 ]
+# side="right" bila orang di kiri frame (label kiri kena muka) – contoh drain_double_bowl.py
+# label_x=[600, 124, ...] x tiap label bila kepala bertukar sisi antara langkah (600 = kanan kepala, 124 = biasa) – contoh drain_double_bowl2.py
+# hide=[(<mula>, <tamat>)] sorok label sekejap bila muka lalu di kiri (garis + titik kekal)
 RAIL = dict(start=0, end=0, steps=[])   # steps=[(bila, "Label"), ...] — label langkah sebelah kepala
 CTA = dict(start=0, button_at=0,   # button_at dihadkan auto ke END - 2.2 s; video habis terus selepas "beg kuning" → mula CTA lebih awal (contoh detergent_diy.py)
            button="Tekan *beg kuning*", items=["...", "..."])
