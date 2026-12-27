@@ -72,7 +72,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 ]
 CIRCLES = []
 BIG_WORDS = []
-COVERS = []
+COVERS = [  # at = masa video ASAL; teks di bawah produk
+    dict(at=3.6, name="Test Pen", points=["Sentuh luar saja", "Lebih selamat", "Kesan wire putus"], text_up=-420),
+    dict(at=13.7, name="Test Pen", points=["Sentuh luar saja", "Terus menyala", "Uji voltage"], text_up=-420),
+]
 PHOTOS = []
 CTA = dict(title="spesial", title_at=31.64, title_y=195, card_at=31.90, card_y=1460,
            card_label="Test Pen", name="Test Pen", tags="uji voltage · wire putus · grip",
