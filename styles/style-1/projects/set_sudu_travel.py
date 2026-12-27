@@ -68,7 +68,7 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
 COVERS = [
-    dict(at=36.2, name="Set Sudu Travel", points=["Sudu, garfu, chopstick", "Satu bekas", "Pelbagai warna"], text_up=-560),
+    dict(at=36.2, name="Set Sudu Travel", points=["Sudu, garfu, chopstick", "Satu bekas", "Pelbagai warna"], text_up=-620),
     dict(at=2.6, name="Set Sudu Travel", points=["Bekal anak sekolah", "Satu bekas", "Harga murah"], text_up=150),
 ]
 CTA = dict(title="murah", title_at=26.56, title_y=740, card_at=27.2, card_y=1460,
