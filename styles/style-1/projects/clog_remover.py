@@ -1,5 +1,7 @@
 # Clog Remover (Drive 1AWnv85iDX2DnPmAteT2wAJzU2Fo1QqRs)
-# RAW = raw_np.mp4 (plate 2 kereta di belakang masa CTA 42.0–44.8 s dikaburkan dulu)
+# RAW = output tools/blur_plate_seeds.py (plate 2 kereta di latar masa CTA):
+#   --plate "42.1:835,1137 42.3:853,1097 42.5:881,1067 42.7:916,1036 42.9:938,1004 43.1:967,977 43.3:993,960 43.5:1010,946 43.7:1019,935 43.9:1020,923 44.1:1014,907 44.3:1002,891 44.5:993,877 44.8:985,860"
+#   --plate "42.0:945,1131 42.1:959,1111 42.3:988,1071 42.5:1025,1030 42.7:1058,997 42.9:1080,967 43.1:1105,940"
 REMOVE = [
     (0.00, 0.84),     # senyap
     (3.02, 3.24),
