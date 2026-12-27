@@ -8,12 +8,12 @@ REMOVE = [
     (36.15, 38.60),  # "aa" + ulangan "panas paling rendah" (dah sebut "kurang panas")
     (44.72, 45.36),  # "aaa"
 ]
-SRC_END = 51.85
-TAIL = 0.0            # tiada hujung senyap selepas "beg kuning" (owner, video sekop)
+SRC_END = 52.25       # "kuning" habis 51.75; ruang supaya "-ning" tak dipudarkan di hujung render
+TAIL = 0.45
 PUNCH_Y = 0.25        # punch-in fokus ke atas (muka); tiada muka (tangan + produk) → 0.5
 
 # ---------- overlay (build.py) – masa ikut video SELEPAS dipotong
-END = 38.09
+END = 38.54
 CAPTION_Y = 900       # duduk, muka besar di atas
 CAPTION_ACCENT = (255, 212, 59, 255)   # baju kelabu-biru: biru-ungu kurang jelas
 CARD_Y = 1420
@@ -51,7 +51,7 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)])
     (35.98, W_(("Berminat", 34.72, False), ("dengan", 35.26, False))),
     (37.26, W_(("soldering iron", 36.00, True), ("ni", 36.86, False))),
     (37.68, W_(("dapatkan", 37.30, False), ("di", 37.56, False))),
-    (38.09, W_(("beg", 37.70, True), ("kuning", 37.84, True))),
+    (38.54, W_(("beg", 37.70, True), ("kuning", 37.84, True))),
 ]
 HOOK = dict(end=6.50, y=50, kicker="soldering iron", title="portable",
             options=[("Tak payah wayar", "01"), ("Sebatang saja", "02")], select_at=[2.08, 5.18])
