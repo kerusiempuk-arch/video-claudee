@@ -17,7 +17,7 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 # --- overlay (build.py), masa ikut video SELEPAS dipotong (transkripsi cut.wav dari --cut-audio)
 END = 0.0             # dari --plan
 CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai CTA (top 760). Produk dipegang paras dada → 545 (contoh kain_lap_buluh.py)
-# CAPTION_Y_CTA = 655 # muka rendah dalam bingkai (dagu ~700–840): CAPTION_Y = 870, caption naik ke 655 masa CTA (contoh jaring_tingkap.py)
+# CAPTION_Y_CTA = 655 # muka rendah dalam bingkai (dagu ~700–840): CAPTION_Y = 870 (atau 760 bila dagu ~700, drain_double_bowl.py), caption naik ke 655 masa CTA (contoh jaring_tingkap.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
 CAPTIONS = [  # (tamat_kumpulan, [(perkataan, mula, gaya)]) — gaya "" / "box" (kotak putih) / "serif" (serif italik). Max ~4 perkataan
@@ -41,6 +41,7 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="SELAMAT", title="Tanpa *racun*", items=[("Tanpa bahan kimia", <t>), ("Tanpa racun", <t>)]),
     # dict(kind="vs", start=, end=, kicker="ZAMAN SEKARANG", old="<lama>", new="<produk>", new_at=<bila nama produk disebut>),
     #      kicker "SEBELUM NI" bila dibuka dengan "sebelum ni pakai X" (contoh projects/kain_lap_buluh.py)
+    #      kicker "TUKAR <BARANG>", old="Yang lama", new="Yang ini" bila dibuka dengan barang lama yang nak ditukar (contoh projects/drain_double_bowl.py)
     #      old/new pendek (1–2 perkataan, cth "Nipis" → "Tebal") supaya tak jadi dua baris
     # Masalah → tanda (contoh projects/pet_chews.py): 01 ATASI tanda tiap masalah, 02 TANDA tanda tiap simptom, lepas tu kad kelebihan
     # dict(kind="check", start=, end=, kicker="01 · ATASI", title="Cacing & *kutu*", items=[("Cacing", <t>), ("Kutu", <t>), ("Parasit", <t>)]),
@@ -55,6 +56,7 @@ CARDS = [
     # dict(kind="chips", start=, end=, kicker="03 · PILIHAN", title="Pelbagai saiz & warna",
     #      chips=[...], chips_at=, colors=["#hex", ...], colors_at=),   # JANGAN reka saiz/warna – sahkan dengan user
 ]
+# side="right" bila orang di kiri frame (label kiri kena muka) – contoh drain_double_bowl.py
 RAIL = dict(start=0, end=0, steps=[])   # steps=[(bila, "Label"), ...] — label langkah sebelah kepala
 CTA = dict(start=0, button_at=0,   # button_at dihadkan auto ke END - 2.2 s; video habis terus selepas "beg kuning" → mula CTA lebih awal (contoh detergent_diy.py)
            button="Tekan *beg kuning*", items=["...", "..."])

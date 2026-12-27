@@ -1,5 +1,5 @@
 # Drain Sink Double Bowl (Drive 1qu27Yg3TGZ-eAlUb_XgW5-ewcFo6zo_l)
-# Bina: python3 -I styles/style-2/build.py work/new/raw.mp4 styles/style-2/projects/drain_double_bowl.py work/new/hf && python3 -I styles/style-2/projects/drain_double_bowl_post.py work/new/hf
+# Bina: python3 -I styles/style-2/build.py work/new/raw.mp4 styles/style-2/projects/drain_double_bowl.py work/new/hf
 # Cover: python3 -I tools/cover/make_cover.py work/new/raw.mp4 36.4 work/new/cover.png --style 2 --kicker "anti bau · anti serangga" --title "Drain sink *double bowl*" --pills "Flexible,Warna jernih,Senang ubah" --y 1430
 
 REMOVE = [
@@ -12,7 +12,8 @@ TAIL = 1.2
 AUDIO_END = 37.82    # selepas "kuning" penuh
 
 END = 33.84
-CAPTION_Y = 760      # muka rendah di kiri frame, 655 kena mulut; semasa CTA naik ke 655 (lihat _post.py)
+CAPTION_Y = 760      # muka rendah di kiri frame, 655 kena mulut; semasa CTA naik ke 655 
+CAPTION_Y_CTA = 655
 
 CAPTIONS = [
     (1.18, [("Ini", 0.03, ""), ("drain sink", 0.40, "box")]),
@@ -61,7 +62,7 @@ CARDS = [
     dict(kind="check", start=25.84, end=28.57, kicker="05 · VALVE", title="Dua-dua *ada*",
          items=[("Sini ada valve", 26.63), ("Sini pun ada valve", 27.98)]),
 ]
-RAIL = dict(start=5.23, end=28.57, steps=[(5.23, "Kualiti"), (8.71, "Anti bau"), (16.42, "Flexible"),
+RAIL = dict(side="right", start=5.23, end=28.57, steps=[(5.23, "Kualiti"), (8.71, "Anti bau"), (16.42, "Flexible"),
                                           (20.50, "Jernih"), (25.84, "Valve")])
 CTA = dict(start=28.57, button_at=31.33, button="Tekan *beg kuning*",
            items=["Anti odour, anti serangga", "Flexible, senang ubah", "Warna jernih", "Double bowl"])

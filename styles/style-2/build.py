@@ -354,6 +354,9 @@ def build_rail(r):
                f'    tl.to("#rl-p{i - 1}", {{ opacity: 0, duration: 0.2 }}, {f2(t)});\n'
                f'    tl.fromTo("#rl-p{i}", {{ opacity: 0, x: -12 }}, {{ opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }}, {f2(t + 0.3)});\n')
     js += f'    tl.to("#rl", {{ opacity: 0, x: -40, duration: 0.3, ease: "power2.in" }}, {f2(e - s - 0.35)});\n'
+    if r.get("side") == "right":  # orang di kiri frame → rel + label di kanan supaya tak kena muka
+        css = re.sub(r"((?:#rl|#rl-track|#rl-fill|#rl-node|#rl-label|\.rp) \{ position: absolute; )left:", r"\1right:", css)
+        js = js.replace("x: -40", "x: 40").replace("x: -12", "x: 12")
     return scene("rail", css, body, js)
 
 
