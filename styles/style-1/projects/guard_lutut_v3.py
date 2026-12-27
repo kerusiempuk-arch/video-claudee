@@ -66,8 +66,8 @@ PHOTOS = [  # guna semula gambar listing dari guard_lutut.py
 ]
 BIG_WORDS = []
 COVERS = [  # at = masa video ASAL
-    dict(at=29.4, name="Guard Lutut", points=["span tambahan", "lebih tebal", "lurus sendiri"]),
-    dict(at=16.0, name="Guard Lutut", points=["trekking", "naik bukit", "naik tangga"]),
+    dict(at=23.5, name="Guard Lutut", points=["span tambahan", "lebih tebal", "lurus sendiri"], text_up=260),
+    dict(at=16.0, name="Guard Lutut", points=["trekking", "naik bukit", "naik tangga"], text_up=570),
 ]
 CTA = dict(title="membantu", title_at=20.14, title_y=880, card_at=20.30, card_y=1460,
            card_label="Guard Lutut", name="Guard Lutut", tags="span tambahan · lebih tebal",
