@@ -34,6 +34,8 @@ PUNCH = C.get("PUNCH", 1.07)
 TAIL = C.get("TAIL", 0.0)
 AUDIO_END = C.get("AUDIO_END")  # masa ASAL: suara dibisukan selepas ni (bunyi lepas perkataan terakhir), video/CTA kekal
 CAPTION_Y = C.get("CAPTION_Y", 655)
+CAPTION_Y_CTA = C.get("CAPTION_Y_CTA")  # caption semasa CTA (cth 655) bila CAPTION_Y rendah (870) – elak tindih senarai CTA (top 760); "below" = bawah butang kuning (tak tutup muka); None = sama
+CAPTION_YS = C.get("CAPTION_YS", [])  # [(mula, y), ...] paras caption ikut kepala bila kamera naik turun (masa SELEPAS potong)
 CARD_TOP = C.get("CARD_TOP", 1500)
 DENOISE = C.get("DENOISE", True)
 VOICE_BOOST = C.get("VOICE_BOOST", [])  # masa ASAL: [(mula, tamat, dB), ...] kuatkan perkataan yang disebut perlahan
@@ -327,7 +329,10 @@ def build_hook(h):
 def build_rail(r):
     s, e, steps = r["start"], r["end"], r["steps"]
     Y = [318 + 62 * i for i in range(len(steps))]
-    pills = "\n".join(f'        <div class="rp" id="rl-p{i}"><span data-layout-ignore>{i + 1:02d}</span>{esc(t)}</div>'
+    # label_x: x tiap label (px dari kiri, default 124) bila kepala bertukar sisi antara langkah; sepanjang video di kiri -> side="right"
+    lx = r.get("label_x") or []
+    off = lambda i: f' style="left:{lx[i] - 124}px"' if i < len(lx) and lx[i] != 124 else ""
+    pills = "\n".join(f'        <div class="rp" id="rl-p{i}"{off(i)}><span data-layout-ignore>{i + 1:02d}</span>{esc(t)}</div>'
                       for i, (at, t) in enumerate(steps))
     body = (f'    <div id="rl" class="clip" data-start="0" data-duration="{f2(e - s)}" data-layout-allow-overflow data-layout-allow-overlap>\n'
             f'      <div id="rl-track"></div><div id="rl-fill"></div><div id="rl-node"></div>\n      <div id="rl-label">\n{pills}\n      </div>\n    </div>')
@@ -353,6 +358,9 @@ def build_rail(r):
                f'    tl.to("#rl-p{i - 1}", {{ opacity: 0, duration: 0.2 }}, {f2(t)});\n'
                f'    tl.fromTo("#rl-p{i}", {{ opacity: 0, x: -12 }}, {{ opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }}, {f2(t + 0.3)});\n')
     js += f'    tl.to("#rl", {{ opacity: 0, x: -40, duration: 0.3, ease: "power2.in" }}, {f2(e - s - 0.35)});\n'
+    if r.get("side") == "right":  # orang di kiri frame → rel + label di kanan supaya tak kena muka
+        css = re.sub(r"((?:#rl|#rl-track|#rl-fill|#rl-node|#rl-label|\.rp) \{ position: absolute; )left:", r"\1right:", css)
+        js = js.replace("x: -40", "x: 40").replace("x: -12", "x: 12")
     return scene("rail", css, body, js)
 
 
@@ -387,6 +395,17 @@ def build_cta(c, end):
     return scene("cta", css, body, js)
 
 
+def caption_y(t):
+    """Paras caption untuk kumpulan yang bermula pada t; None = CAPTION_Y."""
+    cta = C.get("CTA")
+    if CAPTION_Y_CTA is not None and cta and t >= cta["start"]:
+        if CAPTION_Y_CTA == "below":
+            return 760 + 78 * len(cta["items"]) + 78 + 110 + 68   # senarai CTA (top 760) + butang + jarak
+        return CAPTION_Y_CTA
+    ys = [y for at, y in CAPTION_YS if at <= t + 0.001]
+    return ys[-1] if ys else None
+
+
 def build_captions(caps):
     body, js = [], ""
     css = f"""
@@ -402,7 +421,9 @@ def build_captions(caps):
         nxt = caps[i + 1][1][0][1] - 0.05 if i + 1 < len(caps) else 1e9
         g1 = min(g_end, nxt)
         spans = " ".join(f'<span class="w {st or ""}" id="cp{i}w{j}">{esc(w)}</span>' for j, (w, ws, st) in enumerate(words))
-        body.append(f'    <div id="cp{i}" class="clip cap" data-start="{f2(g0)}" data-duration="{f2(g1 - g0)}"><div class="cl">{spans}</div></div>')
+        y = caption_y(words[0][1])
+        pos = f' style="top:{y}px"' if y is not None else ""
+        body.append(f'    <div id="cp{i}" class="clip cap"{pos} data-start="{f2(g0)}" data-duration="{f2(g1 - g0)}"><div class="cl">{spans}</div></div>')
         for j, (w, ws, st) in enumerate(words):
             js += f'    tl.fromTo("#cp{i}w{j}", {{ opacity: 0.3 }}, {{ opacity: 1, duration: 0.1, ease: "none" }}, {f2(max(g0, ws - 0.03))});\n'
     return scene("captions", css, "\n".join(body), js)
