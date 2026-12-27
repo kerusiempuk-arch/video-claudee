@@ -1,5 +1,5 @@
 # Stand roller boleh laras untuk peti sejuk & mesin basuh (Drive 1YwHf2Cksnb9nGEyyBQrdxRyQGRcQdRAa)
-# Produk serupa pernah diedit: styles/style-3/projects/stand_peti.py (video lain)
+# Produk serupa pernah diedit: styles/style-2/projects/stand_peti.py & styles/style-3/projects/stand_peti.py (video lain)
 REMOVE = [
     (0.0, 0.26),     # senyap sebelum "Stand"
     (1.38, 1.66),    # "aa" selepas "roller" (melekat pada "nak")

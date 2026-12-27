@@ -45,3 +45,6 @@ Gambar frame draf → preview video draf → render akhir selepas diluluskan.
 - **Sebutan tak jelas**: kelantangan sama dengan ayat lain tapi sebutan kabur → buang seluruh ayat (semua take), jangan `VOICE_BOOST`.
 - **Arahan kepada jurukamera** (cth. "fokus ke ni lah") dibuang terus dalam `REMOVE` (contoh `projects/beg_waterproof.py`).
 - **Cover beg besar tergantung di sisi badan** (dada → lutut, muka pandang kamera) → kotak cover ke bawah dengan `--y 1450` supaya tak tutup beg (contoh `projects/beg_waterproof.py`).
+- **Stand / pelapik beroda** (peti sejuk, mesin basuh): kad Sesuai → Laras → Tapak (berkaki & beroda) → Kuat → Cuci → Gerak (contoh `projects/stand_roller.py`).
+- **Cover duduk bersila di lantai, produk panjang di paras pinggang** → kotak cover di lantai bawah produk dengan `--y 1340` (contoh `projects/stand_roller.py`).
+- **"aa" melekat pada perkataan seterusnya** ("aa nak letak") → buang "aa" sahaja, "nak" kekal penuh; uji sambungan dengan transkripsi (contoh `projects/stand_roller.py`).
