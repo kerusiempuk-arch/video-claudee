@@ -63,3 +63,5 @@ RAIL = dict(start=1.12, end=27.10, steps=[(1.12, "Sesuai"), (4.55, "Laras"), (8.
                                           (14.65, "Kuat"), (16.43, "Cuci"), (20.66, "Gerak")])
 CTA = dict(start=27.10, button_at=29.47, button="Tekan *beg kuning*",
            items=["Peti sejuk & mesin basuh", "Boleh laras", "Beroda, sangat kuat", "Senang gerak & cuci"])
+# Cover: python3 -I tools/cover/make_cover.py work/stand_roller/raw.mp4 37.0 work/stand_roller/cover.png --style 2 \
+#   --kicker "Peti sejuk · Mesin basuh" --title "Stand *roller*" --pills "Boleh laras,Beroda,Sangat kuat" --y 1340
