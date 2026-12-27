@@ -41,8 +41,9 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)])
     (21.54, [("aku", 20.92, False), ("nak", 21.10, False), ("letak", 21.28, False)]),
     (22.88, [("bawah", 21.54, False), ("dapur", 21.84, True), ("rumah", 22.32, False), ("aku", 22.58, False)]),
     (24.26, [("Ataupun", 22.94, False), ("lepas", 23.62, False), ("ni", 23.98, False)]),
-    (25.08, [("yang", 24.32, False), ("banyak", 24.50, False), ("lagi", 24.86, False)]),
-    (26.58, [("akan", 25.10, False), ("diletakkan", 25.44, False), ("di", 26.04, False), ("luar", 26.10, True), ("rumah", 26.26, True)]),
+    (25.34, [("yang", 24.32, False), ("banyak", 24.50, False), ("lagi", 24.86, False), ("ni", 25.08, False)]),
+    (25.92, [("aku", 25.36, False), ("nak", 25.46, False), ("letak", 25.58, False)]),
+    (26.60, [("kat", 25.94, False), ("luar", 26.10, True), ("rumah", 26.28, True)]),
     (27.36, [("Berminat", 26.66, False), ("dengan", 27.10, False)]),
     (28.50, [("pelekat", 27.40, True), ("tikus", 27.92, True), ("ni", 28.32, False)]),
     (29.97, [("dapatkan", 28.56, False), ("di beg", 29.04, True), ("kuning", 29.30, True)]),
@@ -52,7 +53,7 @@ HOOK = dict(end=7.94, y=1185, title_color=(255, 255, 255), kicker="pelekat", tit
 SECTIONS = [
     (10.06, 13.94, "kelebihan", "1 / 3", "10 pieces satu pek"),
     (14.08, 19.78, "kelebihan", "2 / 3", "getah di dalam"),
-    (19.84, 26.56, "kelebihan", "3 / 3", "dalam & luar rumah"),
+    (19.84, 26.62, "kelebihan", "3 / 3", "dalam & luar rumah"),
 ]
 STICKERS = [
     (8.92, 9.98, "laluan tikus ✓", 50, 260, 2.0),
@@ -60,8 +61,8 @@ STICKERS = [
     (12.58, 13.88, "10 pieces ✓", 80, 340, -1.5),
     (15.96, 19.72, "getah kuat ✓", 50, 260, 2.0),
     (18.30, 19.72, "melekat ✓", 80, 340, -1.5),
-    (21.84, 26.50, "bawah dapur ✓", 50, 260, 2.0),
-    (26.00, 26.50, "luar rumah ✓", 80, 340, -1.5),
+    (21.84, 26.60, "bawah dapur ✓", 50, 260, 2.0),
+    (26.10, 26.60, "luar rumah ✓", 80, 340, -1.5),
 ]
 CIRCLES = []
 PHOTOS = []
