@@ -129,3 +129,14 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - Muka tinggi dalam frame semasa CTA → `CTA title_y=840` (paras dada). Kalau `CAPTION_Y = 740` → `title_y=880` supaya tajuk tak bertindih kapsyen (`projects/dawai_ampaian.py`).
 - Orang berdiri, muka tinggi dalam frame **dan** produk dipegang rendah (paras pinggang) semasa CTA → `CTA title_y=840, card_y=1460` supaya muka dan produk tak tertutup, `projects/magnetic_frame.py`.
 - Orang berdiri **pegang produk di paras dada** semasa CTA (tajuk di 840 tutup produk) → `CTA title_y=200`: di atas kepala, bawah garisan biru (rail di y≈120; 100 bertindih rail), `card_y=1460`, `projects/sink_double_bowl.py`. **Tapi kalau muka sangat tinggi (kepala hampir di atas frame) dan `title_y=200` tutup mata** → `title_y=840, card_y=1460` (tajuk bertindih sedikit dengan atas produk — lebih baik daripada tutup mata), `projects/botol_tyeso.py`.
+
+## Baju gelap / bercorak (`projects/set_sudu_travel.py`)
+- **Tajuk jatuh atas baju gelap** (tajuk hitam tak nampak) → `title_color=(255, 255, 255)` dalam `HOOK` dan/atau `CTA`: tajuk (dan kicker hook) putih + bayang; titik kekal merah. Tiada `title_color` → hitam macam biasa.
+- **Muka naik ke atas frame semasa hook** (tajuk di y=100 tutup mata) → `HOOK y=660`: kicker + tajuk di paras dada, atas kapsyen 900 dan kad hook 1420.
+- **Baju bercorak di dada tapi kosong di perut** (kata kunci biru tak jelas atas corak) → `CAPTION_Y = 900` dan `CTA title_y=740, card_y=1460`; tajuk di atas kapsyen, muka dan produk tak tertutup.
+
+## Video ada empat isi jelas → 4 kelebihan
+- Guna `"1 / 4"` … `"4 / 4"` (cth. satu bekas / senang untuk anak sekolah / harga murah / pelbagai warna). Setiap seksyen mesti ≥ ~2.5 s; kalau kurang, kekal 3. Warna yang disebut satu-satu → sticker bertindan (y 260/340/420/500). `projects/set_sudu_travel.py`.
+
+## Cover: produk di paras perut, orang berdiri
+- `text_up=-560` masih kena bawah produk → `text_up=-620`, `projects/set_sudu_travel.py` (A 36.2 s).

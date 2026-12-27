@@ -239,6 +239,14 @@ TITLE_CSS = """
     .big b { position: absolute; right: -34px; bottom: 0.13em; width: 26px; height: 26px; background: rgb(229,72,77); }"""
 
 
+def title_color_css(sel, color):
+    """HOOK/CTA title_color, cth. (255, 255, 255) bila tajuk jatuh atas baju gelap; None = hitam asal."""
+    if not color:
+        return ""
+    return (f"\n    {sel} {{ color: {rgb(color)} !important; "
+            "text-shadow: 0 4px 18px rgba(0,0,0,.65), 0 0 4px rgba(0,0,0,.6); }")
+
+
 def big_title_html(id_, word, y, size):
     return f'<div class="big" style="top:{y - 110}px"><span id="{id_}" style="font-size:{size}px">{esc(word)}<b></b></span></div>'
 
@@ -267,6 +275,7 @@ def build_hook(H, end):
     .sel { position: absolute; inset: 0; border-radius: 10px; background: rgb(66,99,235); opacity: 0; }
     .ot { position: absolute; left: 20px; top: 0; height: 54px; line-height: 54px; font: 500 32px "S1 Inter"; color: rgb(200,200,208); }
     .on { position: absolute; right: 20px; top: 0; height: 54px; line-height: 54px; font: 500 22px "S1 Mono"; color: rgb(170,170,180); }"""
+    css += title_color_css("#hk-title, .kick", H.get("title_color"))
     js += f'    tl.fromTo("#hk-in", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.25, ease: "power2.in" }}, {f2(end - 0.25)});\n'
     js += f'    tl.fromTo("#hk-card", {{ opacity: 0, y: 20 }}, {{ opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }}, 0.25);\n'
     js += f'    tl.to("#hk-card", {{ opacity: 0, duration: 0.25, ease: "power2.in" }}, {f2(end - 0.25)});\n'
@@ -400,6 +409,7 @@ def build_cta(cta, end):
     .tg {{ position: absolute; left: 30px; top: 110px; height: 28px; line-height: 28px; font: 500 22px "S1 Mono"; color: rgb(160,160,170); white-space: nowrap; }}
     .btn {{ position: absolute; left: 20px; top: 160px; width: 580px; height: 70px; border-radius: 35px; background: {rgb(bc)};
       display: flex; align-items: center; justify-content: center; font: 700 36px "S1 Inter"; color: {rgb(tc)}; }}"""
+    css += title_color_css("#ct-title", cta.get("title_color"))
     body.append(f'    <div id="ct-t" class="clip" data-start="{f2(t0)}" data-duration="{f2(end - t0)}">'
                 + big_title_html("ct-title", cta["title"], cta.get("title_y", 250), 170) + "</div>")
     inner = (f'        <div class="nm">{esc(cta["name"])}</div>\n        <div class="tg">{esc(cta["tags"])}</div>\n'

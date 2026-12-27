@@ -1,5 +1,4 @@
 # Set sudu travel (sudu + garfu + chopstick dalam bekas) (Drive 14PxBiKiBZTB7pyHE6RL9M9rTz5BIz64p). Bina: python3 -I styles/style-1/build.py <raw.mp4> <fail ini> <work_dir>
-# Lepas build.py: python3 -I styles/style-1/projects/set_sudu_travel_assets/tajuk_putih.py <hf> (tajuk hook + CTA putih atas baju hitam, video ini sahaja)
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (4.20, 6.19),    # "okay, beli… satu, buat" gagap — terus ke "satu bekas macam ini"
@@ -46,7 +45,7 @@ CAPTIONS = [
     (30.70, [("dapatkan", 29.80, False), ("di beg", 30.20, True), ("kuning", 30.42, True)]),
 ]
 HOOK = dict(end=4.85, y=660,  # paras dada: muka naik ke atas frame lepas 2 s (y=100 tutup mata)
-            kicker="set sudu untuk", title="bekal",
+            kicker="set sudu untuk", title="bekal", title_color=(255, 255, 255),
             options=[("Travel", "01"), ("Anak sekolah", "02")], select_at=[0.84, 2.74])
 SECTIONS = [
     (4.85, 9.15, "kelebihan", "1 / 4", "satu bekas, macam kes pensel"),
@@ -71,6 +70,6 @@ COVERS = [
     dict(at=36.2, name="Set Sudu Travel", points=["Sudu, garfu, chopstick", "Satu bekas", "Pelbagai warna"], text_up=-620),
     dict(at=2.6, name="Set Sudu Travel", points=["Bekal anak sekolah", "Satu bekas", "Harga murah"], text_up=150),
 ]
-CTA = dict(title="murah", title_at=26.56, title_y=740, card_at=27.2, card_y=1460,
+CTA = dict(title="murah", title_color=(255, 255, 255), title_at=26.56, title_y=740, card_at=27.2, card_y=1460,
            card_label="Set Sudu Travel", name="Set Sudu Travel", tags="sudu · garfu · chopstick",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
