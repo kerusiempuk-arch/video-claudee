@@ -12,18 +12,19 @@ END = 0.0             # tempoh selepas potongan (build.py --plan)
 CAPTION_Y = 680       # atas, paras dada (pilihan user); kena muka -> 700–760 (duduk: 760; berdiri + kerap tunduk lihat produk: 740; berdiri rapat ke kamera: 890); muka rendah dalam frame / duduk atas produk (kerusi) -> 900
 CARD_Y = 1420       # kad hook rendah supaya produk tak tertutup
 ZOOM = 0.04
-# CAPTION_ACCENT = (255, 212, 59, 255)   # paksa warna; default auto: baju/latar biru, baju ungu/merah → kuning; kain/produk hijau → guna baris ni; produk ungu/biru di tangan -> paksa kuning
+# CAPTION_ACCENT = (255, 212, 59, 255)   # paksa warna; default auto: baju/latar biru, baju ungu/merah → kuning; kapsyen atas produk hitam -> paksa kuning ni; kain/produk hijau → guna baris ni; produk ungu/biru di tangan / baju kelabu + latar hijau -> paksa kuning
 # BRIGHTEN = "auto"   # video gelap (YAVG < 105) dicerahkan auto; atau {"exposure": 0.4, "shadows": 0.25, "blacks": 0.08}; None = matikan
 #                     # bilik dinding kuning (auto pudar) -> {"exposure": 0.2, "shadows": 0.2, "blacks": 0.05}
 #                     # dinding kuning + muka gelap walaupun YAVG okay -> {"exposure": 0.2, "shadows": 0.25, "blacks": 0.05}
 #                     # malam + orang disuluh lampu (muka terlalu putih) -> {"exposure": 0.35, "shadows": 0.25, "blacks": 0.05}
+#                     # dinding terang + baju & muka gelap (auto kata "ok") -> {"exposure": 0.25, "shadows": 0.35, "blacks": 0.05}
 # SFX_WHOOSH = "drop"  # ganti whoosh dengan titisan air (produk air / dapur / mesin basuh)
 # DENOISE = True      # buang bunyi latar, kekalkan suara utama sahaja
 
 CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)]) — 1–3 perkataan; [] = tiada kapsyen
     # (1.36, [("Zaman", 0.00, False), ("sekarang", 0.64, False)]),
 ]
-HOOK = dict(end=3.0, y=100,  # end = hujung ayat pembuka (boleh ~8s supaya 2 pilihan sempat disebut); select_at = bila setiap pilihan DISEBUT; produk serbaguna -> 3 tempat guna (Kemping/Memancing/Rumah); produk outdoor 'sesuai untuk kaki kamping/memancing' -> kicker nama produk, title 'sesuai', pilihan Kaki kamping/Kaki memancing
+HOOK = dict(end=3.0, y=100,  # tajuk tutup mata -> y=1185 + CARD_Y=1450 (kena kepala sahaja -> y=70); end = hujung ayat pembuka (boleh ~8s supaya 2 pilihan sempat disebut); select_at = bila setiap pilihan DISEBUT; produk serbaguna -> 3 tempat guna (Kemping/Memancing/Rumah); produk outdoor 'sesuai untuk kaki kamping/memancing' -> kicker nama produk, title 'sesuai', pilihan Kaki kamping/Kaki memancing
             kicker="<produk> paling", title="<katakunci>",
             options=[("<pilihan A>", "01"), ("<pilihan B>", "02")], select_at=[1.0, 2.0])  # boleh 3 pilihan ("03")
 SECTIONS = [  # (mula, tamat, "kelebihan" atau "tip", "1 / 3", subtajuk)
@@ -35,7 +36,7 @@ CIRCLES = []  # (mula, tamat, cx, cy, r, label, label_x, label_y)
 COVERS = [  # cover photo (tools/cover.py) – at = masa video ASAL; 2 pilihan (produk+muka, close-up/hasil; tiada muka → A produk penuh frame paling tajam, B close-up sudut lain; 3 point setiap satu)
     # dict(at=4.2, name="<Nama Produk>", points=["<point 1>", "<point 2>", "<point 3>"]),   # nama di tengah + 2–3 point kotak putih mendatar (lalai owner); produk di paras perut tertutup teks -> text_up=150; produk dada/perut + muka di atas -> text_up negatif (-380 berdiri, -420 produk nipis di dada, -540 close-up lantai, -560 duduk pegang produk di dada/perut; close-up produk di tangan tanpa muka -> +570 atas produk) = teks di bawah produk
 ]
-PHOTOS = []  # gambar produk dari owner (listing): (mula, tamat, "<nama>_assets/x.jpg", x, y, lebar, sudut) – fail relatif kepada folder ni;
+PHOTOS = []  # (produk dipegang di paras dada -> x 600, y 1230, lebar 400, selepas hook) gambar produk dari owner (listing): (mula, tamat, "<nama>_assets/x.jpg", x, y, lebar, sudut) – fail relatif kepada folder ni;
 #              kad putih senget di kanan bawah kapsyen (y≈770; CAPTION_Y 740 -> y≈830; CAPTION_Y 900 (duduk) -> y≈990, potret lebar 260, landskap 420, x 520–680, lebar 340–520, sudut ±2.5–3), pop bila ayat sepadan disebut
 BIG_WORDS = []  # (mula, tamat, perkataan, titik_merah) – perkataan besar sekejap di tengah video, cth. (11.1, 12.4, "berbuih", True); "lebih menjimatkan kos" -> "jimat"; "sangat kuat" sebelum CTA -> (t, cta_title_at, "kuat", True)
 CTA = dict(title="<katakunci>",  # utamakan perkataan yang disebut di hujung (cth. "murah"), kalau tiada ulang tajuk hook
