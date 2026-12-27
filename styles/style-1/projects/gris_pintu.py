@@ -9,12 +9,12 @@ REMOVE = [
     (31.90, 32.72),  # bunyi pendek
     (35.93, 36.96),  # "okey"
 ]
-SRC_END = 43.66
-TAIL = 0.0
+SRC_END = 43.77        # +0.2 s selepas "kuning" (43.62 memotong suku kata akhir); bunyi klik di 43.78
+TAIL = 0.21
 PUNCH_Y = 0.4        # muka hanya di awal & hujung, tengah tangan + produk
 
 # ---------- overlay (build.py) – masa ikut video SELEPAS dipotong
-END = 30.26
+END = 30.41
 CAPTION_Y = 680
 CARD_Y = 1420
 ZOOM = 0.04
@@ -43,11 +43,10 @@ CAPTIONS = [
     (21.80, [("Kita buat", 20.32, False), ("macam ini", 20.82, False), ("sahaja.", 21.34, False)]),
     (23.08, [("Siapa-siapa", 21.88, True), ("pun boleh", 22.30, False), ("buat.", 22.68, False)]),
     (24.86, [("Tak perlu", 23.14, False), ("berkemahiran", 23.56, True), ("tinggi.", 24.18, False)]),
-    (26.76, [("Harga", 25.18, False), ("sangat", 25.56, False), ("murah.", 25.96, True)]),
-    (27.46, [("Apa", 26.82, False), ("lagi?", 27.00, False)]),
+    (26.70, [("Harga", 25.18, False), ("sangat", 25.56, False), ("murah.", 25.96, True)]),
     (29.10, [("Kongsikan", 27.56, False), ("benda", 28.32, False), ("yang baik.", 28.54, True)]),
     (29.64, [("Berminat,", 29.12, False)]),
-    (30.26, [("klik", 29.64, False), ("beg", 29.80, True), ("kuning", 29.92, True)]),  # disebut "klik belakang ini"
+    (30.41, [("klik", 29.64, False), ("beg", 29.80, True), ("kuning", 29.92, True)]),
 ]
 HOOK = dict(end=5.72, y=100, kicker="pintu kereta dah", title="berbunyi",
             options=[("Buka pintu", "01"), ("Tutup pintu", "02"), ("Minyak gris", "03")], select_at=[0.92, 1.50, 4.72])
