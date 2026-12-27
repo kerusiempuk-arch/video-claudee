@@ -68,12 +68,12 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
     (19.92, 22.80, "kesan wire putus ✓", 50, 250, 2.0),
     (23.24, 29.30, "menyala ✓", 50, 250, 2.0),
     (26.92, 29.30, "tak menyala = putus", 80, 320, -1.5),
-    (29.60, 31.55, "pemegang grip ✓", 50, 250, 2.0),
+    (30.70, 31.55, "pemegang grip ✓", 50, 250, 2.0),
 ]
 CIRCLES = []
 BIG_WORDS = []
 COVERS = []
 PHOTOS = []
-CTA = dict(title="spesial", title_at=31.64, title_y=140, card_at=31.90, card_y=1460,
+CTA = dict(title="spesial", title_at=31.64, title_y=195, card_at=31.90, card_y=1460,
            card_label="Test Pen", name="Test Pen", tags="uji voltage · wire putus · grip",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
