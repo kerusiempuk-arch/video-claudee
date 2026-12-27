@@ -1,5 +1,6 @@
 # Drain sink double bowl (Drive 1Tzb9FtvBsFjW5tGY_YqWDJytTKj8QEcI)
 # Bina: build.py <raw> <fail ini> <hf>, lepas tu: python3 -I styles/style-2/projects/drain_double_bowl_post.py <hf>
+# Cover: python3 -I tools/cover/make_cover.py <raw> 2.4 cover.png --style 2 --kicker "double bowl · boleh laras" --title "Drain *sink*" --pills "Anti-odour,Anti-serangga" --y 632
 REMOVE = [
     (15.60, 16.15),  # "aa" melekat depan "ini bowl dia"
     (31.12, 31.605), # "aa" sebelum "tengok"
