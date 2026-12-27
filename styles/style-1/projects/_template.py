@@ -3,8 +3,8 @@
 REMOVE = [
     # (mula, tamat),  # "aaa" / "okay" / ulangan pertama / ayat tak habis
 ]
-SRC_END = 99.0        # potong TERUS selepas perkataan terakhir CTA ("… beg kuning") — owner tak mahu hujung senyap (atau orang keluar frame / kamera jatuh)
-TAIL = 0.0            # tiada hujung senyap selepas "beg kuning" (owner, video sekop)
+SRC_END = 99.0        # hujung SUARA perkataan terakhir CTA ("… beg kuning") + ~0.2 s — kurang daripada itu suku kata akhir terputus (gris_pintu); jangan lebih, owner tak mahu hujung senyap (atau orang keluar frame / kamera jatuh)
+TAIL = 0.2            # kekalkan ~0.2 s terakhir itu (kalau 0, build.py potong semula senyap dan "kuning" terputus)
 PUNCH_Y = 0.25        # punch-in fokus ke atas (muka); tiada muka (tangan + produk) → 0.5
 
 # ---------- overlay (build.py) – masa ikut video SELEPAS dipotong
@@ -12,8 +12,9 @@ END = 0.0             # tempoh selepas potongan (build.py --plan)
 CAPTION_Y = 680       # baju bercorak di dada tapi kosong di perut -> 900 (+ CTA title_y=740); atas, paras dada (pilihan user); kena muka -> 700–760 (duduk: 760; berdiri + kerap tunduk lihat produk: 740; berdiri rapat ke kamera: 890); muka rendah dalam frame / duduk atas produk (kerusi) -> 900
 CARD_Y = 1420       # kad hook rendah supaya produk tak tertutup
 ZOOM = 0.04
-# CAPTION_ACCENT = (255, 212, 59, 255)   # paksa warna; default auto: baju/latar biru → kuning; kain/produk hijau → guna baris ni; produk ungu/biru di tangan / baju kelabu + latar hijau -> paksa kuning
+# CAPTION_ACCENT = (255, 212, 59, 255)   # paksa warna; default auto: baju/latar biru → kuning; latar KELABU (pintu kereta, logam) tak dikesan auto → paksa kuning; kapsyen atas produk hitam -> paksa kuning ni; kain/produk hijau → guna baris ni; produk ungu/biru di tangan / baju kelabu + latar hijau -> paksa kuning ; produk ada zip/pam biru -> paksa kuning
 # BRIGHTEN = "auto"   # video gelap (YAVG < 105) dicerahkan auto; atau {"exposure": 0.4, "shadows": 0.25, "blacks": 0.08}; None = matikan
+#                     # muka gelap depan dinding cerah (auto kata ok) -> {"exposure": 0.3, "shadows": 0.25, "blacks": 0.05}
 #                     # bilik dinding kuning (auto pudar) -> {"exposure": 0.2, "shadows": 0.2, "blacks": 0.05}
 #                     # dinding kuning + muka gelap walaupun YAVG okay -> {"exposure": 0.2, "shadows": 0.25, "blacks": 0.05}
 #                     # malam + orang disuluh lampu (muka terlalu putih) -> {"exposure": 0.35, "shadows": 0.25, "blacks": 0.05}
@@ -42,5 +43,6 @@ BIG_WORDS = []  # (mula, tamat, perkataan, titik_merah) – perkataan besar seke
 CTA = dict(title="<katakunci>",  # tajuk atas baju gelap -> title_color=(255, 255, 255); utamakan perkataan yang disebut di hujung (cth. "murah"), kalau tiada ulang tajuk hook
            title_at=0.0, title_y=230, card_at=0.0, card_y=1180,  # orang duduk / produk di riba-dada -> card_y=1460; muka tinggi dalam frame (tajuk tutup muka) -> title_y=840 (880 bila CAPTION_Y=740); berdiri + muka tinggi + produk dipegang rendah -> title_y=840, card_y=1460; berdiri + produk dipegang di paras dada (840 tutup produk) -> title_y=200, card_y=1460; baju gelap (tajuk hitam tenggelam) + ruang atas kepala -> title_y=195, card_y=1460
           
+           # title_color=(255, 255, 255),  # latar tajuk gelap -> putih + bayang; muka tinggi + produk di dada -> title_y=1290, card_y=1460 (bawah tangan, atas kad)
            card_label="<Produk>", name="<Produk>", tags="a · b · c",  # maks 3 tag pendek (1–2 perkataan)
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
