@@ -18,7 +18,7 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 
 # --- overlay (build.py), masa ikut video SELEPAS dipotong (transkripsi cut.wav dari --cut-audio)
 END = 0.0             # dari --plan
-CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai CTA (top 760). Produk dipegang paras dada → 545 (contoh kain_lap_buluh.py)
+CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai CTA (top 760). Produk dipegang paras dada → 545 (contoh kain_lap_buluh.py); mencangkung, muka rendah → 1330 bawah produk + HOOK y=1470 (contoh pelekat_lipas.py)
 # CAPTION_Y_CTA = 655 # muka rendah dalam bingkai (dagu ~700–840): CAPTION_Y = 870 (atau 760 bila dagu ~700, drain_double_bowl.py), caption naik ke 655 masa CTA (contoh jaring_tingkap.py); dagu sampai ~910 → 900 + HOOK y=1330 (soldering_iron.py)
 # CAPTION_Y_CTA = "below"  # caption masa CTA di bawah butang kuning (tak tutup muka) – contoh drain_double_bowl2.py
 # CAPTION_YS = [(0, 655), (2.92, 930)]  # kamera naik turun: [(mula, y), ...] letak bawah dagu ikut masa (contoh drain_double_bowl2.py)
