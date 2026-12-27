@@ -79,8 +79,8 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
 COVERS = [  # at = masa video ASAL
-    dict(at=50.5, name="Soldering Iron Portable", points=["tak payah wayar", "3 tahap panas", "siap case"], text_up=-560),
-    dict(at=1.5, name="Soldering Iron Portable", points=["charge Type-C", "3 tahap panas", "lengkap satu set"], text_up=-560),
+    dict(at=8.5, name="Soldering Iron Portable", lines=["Soldering Iron", "Portable"], points=["tak payah wayar", "3 tahap panas", "siap case"], text_up=-70),
+    dict(at=1.5, name="Soldering Iron Portable", lines=["Soldering Iron", "Portable"], points=["charge Type-C", "3 tahap panas", "lengkap satu set"], text_up=-660),
 ]
 CTA = dict(title="portable", title_at=34.72, title_y=200, card_at=34.9, card_y=1460,
            card_label="Soldering Iron", name="Soldering Iron Portable", tags="tanpa wayar · 3 tahap · case",
