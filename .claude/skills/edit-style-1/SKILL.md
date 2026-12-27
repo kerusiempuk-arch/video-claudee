@@ -53,7 +53,7 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **Title lands on a dark shirt** (black title invisible) → `title_color=(255, 255, 255)` in `HOOK` and/or `CTA` (white + shadow, dot stays red; omit = normal black).
 - **Face rises to the top of the frame during the hook** (title at y=100 covers the eyes) → `HOOK y=660` (kicker + title at chest level, above captions at 900 and the hook card at 1420).
 - **Shirt patterned on the chest but plain at the belly** (blue keywords unreadable on the pattern) → `CAPTION_Y = 900` with CTA `title_y=740, card_y=1460`.
-- **Four clear points in the video** → 4 sections `"1 / 4"` … `"4 / 4"`, each ≥ ~2.5 s, otherwise keep 3; colours named one by one → stacked stickers y 260/340/420/500.
+- **Four clear points in the video** → 4 sections `"1 / 4"` … `"4 / 4"`, each ≥ ~3 s, otherwise keep 3; colours named one by one → stacked stickers y 260/340/420/500.
 - **Cover, standing speaker holding the product at the belly** and `text_up=-560` still touches it → `text_up=-620`.
 
 ## Environment notes
