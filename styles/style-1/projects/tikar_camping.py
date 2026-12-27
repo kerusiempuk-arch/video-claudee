@@ -69,8 +69,8 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
 COVERS = [
-    dict(at=3.0, name="Tikar Kemping", points=["sekali dapat dua", "hijau & kuning", "senang kemas"]),
-    dict(at=32.5, name="Tikar Kemping", points=["sangat besar", "satu keluarga", "senang kemas"]),
+    dict(at=4.4, text_up=-600, name="Tikar Kemping", points=["sekali dapat dua", "hijau & kuning", "senang kemas"]),
+    dict(at=34.2, text_up=-380, name="Tikar Kemping", points=["sangat besar", "satu keluarga", "senang kemas"]),
 ]
 CTA = dict(title="kemping", title_at=27.65, title_y=840, card_at=27.16, card_y=1460,
            card_label="Tikar kemping", name="Tikar Kemping", tags="besar · menarik · senang kemas",
