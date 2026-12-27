@@ -1,6 +1,4 @@
 # Minyak gris pintu kereta (Drive 1xUifXAckZ_9NjvWqFELRbwpZRJvHVs05)
-# Tajuk CTA putih (latar gelap) – selepas SETIAP build.py jalankan:
-#   sed -i 's/color: rgb(22,22,26); line-height: 1;/color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.45); line-height: 1;/' <work>/hf/compositions/cta.html
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (2.30, 5.31),    # senyap / bunyi pintu + "aaa"
@@ -74,6 +72,6 @@ COVERS = [
 ]
 PHOTOS = []
 BIG_WORDS = [(25.96, 26.70, "murah", True)]  # tamat sebelum muka masuk frame (26.72)
-CTA = dict(title="lancar", title_at=27.56, title_y=1290, card_at=27.95, card_y=1460,
+CTA = dict(title="lancar", title_at=27.56, title_y=1290, title_color=(255, 255, 255), card_at=27.95, card_y=1460,
            card_label="Minyak Gris", name="Minyak Gris", tags="lancar · tak karat · murah",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
