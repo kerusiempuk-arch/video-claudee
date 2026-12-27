@@ -36,6 +36,8 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="PILIHAN", title="Warna & *saiz*", items=[("Warna hitam", <t>), ("Saiz pelbagai", <t>)]),
     # Atau kad "SEMUA DALAM SATU" bila produk senarai fungsi satu-satu ("pelembut pun ada, pewangi pun ada…", contoh projects/fgdas.py)
     # dict(kind="check", start=, end=, kicker="01 · SEMUA DALAM SATU", title="Semua *ada*", items=[("Pelembut", <t>), ("Pewangi", <t>), ...]),
+    # Produk sesuai untuk dua barang ("untuk peti sejuk, boleh juga untuk mesin basuh", contoh projects/stand_peti.py)
+    # dict(kind="check", start=, end=, kicker="01 · SESUAI", title="Dua *kegunaan*", items=[("Peti sejuk", <t>), ("Mesin basuh", <t>)]),
     # Atau kad "SELAMAT" bila tiada perbandingan tapi disebut "tanpa X" (contoh projects/pelekat_tikus.py)
     # dict(kind="check", start=, end=, kicker="SELAMAT", title="Tanpa *racun*", items=[("Tanpa bahan kimia", <t>), ("Tanpa racun", <t>)]),
     # dict(kind="vs", start=, end=, kicker="ZAMAN SEKARANG", old="<lama>", new="<produk>", new_at=<bila nama produk disebut>),
