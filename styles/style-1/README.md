@@ -21,7 +21,8 @@ Contoh siap: `styles/style-1/projects/boxer.py` (boxer lelaki — versi yang dil
   **Orang berdiri yang kerap tunduk melihat produk di tangan** (muka turun ke paras 680) → `CAPTION_Y = 740` (video dawai ampaian `projects/dawai_ampaian.py`).
   **Orang berdiri yang rapat ke kamera** (dagu turun ke y ~855, kapsyen 680–790 kena mulut) → `CAPTION_Y = 890`; semak still saat paling rapat, dan pastikan kapsyen tak tutup bahagian penting produk (cth. lampu), `projects/testpen.py`.
   Semak stills: kalau masih kena dagu/mulut, turunkan sikit (700–760 — cth. orang duduk tapi muka masih tinggi: 760, video sarung telefon); kalau muka rendah dalam frame (orang duduk, kamera tinggi), turunkan ke dada `CAPTION_Y = 900` (video kain lap dapur). **Orang duduk atas produk (kerusi dll.) atau duduk dengan produk di riba → terus `CAPTION_Y = 900`** (video kerusi lipat, beg terapi garam `projects/terapi_garam.py`). Projek lama (boxer, perancah) kekal 1780.
-- Kata kunci diwarnakan: biru-ungu `(110,123,255)` secara default; **kuning `(255,212,59)` automatik** bila baju/latar biru di paras kapsyen (`build.py` kira piksel biru ≥ 10 % — termasuk baju corak biru) **atau baju ungu / ungu-kelabu** (piksel ungu ≥ 15 % — `projects/penggali_lubang.py`); keputusan dicetak. Paksa dengan `CAPTION_ACCENT = (…)` dalam config projek. **Produk ungu/biru di tangan, di belakang kapsyen** (auto boleh terlepas sebab ia lihat baju/latar) → paksa kuning `CAPTION_ACCENT = (255, 212, 59, 255)`, `projects/guard_lutut_v3.py`.
+- Kata kunci diwarnakan: biru-ungu `(110,123,255)` secara default; **kuning `(255,212,59)` automatik** bila baju/latar biru di paras kapsyen (`build.py` kira piksel biru ≥ 10 % — termasuk baju corak biru) **atau baju ungu / ungu-kelabu** (piksel ungu ≥ 15 % — `projects/penggali_lubang.py`); keputusan dicetak. Paksa dengan `CAPTION_ACCENT = (…)` dalam config projek.
+  **Kapsyen jatuh atas produk/pakaian hitam** (cth. seluar trek hitam) → biru-ungu susah dibaca: paksa kuning `CAPTION_ACCENT = (255, 212, 59, 255)`, `projects/seluar_trek_sekolah.py`. **Produk ungu/biru di tangan, di belakang kapsyen** (auto boleh terlepas sebab ia lihat baju/latar) → paksa kuning `CAPTION_ACCENT = (255, 212, 59, 255)`, `projects/guard_lutut_v3.py`.
 
 ## Potongan (wajib setiap video)
 - Buang **senyap > 0.3s** (auto, `build.py`).
@@ -70,6 +71,10 @@ Contoh siap: `styles/style-1/projects/boxer.py` (boxer lelaki — versi yang dil
   (`--hue`, biru 98–114) di sekitar plate; frame tanpa padanan → sandaran blob warna kereta (kotak dari atas bumper).
   Kereta putih/kelabu → `--no-color`. Lepas itu crop frame berisiko (kereta masuk di tepi frame, pan laju) dan pastikan
   plate kabur — termasuk frame cover. Rujukan: `projects/toilet_v2.py` (kereta biru di belakang pagar).
+- **Plate kecil yang sekejap nampak, sekejap terlindung di belakang tangan/badan** → tool jejak hilang jejak. Tulis laluan
+  plate dalam config `PLATES = [(lebar, tinggi, [(t, cx, cy), …]), …]` (satu entri setiap kemunculan, titik setiap ~0.1–0.15 s)
+  dan jalankan `styles/style-1/tools/blur_plate_manual.py <raw> <out> <config projek>`; kulit di depan plate tak dikaburkan.
+  Semak crop output setiap 0.04–0.1 s. Rujukan: `projects/seluar_trek_sekolah.py`.
 - **Semak plate sekali lagi pada frame cover** (crop tepi kiri/kanan frame pada masa `COVERS.at`) sebelum render final — plate kecil di tepi frame (motosikal di belakang) mudah terlepas dalam contact sheet. Rujukan: `projects/toilet.py`.
 
 ## Bahagian "masalah" sebelum kelebihan (bila video banding produk biasa vs produk ni)
@@ -136,3 +141,4 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - Muka tinggi dalam frame semasa CTA → `CTA title_y=840` (paras dada). Kalau `CAPTION_Y = 740` → `title_y=880` supaya tajuk tak bertindih kapsyen (`projects/dawai_ampaian.py`).
 - Orang berdiri, muka tinggi dalam frame **dan** produk dipegang rendah (paras pinggang) semasa CTA → `CTA title_y=840, card_y=1460` supaya muka dan produk tak tertutup, `projects/magnetic_frame.py`.
 - Orang berdiri **pegang produk di paras dada** semasa CTA (tajuk di 840 tutup produk) → `CTA title_y=200`: di atas kepala, bawah garisan biru (rail di y≈120; 100 bertindih rail), `card_y=1460`, `projects/sink_double_bowl.py`. **Tapi kalau muka sangat tinggi (kepala hampir di atas frame) dan `title_y=200` tutup mata** → `title_y=840, card_y=1460` (tajuk bertindih sedikit dengan atas produk — lebih baik daripada tutup mata), `projects/botol_tyeso.py`.
+- **Muka di kanan atas semasa CTA (orang mencangkung di sebelah produk) dan produk hitam di tengah** (tajuk hitam di 840 tak nampak) → kekal `title_y=230` tapi guna tajuk **pendek** (≤ ~5 huruf, cth. "trek." bukan "sekolah.") supaya tak kena muka, `card_y=1460`, `projects/seluar_trek_sekolah.py`.
