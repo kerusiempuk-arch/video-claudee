@@ -17,7 +17,7 @@ Apa yang build.py buat (automatik):
   4. Overlay Style 1: gradient putih atas, zoom perlahan, hook (kicker + tajuk besar + titik merah + kad
      macOS dengan 2–3 pilihan 01/02/03), progress bar + label "kelebihan n / N" (atau "tip n / N"), sticker putih condong,
      perkataan besar sekejap di tengah video (BIG_WORDS),
-     bulatan biru, kapsyen atas (paras dada) ikut perkataan (kata kunci kuning auto bila baju/latar biru atau baju ungu; CAPTIONS = [] → tiada kapsyen),
+     bulatan biru, kapsyen atas (paras dada) ikut perkataan (kata kunci kuning auto bila baju/latar biru, baju ungu atau baju merah; CAPTIONS = [] → tiada kapsyen),
      kad gambar produk (PHOTOS – gambar listing dari owner, kad putih senget, pop bila ayat sepadan disebut),
      CTA (tajuk + kad + butang), sound effect.
 """
@@ -160,11 +160,22 @@ def purple_share():
     return purple / len(px) if px else 0.0
 
 
+def red_share():
+    """Bahagian piksel merah pekat/marun (baju merah; kulit tak dikira) di jalur kapsyen — video jag Tyeso 29 %."""
+    out = subprocess.run(["ffmpeg", "-v", "error", "-i", RAW, "-vf",
+                          f"fps=1,scale=1080:1920,crop=600:200:240:{CAPTION_Y - 100},scale=60:20",
+                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    px = [out[i:i + 3] for i in range(0, len(out) - 2, 3)]
+    red = sum(1 for r, g, b in px if r > 90 and r > 1.9 * g and r > 1.4 * b)
+    return red / len(px) if px else 0.0
+
+
 def pick_caption_accent():
     """Baju/latar biru di belakang kapsyen (≥ 10 % piksel, cth. baju corak biru — video ninjago kapal 11 %)
-    atau baju ungu (≥ 15 % piksel ungu — video penggali lubang) → kuning (biru-ungu tak nampak); lain → biru-ungu."""
-    share, purple = blue_share(), purple_share()
-    return (YELLOW_ACCENT if share >= 0.10 or purple >= 0.15 else ACCENT), share, purple
+    atau baju ungu (≥ 15 % piksel ungu — video penggali lubang)
+    atau baju merah (≥ 20 % piksel merah — video jag Tyeso) → kuning (biru-ungu tak nampak); lain → biru-ungu."""
+    share, purple, red = blue_share(), purple_share(), red_share()
+    return (YELLOW_ACCENT if share >= 0.10 or purple >= 0.15 or red >= 0.20 else ACCENT), share, purple, red
 
 
 def brighten_patch(y):
@@ -239,8 +250,10 @@ TITLE_CSS = """
     .big b { position: absolute; right: -34px; bottom: 0.13em; width: 26px; height: 26px; background: rgb(229,72,77); }"""
 
 
-def big_title_html(id_, word, y, size):
-    return f'<div class="big" style="top:{y - 110}px"><span id="{id_}" style="font-size:{size}px">{esc(word)}<b></b></span></div>'
+def big_title_html(id_, word, y, size, color=None):
+    # color (pilihan): tajuk cerah atas latar gelap -> tambah bayang lembut
+    extra = f";color:{rgb(color)};text-shadow:0 4px 18px rgba(0,0,0,.45)" if color else ""
+    return f'<div class="big" style="top:{y - 110}px"><span id="{id_}" style="font-size:{size}px{extra}">{esc(word)}<b></b></span></div>'
 
 
 def build_hook(H, end):
@@ -248,8 +261,10 @@ def build_hook(H, end):
     y = H.get("y", 112)
     body.append(f'    <div id="hk" class="clip" data-start="0" data-duration="{f2(end)}">')
     body.append(f'      <div id="hk-in">')
-    body.append(f'        <div class="kick" style="top:{y - 25}px">{esc(H["kicker"])}</div>')
-    body.append("        " + big_title_html("hk-title", H["title"], y + 103, 150))
+    hc = H.get("title_color")   # tajuk + kicker atas baju gelap -> cth. (255, 255, 255); lalai hitam
+    kc = f";color:{rgb(hc)};text-shadow:0 2px 10px rgba(0,0,0,.6)" if hc else ""
+    body.append(f'        <div class="kick" style="top:{y - 25}px{kc}">{esc(H["kicker"])}</div>')
+    body.append("        " + big_title_html("hk-title", H["title"], y + 103, 150, hc))
     body.append("      </div>")
     opts = ""
     for i, (txt, num) in enumerate(H["options"]):
@@ -401,7 +416,7 @@ def build_cta(cta, end):
     .btn {{ position: absolute; left: 20px; top: 160px; width: 580px; height: 70px; border-radius: 35px; background: {rgb(bc)};
       display: flex; align-items: center; justify-content: center; font: 700 36px "S1 Inter"; color: {rgb(tc)}; }}"""
     body.append(f'    <div id="ct-t" class="clip" data-start="{f2(t0)}" data-duration="{f2(end - t0)}">'
-                + big_title_html("ct-title", cta["title"], cta.get("title_y", 250), 170) + "</div>")
+                + big_title_html("ct-title", cta["title"], cta.get("title_y", 250), 170, cta.get("title_color")) + "</div>")
     inner = (f'        <div class="nm">{esc(cta["name"])}</div>\n        <div class="tg">{esc(cta["tags"])}</div>\n'
              f'        <div class="btn">{esc(cta["button"])}</div>')
     body.append(f'    <div id="ct-c" class="clip" data-start="{f2(c0)}" data-duration="{f2(end - c0)}">'
@@ -533,9 +548,9 @@ def main():
     print(f"# kecerahan purata YAVG={y:.0f}" + (f" → dicerahkan {json.dumps(patch)}" if patch else " (ok)"))
     global CAPTION_ACCENT
     if CAPTION_ACCENT is None:
-        CAPTION_ACCENT, share, purple = pick_caption_accent()
-        print(f"# piksel biru {share:.0%} / ungu {purple:.0%} di paras kapsyen → kata kunci "
-              + ("KUNING (latar/baju biru atau ungu)" if CAPTION_ACCENT == YELLOW_ACCENT else "biru-ungu"))
+        CAPTION_ACCENT, share, purple, red = pick_caption_accent()
+        print(f"# piksel biru {share:.0%} / ungu {purple:.0%} / merah {red:.0%} di paras kapsyen → kata kunci "
+              + ("KUNING (latar/baju biru, ungu atau merah)" if CAPTION_ACCENT == YELLOW_ACCENT else "biru-ungu"))
     comp = os.path.join(W, "compositions")
     os.makedirs(comp, exist_ok=True)
     files = {
