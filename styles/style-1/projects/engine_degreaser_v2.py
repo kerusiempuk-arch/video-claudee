@@ -1,4 +1,7 @@
 # Engine degreaser (Drive 1BBnurXwSmg7LZBDiUc5raCGhXIOhpRYx). Bina: python3 -I styles/style-1/build.py <raw.mp4> <fail ini> <work_dir>
+# RAW = raw_noplate.mp4 (plate kereta kecil di garaj belakang, 38.1–39.3 s): blur_plate_track.py --range 38.1:39.3, seed setiap 0.1 s
+#   (tengah plate x,y: 38.2 842,1045 · 38.3 881,1046 · 38.4 924,1046 · 38.5 965,1046 · 38.6 1002,1044 · 38.7 1022,1044 · 38.8 1028,1040
+#    · 38.9 1028,1035 · 39.0 1035,1030 · 39.1 1042,1025 · 39.16 1050,1021; kotak 34x14)
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (7.66, 7.87),    # "okay"
@@ -64,7 +67,7 @@ STICKERS = [
 CIRCLES = []
 COVERS = [
     dict(at=40.5, name="Engine Degreaser", points=["Senang cuci", "Berkilat", "Seperti baru"], text_up=-400),
-    dict(at=7.5, name="Engine Degreaser", points=["Minyak hitam", "Kelodak", "Senang cuci"], text_up=-560),
+    dict(at=0.8, name="Engine Degreaser", points=["Minyak hitam", "Kelodak", "Senang cuci"], text_up=-660),
 ]
 PHOTOS = []
 BIG_WORDS = []
