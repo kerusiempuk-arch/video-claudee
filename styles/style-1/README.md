@@ -163,6 +163,13 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - **Latar kelabu di paras kapsyen** (pintu kereta, logam) → biru-ungu tenggelam dan tak dikesan auto: paksa `CAPTION_ACCENT = (255, 212, 59, 255)`, `projects/gris_pintu.py`.
 - **Hook "masalah"** (ayat pembuka tunjuk masalah, kemudian sebut produk sebagai penyelesaian: "aku buka, tutup pintu, ada bunyi… aku nak pakai minyak gris") → kicker "pintu kereta dah", tajuk = masalah ("berbunyi."), pilihan = keadaan yang disebut dan **pilihan terakhir = produk** ("Buka pintu / Tutup pintu / Minyak gris"), `HOOK.end` = hujung ayat yang sebut produk; CTA tajuk = hasil ("lancar."), `projects/gris_pintu.py`.
 
+## Pelajaran video engine degreaser (`projects/engine_degreaser_v2.py`)
+- **Muka tinggi dalam frame semasa hook** (tajuk `y=100` tutup mata) → `HOOK y=540`: kicker + tajuk di bawah dagu, atas kapsyen (`CAPTION_Y = 900`). Guna **tajuk pendek** (≤ ~5 huruf, cth. "baru.") dan kicker pendek ("engine seperti") supaya tulisan hitam tak masuk ke baju gelap; semak still pada beberapa saat hook.
+- **Orang melawan cahaya (langit terang, muka + baju gelap)**: YAVG boleh nampak "ok" (~105–107) tapi muka tetap gelap → cerahkan bahagian gelap: `BRIGHTEN = {"exposure": 0.2, "shadows": 0.5, "blacks": 0.1}`.
+- **Baju ungu-coklat gelap** (auto kira ungu 0 % → biru, tapi biru tenggelam) → paksa `CAPTION_ACCENT = (255, 212, 59, 255)`.
+- **Video banding dah cuci / belum cuci**: Kelebihan 1 "hasil lepas cuci" dengan sticker ✓ ("dah berkilat ✓ / seperti baru ✓"), Kelebihan 2 "berbanding belum cuci" dengan sticker ✗ ("belum cuci ✗ / kelodak ✗ / minyak hitam ✗"), Kelebihan 3 cara/kemudahan.
+- **Semak plate SEBELUM preview**: contact sheet tak cukup. Bila kamera bergerak dan ada rumah/jalan/garaj di latar, crop & besarkan latar setiap ~0.1–0.3 s — kereta kecil boleh muncul < 1 s sahaja. Plate kecil + kamera bergerak → `blur_plate_track.py` dengan seed setiap 0.1 s.
+
 ## Baju gelap / bercorak (`projects/set_sudu_travel.py`)
 - **Tajuk jatuh atas baju gelap** (tajuk hitam tak nampak) → `title_color=(255, 255, 255)` dalam `HOOK` dan/atau `CTA`: tajuk (dan kicker hook) putih + bayang; titik kekal merah. Tiada `title_color` → hitam macam biasa.
 - **Muka naik ke atas frame semasa hook** (tajuk di y=100 tutup mata) → `HOOK y=660`: kicker + tajuk di paras dada, atas kapsyen 900 dan kad hook 1420.

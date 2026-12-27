@@ -19,13 +19,14 @@ ZOOM = 0.04
 #                     # dinding kuning + muka gelap walaupun YAVG okay -> {"exposure": 0.2, "shadows": 0.25, "blacks": 0.05}
 #                     # malam + orang disuluh lampu (muka terlalu putih) -> {"exposure": 0.35, "shadows": 0.25, "blacks": 0.05}
 #                     # dinding terang + baju & muka gelap (auto kata "ok") -> {"exposure": 0.25, "shadows": 0.35, "blacks": 0.05}
+#                     # lawan cahaya (langit terang, muka + baju gelap) -> {"exposure": 0.2, "shadows": 0.5, "blacks": 0.1}
 # SFX_WHOOSH = "drop"  # ganti whoosh dengan titisan air (produk air / dapur / mesin basuh)
 # DENOISE = True      # buang bunyi latar, kekalkan suara utama sahaja
 
 CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)]) — 1–3 perkataan; [] = tiada kapsyen
     # (1.36, [("Zaman", 0.00, False), ("sekarang", 0.64, False)]),
 ]
-HOOK = dict(end=3.0, y=100,  # tajuk atas baju gelap -> title_color=(255, 255, 255); tajuk tutup mata -> y=660 (paras dada, CAPTION_Y 900) atau y=1185 + CARD_Y=1450 (kena kepala sahaja -> y=70); end = hujung ayat pembuka (boleh ~8s supaya 2 pilihan sempat disebut); select_at = bila setiap pilihan DISEBUT; produk serbaguna -> 3 tempat guna (Kemping/Memancing/Rumah); produk outdoor 'sesuai untuk kaki kamping/memancing' -> kicker nama produk, title 'sesuai', pilihan Kaki kamping/Kaki memancing
+HOOK = dict(end=3.0, y=100,  # tajuk atas baju gelap -> title_color=(255, 255, 255); muka tinggi (tajuk tutup mata) -> y=540 + tajuk pendek (dagu lebih rendah / title_color putih -> y=660) + CAPTION_Y 900; tajuk tutup mata -> y=1185 + CARD_Y=1450 (kena kepala sahaja -> y=70); end = hujung ayat pembuka (boleh ~8s supaya 2 pilihan sempat disebut); select_at = bila setiap pilihan DISEBUT; produk serbaguna -> 3 tempat guna (Kemping/Memancing/Rumah); produk outdoor 'sesuai untuk kaki kamping/memancing' -> kicker nama produk, title 'sesuai', pilihan Kaki kamping/Kaki memancing
             kicker="<produk> paling", title="<katakunci>",
             options=[("<pilihan A>", "01"), ("<pilihan B>", "02")], select_at=[1.0, 2.0])  # boleh 3 pilihan ("03")
 SECTIONS = [  # 4 isi jelas -> "1 / 4" … "4 / 4"; (mula, tamat, "kelebihan" atau "tip", "1 / 3", subtajuk)
