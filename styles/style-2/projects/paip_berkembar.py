@@ -1,5 +1,6 @@
 # Paip singki berkembar (Drive 1nninjEHCiG67-1VBav55J_X8SuM2yU_x)
 # Produk hampir sama: paip_singki.py (Drive 1-8MzIwqtz2IqNgi-bLRygMId2j5RBzAJ, paip singki fleksibel)
+# Cover: make_cover.py raw.mp4 40.7 --style 2 --kicker "dapur · pilih aliran air" --title "Paip *berkembar*" --pills "Pusing 360°,Tekan sahaja,Dinding & tegak" --y 1450
 REMOVE = [
     (3.27, 4.06),    # "okey" selepas "pusingan dia"
     (7.42, 8.08),    # "okey" selepas "semua boleh"
