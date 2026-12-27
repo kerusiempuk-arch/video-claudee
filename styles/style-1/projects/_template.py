@@ -1,7 +1,7 @@
 # <Nama produk> (Drive <ID>) — salin fail ni, isi ikut video. Contoh lengkap: styles/style-1/projects/boxer.py. Bina: python3 -I styles/style-1/build.py <raw.mp4> <fail ini> <work_dir>
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
-    # (mula, tamat),  # "aaa" / "okay" / ulangan pertama / ayat tak habis
+    # (mula, tamat),  # "aaa" / "okay" / ulangan pertama / ayat tak habis — jangan makan bunyi AWAL perkataan selepasnya ("Pe-" dalam "Penutupnya") atau hujung perkataan sebelumnya
 ]
 SRC_END = 99.0        # potong TERUS selepas perkataan terakhir CTA ("… beg kuning") — owner tak mahu hujung senyap (atau orang keluar frame / kamera jatuh)
 TAIL = 0.0            # tiada hujung senyap selepas "beg kuning" (owner, video sekop)
@@ -12,7 +12,7 @@ END = 0.0             # tempoh selepas potongan (build.py --plan)
 CAPTION_Y = 680       # atas, paras dada (pilihan user); kena muka -> 700–760 (duduk: 760; berdiri + kerap tunduk lihat produk: 740; berdiri rapat ke kamera: 890); muka rendah dalam frame / duduk atas produk (kerusi) -> 900
 CARD_Y = 1420       # kad hook rendah supaya produk tak tertutup
 ZOOM = 0.04
-# CAPTION_ACCENT = (255, 212, 59, 255)   # paksa warna; default auto: baju/latar biru → kuning; kain/produk hijau → guna baris ni; produk ungu/biru di tangan -> paksa kuning
+# CAPTION_ACCENT = (255, 212, 59, 255)   # paksa warna; default auto: baju/latar biru, baju ungu/merah → kuning; kain/produk hijau → guna baris ni; produk ungu/biru di tangan -> paksa kuning
 # BRIGHTEN = "auto"   # video gelap (YAVG < 105) dicerahkan auto; atau {"exposure": 0.4, "shadows": 0.25, "blacks": 0.08}; None = matikan
 #                     # bilik dinding kuning (auto pudar) -> {"exposure": 0.2, "shadows": 0.2, "blacks": 0.05}
 #                     # dinding kuning + muka gelap walaupun YAVG okay -> {"exposure": 0.2, "shadows": 0.25, "blacks": 0.05}
