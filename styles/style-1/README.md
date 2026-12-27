@@ -206,3 +206,9 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - **Orang duduk pegang set/produk besar di riba semasa CTA** (kad di 1460 tutup bahagian depan produk) → `title_y=840, card_y=1520`, `projects/ninjago_robot.py`.
 - **Cover orang duduk, produk besar di riba, muka tinggi** → `text_up=160` (teks di dada: bawah dagu, atas produk); B close-up produk atas meja → `text_up=-540`, `projects/ninjago_robot.py`.
 - **Render lebih laju:** `hyperframes render … -w 3` (mesin 4 teras, ~16 GB RAM) — ~6.5 min berbanding ~13 min dengan auto (1 worker) untuk video 31 s.
+
+## Pelajaran video jaring tingkap (`projects/jaring_tingkap.py`)
+- **Muka rendah di awal (dagu ~y 1080), kemudian berdiri dekat kamera** (dagu ~880) → `CAPTION_Y = 1120`: tak kena muka sepanjang video, masih di atas kad hook (1420) dan kad CTA (1460). Ada dinding kosong atas kepala → `HOOK y=100`, `CTA title_y=200, card_y=1460`.
+- **Cover: nama produk kena dagu tetapi produk besar di belakang (jaring, kain)** → `text_up=-240` (teks betul-betul bawah dagu).
+- **"Harga sangat murah" disebut sebelum ayat penutup** → tajuk CTA "murah." keluar masa itu (`title_at`), kad beg kuning menyusul pada "berminat" (`card_at`).
+- **Produk yang menghalang sesuatu** ("supaya nyamuk, serangga tak masuk") → sticker "… ✗" untuk setiap benda yang dihalang dalam seksyen kelebihan itu ("nyamuk ✗", "serangga ✗"), subtajuk jelaskan "nyamuk & serangga tak masuk".
