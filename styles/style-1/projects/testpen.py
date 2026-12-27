@@ -9,7 +9,7 @@ SRC_END = 46.80   # potong terus selepas "ni" (CTA)
 TAIL = 0.0
 PUNCH_Y = 0.25
 END = 35.56
-CAPTION_Y = 790       # muka turun rendah (dagu ~y 760–800) masa dia tunduk
+CAPTION_Y = 890       # 790 kena mulut masa dia rapat ke kamera (11 s); 890 juga di bawah lampu pen (7 s)
 CARD_Y = 1420
 ZOOM = 0.04
 
