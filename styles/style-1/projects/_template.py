@@ -9,7 +9,7 @@ PUNCH_Y = 0.25        # punch-in fokus ke atas (muka); tiada muka (tangan + prod
 
 # ---------- overlay (build.py) – masa ikut video SELEPAS dipotong
 END = 0.0             # tempoh selepas potongan (build.py --plan)
-CAPTION_Y = 680       # baju bercorak di dada tapi kosong di perut -> 900 (+ CTA title_y=740); atas, paras dada (pilihan user); kena muka -> 700–760 (duduk: 760; berdiri + kerap tunduk lihat produk: 740; berdiri rapat ke kamera: 890); muka rendah dalam frame / duduk atas produk (kerusi) -> 900
+CAPTION_Y = 680       # baju bercorak di dada tapi kosong di perut -> 900 (+ CTA title_y=740); atas, paras dada (pilihan user); kena muka -> 700–760 (duduk: 760; berdiri + kerap tunduk lihat produk: 740; berdiri rapat ke kamera: 890); muka rendah dalam frame / duduk atas produk (kerusi) -> 900; duduk bersila di lantai jauh dari kamera (tikar) -> 800 + PUNCH_Y 0.12
 CARD_Y = 1420       # kad hook rendah supaya produk tak tertutup
 ZOOM = 0.04
 # CAPTION_ACCENT = (255, 212, 59, 255)   # paksa warna; default auto: baju/latar biru, baju ungu/merah → kuning; latar KELABU (pintu kereta, logam) tak dikesan auto → paksa kuning; kapsyen atas produk hitam -> paksa kuning ni; kain/produk hijau → guna baris ni; produk ungu/biru di tangan / baju kelabu-biru / kelabu + latar hijau -> paksa kuning ; produk ada zip/pam biru -> paksa kuning
@@ -26,7 +26,7 @@ ZOOM = 0.04
 CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)]) — 1–3 perkataan; [] = tiada kapsyen
     # (1.36, [("Zaman", 0.00, False), ("sekarang", 0.64, False)]),
 ]
-HOOK = dict(end=3.0, y=100,  # tajuk atas baju gelap -> title_color=(255, 255, 255); muka tinggi (tajuk tutup mata) -> y=540 + tajuk pendek (dagu lebih rendah / title_color putih -> y=660) + CAPTION_Y 900; tajuk tutup mata -> y=1185 + CARD_Y=1450 (kena kepala sahaja -> y=70; hampir kena cermin mata -> y=50); end = hujung ayat pembuka (boleh ~8s supaya 2 pilihan sempat disebut); select_at = bila setiap pilihan DISEBUT; produk serbaguna -> 3 tempat guna (Kemping/Memancing/Rumah); produk outdoor 'sesuai untuk kaki kamping/memancing' -> kicker nama produk, title 'sesuai', pilihan Kaki kamping/Kaki memancing
+HOOK = dict(end=3.0, y=100,  # produk di lantai + kepala tinggi -> y=1190 & CARD_Y=1480 (tikar_kemping); tajuk atas baju gelap -> title_color=(255, 255, 255); muka tinggi (tajuk tutup mata) -> y=540 + tajuk pendek (dagu lebih rendah / title_color putih -> y=660) + CAPTION_Y 900; tajuk tutup mata -> y=1185 + CARD_Y=1450 (kena kepala sahaja -> y=70; hampir kena cermin mata -> y=50); end = hujung ayat pembuka (boleh ~8s supaya 2 pilihan sempat disebut); select_at = bila setiap pilihan DISEBUT; produk serbaguna -> 3 tempat guna (Kemping/Memancing/Rumah); produk outdoor 'sesuai untuk kaki kamping/memancing' -> kicker nama produk, title 'sesuai', pilihan Kaki kamping/Kaki memancing
             kicker="<produk> paling", title="<katakunci>",
             options=[("<pilihan A>", "01"), ("<pilihan B>", "02")], select_at=[1.0, 2.0])  # boleh 3 pilihan ("03")
 SECTIONS = [  # 4 isi jelas -> "1 / 4" … "4 / 4"; (mula, tamat, "kelebihan" atau "tip", "1 / 3", subtajuk)
@@ -36,7 +36,7 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut) — x 50/80/110, y 250/320/390;
 ]
 CIRCLES = []  # (mula, tamat, cx, cy, r, label, label_x, label_y)
 COVERS = [  # cover photo (tools/cover.py) – at = masa video ASAL; 2 pilihan (produk+muka, close-up/hasil; tiada muka → A produk penuh frame paling tajam, B close-up sudut lain; 3 point setiap satu)
-    # dict(at=4.2, name="<Nama Produk>", points=["<point 1>", "<point 2>", "<point 3>"]),   # nama di tengah + 2–3 point kotak putih mendatar (lalai owner); produk di paras perut tertutup teks -> text_up=150; produk dada/perut + muka di atas -> text_up negatif (-380 berdiri, -420 produk nipis di dada, -540 close-up lantai, -480 berdiri pegang produk kecil di paras perut, -560 duduk pegang produk di dada/perut; close-up produk di tangan tanpa muka -> +570 atas produk) = teks di bawah produk
+    # dict(at=4.2, name="<Nama Produk>", points=["<point 1>", "<point 2>", "<point 3>"]),   # nama di tengah + 2–3 point kotak putih mendatar (lalai owner); produk di paras perut tertutup teks -> text_up=150; produk dada/perut + muka di atas -> text_up negatif (-380 berdiri, -420 produk nipis di dada, -540 close-up lantai, -480 produk di lantai + tangan tunjuk bahagian, -480 berdiri pegang produk kecil di paras perut, -560 duduk pegang produk di dada/perut; close-up produk di tangan tanpa muka -> +570 atas produk) = teks di bawah produk
 ]
 PHOTOS = []  # (produk dipegang di paras dada -> x 600, y 1230, lebar 400, selepas hook) gambar produk dari owner (listing): (mula, tamat, "<nama>_assets/x.jpg", x, y, lebar, sudut) – fail relatif kepada folder ni;
 #              kad putih senget di kanan bawah kapsyen (y≈770; CAPTION_Y 740 -> y≈830; CAPTION_Y 900 (duduk) -> y≈990, potret lebar 260, landskap 420, x 520–680, lebar 340–520, sudut ±2.5–3), pop bila ayat sepadan disebut
