@@ -142,3 +142,9 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - **Muka tinggi semasa hook** (tajuk kena kepala) → `HOOK y=70` (lalai 100).
 - **Produk ada dua warna yang disebut** ("warna hijau satu, warna kuning satu") → pilihan kad hook = nama warna, cth. "Warna hijau / Warna kuning", `select_at` = bila warna itu disebut.
 - **Cover: produk dipegang di kiri & kanan badan** (paras pinggang) → `text_up=-600` supaya nama + point di bawah produk; pilih frame mata pandang kamera (A 4.4 s). Produk besar dibentang → `text_up=-380` (B 34.2 s).
+
+## Seksyen, gambar & sticker (video guard lutut v2, `projects/guard_lutut_v2.py`)
+- **Video sebut 4 kumpulan kelebihan** dan setiap satu ≥ ~3 s → **4 seksyen** (`kelebihan 1 / 4` … `4 / 4`). Kurang daripada itu kekal 2 atau 3 seksyen.
+- **Orang berdiri, produk dipegang di pinggang** → kad gambar (`PHOTOS`) di kanan bawah paras kaki (x≈640, y≈1330, lebar 380) supaya produk di tangan tak tertutup; hanya selepas kad hook hilang.
+- **Latar gelap (pokok/teduh) di belakang tajuk CTA paras dada** walaupun baju cerah → tajuk hitam tenggelam; guna `CTA title_y=200, card_y=1460` (atas kepala).
+- **Orang bergerak ke arah sticker** semasa sticker masih keluar → tamatkan sticker sebelum dia bergerak dan alih lebih ke kanan (teks pendek x≈820). Semak still setiap ~0.5 s sepanjang tempoh sticker, bukan masa ia keluar sahaja.
