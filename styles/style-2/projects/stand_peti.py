@@ -1,4 +1,5 @@
 # Stand beroda peti sejuk / mesin basuh, boleh laras (Drive 14ec4oVvLsucmD8-9w3e7qOQPIIuALsP2) — produk sama: styles/style-3/projects/stand_peti.py
+# Cover: python3 -I tools/cover/make_cover.py <raw> 34.6 cover.png --style 2 --kicker "peti sejuk · mesin basuh" --title "Stand *beroda*" --pills "Boleh laras,Senang cuci" --y 1020
 REMOVE = [
     (0.00, 1.40),    # bunyi letak stand sebelum "Nah ni"
     (6.74, 7.18),    # "okey" selepas "mesin basuh"
