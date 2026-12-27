@@ -12,6 +12,8 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 # PUNCH = 1.07        # punch-in pada segmen selang-seli (origin atas, kepala tak terpotong)
 # BRIGHTEN = "auto"   # video gelap (YAVG < 105) dicerahkan auto; atau {"exposure": 0.4, "shadows": 0.25, "blacks": 0.08}; None = matikan
 # VOICE_BOOST = [(15.22, 16.06, 10)]  # masa ASAL: kuatkan perkataan yang disebut perlahan (dB) – contoh projects/wire_rope.py
+#   Pembuka aksi (jag tumbang, contoh projects/jag_tyeso.py): dB negatif membisukan hentakan + "ah", aksi kekal:
+#   VOICE_BOOST = [(0.0, 1.60, -80)] + EXTRA_SFX = [(<masa hentakan, selepas potong>, "pop", 0.5)]
 # DENOISE = True      # buang bunyi latar, kekalkan suara utama sahaja
 
 # --- overlay (build.py), masa ikut video SELEPAS dipotong (transkripsi cut.wav dari --cut-audio)
@@ -36,6 +38,9 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="PILIHAN", title="Warna & *saiz*", items=[("Warna hitam", <t>), ("Saiz pelbagai", <t>)]),
     # Atau kad "SEMUA DALAM SATU" bila produk senarai fungsi satu-satu ("pelembut pun ada, pewangi pun ada…", contoh projects/fgdas.py)
     # dict(kind="check", start=, end=, kicker="01 · SEMUA DALAM SATU", title="Semua *ada*", items=[("Pelembut", <t>), ("Pewangi", <t>), ...]),
+    # Jag / botol dengan picu (contoh projects/jag_tyeso.py): terbalik tak tumpah → tekan picu baru keluar
+    # dict(kind="check", start=, end=, kicker="01 · TERBALIK", title="Air *tak keluar*", items=[("Jag terbalik", <t>), ("Air tak keluar", <t>)]),
+    # dict(kind="check", start=, end=, kicker="02 · PICU", title="Tekan, *baru keluar*", items=[("Nak tuang", <t>), ("Tekan picu", <t>), ("Air keluar", <t>)]),
     # Atau kad "SELAMAT" bila tiada perbandingan tapi disebut "tanpa X" (contoh projects/pelekat_tikus.py)
     # dict(kind="check", start=, end=, kicker="SELAMAT", title="Tanpa *racun*", items=[("Tanpa bahan kimia", <t>), ("Tanpa racun", <t>)]),
     # dict(kind="vs", start=, end=, kicker="ZAMAN SEKARANG", old="<lama>", new="<produk>", new_at=<bila nama produk disebut>),
@@ -52,6 +57,8 @@ CARDS = [
     #      chips=[...], chips_at=, colors=["#hex", ...], colors_at=),   # JANGAN reka saiz/warna – sahkan dengan user
 ]
 RAIL = dict(start=0, end=0, steps=[])   # steps=[(bila, "Label"), ...] — label langkah sebelah kepala
+# Muka di sebelah kiri (label terkena muka)? Tambah dalam RAIL: hide=[(<mula>, <tamat>)] sorok label sahaja,
+#   atau y=<px> (label pertama, asal 318) / label_x=<px> (asal 124) untuk alih label
 CTA = dict(start=0, button_at=0,   # button_at dihadkan auto ke END - 2.2 s; video habis terus selepas "beg kuning" → mula CTA lebih awal (contoh detergent_diy.py)
            button="Tekan *beg kuning*", items=["...", "..."])
 # EXTRA_SFX = [(masa, "pop"|"whoosh-short"|"click"|"sparkle"|"ping", volume), ...]

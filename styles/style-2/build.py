@@ -326,7 +326,9 @@ def build_hook(h):
 
 def build_rail(r):
     s, e, steps = r["start"], r["end"], r["steps"]
-    Y = [318 + 62 * i for i in range(len(steps))]
+    # pilihan bila muka di sebelah kiri: y = tinggi label pertama, label_x = jarak label dari kiri,
+    # hide = [(mula, tamat), ...] masa SELEPAS potong – sorok label sahaja (garis + titik kekal)
+    Y = [r.get("y", 318) + 62 * i for i in range(len(steps))]
     pills = "\n".join(f'        <div class="rp" id="rl-p{i}"><span data-layout-ignore>{i + 1:02d}</span>{esc(t)}</div>'
                       for i, (at, t) in enumerate(steps))
     body = (f'    <div id="rl" class="clip" data-start="0" data-duration="{f2(e - s)}" data-layout-allow-overflow data-layout-allow-overlap>\n'
@@ -352,7 +354,14 @@ def build_rail(r):
                f'    tl.to("#rl-label", {{ y: {Y[i] - 25}, duration: 0.45, ease: "power2.inOut" }}, {f2(t)});\n'
                f'    tl.to("#rl-p{i - 1}", {{ opacity: 0, duration: 0.2 }}, {f2(t)});\n'
                f'    tl.fromTo("#rl-p{i}", {{ opacity: 0, x: -12 }}, {{ opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }}, {f2(t + 0.3)});\n')
+    for a, b in r.get("hide", []):
+        a, b = max(a, s), min(b, e)
+        js += f'    tl.fromTo("#rl-label", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.2, immediateRender: false }}, {f2(a - s)});\n'
+        if b < e:
+            js += f'    tl.fromTo("#rl-label", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.2, immediateRender: false }}, {f2(b - s)});\n'
     js += f'    tl.to("#rl", {{ opacity: 0, x: -40, duration: 0.3, ease: "power2.in" }}, {f2(e - s - 0.35)});\n'
+    if "label_x" in r:
+        css = css.replace("left: 124px", f"left: {r['label_x']}px")
     return scene("rail", css, body, js)
 
 
