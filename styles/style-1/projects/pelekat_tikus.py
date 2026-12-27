@@ -67,7 +67,10 @@ STICKERS = [
 CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=13.6, name="Pelekat Tikus", points=["sangat kuat", "10 pieces", "getah di dalam"], text_up=-560),
+    dict(at=36.6, name="Pelekat Tikus", points=["getah kuat", "bawah dapur", "luar rumah"], text_up=-560),
+]
 CTA = dict(title="tikus", title_at=26.70, title_y=1270, title_color=(255, 255, 255), card_at=27.40, card_y=1460,
            card_label="Pelekat Tikus", name="Pelekat Tikus", tags="sangat kuat · 10 pieces",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
