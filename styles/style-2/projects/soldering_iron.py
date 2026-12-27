@@ -84,3 +84,5 @@ RAIL = dict(start=4.03, end=49.15, steps=[(4.03, "Portable"), (14.27, "Macam pen
                                          (26.38, "Repair"), (31.95, "Satu set"), (42.02, "Simpan kemas")])
 CTA = dict(start=49.25, button_at=50.7, button="Tekan *beg kuning*",
            items=["Tak payah wayar", "3 tahap kepanasan", "Lengkap satu set"])
+# Cover: python3 -I tools/cover/make_cover.py $W/raw.mp4 37.5 $W/cover.png --style 2 --kicker "tanpa wayar · 3 tahap panas" \
+#   --title "Soldering Iron *Portable*" --pills "Macam pen,Siap timah,Lengkap satu set" --y 1450
