@@ -70,6 +70,12 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **"Harga sangat murah" said right before the closing line** → CTA title "murah" with `title_at` on "sangat murah", and `card_at` later, on "berminat".
 - **Product that keeps something out** ("supaya nyamuk, serangga tak masuk") → in that kelebihan, one "… ✗" sticker per thing blocked, popping when said ("nyamuk ✗", "serangga ✗"), with the subtitle saying it plainly ("nyamuk & serangga tak masuk").
 
+## Saved lessons: squatting speaker, face top-right, product on the left (`projects/pelekat_tikus.py`)
+- **Speaker squatting, face at the top right, product held at the left/middle** → `CAPTION_Y = 760` (chin drops to y ~717), `HOOK y=1185` (title below the product) with `CARD_Y = 1450`; stickers stay on the left (x 50/80, y 260/340), clear of the face. Grey-blue shirt → yellow `CAPTION_ACCENT`.
+- **CTA title over a dark product/trousers** (black sheet, dark jeans) → `title_y=1270, title_color=(255, 255, 255), card_y=1460` (white, between the hands and the card); hook title over dark trousers → the same `title_color` in `HOOK`.
+- **Opening line lists places to put the product** ("letak bawah dapur, ke belakang almari, ke bawah katil") → 3 hook options = 3 of those places ("Bawah dapur / Belakang almari / Bawah katil"), kicker + title = product name ("pelekat" / "tikus"), `HOOK end` at the end of the list; the summary said after it ("laluan tikus") → a "… ✓" sticker before section 1.
+- **Cover, squatting speaker holding the product at chest/belly** → `text_up=-560` (text below the product, over the legs).
+
 ## Environment notes
 - Network: `drive.google.com`, `drive.usercontent.google.com`, `huggingface.co`, `us.aws.cdn.hf.co`, `raw.githubusercontent.com` (RNNoise model) — cloud environment **"video-claudee"** has the Drive/HF hosts; its setup script installs hyperframes + whisper.cpp. **If the session runs in "Default"** (Drive download fails with `CONNECT tunnel failed, 403` / `drive.usercontent.google.com` refused): call `get_environment`, then `switch_environment` to "video-claudee" (`network_only`) and retry. HuggingFace `429 Too Many Requests` on the Whisper model → wait ~60 s and retry.
 - Whisper download: use `HF_HUB_DISABLE_XET=1` (the tool sets it). Pass numpy audio to faster-whisper (new PyAV breaks file paths).

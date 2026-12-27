@@ -212,3 +212,9 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - **Cover: nama produk kena dagu tetapi produk besar di belakang (jaring, kain)** → `text_up=-240` (teks betul-betul bawah dagu).
 - **"Harga sangat murah" disebut sebelum ayat penutup** → tajuk CTA "murah." keluar masa itu (`title_at`), kad beg kuning menyusul pada "berminat" (`card_at`).
 - **Produk yang menghalang sesuatu** ("supaya nyamuk, serangga tak masuk") → sticker "… ✗" untuk setiap benda yang dihalang dalam seksyen kelebihan itu ("nyamuk ✗", "serangga ✗"), subtajuk jelaskan "nyamuk & serangga tak masuk".
+
+## Orang mencangkung, muka kanan atas, produk di kiri (`projects/pelekat_tikus.py`)
+- `CAPTION_Y = 760`, `HOOK y=1185` (tajuk bawah produk) + `CARD_Y = 1450`; sticker kekal di kiri (x 50/80, y 260/340).
+- **Tajuk CTA atas produk/seluar gelap** → putih, antara tangan dan kad: `title_y=1270, title_color=(255, 255, 255), card_y=1460`. Tajuk hook atas seluar gelap → `title_color` putih juga.
+- **Ayat pembuka senaraikan tempat letak produk** → 3 pilihan hook = 3 tempat itu ("Bawah dapur / Belakang almari / Bawah katil"), kicker + tajuk = nama produk.
+- **Cover orang mencangkung pegang produk di dada/perut** → `text_up=-560` (teks di bawah produk).
