@@ -49,7 +49,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut) – muka kiri atas -> kanan
     (13.30, 14.40, "menenangkan ✓", 660, 340, -1.5),
 ]
 CIRCLES = []
-COVERS = []
+COVERS = [
+    dict(at=21.8, name="Pewangi Poket", points=["tak menyengat", "menenangkan", "harga murah"], text_up=-480),
+    dict(at=13.25, name="Pewangi Poket", points=["dalam kereta", "bilik air", "bilik tidur"], text_up=-380),
+]
 PHOTOS = [  # guna semula gambar owner dari pewangi_poket (v1); di bawah produk yang dipegang
     (5.76, 6.66, "pewangi_poket_assets/sea_breeze.jpg", 600, 1230, 400, 3.0),      # "bilik air"
     (6.70, 7.76, "pewangi_poket_assets/lavender_bloom.jpg", 600, 1230, 400, -3.0), # "bilik tidur"
