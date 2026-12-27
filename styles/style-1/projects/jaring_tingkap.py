@@ -54,8 +54,8 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
 COVERS = [
-    dict(at=8.0, name="Jaring Tingkap", points=["nyamuk tak masuk", "sangat kuat", "pasang sendiri"]),
-    dict(at=13.5, name="Jaring Tingkap", points=["kuat tapi lembut", "boleh DIY", "harga murah"]),
+    dict(at=8.0, text_up=-240, name="Jaring Tingkap", points=["nyamuk tak masuk", "sangat kuat", "pasang sendiri"]),
+    dict(at=13.5, text_up=-240, name="Jaring Tingkap", points=["kuat tapi lembut", "boleh DIY", "harga murah"]),
 ]
 CTA = dict(title="murah", title_at=13.44, title_y=200, card_at=14.30, card_y=1460,
            card_label="Jaring Tingkap", name="Jaring Tingkap", tags="kuat · lembut · DIY",
