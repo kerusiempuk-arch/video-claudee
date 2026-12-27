@@ -199,3 +199,7 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - **Gaya melelong**: "lelong, lelong, lelong, lelong" dan "stokin murah, stokin murah" **dikekalkan** — itu laungan jualan, bukan gagap/ulangan. "Haa", frasa berulang dalam ayat biasa dan CTA cubaan pertama tetap dibuang.
 - **Berdiri jauh di awal, kemudian mendekat** (dagu ~y 740 di awal, muka tinggi di hujung) → `CAPTION_Y = 800`, `CTA title_y=930, card_y=1460`.
 - **Muka naik tinggi di tengah hook** (tajuk `y=100` tutup mata) → tamatkan `HOOK.end` sebelum muka naik; ayat seterusnya jadi sticker di **kanan** (x 735, y 420, bawah paras telinga), bukan pilihan kad ke-3. Semak still di hujung hook.
+- **Tajuk CTA jatuh atas perabot/latar gelap** (cth. kabinet hitam, bukan baju sahaja) → `title_color=(255, 255, 255)` juga, `projects/ninjago_robot.py`.
+- **Orang duduk pegang set/produk besar di riba semasa CTA** (kad di 1460 tutup bahagian depan produk) → `title_y=840, card_y=1520`, `projects/ninjago_robot.py`.
+- **Cover orang duduk, produk besar di riba, muka tinggi** → `text_up=160` (teks di dada: bawah dagu, atas produk); B close-up produk atas meja → `text_up=-540`, `projects/ninjago_robot.py`.
+- **Render lebih laju:** `hyperframes render … -w 3` (mesin 4 teras, ~16 GB RAM) — ~6.5 min berbanding ~13 min dengan auto (1 worker) untuk video 31 s.

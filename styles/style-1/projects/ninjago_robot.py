@@ -83,9 +83,7 @@ COVERS = [  # at = masa video ASAL
 ]
 PHOTOS = []
 BIG_WORDS = [(11.48, 13.30, "menarik", True)]
-# Latar hitam di belakang tajuk CTA: selepas build.py, tajuk dijadikan putih + bayang dalam <hf>/compositions/cta.html:
-#   sed -i 's/id="ct-title" style="font-size:170px"/id="ct-title" style="font-size:170px;color:#fff;text-shadow:0 4px 26px rgba(0,0,0,.65),0 0 6px rgba(0,0,0,.45)"/' <hf>/compositions/cta.html
-CTA = dict(title="menarik", title_at=26.99, title_y=840, card_at=28.42, card_y=1520,
+CTA = dict(title="menarik", title_at=26.99, title_y=840, title_color=(255, 255, 255), card_at=28.42, card_y=1520,
            card_label="Ninjago Block Series", name="Ninjago Block Series",
            tags="fokus · kreatif · bermanfaat",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
