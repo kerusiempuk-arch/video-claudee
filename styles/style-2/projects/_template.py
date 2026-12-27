@@ -17,6 +17,7 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 # --- overlay (build.py), masa ikut video SELEPAS dipotong (transkripsi cut.wav dari --cut-audio)
 END = 0.0             # dari --plan
 CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai CTA (top 760). Produk dipegang paras dada → 545 (contoh kain_lap_buluh.py)
+# CAPTION_Y_CTA = 655 # muka rendah dalam bingkai (dagu ~700–840): CAPTION_Y = 870, caption naik ke 655 masa CTA (contoh jaring_tingkap.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
 CAPTIONS = [  # (tamat_kumpulan, [(perkataan, mula, gaya)]) — gaya "" / "box" (kotak putih) / "serif" (serif italik). Max ~4 perkataan
@@ -44,6 +45,9 @@ CARDS = [
     # Masalah → tanda (contoh projects/pet_chews.py): 01 ATASI tanda tiap masalah, 02 TANDA tanda tiap simptom, lepas tu kad kelebihan
     # dict(kind="check", start=, end=, kicker="01 · ATASI", title="Cacing & *kutu*", items=[("Cacing", <t>), ("Kutu", <t>), ("Parasit", <t>)]),
     # dict(kind="check", start=, end=, kicker="02 · TANDA", title="Kucing *tak sihat*", items=[("Asyik garu-garu", <t>), ("Tak sihat", <t>), ("Tak bermaya", <t>)]),
+    # Masalah → selamat → harga (contoh projects/jaring_tingkap.py): kad MASALAH tanda tiap masalah, lepas tu kad ikon jawapan, kemudian harga
+    # dict(kind="check", start=, end=, kicker="03 · MASALAH", title="Nyamuk *masuk rumah*", items=[("Ada lubang di rumah", <t>), ("Serangga masuk", <t>), ("Nyamuk masuk", <t>)]),
+    # dict(kind="icon", start=, end=, kicker="04 · SELAMAT", title="Lagi *selamat*", icon="shield"),
     # Tengah video (pilihan): kad "check" untuk barang yang dapat bersama produk, cth (projects/colgate.py)
     # dict(kind="check", start=, end=, kicker="02 · DAPAT SEKALI", title="Bonus *berus gigi*", items=[("Ubat gigi Colgate", <t>), ("Berus gigi", <t>)]),
     # dict(kind="icon", start=, end=, kicker="01 · <KELEBIHAN>", title="Lebih *<kata>*", icon="heart"),  # heart wind star shield bolt tag
