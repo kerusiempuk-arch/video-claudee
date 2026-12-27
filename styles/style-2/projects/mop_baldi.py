@@ -1,5 +1,6 @@
 # Mop Baldi Berputar (Drive 1BfaeWxuRQswEMyqPm6Q31XxE4EK8EFt5)
 # Bina: python3 -I styles/style-2/build.py work/v1/raw.mp4 styles/style-2/projects/mop_baldi.py work/v1/hf
+# Cover: python3 -I tools/cover/make_cover.py <raw> 47.0 cover.png --style 2 --kicker "tekan · berpusing sendiri" --title "Mop baldi *berputar*" --pills "Boleh rendah & tegak,Harga berpatutan" --y 1400  (kad di kaki, muka + kepala mop nampak)
 
 REMOVE = [
     (0.00, 0.42),    # senyap pembuka
