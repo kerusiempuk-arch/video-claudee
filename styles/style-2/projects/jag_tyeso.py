@@ -43,3 +43,4 @@ RAIL = dict(start=0.15, end=14.65, steps=[(0.15, "Terbalik"), (3.07, "Tekan picu
 CTA = dict(start=14.65, button_at=17.15, button="Tekan *beg kuning*",
            items=["Terbalik, air tak keluar", "Tekan picu, baru keluar", "Saiz besar 2,500 ml"])
 EXTRA_SFX = [(0.45, "pop", 0.5)]   # jag jatuh ke meja
+# Cover: python3 -I tools/cover/make_cover.py work/jag_tyeso/raw.mp4 15.6 work/jag_tyeso/cover.png --style 2 --kicker "2,500 ml · saiz besar" --title "Jag air *Tyeso*" --pills "Terbalik tak keluar,Tekan picu,Desain menarik" --y 1400
