@@ -6,8 +6,8 @@ REMOVE = [
     (11.38, 12.20),  # "nak…" ayat tak habis sebelum "terbalik"
     (18.24, 20.95),  # bunyi + "ya aku ni" tak jelas sebelum "saiz dia"
     (24.93, 27.98),  # "belah dalam" cubaan pertama + buka penutup
-    (30.90, 32.10),  # "okey" sebelum "penutupnya"
-    (36.33, 43.00),  # ulangan "jadi dia lebih kedap…" + "sangat lama ketahanan air panas dia" pertama
+    (30.90, 31.50),  # "okey" sebelum "penutupnya" ("Pe-" bermula 31.55 — jangan potong)
+    (33.77, 43.00),  # "jadi, kedap udara panas, udara sej-" (owner: buang) + ulangan "jadi dia lebih kedap…" + "sangat lama ketahanan air panas dia" pertama
     (48.03, 49.77),  # "berminat dengan" cubaan pertama
 ]
 SRC_END = 52.62        # potong TERUS selepas perkataan terakhir CTA ("… beg kuning") — owner tak mahu hujung senyap (atau orang keluar frame / kamera jatuh)
@@ -15,7 +15,7 @@ TAIL = 0.0            # tiada hujung senyap selepas "beg kuning" (owner, video s
 PUNCH_Y = 0.25        # punch-in fokus ke atas (muka); tiada muka (tangan + produk) → 0.5
 
 # ---------- overlay (build.py) – masa ikut video SELEPAS dipotong
-END = 32.86             # tempoh selepas potongan (build.py --plan)
+END = 30.93             # tempoh selepas potongan (build.py --plan)
 CAPTION_Y = 900       # atas, paras dada (pilihan user); kena muka -> 700–760 (duduk: 760; berdiri + kerap tunduk lihat produk: 740); muka rendah dalam frame / duduk atas produk (kerusi) -> 900
 CARD_Y = 1420       # kad hook rendah supaya produk tak tertutup
 ZOOM = 0.04
@@ -49,22 +49,19 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, highlight)]) — masa SELEPAS pot
     (18.68, [("Kita", 18.32, False), ("tengok", 18.44, False)]),
     (19.4, [("belah", 18.68, False), ("dalam", 18.92, True)]),
     (20.02, [("Tengok", 19.4, False)]),
-    (20.8, [("stainless", 20.02, True), ("steel", 20.5, True)]),
-    (21.43, [("Penutup", 20.8, False), ("dia", 21.28, False)]),
-    (22.48, [("dia", 21.43, False), ("getah", 21.56, True), ("macam ni", 21.96, False)]),
-    (23.51, [("Jadi", 22.48, False), ("kedap", 22.9, True)]),
-    (24.43, [("udara", 23.51, False), ("panas", 23.88, True)]),
-    (25.03, [("udara", 24.43, False), ("sejuk", 24.73, True)]),
-    (25.62, [("Sangat", 25.03, False), ("lama", 25.4, True)]),
-    (26.6, [("ketahanan", 25.62, False), ("dia", 26.22, False)]),
-    (27.41, [("Untuk", 26.6, False), ("air", 26.84, False), ("panas", 27.01, True)]),
-    (28.21, [("12", 27.41, True), ("jam", 27.68, True)]),
-    (29.11, [("Untuk", 28.21, False), ("air", 28.46, False), ("sejuk", 28.6, True)]),
-    (30.03, [("24", 29.11, True), ("jam", 29.66, True)]),
-    (30.87, [("Berminat", 30.03, False), ("dengan", 30.46, False)]),
-    (31.9, [("jag", 30.87, False), ("air", 31.26, False), ("ini", 31.54, False)]),
-    (32.22, [("dapatkan", 31.9, False)]),
-    (32.86, [("di beg", 32.22, True), ("kuning", 32.42, True)]),
+    (20.83, [("stainless", 20.02, True), ("steel", 20.5, True)]),
+    (22.03, [("Penutupnya", 20.83, True)]),
+    (23.1, [("dia", 22.03, False), ("getah", 22.16, True), ("macam ni", 22.56, False)]),
+    (23.69, [("Sangat", 23.1, False), ("lama", 23.47, True)]),
+    (24.67, [("ketahanan", 23.69, False), ("dia", 24.29, False)]),
+    (25.48, [("Untuk", 24.67, False), ("air", 24.91, False), ("panas", 25.08, True)]),
+    (26.28, [("12", 25.48, True), ("jam", 25.75, True)]),
+    (27.18, [("Untuk", 26.28, False), ("air", 26.53, False), ("sejuk", 26.67, True)]),
+    (28.1, [("24", 27.18, True), ("jam", 27.73, True)]),
+    (28.94, [("Berminat", 28.1, False), ("dengan", 28.53, False)]),
+    (29.97, [("jag", 28.94, False), ("air", 29.33, False), ("ini", 29.61, False)]),
+    (30.29, [("dapatkan", 29.97, False)]),
+    (30.93, [("di beg", 30.29, True), ("kuning", 30.49, True)]),
 ]
 HOOK = dict(end=8.8, y=100,
             kicker="jag air boleh", title="pusing",
@@ -72,19 +69,18 @@ HOOK = dict(end=8.8, y=100,
 SECTIONS = [
     (8.8, 14.32, "kelebihan", "1 / 4", "tak tumpah"),
     (14.32, 18.32, "kelebihan", "2 / 4", "saiz besar"),
-    (18.32, 24.98, "kelebihan", "3 / 4", "stainless steel"),
-    (24.98, 30.01, "kelebihan", "4 / 4", "tahan lama"),
+    (18.32, 23.05, "kelebihan", "3 / 4", "stainless steel"),
+    (23.05, 28.08, "kelebihan", "4 / 4", "tahan lama"),
 ]
 STICKERS = [  # (mula, tamat, teks, x, y, sudut)
-    (9.76, 10.62, "tak tumpah ✓", 50, 260, 2.0),
+    (9.76, 10.46, "tak tumpah ✓", 50, 260, 2.0),
     (11.94, 14.26, "tekan picu ✓", 720, 260, 2.0),
     (15.0, 18.26, "2500 ml ✓", 50, 260, 2.0),
     (17.22, 18.26, "pelbagai warna ✓", 80, 340, -1.5),
-    (20.02, 24.92, "stainless steel ✓", 50, 260, 2.0),
-    (21.56, 24.92, "penutup getah ✓", 80, 340, -1.5),
-    (22.9, 24.92, "kedap udara ✓", 50, 420, 1.5),
-    (27.41, 29.95, "panas 12 jam ✓", 680, 260, 2.0),
-    (29.11, 29.95, "sejuk 24 jam ✓", 700, 340, -1.5),
+    (20.02, 22.99, "stainless steel ✓", 50, 260, 2.0),
+    (22.16, 22.99, "penutup getah ✓", 80, 340, -1.5),
+    (25.48, 28.02, "panas 12 jam ✓", 680, 260, 2.0),
+    (27.18, 28.02, "sejuk 24 jam ✓", 700, 340, -1.5),
 ]
 CIRCLES = []
 COVERS = [
@@ -94,6 +90,6 @@ COVERS = [
 PHOTOS = []
 BIG_WORDS = []
 CTA = dict(title="pusing",
-           title_at=30.01, title_y=200, card_at=30.46, card_y=1460,
+           title_at=28.08, title_y=200, card_at=28.53, card_y=1460,
            card_label="Jag Air Tyeso", name="Jag Air Tyeso", tags="2500 ml · tak tumpah · boleh pusing",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
