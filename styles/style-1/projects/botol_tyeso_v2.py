@@ -53,8 +53,8 @@ STICKERS = [  # muka di kiri/tengah → sticker ke kanan
 ]
 CIRCLES = []
 COVERS = [
-    dict(at=25.5, name="Botol Air Tyeso", lines=["Botol Air", "Tyeso"], points=["Tekan, terus buka", "1500 ml", "Pelbagai warna"], text_up=-560),
-    dict(at=3.6, name="Botol Air Tyeso", lines=["Botol Air", "Tyeso"], points=["Pelbagai warna", "1500 ml", "Cukup seharian"], text_up=-600),
+    dict(at=16.0, name="Botol Air Tyeso", lines=["Botol Air", "Tyeso"], points=["Tekan, terus buka", "1500 ml", "Pelbagai warna"], text_up=240),
+    dict(at=27.0, name="Botol Air Tyeso", lines=["Botol Air", "Tyeso"], points=["Pelbagai warna", "1500 ml", "Cukup seharian"], text_up=100),
 ]
 PHOTOS = []
 BIG_WORDS = []
