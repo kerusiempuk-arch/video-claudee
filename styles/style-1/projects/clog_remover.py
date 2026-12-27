@@ -77,7 +77,7 @@ PHOTOS = []
 BIG_WORDS = [(22.04, 23.24, "jalan", True)]
 COVERS = [
     dict(at=43.6, text_up=-380, name="Clog Remover", points=["masuk sendiri", "air jalan", "senang"]),
-    dict(at=8.6, text_up=-380, name="Clog Remover", points=["saluran tersumbat", "masuk sendiri", "boleh reverse"]),
+    dict(at=8.6, text_up=-560, name="Clog Remover", points=["saluran tersumbat", "masuk sendiri", "boleh reverse"]),
 ]
 # title_y 1110: atas baju (1230 tenggelam atas seluar hitam, 880 tutup drill)
 CTA = dict(title="senang", title_at=25.18, title_y=1110, card_at=25.18, card_y=1460,
