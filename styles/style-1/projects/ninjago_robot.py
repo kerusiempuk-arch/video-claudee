@@ -78,8 +78,8 @@ STICKERS = [  # muka di kiri atas -> sticker ke kanan
 ]
 CIRCLES = []
 COVERS = [  # at = masa video ASAL
-    dict(at=35.0, name="Ninjago Block Series", points=["lebih fokus", "lebih kreatif", "lebih bermanfaat"]),
-    dict(at=11.5, name="Ninjago Block Series", points=["robot penjaga", "Super Heroes", "lebih kreatif"], text_up=-540),
+    dict(at=36.1, name="Ninjago Block Series", points=["lebih fokus", "lebih kreatif", "lebih bermanfaat"], text_up=160),
+    dict(at=18.6, name="Ninjago Block Series", points=["robot penjaga", "Super Heroes", "lebih kreatif"], text_up=-540),
 ]
 PHOTOS = []
 BIG_WORDS = [(11.48, 13.30, "menarik", True)]
