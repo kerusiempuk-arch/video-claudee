@@ -5,7 +5,7 @@ REMOVE = [
     (0.00, 0.53),    # jeda sebelum perkataan pertama
     (3.26, 4.02),    # "okey"
     (27.70, 28.34),  # "ada" pertama + jeda ("dan ada… ada perisa")
-    (30.84, 31.80),  # jeda + "okey, aa"
+    (31.00, 32.06),  # jeda + "okey, aa"
     (34.04, 34.71),  # "okey"
 ]
 SRC_END = 41.18
@@ -13,12 +13,12 @@ TAIL = 1.2
 AUDIO_END = 40.52    # "kuning" habis 40.37; selepas tu bunyi angin sahaja
 
 # --- overlay, masa ikut video SELEPAS dipotong
-END = 37.00
+END = 36.85
 CAPTION_Y = 655
 # kamera naik turun: caption ikut dagu (lembaran 0.5 s)
 CAPTION_YS = [(0, 750), (2.56, 600), (5.30, 640), (6.36, 680), (8.10, 870), (8.72, 930), (9.64, 1060), (11.10, 930), (11.90, 890),
               (12.90, 740), (14.20, 680), (15.40, 580), (16.32, 770), (17.80, 835), (19.70, 790), (20.50, 730), (22.40, 600), (24.50, 560),
-              (27.10, 680), (28.45, 700), (29.56, 670), (31.50, 710)]
+              (27.10, 680), (28.41, 700), (29.41, 670), (31.35, 710)]
 CAPTION_Y_CTA = 655
 
 CAPTIONS = [
@@ -40,14 +40,14 @@ CAPTIONS = [
     (23.30, [("ada", 21.22, ""), ("perisa", 21.46, ""), ("berry", 22.38, "box"), ("rush", 22.84, "box")]),
     (25.25, [("ada", 23.44, ""), ("perisa", 23.80, ""), ("sea", 24.56, "box"), ("breeze", 24.78, "box")]),
     (27.05, [("dan", 25.30, ""), ("ada", 25.60, ""), ("perisa", 26.24, "")]),
-    (28.42, [("lavender", 27.10, "box"), ("bloom", 27.92, "box")]),
-    (29.54, [("Pelbagai", 28.48, ""), ("perisa", 29.00, "serif")]),
-    (30.80, [("ada", 29.58, ""), ("6", 29.90, "box"), ("semua", 30.40, "")]),
-    (32.24, [("Senang", 30.95, ""), ("dibawa", 31.60, "box")]),
-    (33.16, [("ke", 32.26, ""), ("mana-mana", 32.40, "serif")]),
-    (34.20, [("Berminat", 33.20, ""), ("dengan", 33.74, "")]),
-    (35.12, [("perfume", 34.22, "box"), ("poket", 34.56, "box"), ("ni", 34.80, "")]),
-    (36.60, [("dapatkan", 35.16, ""), ("di", 35.48, ""), ("beg", 35.58, "box"), ("kuning", 35.76, "box")]),
+    (28.40, [("lavender", 27.10, "box"), ("bloom", 27.92, "box")]),
+    (29.39, [("Pelbagai", 28.44, ""), ("perisa", 28.92, "serif")]),
+    (30.65, [("ada", 29.43, ""), ("6", 29.75, "box"), ("semua", 30.25, "")]),
+    (32.09, [("Senang", 30.80, ""), ("dibawa", 31.45, "box")]),
+    (33.01, [("ke", 32.11, ""), ("mana-mana", 32.25, "serif")]),
+    (34.05, [("Berminat", 33.05, ""), ("dengan", 33.59, "")]),
+    (34.97, [("perfume", 34.07, "box"), ("poket", 34.41, "box"), ("ni", 34.65, "")]),
+    (36.45, [("dapatkan", 35.01, ""), ("di", 35.33, ""), ("beg", 35.43, "box"), ("kuning", 35.61, "box")]),
 ]
 HOOK = dict(start=0.15, end=2.60, text="review **perfume poket**", x=350, y=1310)  # bawah produk
 CARDS = [
@@ -56,11 +56,11 @@ CARDS = [
     dict(kind="icon", start=10.98, end=14.22, kicker="02 · KETAHANAN", title="Tahan *30 hari*", icon="star"),
     dict(kind="check", start=14.22, end=21.18, kicker="03 · PERISA", title="Pilihan *perisa*",
          items=[("Rose", 15.44), ("Jasmine floral delight", 17.82), ("Lemon", 20.54)]),
-    dict(kind="check", start=21.18, end=30.90, kicker="04 · LAGI PERISA", title="Ada *6 semua*",
+    dict(kind="check", start=21.18, end=30.75, kicker="04 · LAGI PERISA", title="Ada *6 semua*",
          items=[("Berry rush", 22.38), ("Sea breeze", 24.56), ("Lavender bloom", 27.10)]),
-    dict(kind="icon", start=30.90, end=33.18, kicker="05 · MUDAH", title="Senang *dibawa*", icon="wind"),
+    dict(kind="icon", start=30.75, end=33.03, kicker="05 · MUDAH", title="Senang *dibawa*", icon="wind"),
 ]
-RAIL = dict(start=2.60, end=33.18, side="right", hide=[(2.60, 4.40)],  # muka lalu di tepi kanan
-            steps=[(2.60, "Letak"), (10.98, "30 hari"), (14.22, "Perisa"), (21.18, "Lagi"), (30.90, "Mudah")])
-CTA = dict(start=33.18, button_at=34.70, button="Tekan *beg kuning*",
+RAIL = dict(start=2.60, end=33.03, side="right", hide=[(2.60, 4.40)],  # muka lalu di tepi kanan
+            steps=[(2.60, "Letak"), (10.98, "30 hari"), (14.22, "Perisa"), (21.18, "Lagi"), (30.75, "Mudah")])
+CTA = dict(start=33.03, button_at=34.55, button="Tekan *beg kuning*",
            items=["Ada 6 pilihan perisa", "Ketahanan 30 hari", "Senang dibawa"])
