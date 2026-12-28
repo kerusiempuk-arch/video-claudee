@@ -3,12 +3,12 @@ REMOVE = [
     (6.95, 9.12),    # "aa, sangat senang" (owner: buang) + "aa, ni"
     (15.12, 16.30),  # "okey, aa"
     (18.80, 19.24),  # "aa"
-    (24.60, 25.14),  # bunyi "a" pendek sebelum "berminat"
+    (22.88, 25.14),  # "pemegang pun sangat selesa" (owner: buang) + bunyi "a" sebelum "berminat"
 ]
 SRC_END = 29.55
 TAIL = 1.2
 AUDIO_END = 29.12    # bunyi klik balang selepas "beg kuning"
-END = 23.21
+END = 21.52
 CAPTION_Y = 1330      # balang dipegang bawah dagu (~650-1300) hampir sepanjang video -> kapsyen bawah produk
 CAPTION_Y_CTA = "below"
 
@@ -27,10 +27,9 @@ CAPTIONS = [
     (15.50, [("Warna dia", 13.80, ""), ("jernih", 14.44, "box"), ("macam ni,", 14.94, "")]),
     (16.55, [("senang", 15.57, ""), ("kita nak", 15.96, ""), ("tengok", 16.30, "")]),
     (17.30, [("belah", 16.62, ""), ("dalam.", 16.85, "serif")]),
-    (18.80, [("Pemegang pun", 17.37, ""), ("sangat", 18.00, ""), ("selesa.", 18.36, "box")]),
-    (20.25, [("Berminat", 18.87, ""), ("dengan", 19.50, "")]),
-    (21.60, [("balang", 20.35, ""), ("tiga beradik", 20.70, "box"), ("ni,", 21.30, "")]),
-    (23.21, [("dapatkan", 21.65, ""), ("di", 21.95, ""), ("beg kuning.", 22.05, "serif")]),
+    (18.50, [("Berminat", 17.40, ""), ("dengan", 18.05, "")]),
+    (19.90, [("balang", 18.66, ""), ("tiga beradik", 19.03, "box"), ("ni,", 19.65, "")]),
+    (21.52, [("dapatkan", 19.96, ""), ("di", 20.26, ""), ("beg kuning.", 20.36, "serif")]),
 ]
 HOOK = dict(start=0.15, end=1.72, text="review **balang 3 beradik**", x=350, y=1470)
 
@@ -43,9 +42,8 @@ CARDS = [
          items=[("Letak kerepik", 10.45), ("Tak masuk angin", 12.88)]),
     dict(kind="check", start=13.71, end=17.30, kicker="04 · JERNIH", title="Nampak *belah dalam*",
          items=[("Warna jernih", 14.44), ("Senang tengok dalam", 16.30)]),
-    dict(kind="icon", start=17.30, end=18.82, kicker="05 · PEMEGANG", title="Sangat *selesa*", icon="heart"),
 ]
-RAIL = dict(start=1.76, end=18.82, side="right",
-            steps=[(1.76, "Simpan"), (6.75, "Kedap udara"), (9.79, "Kerepik"), (13.71, "Jernih"), (17.30, "Pemegang")])
-CTA = dict(start=18.82, button_at=20.95, button="Tekan *beg kuning*",
-           items=["Balang 3 beradik", "Kedap udara", "Semut tak masuk", "Pemegang selesa"])
+RAIL = dict(start=1.76, end=17.30, side="right",
+            steps=[(1.76, "Simpan"), (6.75, "Kedap udara"), (9.79, "Kerepik"), (13.71, "Jernih")])
+CTA = dict(start=17.30, button_at=19.30, button="Tekan *beg kuning*",
+           items=["Balang 3 beradik", "Kedap udara", "Semut tak masuk", "Warna jernih"])
