@@ -64,3 +64,4 @@ RAIL = dict(start=2.60, end=33.03, side="right", hide=[(2.60, 4.40)],  # muka la
             steps=[(2.60, "Letak"), (10.98, "30 hari"), (14.22, "Perisa"), (21.18, "Lagi"), (30.75, "Mudah")])
 CTA = dict(start=33.03, button_at=34.55, button="Tekan *beg kuning*",
            items=["Ada 6 pilihan perisa", "Ketahanan 30 hari", "Senang dibawa"])
+# Cover: t=4.5, --y 1340, 3 pil (muka + 6 pek nampak): make_cover.py --style 2 --kicker "6 perisa · tahan 30 hari" --title "Perfume *poket*" --pills "Bilik tidur,Kereta,Poket baju"
