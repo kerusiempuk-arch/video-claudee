@@ -24,7 +24,7 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 
 # --- overlay (build.py), masa ikut video SELEPAS dipotong (transkripsi cut.wav dari --cut-audio)
 END = 0.0             # dari --plan
-CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai CTA (top 760). Produk dipegang paras dada → 545 (contoh kain_lap_buluh.py); demo paip/singki (produk & air di tengah skrin) → 1325 + HOOK y=1225 (contoh paip_berkembar.py), sama untuk produk panjang dibentang di dada/pinggang (pelekat_bismillah.py); produk lebar di dada-pinggang + muka di kiri → 1325 + HOOK y=1225 + RAIL side="right" (contoh magnetic_frame.py); mencangkung, muka rendah → 1330 bawah produk + HOOK y=1470 (contoh pelekat_lipas.py; duduk di meja, patch bawah dagu: taichi_patch_5pack.py; duduk bersila, balang bawah dagu: balang_3_beradik.py + RAIL side="right")
+CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai CTA (top 760). Produk dipegang paras dada → 545 (contoh kain_lap_buluh.py); demo paip/singki (produk & air di tengah skrin) → 1325 + HOOK y=1225 (contoh paip_berkembar.py), sama untuk demo tangan tanpa muka (set_mata_gerudi.py), sama untuk produk panjang dibentang di dada/pinggang (pelekat_bismillah.py); produk lebar di dada-pinggang + muka di kiri → 1325 + HOOK y=1225 + RAIL side="right" (contoh magnetic_frame.py); mencangkung, muka rendah → 1330 bawah produk + HOOK y=1470 (contoh pelekat_lipas.py; duduk di meja, patch bawah dagu: taichi_patch_5pack.py; duduk bersila, balang bawah dagu: balang_3_beradik.py + RAIL side="right")
 # CAPTION_Y_CTA = 655 # muka rendah dalam bingkai (dagu ~700–840): CAPTION_Y = 870 (atau 760 bila dagu ~700, drain_double_bowl.py), caption naik ke 655 masa CTA (contoh jaring_tingkap.py); dagu sampai ~910 → 900 + HOOK y=1330 (soldering_iron.py)
 # CAPTION_Y_CTA = "below"  # caption masa CTA di bawah butang kuning (tak tutup muka) – contoh drain_double_bowl2.py
 #   demo tangan sahaja, produk besar di tengah, muka hanya masa CTA: CAPTION_Y = 1325 + HOOK y=1225 + CAPTION_Y_CTA = "below" (contoh cawan_berpenutup.py)
@@ -123,6 +123,7 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="03 · KEREPIK", title="Tak *masuk angin*", items=[("Letak kerepik", <t>), ("Tak masuk angin", <t>)]),
     # dict(kind="check", start=, end=, kicker="04 · JERNIH", title="Nampak *belah dalam*", items=[("Warna jernih", <t>), ("Senang tengok dalam", <t>)]),
     # Pewangi poket 6 perisa (contoh projects/perfume_poket.py): LETAK → KETAHANAN (ikon) → PERISA (3) → LAGI PERISA (3) "Ada *6 semua*" → MUDAH "Senang *dibawa*"
+    # Set mata gerudi (contoh projects/set_mata_gerudi.py): SESUAI "Dua *kegunaan*" → MAGNET → LASAK (icon) → KES "Lebih *kemas*" → NAMPAK "Lebih *eksklusif*" (icon, tanpa nombor) → CTA
     # Portable toilet (contoh projects/toilet_portable.py): CARA GUNA → SESUAI "Untuk *siapa*" → BALDI → TANPA BALDI → KUAT; CTA mula pada "ada tempat tisu"
     # Tahap disebut satu-satu (contoh projects/soldering_iron.py): satu kad, tanda tiap warna + tahap bila disebut
     # dict(kind="check", start=, end=, kicker="03 · 3 TAHAP", title="Tahap *kepanasan*", items=[("Hijau – low", <t>), ("Biru – medium", <t>), ("Merah – high", <t>)]),
