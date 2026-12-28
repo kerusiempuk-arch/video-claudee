@@ -1,5 +1,6 @@
 # Backpack LVQUE (Drive 1Y37iEk94pJE6hOQAjdHBT_raycktUccG)
 # Bina: python3 -I styles/style-2/build.py work/new/raw.mp4 styles/style-2/projects/beg_backpack.py work/new/hf
+# Cover: make_cover.py <raw> 3.4 cover.png --style 2 --kicker "kerja · sekolah" --title "Backpack *LVQUE*" --pills "Poket banyak,Tali boleh laras,Naik motor" --y 1450
 REMOVE = [
     (0.80, 1.23),    # "ah" selepas "backpack"
     (7.32, 7.81),    # "haa" sebelum "backpack poket"
