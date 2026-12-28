@@ -81,3 +81,5 @@ RAIL = dict(start=3.94, end=32.00,
                    (21.42, "Jimat"), (24.07, "Sesuai"), (28.78, "Lelaki")])
 CTA = dict(start=32.00, button_at=34.35, button="Tekan *beg kuning*",
            items=["1 pack ada 5 patch", "Tampal sebelum tidur", "Guna banyak kali", "Harga sangat murah"])
+# Cover: python3 -I tools/cover/make_cover.py work/taichi_patch3/raw.mp4 3.0 work/taichi_patch3/cover.png --style 2 \
+#   --kicker "1 pack · 5 patch" --title "Tai Chi *Wellness Patch*" --pills "Tampal sebelum tidur,Guna banyak kali" --y 560
