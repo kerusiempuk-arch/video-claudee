@@ -22,6 +22,7 @@ END = 0.0             # dari --plan
 CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai CTA (top 760). Produk dipegang paras dada → 545 (contoh kain_lap_buluh.py); demo paip/singki (produk & air di tengah skrin) → 1325 + HOOK y=1225 (contoh paip_berkembar.py), sama untuk produk panjang dibentang di dada/pinggang (pelekat_bismillah.py); produk lebar di dada-pinggang + muka di kiri → 1325 + HOOK y=1225 + RAIL side="right" (contoh magnetic_frame.py); mencangkung, muka rendah → 1330 bawah produk + HOOK y=1470 (contoh pelekat_lipas.py; duduk di meja, patch bawah dagu: taichi_patch_5pack.py)
 # CAPTION_Y_CTA = 655 # muka rendah dalam bingkai (dagu ~700–840): CAPTION_Y = 870 (atau 760 bila dagu ~700, drain_double_bowl.py), caption naik ke 655 masa CTA (contoh jaring_tingkap.py); dagu sampai ~910 → 900 + HOOK y=1330 (soldering_iron.py)
 # CAPTION_Y_CTA = "below"  # caption masa CTA di bawah butang kuning (tak tutup muka) – contoh drain_double_bowl2.py
+#   demo tangan sahaja, produk besar di tengah, muka hanya masa CTA: CAPTION_Y = 1325 + HOOK y=1225 + CAPTION_Y_CTA = "below" (contoh cawan_berpenutup.py)
 # CAPTION_YS = [(0, 655), (2.92, 930)]  # kamera naik turun: [(mula, y), ...] letak bawah dagu ikut masa (contoh drain_double_bowl2.py)
 #   berdiri + bongkok + duduk dalam satu klip: satu entri tiap kumpulan caption + RAIL side="right" + hide (contoh toilet_portable.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
@@ -61,6 +62,9 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="02 · POKET", title="Sangat *banyak*", items=[("Atas sampai bawah", <t>), ("Kanan dan kiri", <t>)]),
     # dict(kind="check", start=, end=, kicker="03 · ZIP", title="Design *menarik*", items=[("Zip ada tali", <t>), ("Design sangat menarik", <t>)]),
     # dict(kind="check", start=, end=, kicker="04 · TALI", title="Boleh *laras*", items=[("Nak panjang", <t>), ("Nak pendek", <t>)]),
+    # Cawan / mug berpenutup (contoh projects/cawan_berpenutup.py): TAHAN → PILIHAN → MATERIAL → PEMEGANG → PANAS SEJUK → PENTING
+    # dict(kind="check", start=, end=, kicker="01 · TAHAN", title="Panas & *sejuk*", items=[("Tak tumpah", <t>), ("Tahan panas", <t>), ("Tahan sejuk", <t>)]),
+    # dict(kind="check", start=, end=, kicker="03 · MATERIAL", title="Stainless *steel*", items=[("Dalam stainless steel", <t>), ("Luar ada salutan", <t>), ("Tangan tak terasa sangat", <t>)]),
     # Patch / koyok (contoh projects/taichi_patch_5pack.py): DAPAT 1 PACK → 01 CARA PAKAI → 02 BUKA → 03 WAKTU → 04 JIMAT → 05 SESUAI
     # dict(kind="check", start=, end=, kicker="01 · CARA PAKAI", title="Tampal *di mana*", items=[("Pinggang, kat belakang", <t>), ("Bawah pusat, belah depan", <t>)]),
     # Tukar mod dengan sekali tekan / jenis pasang (contoh projects/paip_berkembar.py)
