@@ -35,7 +35,7 @@ CAPTIONS = [
     (18.76, [("Satu", 17.85, ""), ("pieces", 18.20, "box"), ("ni,", 18.55, "")]),
     (20.66, [("kita boleh", 18.80, ""), ("guna", 19.40, ""), ("berulang kali.", 19.75, "box")]),
     (22.88, [("Mana yang", 20.70, ""), ("rasa", 21.40, ""), ("dah", 21.70, ""), ("lemah badan,", 22.00, "serif")]),
-    (23.66, [("lalu", 22.95, ""), ("lesu", 23.22, "serif"), ("tu,", 23.50, "")]),
+    (23.66, [("selalu", 22.95, ""), ("lesu", 23.22, "serif"), ("tu,", 23.50, "")]),
     (25.10, [("balik", 23.70, ""), ("kerja", 24.05, ""), ("penat-penat,", 24.35, "box")]),
     (26.35, [("cuba", 25.15, ""), ("tampal", 25.50, "box"), ("benda ni.", 25.84, "")]),
     (27.70, [("Harga", 26.45, ""), ("sangat", 26.85, ""), ("murah.", 27.30, "box")]),
@@ -57,10 +57,12 @@ CARDS = [
     dict(kind="check", start=17.82, end=20.68, kicker="04 · JIMAT", title="Guna *berulang kali*",
          items=[("Satu pieces", 18.20), ("Guna berulang kali", 19.75)]),
     dict(kind="check", start=20.68, end=26.35, kicker="05 · SESUAI", title="Rasa *penat*?",
-         items=[("Lemah badan", 22.00), ("Lesu", 23.22), ("Balik kerja penat", 24.35)]),
+         items=[("Lemah badan", 22.00), ("Selalu lesu", 23.22), ("Balik kerja penat", 24.35)]),
 ]
 RAIL = dict(start=1.86, end=26.35, hide=[(3.85, 4.68), (10.30, 11.10)],  # label kena rambut/telinga
             steps=[(1.86, "5 patch"), (4.68, "Cara pakai"), (11.10, "Buka"),
                                           (13.52, "Waktu"), (17.82, "Jimat"), (20.68, "Sesuai")])
 CTA = dict(start=26.35, button_at=30.10, button="Tekan *beg kuning*",
            items=["1 pack ada 5 patch", "Tampal sebelum tidur", "Guna berulang kali", "Harga sangat murah"])
+# Cover: python3 -I tools/cover/make_cover.py work/taichi_patch2/raw.mp4 0.84 work/taichi_patch2/cover.png --style 2 \
+#   --kicker "1 pack · 5 patch" --title "Tai Chi *Wellness Patch*" --pills "Tampal sebelum tidur,Guna berulang kali" --y 1340
