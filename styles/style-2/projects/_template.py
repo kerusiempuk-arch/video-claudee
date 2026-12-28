@@ -28,6 +28,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 # CAPTION_Y_CTA = "below"  # caption masa CTA di bawah butang kuning (tak tutup muka) – contoh drain_double_bowl2.py
 #   demo tangan sahaja, produk besar di tengah, muka hanya masa CTA: CAPTION_Y = 1325 + HOOK y=1225 + CAPTION_Y_CTA = "below" (contoh cawan_berpenutup.py)
 # CAPTION_YS = [(0, 655), (2.92, 930)]  # kamera naik turun: [(mula, y), ...] letak bawah dagu ikut masa (contoh drain_double_bowl2.py)
+#   duduk bersila, bentang boxer paras pinggang: ikut dagu tiap kumpulan caption + HOOK y=1500 + RAIL side="right" + CAPTION_Y_CTA="below" (contoh boxer_corak.py)
 #   berdiri + bongkok + duduk dalam satu klip: satu entri tiap kumpulan caption + RAIL side="right" + hide (contoh toilet_portable.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
@@ -85,6 +86,7 @@ CARDS = [
     #      kicker "TUKAR <BARANG>", old="Yang lama", new="Yang ini" bila dibuka dengan barang lama yang nak ditukar (contoh projects/drain_double_bowl.py)
     #      "Ini yang lama… ini special" (tunjuk barang lama dulu): "SEBELUM NI", old "Paip gam" → new "Drain sink", new_at bila produk baru ditunjuk (drain_double_bowl2.py)
     #      old/new pendek (1–2 perkataan, cth "Nipis" → "Tebal") supaya tak jadi dua baris
+    # Boxer bercorak (contoh projects/boxer_corak.py): GETAH PINGGANG (icon) → SELESA (check) → CORAK (vs "Boxer biasa" → "Corak lain") → KAIN (check)
     # Masalah → tanda (contoh projects/pet_chews.py): 01 ATASI tanda tiap masalah, 02 TANDA tanda tiap simptom, lepas tu kad kelebihan
     # dict(kind="check", start=, end=, kicker="01 · ATASI", title="Cacing & *kutu*", items=[("Cacing", <t>), ("Kutu", <t>), ("Parasit", <t>)]),
     # dict(kind="check", start=, end=, kicker="02 · TANDA", title="Kucing *tak sihat*", items=[("Asyik garu-garu", <t>), ("Tak sihat", <t>), ("Tak bermaya", <t>)]),
