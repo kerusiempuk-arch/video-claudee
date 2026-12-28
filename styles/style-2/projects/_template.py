@@ -32,6 +32,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   duduk bersila, bentang boxer paras pinggang: ikut dagu tiap kumpulan caption + HOOK y=1500 + RAIL side="right" + CAPTION_Y_CTA="below" (contoh boxer_corak.py)
 #   berdiri, bongkok sekejap tunjuk pinggang: [(0, 655), (<bongkok>, 890), (<tegak>, 655)] (contoh taichi_patch_padang.py)
 #   berdiri + bongkok + duduk dalam satu klip: satu entri tiap kumpulan caption + RAIL side="right" + hide (contoh toilet_portable.py)
+#   berdiri pegang pek kecil paras pinggang, kamera naik turun: ~80 px bawah dagu tiap kumpulan + RAIL side="right" + HOOK y=1310 (contoh perfume_poket.py)
 #   duduk bersila, produk paras dada masa mula: [(0, 1080), (<produk turun>, 655)] + HOOK y=1360 + RAIL side="right" (contoh powerbank_gojodoq.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
@@ -117,6 +118,7 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="02 · KEDAP", title="Kedap *udara*", items=[("Letak gula", <t>), ("Semut tak masuk", <t>)]),
     # dict(kind="check", start=, end=, kicker="03 · KEREPIK", title="Tak *masuk angin*", items=[("Letak kerepik", <t>), ("Tak masuk angin", <t>)]),
     # dict(kind="check", start=, end=, kicker="04 · JERNIH", title="Nampak *belah dalam*", items=[("Warna jernih", <t>), ("Senang tengok dalam", <t>)]),
+    # Pewangi poket 6 perisa (contoh projects/perfume_poket.py): LETAK → KETAHANAN (ikon) → PERISA (3) → LAGI PERISA (3) "Ada *6 semua*" → MUDAH "Senang *dibawa*"
     # Portable toilet (contoh projects/toilet_portable.py): CARA GUNA → SESUAI "Untuk *siapa*" → BALDI → TANPA BALDI → KUAT; CTA mula pada "ada tempat tisu"
     # Tahap disebut satu-satu (contoh projects/soldering_iron.py): satu kad, tanda tiap warna + tahap bila disebut
     # dict(kind="check", start=, end=, kicker="03 · 3 TAHAP", title="Tahap *kepanasan*", items=[("Hijau – low", <t>), ("Biru – medium", <t>), ("Merah – high", <t>)]),
