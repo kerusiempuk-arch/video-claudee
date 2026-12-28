@@ -1,14 +1,14 @@
 # Frame magnetik A3 (Drive 1OwlLo0eqtqJe-wrEisGZjZpm2WDtlSt4)
 # Produk sama, saiz A4: styles/style-1/projects/magnetic_frame.py + _v2.py, styles/style-4/projects/magnetic_frame.py
 REMOVE = [
-    (14.52, 18.52),  # "yang aku ni bingkai dia…" kali pertama (diulang) + panggil orang + senyap
+    (13.50, 18.42),  # "ada pelbagai warna" (owner: buang) + "yang aku ni bingkai dia…" kali pertama (diulang) + panggil orang + senyap
     (26.12, 30.58),  # "okey, nak tutup" + tunduk ambil barang (tiada suara)
 ]
 SRC_END = 42.65
 TAIL = 1.0
 
 # --- overlay, masa ikut video SELEPAS dipotong
-END = 33.37
+END = 32.42
 CAPTION_Y = 1325      # frame dipegang y 425-1225 sepanjang video -> caption di bawah produk, atas kad
 
 CAPTIONS = [
@@ -23,23 +23,22 @@ CAPTIONS = [
     (10.86, [("untuk", 9.12, ""), ("senang", 9.94, ""), ("dilihat.", 10.32, "box")]),
     (11.95, [("Sangat", 10.94, ""), ("senang.", 11.42, "serif")]),
     (12.96, [("Dia", 12.02, ""), ("bermagnet", 12.26, "box"), ("ni,", 12.68, "")]),
-    (13.94, [("ada", 13.02, ""), ("pelbagai", 13.25, ""), ("warna.", 13.66, "serif")]),
-    (14.92, [("Yang", 13.98, ""), ("aku", 14.12, ""), ("ni", 14.28, ""), ("bingkai", 14.50, "")]),
-    (15.94, [("dia", 14.96, ""), ("warna", 15.18, ""), ("gold.", 15.52, "box")]),
-    (17.18, [("Buka", 15.98, "box"), ("macam", 16.52, ""), ("ni.", 16.92, "")]),
-    (18.42, [("Kita", 17.24, ""), ("masukkan", 17.50, "box"), ("contoh", 18.10, "")]),
-    (19.40, [("gambar", 18.47, "box"), ("dalam", 18.83, ""), ("ni.", 19.17, "")]),
-    (20.18, [("Lepas", 19.48, ""), ("tu", 20.02, "")]),
-    (21.36, [("kita", 20.22, ""), ("tutup", 20.58, "box"), ("sahaja.", 20.90, "")]),
-    (22.56, [("Nak", 21.42, ""), ("tukar", 21.65, "box"), ("isi", 21.98, ""), ("dalam,", 22.28, "")]),
-    (24.36, [("bila-bila", 22.62, "serif"), ("masa", 23.26, ""), ("pun", 23.68, ""), ("boleh.", 23.86, "")]),
-    (25.42, [("Senang.", 24.42, "box")]),
-    (26.80, [("Harga", 25.46, ""), ("memang", 25.78, ""), ("sangat", 26.38, "")]),
-    (27.82, [("berbaloi.", 26.85, "serif")]),
-    (28.90, [("Berminat", 27.88, ""), ("dengan", 28.40, "")]),
-    (29.95, [("frame", 28.94, "box")]),
-    (31.00, [("magnetic", 30.26, "box"), ("ni,", 30.86, "")]),
-    (33.37, [("dapatkan", 31.05, ""), ("di", 31.60, ""), ("beg kuning.", 31.74, "serif")]),
+    (14.00, [("Yang", 13.06, ""), ("aku", 13.20, ""), ("ni", 13.36, ""), ("bingkai", 13.58, "")]),
+    (15.02, [("dia", 14.04, ""), ("warna", 14.26, ""), ("gold.", 14.60, "box")]),
+    (16.26, [("Buka", 15.06, "box"), ("macam", 15.60, ""), ("ni.", 16.00, "")]),
+    (17.50, [("Kita", 16.32, ""), ("masukkan", 16.58, "box"), ("contoh", 17.18, "")]),
+    (18.48, [("gambar", 17.55, "box"), ("dalam", 17.91, ""), ("ni.", 18.25, "")]),
+    (19.26, [("Lepas", 18.56, ""), ("tu", 19.10, "")]),
+    (20.44, [("kita", 19.30, ""), ("tutup", 19.66, "box"), ("sahaja.", 19.98, "")]),
+    (21.64, [("Nak", 20.50, ""), ("tukar", 20.73, "box"), ("isi", 21.06, ""), ("dalam,", 21.36, "")]),
+    (23.44, [("bila-bila", 21.70, "serif"), ("masa", 22.34, ""), ("pun", 22.76, ""), ("boleh.", 22.94, "")]),
+    (24.50, [("Senang.", 23.50, "box")]),
+    (25.88, [("Harga", 24.54, ""), ("memang", 24.86, ""), ("sangat", 25.46, "")]),
+    (26.90, [("berbaloi.", 25.93, "serif")]),
+    (27.98, [("Berminat", 26.96, ""), ("dengan", 27.48, "")]),
+    (29.03, [("frame", 28.02, "box")]),
+    (30.08, [("magnetic", 29.34, "box"), ("ni,", 29.94, "")]),
+    (32.42, [("dapatkan", 30.13, ""), ("di", 30.68, ""), ("beg kuning.", 30.82, "serif")]),
 ]
 
 HOOK = dict(start=0.15, end=3.0, text="review **frame magnetic A3**", x=290, y=1225)
@@ -48,15 +47,15 @@ CARDS = [
     dict(kind="check", start=0.2, end=9.05, kicker="01 · LETAK", title="Macam-macam *boleh*",
          items=[("Gambar", 3.78), ("Lukisan", 5.20), ("Poster", 7.34)]),
     dict(kind="icon", start=9.05, end=11.98, kicker="02 · SENANG", title="Senang *dilihat*", icon="star"),
-    dict(kind="check", start=11.98, end=15.94, kicker="03 · MAGNET", title="Pelbagai *warna*",
-         items=[("Bermagnet", 12.26), ("Pelbagai warna", 13.25), ("Yang ni warna gold", 15.18)]),
-    dict(kind="check", start=15.94, end=21.38, kicker="04 · CARA GUNA", title="Buka & *tutup*",
-         items=[("Buka", 15.98), ("Masukkan gambar", 17.50), ("Tutup sahaja", 20.58)]),
-    dict(kind="check", start=21.38, end=25.42, kicker="05 · TUKAR ISI", title="Bila-bila *masa*",
-         items=[("Tukar isi dalam", 21.65), ("Bila-bila masa", 22.62), ("Senang", 24.42)]),
-    dict(kind="icon", start=25.42, end=27.84, kicker="06 · HARGA", title="Sangat *berbaloi*", icon="tag"),
+    dict(kind="check", start=11.98, end=15.02, kicker="03 · MAGNET", title="Warna *gold*",
+         items=[("Bermagnet", 12.26), ("Warna gold", 14.26)]),
+    dict(kind="check", start=15.02, end=20.46, kicker="04 · CARA GUNA", title="Buka & *tutup*",
+         items=[("Buka", 15.06), ("Masukkan gambar", 16.58), ("Tutup sahaja", 19.66)]),
+    dict(kind="check", start=20.46, end=24.50, kicker="05 · TUKAR ISI", title="Bila-bila *masa*",
+         items=[("Tukar isi dalam", 20.73), ("Bila-bila masa", 21.70), ("Senang", 23.50)]),
+    dict(kind="icon", start=24.50, end=26.92, kicker="06 · HARGA", title="Sangat *berbaloi*", icon="tag"),
 ]
-RAIL = dict(side="right", start=0.2, end=27.84,   # muka di kiri frame
-            steps=[(0.2, "Letak"), (9.05, "Senang"), (11.98, "Bermagnet"), (15.94, "Buka tutup"), (21.38, "Tukar isi"), (25.42, "Harga")])
-CTA = dict(start=27.84, button_at=31.05, button="Tekan *beg kuning*",
-           items=["Saiz A3", "Bermagnet", "Pelbagai warna", "Senang tukar isi"])
+RAIL = dict(side="right", start=0.2, end=26.92,   # muka di kiri frame
+            steps=[(0.2, "Letak"), (9.05, "Senang"), (11.98, "Bermagnet"), (15.02, "Buka tutup"), (20.46, "Tukar isi"), (24.50, "Harga")])
+CTA = dict(start=26.92, button_at=30.13, button="Tekan *beg kuning*",
+           items=["Saiz A3", "Bermagnet", "Warna gold", "Senang tukar isi"])
