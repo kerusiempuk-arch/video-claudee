@@ -1,5 +1,6 @@
 # Perangkap Lipas & Cicak 10 pieces (Drive 1pr6f3bHJazLz2ZQTmCVNa6klnQTLh2jb)
 # Bina: python3 -I styles/style-2/build.py work/v1/raw.mp4 styles/style-2/projects/perangkap_lipas_10pcs.py work/v1/hf
+# Cover: python3 -I tools/cover/make_cover.py <raw> 41.6 cover.png --style 2 --kicker "cicak · lipas" --title "Pelekat cicak & *lipas*" --pills "10 pieces,Umpan diberi sekali,Harga murah" --y 1350
 
 REMOVE = [
     (0.00, 1.10),    # "aa" panjang pembuka
