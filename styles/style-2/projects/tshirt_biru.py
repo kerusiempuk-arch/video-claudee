@@ -1,5 +1,6 @@
 # T-shirt biru (Drive 1QjgVFPwA4SelwNBfDZKOtWve3B56rync)
 # Bina: python3 -I styles/style-2/build.py <raw.mp4> <fail ini> <work_dir>   (--plan / --cut-audio <wav>)
+# Cover: t=0.0, --style 2 --y 1300, 3 pil (muka + baju penuh nampak)
 REMOVE = [
     (0.00, 6.88),    # "t-shirt murah" x3 + "ini t-shirt daripada microfibre" x2 + "haa" (owner: buang, mula dengan "Pakai")
     (11.35, 12.22),  # "haa" sebelum "colour"
