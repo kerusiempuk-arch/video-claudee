@@ -1,4 +1,5 @@
 # Set mata gerudi / drill bit set magnet (Drive 1H70X-pDpNLbQ80MkWj8y9bj-DDTgfkVY) — demo tangan, muka hanya di hujung
+# Cover: make_cover.py t=39.30 --y 1450, pil "Ada magnet,Heavy duty,Jimat ruang"
 REMOVE = [
     (8.64, 10.14),   # "aa, nak" – gagap, diulang
     (16.83, 17.58),  # "aa, ni"
