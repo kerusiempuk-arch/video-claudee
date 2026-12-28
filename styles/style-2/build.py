@@ -11,7 +11,7 @@ Automatik:
   1. Potongan: senyap > MIN_SILENCE + REMOVE (aaa/okay/ulangan/gagap) + SRC_END. Satu <video> setiap segmen;
      segmen selang-seli punch-in PUNCH (origin atas, kepala tak terpotong). Masa overlay = masa SELEPAS potong.
   2. Suara utama sahaja: highpass + RNNoise (arnndn) + lowpass, −14 LUFS. Video dibisukan.
-  3. Video gelap (YAVG < DARK_Y) dicerahkan melalui `hyperframes media-treatment`.
+  3. Video gelap (YAVG bahagian yang tinggal selepas potong < DARK_Y) dicerahkan melalui `hyperframes media-treatment`.
   4. Overlay Style 2: pil hook, kad gambar produk (IMAGES, footage di-blur), kad VS, kad kelebihan (ikon / senarai ✓ / saiz & warna), garis progress biru
      dengan label langkah, caption karaoke di dada, CTA (ringkasan ✓ + butang kuning), sound effect.
 Teks: *perkataan* = serif italik biru (dalam kad) ; **perkataan** = tebal (dalam pil hook).
@@ -121,9 +121,11 @@ def cut_audio(src_audio, keep, out):
 
 
 # ------------------------------------------------------------------ 3. kecerahan
-def mean_luma():
+def mean_luma(keep):
+    """Purata luma bahagian yang TINGGAL sahaja (selepas potong) – pembuka terang yang dibuang tak silapkan bacaan."""
+    sel = "+".join(f"between(t,{a},{b})" for a, b in keep)
     out = subprocess.run(["ffmpeg", "-v", "error", "-i", RAW, "-vf",
-                          "fps=1,scale=270:-1,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-",
+                          f"fps=4,select='{sel}',scale=270:-1,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-",
                           "-f", "null", "-"], capture_output=True, text=True).stdout
     vals = [float(l.split("=")[1]) for l in out.splitlines() if "YAVG=" in l]
     return sum(vals) / len(vals) if vals else 128.0
@@ -519,7 +521,7 @@ def main():
     for f in os.listdir(os.path.join(HERE, "sfx")):
         shutil.copyfile(os.path.join(HERE, "sfx", f), os.path.join(W, "assets", "sfx", f))
         sfx_dur[os.path.splitext(f)[0]] = duration(os.path.join(HERE, "sfx", f))
-    y = mean_luma()
+    y = mean_luma(keep)
     patch = brighten_patch(y)
     print(f"# kecerahan purata YAVG={y:.0f}" + (f" → dicerahkan {json.dumps(patch)}" if patch else " (ok)"))
     comp = os.path.join(W, "compositions")
