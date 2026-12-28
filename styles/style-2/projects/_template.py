@@ -62,6 +62,11 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="02 · KERETA", title="Tampal di *kereta*", items=[("Dalam kereta", <t>), ("Pada cermin", <t>), ("Cermin belakang", <t>)]),
     # dict(kind="check", start=, end=, kicker="03 · SESUAI", title="Mana-mana *tempat*", items=[("Di rumah", <t>), ("Pada dinding", <t>), ("Mana-mana tempat", <t>)]),
     # dict(kind="icon", start=, end=, kicker="04 · PERINGATAN", title="Tanda *peringatan*", icon="heart"),
+    # Baju / t-shirt (contoh projects/tshirt_biru.py): SESUAI → PILIHAN → SELESA → DESIGN; baju dibentang → CAPTION_Y = 545, HOOK y=1250, RAIL side="right"
+    # dict(kind="check", start=, end=, kicker="01 · SESUAI", title="Sangat *sesuai*", items=[("Santai kat rumah", <t>), ("Jalan-jalan", <t>), ("Riadah", <t>)]),
+    # dict(kind="check", start=, end=, kicker="02 · PILIHAN", title="Colour & *saiz*", items=[("Colour sangat banyak", <t>), ("Pelbagai saiz", <t>)]),
+    # dict(kind="check", start=, end=, kicker="03 · SELESA", title="Sangat *selesa*", items=[("Selesa dipakai", <t>), ("Menyerap peluh", <t>)]),
+    # dict(kind="check", start=, end=, kicker="04 · DESIGN", title="Sangat *menarik*", items=[("Design menarik", <t>), ("Sempoi saja", <t>)]),
     # Backpack (contoh projects/beg_backpack.py): Kegunaan → Poket → Zip/Design → Tali
     # dict(kind="check", start=, end=, kicker="01 · KEGUNAAN", title="Kerja & *sekolah*", items=[("Naik motor", <t>), ("Pergi balik kerja", <t>), ("Anak ke sekolah", <t>)]),
     # dict(kind="check", start=, end=, kicker="02 · POKET", title="Sangat *banyak*", items=[("Atas sampai bawah", <t>), ("Kanan dan kiri", <t>)]),

@@ -22,7 +22,7 @@ Contoh yang diluluskan: `projects/boxer.py` (review boxer lelaki). Templat: `pro
 - **Potong senyap** > 0.3 s (PAD 0.15, jeda tinggal ~0.3 s supaya sambungan tak terputus); bahagian dalam `REMOVE` (aaa / emm / okay / ulangan / gagap) dibuang.
 - **Punch-in** 1.07 pada setiap jump cut (selang-seli, kepala tak terpotong).
 - **Suara utama sahaja**: bunyi latar dibuang (highpass + RNNoise + lowpass), suara −14 LUFS.
-- **Video gelap dicerahkan** (purata luma < 105 → `hyperframes media-treatment`).
+- **Video gelap dicerahkan** (purata luma bahagian yang tinggal selepas potong < 105 → `hyperframes media-treatment`).
 - **Sound effect**: pop (pil/ikon/chip), whoosh (kad masuk), click (✓, pangkah), sparkle (nama produk), ping (butang CTA).
 
 ## Aliran kerja
