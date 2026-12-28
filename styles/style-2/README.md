@@ -48,3 +48,4 @@ Gambar frame draf → preview video draf → render akhir selepas diluluskan.
 - **Stand / pelapik beroda** (peti sejuk, mesin basuh): kad Sesuai → Laras → Tapak (berkaki & beroda) → Kuat → Cuci → Gerak (contoh `projects/stand_roller.py`).
 - **Cover duduk bersila di lantai, produk panjang di paras pinggang** → kotak cover di lantai bawah produk dengan `--y 1340` (contoh `projects/stand_roller.py`).
 - **"aa" melekat pada perkataan seterusnya** ("aa nak letak") → buang "aa" sahaja, "nak" kekal penuh; uji sambungan dengan transkripsi (contoh `projects/stand_roller.py`).
+- **Patch / koyok, duduk di meja, produk dipegang bawah dagu**: kapsyen `CAPTION_Y = 1330`, hook y=1470, kapsyen CTA di bawah butang; kad Dapat 1 pack → Cara pakai → Buka → Waktu → Jimat → Sesuai; cover `--y 1340` atas meja, bawah pek (contoh `projects/taichi_patch_5pack.py`).
