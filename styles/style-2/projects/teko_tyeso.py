@@ -52,3 +52,4 @@ CARDS = [
 RAIL = dict(start=4.40, end=19.05, steps=[(4.40, "Warna putih"), (6.76, "Tak tumpah"), (12.30, "Tekan picu"), (16.88, "Desain")])
 CTA = dict(start=19.05, button_at=20.59, button="Tekan *beg kuning*",
            items=["Terbalik, tak tumpah", "Tekan picu, baru air keluar", "Ada pelbagai warna"])
+# Cover: python3 -I tools/cover/make_cover.py work/teko_tyeso/raw.mp4 28.5 work/teko_tyeso/cover.png --style 2 --kicker "Terbalik · tak tumpah" --title "Teko *Tyeso*" --pills "Tekan picu,Pelbagai warna" --y 640
