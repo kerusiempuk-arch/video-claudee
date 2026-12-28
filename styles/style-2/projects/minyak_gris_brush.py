@@ -64,3 +64,4 @@ CTA = dict(start=24.20, button_at=26.38, button="Tekan *beg kuning*",
 IMAGES = [
     dict(src="assets/products/minyak_gris_elephant_head/p9_tempat.jpg", start=7.43, end=8.95),   # "mana-mana tempat yang ada pergerakan"
 ]
+# Cover: make_cover.py t=36.9 --style 2 --kicker "pintu berbunyi · sapu saja" --title "Minyak *gris*" --pills "50 gram,Sekali dengan berus" --y 720
