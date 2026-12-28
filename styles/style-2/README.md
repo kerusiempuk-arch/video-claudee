@@ -22,7 +22,7 @@ Contoh yang diluluskan: `projects/boxer.py` (review boxer lelaki). Templat: `pro
 - **Potong senyap** > 0.3 s (PAD 0.15, jeda tinggal ~0.3 s supaya sambungan tak terputus); bahagian dalam `REMOVE` (aaa / emm / okay / ulangan / gagap) dibuang.
 - **Punch-in** 1.07 pada setiap jump cut (selang-seli, kepala tak terpotong).
 - **Suara utama sahaja**: bunyi latar dibuang (highpass + RNNoise + lowpass), suara −14 LUFS.
-- **Video gelap dicerahkan** (purata luma < 105 → `hyperframes media-treatment`).
+- **Video gelap dicerahkan** (purata luma bahagian yang tinggal selepas potong < 105 → `hyperframes media-treatment`).
 - **Sound effect**: pop (pil/ikon/chip), whoosh (kad masuk), click (✓, pangkah), sparkle (nama produk), ping (butang CTA).
 
 ## Aliran kerja
@@ -36,6 +36,7 @@ Gambar frame draf → preview video draf → render akhir selepas diluluskan.
 - `scripts/find-fillers.sh`, `scripts/energy.py` — cari "aaa/okay", jeda dan titik potong.
 - `scripts/blur-plate.py` — kaburkan plate nombor kenderaan (kecil, di latar) ikut gerakan kamera, sebelum `build.py`; guna output sebagai RAW untuk build & cover (contoh `projects/detergent_diy.py`).
 - `scripts/track-plate.py` — kaburkan plat kecil bila kamera banyak bergerak / orang lalu di depan: jejak templat (`--auto`), kedudukan manual (`--keys`), kotak tetap (`--fixed`); semak helaian crop tiap julat (contoh `projects/toilet_portable.py`).
+- `assets/products/tikar_camping/` — 9 gambar listing tikar camping untuk `IMAGES` (contoh `projects/tikar_camping_sungai.py`).
 - `scripts/blur-banner.py` — kaburkan tulisan banner/poster berwarna di latar (orang via MODNet & produk gelap kekal tajam), sebelum `build.py`; guna output sebagai RAW (contoh `projects/paip_singki.py`).
 
 - **Perkataan disebut perlahan** → `VOICE_BOOST = [(mula, tamat, dB)]` (masa asal) dalam projek; suara dikuatkan selepas loudnorm + limiter (contoh `projects/wire_rope.py`).
@@ -50,4 +51,14 @@ Gambar frame draf → preview video draf → render akhir selepas diluluskan.
 - **Cover duduk bersila di lantai, produk panjang di paras pinggang** → kotak cover di lantai bawah produk dengan `--y 1340` (contoh `projects/stand_roller.py`).
 - **"aa" melekat pada perkataan seterusnya** ("aa nak letak") → buang "aa" sahaja, "nak" kekal penuh; uji sambungan dengan transkripsi (contoh `projects/stand_roller.py`).
 - **Patch / koyok, duduk di meja, produk dipegang bawah dagu**: kapsyen `CAPTION_Y = 1330`, hook y=1470, kapsyen CTA di bawah butang; kad Dapat 1 pack → Cara pakai → Buka → Waktu → Jimat → Sesuai; cover `--y 1340` atas meja, bawah pek (contoh `projects/taichi_patch_5pack.py`).
+- **Balang / bekas simpanan, duduk bersila, balang dipegang bawah dagu**: kapsyen `CAPTION_Y = 1330`, hook y=1470, kapsyen CTA di bawah butang, `RAIL side="right"`; kad Simpan → Kedap udara → Kerepik → Jernih; cover `--y 640` di dada, tiga balang nampak (contoh `projects/balang_3_beradik.py`).
 - **Frame / bingkai gambar, produk lebar di dada–pinggang, muka di kiri**: kapsyen `CAPTION_Y = 1325`, hook y=1225, rel `side="right"`; kad Letak → Senang dilihat → Magnet → Buka & tutup → Tukar isi → Harga; cover `--y 1350` di kaki (contoh `projects/magnetic_frame.py`).
+- **Boxer / seluar bercorak, duduk bersila & bentang produk**: kad Getah pinggang (*steady*) → Selesa (tak ketat, tak longgar) → Corak (`vs`: Boxer biasa → Corak lain) → Kain (*lembut*); `CAPTION_YS` ikut dagu, hook y=1500 bawah produk, rel `side="right"`, kapsyen CTA `"below"`; cover `--y 1450`, 3 pil (contoh `projects/boxer_corak.py`).
+- **"Ui" sebelum sapaan** ("Ui geng") → buang "ui" sahaja, "geng" kekal dan disatukan dengan kapsyen ayat pertama (contoh `projects/boxer_corak.py`).
+- **Patch herba, berdiri di padang** (contoh `projects/taichi_patch_padang.py`): kad tambahan `HERBA` · Pelekat *herba* dan `LELAKI` · Rasa *lemah*? (hanya bila disebut); kapsyen turun sementara dengan `CAPTION_YS` bila badan membongkok tunjuk pinggang; kapsyen panjang dipecahkan bila sama paras dengan label rel; cover `--y 560` di dada, atas pek.
+- **Rakaman berangin**: tapis rumble dahulu (highpass + RNNoise + highpass 180 Hz) sebelum cari titik potong, dan transkripsi setiap bunyi pendek berasingan – "okey" pendek mudah terlepas (contoh `projects/taichi_patch_padang.py`).
+- **Pewangi poket 6 perisa, berdiri, kamera naik turun** (contoh `projects/perfume_poket.py`): kad Letak → Ketahanan → Perisa (3) → Lagi perisa (3, "Ada *6 semua*") → Senang dibawa; `CAPTION_YS` ~80 px bawah dagu, `RAIL side="right"` + `hide`, hook y=1310; cover `--y 1340`, 3 pil.
+- **"aa" kedua sebelum perkataan** ("okey, aa, *aa* pelbagai"): transkripsi panjang nampak bersih – kira juga bunyi vs suku kata, dan transkripsi perkataan itu sahaja (contoh `projects/perfume_poket.py`).
+- **Teko / jag banding dengan yang lama** (contoh `projects/teko_tyeso.py`): kad Tukar teko → Warna → Terbalik → banding "TEKO LAMA · TYESO" (Tumpah → Tak tumpah) → Picu → Desain; produk dekat tanpa muka → kapsyen 1325 di badan bawah produk, CTA di bawah butang; cover `--y 640`.
+- **"haa" melekat di depan "Ini" / "Sebab"** → banding jalur frekuensi vokal, buang "haa" sahaja, perkataan kekal penuh (contoh `projects/teko_tyeso.py`).
+- **Minyak gris / pelincir, demo sapu dekat kamera**: kad Bunyi → Cara guna → Penyelesaian (`vs` Ada bunyi → Minyak gris) → Tahan lama → Jimat; CTA mula pada "beli ni", baris terakhir "Sekali dengan berus"; kapsyen `CAPTION_Y = 1325`, hook y=1225, `CAPTION_YS` naik ke 655 masa gambar produk; cover `--y 720` di dada, atas balang + berus (contoh `projects/minyak_gris_brush.py`).
