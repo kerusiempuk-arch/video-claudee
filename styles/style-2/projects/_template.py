@@ -27,7 +27,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 CAPTIONS = [  # (tamat_kumpulan, [(perkataan, mula, gaya)]) — gaya "" / "box" (kotak putih) / "serif" (serif italik). Max ~4 perkataan
     # (1.64, [("Zaman", 0.03, ""), ("sekarang", 0.26, "")]),
 ]
-HOOK = dict(start=0.15, end=3.0, text="review **<produk>**", x=350, y=860)  # produk paras dada → y=1250 (bawah produk, kain_lap_buluh.py)
+HOOK = dict(start=0.15, end=3.0, text="review **<produk>**", x=350, y=860)  # produk paras dada → y=1250 (bawah produk, kain_lap_buluh.py); beg besar paras pinggang & orang di kiri → x=600, y=440 (dinding kosong kanan kepala) + RAIL side="right" (beg_backpack.py)
 CARDS = [
     # Pembuka situasi (contoh projects/beg_guni.py): kelebihan 01 sebagai "check" yang tanda apa yang dibawa
     # dict(kind="check", start=, end=, kicker="01 · BALIK KAMPUNG", title="Bawa *banyak*", items=[("Barang banyak", <t>), ("Pakaian banyak", <t>)]),
@@ -50,6 +50,11 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="02 · KERETA", title="Tampal di *kereta*", items=[("Dalam kereta", <t>), ("Pada cermin", <t>), ("Cermin belakang", <t>)]),
     # dict(kind="check", start=, end=, kicker="03 · SESUAI", title="Mana-mana *tempat*", items=[("Di rumah", <t>), ("Pada dinding", <t>), ("Mana-mana tempat", <t>)]),
     # dict(kind="icon", start=, end=, kicker="04 · PERINGATAN", title="Tanda *peringatan*", icon="heart"),
+    # Backpack (contoh projects/beg_backpack.py): Kegunaan → Poket → Zip/Design → Tali
+    # dict(kind="check", start=, end=, kicker="01 · KEGUNAAN", title="Kerja & *sekolah*", items=[("Naik motor", <t>), ("Pergi balik kerja", <t>), ("Anak ke sekolah", <t>)]),
+    # dict(kind="check", start=, end=, kicker="02 · POKET", title="Sangat *banyak*", items=[("Atas sampai bawah", <t>), ("Kanan dan kiri", <t>)]),
+    # dict(kind="check", start=, end=, kicker="03 · ZIP", title="Design *menarik*", items=[("Zip ada tali", <t>), ("Design sangat menarik", <t>)]),
+    # dict(kind="check", start=, end=, kicker="04 · TALI", title="Boleh *laras*", items=[("Nak panjang", <t>), ("Nak pendek", <t>)]),
     # Tukar mod dengan sekali tekan / jenis pasang (contoh projects/paip_berkembar.py)
     # dict(kind="check", start=, end=, kicker="04 · TUKAR ALIRAN", title="Tekan *sahaja*", items=[("Air lubang tengah", <t>), ("Tekan", <t>), ("Air keseluruhan lubang", <t>)]),
     # dict(kind="check", start=, end=, kicker="05 · PILIHAN", title="Dinding & *tegak*", items=[("Jenis dinding", <t>), ("Jenis tegak", <t>)]),
