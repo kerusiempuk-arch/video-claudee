@@ -49,3 +49,4 @@ CARDS = [
 RAIL = dict(start=3.11, end=14.9, side="right", steps=[(3.11, "Getah"), (5.18, "Selesa"), (8.6, "Corak"), (12.09, "Kain")])
 CTA = dict(start=14.9, button_at=15.30, button="Tekan *beg kuning*",
            items=["Getah pinggang steady", "Selesa, tak ketat", "Corak lain pada lain", "Kain sangat lembut"])
+# Cover: make_cover.py <raw> 3.24 --style 2 --kicker "getah steady · selesa" --title "Boxer *lelaki*" --pills "Tak ketat sangat,Kain lembut,Corak lain" --y 1450
