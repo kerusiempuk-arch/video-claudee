@@ -75,3 +75,4 @@ RAIL = dict(start=0.15, end=28.09, side="right", steps=[(0.15, "3 pieces"), (3.9
                                           (17.65, "Buka"), (21.09, "Tebal"), (22.76, "Kampung")])
 CTA = dict(start=28.09, button_at=32.33, button="Tekan *beg kuning*",
            items=["Dapat 3 pieces", "Zip dua, keliling", "Tebal & sangat besar", "Tangkai kanan dan kiri"])
+# Cover: python3 -I tools/cover/make_cover.py work/baru/raw.mp4 7.4 work/baru/cover.png --style 2 --kicker "3 pieces · saiz besar" --title "Storage *bag*" --pills "Zip dua,Tebal" --y 660 --bright 0.08
