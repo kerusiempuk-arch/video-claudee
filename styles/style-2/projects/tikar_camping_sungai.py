@@ -1,5 +1,6 @@
 # Tikar camping (Drive 1Yj6Jo-bBHoJhTsV8bPh2HQu7Sp2Xhh-U)
 # Produk sama pernah: style-1 tikar_camping.py / tikar_kemping.py, style-2 tikar_camping.py (branch quirky-faraday), style-4 tikar_camping.py
+# Cover: make_cover.py raw.mp4 39.6 cover.png --style 2 --kicker "waterproof · sangat besar" --title "Tikar *camping*" --pills "Senang buka,Senang kemas,Tak basah" --y 1350
 REMOVE = [
     (0.0, 0.29),     # bunyi sebelum "tikar"
     (4.90, 5.72),    # "okey" sebelum "aku tunjuk"
