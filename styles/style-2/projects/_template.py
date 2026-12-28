@@ -18,7 +18,7 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 
 # --- overlay (build.py), masa ikut video SELEPAS dipotong (transkripsi cut.wav dari --cut-audio)
 END = 0.0             # dari --plan
-CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai CTA (top 760). Produk dipegang paras dada → 545 (contoh kain_lap_buluh.py); demo paip/singki (produk & air di tengah skrin) → 1325 + HOOK y=1225 (contoh paip_berkembar.py), sama untuk produk panjang dibentang di dada/pinggang (pelekat_bismillah.py); mencangkung, muka rendah → 1330 bawah produk + HOOK y=1470 (contoh pelekat_lipas.py; duduk di meja, patch bawah dagu: taichi_patch_5pack.py)
+CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai CTA (top 760). Produk dipegang paras dada → 545 (contoh kain_lap_buluh.py); demo paip/singki (produk & air di tengah skrin) → 1325 + HOOK y=1225 (contoh paip_berkembar.py), sama untuk produk panjang dibentang di dada/pinggang (pelekat_bismillah.py); produk lebar di dada-pinggang + muka di kiri → 1325 + HOOK y=1225 + RAIL side="right" (contoh magnetic_frame.py); mencangkung, muka rendah → 1330 bawah produk + HOOK y=1470 (contoh pelekat_lipas.py; duduk di meja, patch bawah dagu: taichi_patch_5pack.py)
 # CAPTION_Y_CTA = 655 # muka rendah dalam bingkai (dagu ~700–840): CAPTION_Y = 870 (atau 760 bila dagu ~700, drain_double_bowl.py), caption naik ke 655 masa CTA (contoh jaring_tingkap.py); dagu sampai ~910 → 900 + HOOK y=1330 (soldering_iron.py)
 # CAPTION_Y_CTA = "below"  # caption masa CTA di bawah butang kuning (tak tutup muka) – contoh drain_double_bowl2.py
 # CAPTION_YS = [(0, 655), (2.92, 930)]  # kamera naik turun: [(mula, y), ...] letak bawah dagu ikut masa (contoh drain_double_bowl2.py)
@@ -43,6 +43,10 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="01 · SEMUA DALAM SATU", title="Semua *ada*", items=[("Pelembut", <t>), ("Pewangi", <t>), ...]),
     # Produk sesuai untuk dua barang ("untuk peti sejuk, boleh juga untuk mesin basuh", contoh projects/stand_peti.py)
     # dict(kind="check", start=, end=, kicker="01 · SESUAI", title="Dua *kegunaan*", items=[("Peti sejuk", <t>), ("Mesin basuh", <t>)]),
+    # Frame / bingkai gambar (contoh projects/magnetic_frame.py): LETAK → SENANG → MAGNET → CARA GUNA → TUKAR ISI → HARGA
+    # dict(kind="check", start=, end=, kicker="01 · LETAK", title="Macam-macam *boleh*", items=[("Gambar", <t>), ("Lukisan", <t>), ("Poster", <t>)]),
+    # dict(kind="check", start=, end=, kicker="04 · CARA GUNA", title="Buka & *tutup*", items=[("Buka", <t>), ("Masukkan gambar", <t>), ("Tutup sahaja", <t>)]),
+    # dict(kind="check", start=, end=, kicker="05 · TUKAR ISI", title="Bila-bila *masa*", items=[("Tukar isi dalam", <t>), ("Bila-bila masa", <t>), ("Senang", <t>)]),
     # Jag / botol dengan picu (contoh projects/jag_tyeso.py): terbalik tak tumpah → tekan picu baru keluar
     # dict(kind="check", start=, end=, kicker="01 · TERBALIK", title="Air *tak keluar*", items=[("Jag terbalik", <t>), ("Air tak keluar", <t>)]),
     # dict(kind="check", start=, end=, kicker="02 · PICU", title="Tekan, *baru keluar*", items=[("Nak tuang", <t>), ("Tekan picu", <t>), ("Air keluar", <t>)]),
