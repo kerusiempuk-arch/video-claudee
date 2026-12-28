@@ -11,6 +11,7 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 # AUDIO_END = 32.62   # masa ASAL: bisukan suara selepas perkataan terakhir ("aduh", "ni"…) – video & CTA kekal (contoh projects/gergaji.py)
 # PUNCH = 1.07        # punch-in pada segmen selang-seli (origin atas, kepala tak terpotong)
 # BRIGHTEN = "auto"   # video gelap (YAVG < 105) dicerahkan auto; atau {"exposure": 0.4, "shadows": 0.25, "blacks": 0.08}; None = matikan
+#   Produk PUTIH dalam video gelap: {"exposure": 0.28, "shadows": 0.25, "blacks": 0.08} – auto 0.4 buat produk pudar (contoh penapis_lubang_air.py)
 # VOICE_BOOST = [(15.22, 16.06, 10)]  # masa ASAL: kuatkan perkataan yang disebut perlahan (dB) – contoh projects/wire_rope.py
 #   Pembuka aksi (jag tumbang, contoh projects/jag_tyeso.py): dB negatif membisukan hentakan + "ah", aksi kekal:
 #   VOICE_BOOST = [(0.0, 1.60, -80)] + EXTRA_SFX = [(<masa hentakan, selepas potong>, "pop", 0.5)]
@@ -65,6 +66,10 @@ CARDS = [
     # Tukar mod dengan sekali tekan / jenis pasang (contoh projects/paip_berkembar.py)
     # dict(kind="check", start=, end=, kicker="04 · TUKAR ALIRAN", title="Tekan *sahaja*", items=[("Air lubang tengah", <t>), ("Tekan", <t>), ("Air keseluruhan lubang", <t>)]),
     # dict(kind="check", start=, end=, kicker="05 · PILIHAN", title="Dinding & *tegak*", items=[("Jenis dinding", <t>), ("Jenis tegak", <t>)]),
+    # Produk berpelekat / penapis (contoh projects/penapis_lubang_air.py): PELEKAT → TAPIS → CARA GUNA
+    # dict(kind="check", start=, end=, kicker="01 · PELEKAT", title="Terus *tampal*", items=[("Berpelekat", <t>), ("Tampal kat lubang air", <t>)]),
+    # dict(kind="check", start=, end=, kicker="02 · TAPIS", title="Takkan *masuk*", items=[("Benang", <t>), ("Rambut", <t>), ("Takkan masuk lubang air", <t>)]),
+    # dict(kind="check", start=, end=, kicker="03 · CARA GUNA", title="Tampal *saja*", items=[("Buka pelekat", <t>), ("Tampal saja", <t>)]),
     # Atau kad "SELAMAT" bila tiada perbandingan tapi disebut "tanpa X" (contoh projects/pelekat_tikus.py)
     # dict(kind="check", start=, end=, kicker="SELAMAT", title="Tanpa *racun*", items=[("Tanpa bahan kimia", <t>), ("Tanpa racun", <t>)]),
     # dict(kind="vs", start=, end=, kicker="ZAMAN SEKARANG", old="<lama>", new="<produk>", new_at=<bila nama produk disebut>),
