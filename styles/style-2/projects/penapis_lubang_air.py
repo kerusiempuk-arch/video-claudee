@@ -1,5 +1,6 @@
 # Penapis / filter lubang air berpelekat (Drive 1HMBDIp3DaB0VDkWeNMdFdaxqt5NB0iDU)
 # Bina: python3 -I styles/style-2/build.py <raw.mp4> <fail ini> <work_dir>
+# Cover: python3 -I tools/cover/make_cover.py <raw> 27.3 cover.png --style 2 --kicker "tapis rambut · benang" --title "Penapis *lubang air*" --pills "Berpelekat,Tampal saja" --y 640 --bright 0.1
 
 # --- potongan, masa ikut video ASAL
 REMOVE = [
