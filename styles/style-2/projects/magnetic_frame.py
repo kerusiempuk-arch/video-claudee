@@ -1,5 +1,6 @@
 # Frame magnetik A3 (Drive 1OwlLo0eqtqJe-wrEisGZjZpm2WDtlSt4)
 # Produk sama, saiz A4: styles/style-1/projects/magnetic_frame.py + _v2.py, styles/style-4/projects/magnetic_frame.py
+# Cover: make_cover.py raw.mp4 40.3 --style 2 --kicker "gambar · lukisan · poster" --title "Frame *magnetic*" --pills "Saiz A3,Bermagnet,Warna gold" --y 1350
 REMOVE = [
     (13.50, 18.42),  # "ada pelbagai warna" (owner: buang) + "yang aku ni bingkai dia…" kali pertama (diulang) + panggil orang + senyap
     (26.12, 30.58),  # "okey, nak tutup" + tunduk ambil barang (tiada suara)
