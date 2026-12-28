@@ -1,4 +1,5 @@
 # TOYO-G 4T Fuel System Cleaner motosikal – video ke-2 (Drive 1-PSJGvgrAWAbEQW8t28-5npDMOQHdlWE); video pertama: projects/fuel_cleaner.py
+# Cover: make_cover.py raw 40.8 --style 2 --kicker "TOYO-G · 4T" --title "Fuel System *Cleaner*" --pills "Cuci dalaman,Kelodak & karbon,Satu botol" --y 1300
 REMOVE = [
     (0.00, 0.33),   # "aa" sebelum "mana-mana"
     (4.05, 4.29),   # "aa" sebelum "masalahnya"
