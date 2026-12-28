@@ -34,6 +34,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   berdiri + bongkok + duduk dalam satu klip: satu entri tiap kumpulan caption + RAIL side="right" + hide (contoh toilet_portable.py)
 #   berdiri pegang pek kecil paras pinggang, kamera naik turun: ~80 px bawah dagu tiap kumpulan + RAIL side="right" + HOOK y=1310 (contoh perfume_poket.py)
 #   duduk bersila, produk paras dada masa mula: [(0, 1080), (<produk turun>, 655)] + HOOK y=1360 + RAIL side="right" (contoh powerbank_gojodoq.py)
+#   produk dekat di atas meja, tiada muka: [(0, 655), (<mula close-up>, 1325)] + CAPTION_Y_CTA = "below" + HOOK x=480, y=440 (contoh teko_tyeso.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
 CAPTIONS = [  # (tamat_kumpulan, [(perkataan, mula, gaya)]) — gaya "" / "box" (kotak putih) / "serif" (serif italik). Max ~4 perkataan
@@ -59,6 +60,9 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="01 · LETAK", title="Macam-macam *boleh*", items=[("Gambar", <t>), ("Lukisan", <t>), ("Poster", <t>)]),
     # dict(kind="check", start=, end=, kicker="04 · CARA GUNA", title="Buka & *tutup*", items=[("Buka", <t>), ("Masukkan gambar", <t>), ("Tutup sahaja", <t>)]),
     # dict(kind="check", start=, end=, kicker="05 · TUKAR ISI", title="Bila-bila *masa*", items=[("Tukar isi dalam", <t>), ("Bila-bila masa", <t>), ("Senang", <t>)]),
+    # Teko / jag banding dengan yang lama (contoh projects/teko_tyeso.py): TUKAR TEKO → WARNA → TERBALIK → banding → PICU → DESAIN
+    # Kad banding tengah video, tanpa nombor; biar >= 1.3 s selepas new_at:
+    # dict(kind="vs", start=, end=, kicker="TEKO LAMA · TYESO", old="Tumpah", new="Tak tumpah", new_at=<t>),
     # Jag / botol dengan picu (contoh projects/jag_tyeso.py): terbalik tak tumpah → tekan picu baru keluar
     # dict(kind="check", start=, end=, kicker="01 · TERBALIK", title="Air *tak keluar*", items=[("Jag terbalik", <t>), ("Air tak keluar", <t>)]),
     # dict(kind="check", start=, end=, kicker="02 · PICU", title="Tekan, *baru keluar*", items=[("Nak tuang", <t>), ("Tekan picu", <t>), ("Air keluar", <t>)]),
