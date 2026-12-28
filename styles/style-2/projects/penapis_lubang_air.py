@@ -9,14 +9,13 @@ REMOVE = [
     (9.80, 10.70),    # "aa" sebelum "benang"
     (13.73, 14.00),   # "salu.." (gagap) sebelum "lubang air"
     (17.40, 17.97),   # "sini dia.."
-    (19.09, 19.96),   # "okay, aa" sebelum "jadinya"
-    (20.46, 22.20),   # "rumah.." (ayat tak habis)
+    (19.09, 24.02),   # "okay, aa, jadinya rumah.. pengaliran air lebih lancar" – owner: buang ayat ni
 ]
 SRC_END = 28.50       # selepas ni orang menunduk keluar frame
 TAIL = 1.2
 
 # --- overlay, masa ikut video SELEPAS dipotong
-END = 20.92
+END = 18.60
 CAPTION_Y = 655
 BRIGHTEN = {"exposure": 0.28, "shadows": 0.25, "blacks": 0.08}  # kurang dari auto (0.4) – produk putih jangan pudar
 
@@ -33,12 +32,10 @@ CAPTIONS = [
     (12.38, [("dia", 10.91, ""), ("filter", 11.08, "serif"), ("macam", 11.55, ""), ("ni.", 11.91, "")]),
     (13.48, [("Buka", 12.44, ""), ("pelekat", 12.89, "box"), ("ni,", 13.32, "")]),
     (14.56, [("kita", 13.51, ""), ("tampal", 13.72, "serif"), ("saja,", 14.10, "")]),
-    (15.94, [("jadinya", 14.62, ""), ("pengaliran", 15.23, ""), ("air", 15.68, "")]),
-    (16.94, [("lebih", 15.98, ""), ("lancar.", 16.24, "serif")]),
-    (17.90, [("Berminat", 17.00, ""), ("dengan", 17.42, "")]),
-    (18.68, [("filter", 17.98, "box"), ("untuk", 18.38, "")]),
-    (19.62, [("lubang", 18.70, ""), ("air", 19.08, ""), ("ni,", 19.34, "")]),
-    (20.92, [("dapatkan", 19.66, ""), ("di", 20.00, ""), ("beg kuning.", 20.10, "serif")]),
+    (15.52, [("Berminat", 14.68, ""), ("dengan", 15.10, "")]),
+    (16.36, [("filter", 15.66, "box"), ("untuk", 16.06, "")]),
+    (17.30, [("lubang", 16.38, ""), ("air", 16.76, ""), ("ni,", 17.02, "")]),
+    (18.60, [("dapatkan", 17.34, ""), ("di", 17.68, ""), ("beg kuning.", 17.78, "serif")]),
 ]
 
 HOOK = dict(start=0.15, end=2.95, text="review **penapis lubang air**", x=300, y=860)
@@ -50,9 +47,8 @@ CARDS = [
          items=[("Benang", 7.26), ("Rambut", 8.02), ("Takkan masuk lubang air", 8.90)]),
     dict(kind="check", start=10.88, end=14.58, kicker="03 · CARA GUNA", title="Tampal *saja*",
          items=[("Buka pelekat", 12.44), ("Tampal saja", 13.72)]),
-    dict(kind="icon", start=14.58, end=16.95, kicker="04 · HASIL", title="Air *lebih lancar*", icon="bolt"),
 ]
-RAIL = dict(start=2.95, end=16.95, hide=[(12.35, 14.58)],  # label kena muka masa ni
-            steps=[(2.95, "Pelekat"), (5.95, "Tapis"), (10.88, "Cara guna"), (14.58, "Lancar")])
-CTA = dict(start=16.95, button_at=18.7, button="Tekan *beg kuning*",
-           items=["Berpelekat, tampal saja", "Tapis rambut & benang", "Air lebih lancar"])
+RAIL = dict(start=2.95, end=14.58, hide=[(12.35, 14.58)],  # label kena muka masa ni
+            steps=[(2.95, "Pelekat"), (5.95, "Tapis"), (10.88, "Cara guna")])
+CTA = dict(start=14.58, button_at=16.4, button="Tekan *beg kuning*",
+           items=["Berpelekat, tampal saja", "Tapis rambut & benang", "Takkan masuk lubang air"])
