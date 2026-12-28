@@ -1,4 +1,5 @@
 # Power bank GOJODOQ 10000 mAh (Drive 1oFaKAJE7dfrwZjuu1a09yW5lI6ewLL-L)
+# Cover: make_cover.py raw.mp4 2.9 cover.png --style 2 --kicker "10,000 mAh · Type-C & iOS" --title "GOJODOQ *power bank*" --pills "Tak panas,4 warna" --y 1330
 REMOVE = [
     (2.24, 2.80),    # "aa ni" selepas "power bank"
     (5.02, 5.42),    # "okay"
