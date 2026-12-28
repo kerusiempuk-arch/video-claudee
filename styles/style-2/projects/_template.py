@@ -12,6 +12,7 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 # PUNCH = 1.07        # punch-in pada segmen selang-seli (origin atas, kepala tak terpotong)
 # BRIGHTEN = "auto"   # video gelap (YAVG < 105) dicerahkan auto; atau {"exposure": 0.4, "shadows": 0.25, "blacks": 0.08}; None = matikan
 #   Produk PUTIH dalam video gelap: {"exposure": 0.28, "shadows": 0.25, "blacks": 0.08} – auto 0.4 buat produk pudar (contoh penapis_lubang_air.py)
+#   Sebahagian video sahaja gelap (purata okey): {"exposure": 0.2, "shadows": 0.25, "blacks": 0.08} (contoh storage_bag.py)
 # VOICE_BOOST = [(15.22, 16.06, 10)]  # masa ASAL: kuatkan perkataan yang disebut perlahan (dB) – contoh projects/wire_rope.py
 #   Pembuka aksi (jag tumbang, contoh projects/jag_tyeso.py): dB negatif membisukan hentakan + "ah", aksi kekal:
 #   VOICE_BOOST = [(0.0, 1.60, -80)] + EXTRA_SFX = [(<masa hentakan, selepas potong>, "pop", 0.5)]
@@ -56,6 +57,9 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="02 · KERETA", title="Tampal di *kereta*", items=[("Dalam kereta", <t>), ("Pada cermin", <t>), ("Cermin belakang", <t>)]),
     # dict(kind="check", start=, end=, kicker="03 · SESUAI", title="Mana-mana *tempat*", items=[("Di rumah", <t>), ("Pada dinding", <t>), ("Mana-mana tempat", <t>)]),
     # dict(kind="icon", start=, end=, kicker="04 · PERINGATAN", title="Tanda *peringatan*", icon="heart"),
+    # Beg simpanan / storage bag (contoh projects/storage_bag.py): DAPAT SEKALI → SIMPAN → ZIP → BUKA → TEBAL → BALIK KAMPUNG; CTA mula pada "siap ada tangkai"
+    # dict(kind="check", start=, end=, kicker="DAPAT SEKALI", title="3 pieces *besar*", items=[("Storage bag", <t>), ("3 pieces", <t>), ("Sangat besar", <t>)]),
+    # dict(kind="check", start=, end=, kicker="05 · BALIK KAMPUNG", title="Lebih *senang*", items=[("Pakaian anak-anak", <t>), ("Banyak-banyak", <t>), ("Lebih senang", <t>)]),
     # Backpack (contoh projects/beg_backpack.py): Kegunaan → Poket → Zip/Design → Tali
     # dict(kind="check", start=, end=, kicker="01 · KEGUNAAN", title="Kerja & *sekolah*", items=[("Naik motor", <t>), ("Pergi balik kerja", <t>), ("Anak ke sekolah", <t>)]),
     # dict(kind="check", start=, end=, kicker="02 · POKET", title="Sangat *banyak*", items=[("Atas sampai bawah", <t>), ("Kanan dan kiri", <t>)]),
