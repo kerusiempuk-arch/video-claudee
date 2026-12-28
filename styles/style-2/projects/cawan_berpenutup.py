@@ -1,6 +1,7 @@
 # Cawan berpenutup CHERRY (Drive 191fq4iiX2WYA4rIA51iaJRxozuxoDvLb)
 # Bina: python3 -I styles/style-2/build.py <raw.mp4> styles/style-2/projects/cawan_berpenutup.py <work_dir>
 
+# Cover: make_cover.py raw 40.1 --style 2 --y 1470 (2 pil) – kad atas kaki, muka + cawan + penutup nampak penuh
 REMOVE = [
     (3.87, 4.05),     # "aa" melekat depan "ni"
     (4.44, 4.75),     # "aa" melekat depan "ada penutup"
