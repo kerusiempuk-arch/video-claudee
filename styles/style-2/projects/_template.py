@@ -30,6 +30,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   demo tangan sahaja, produk besar di tengah, muka hanya masa CTA: CAPTION_Y = 1325 + HOOK y=1225 + CAPTION_Y_CTA = "below" (contoh cawan_berpenutup.py)
 # CAPTION_YS = [(0, 655), (2.92, 930)]  # kamera naik turun: [(mula, y), ...] letak bawah dagu ikut masa (contoh drain_double_bowl2.py)
 #   duduk bersila, bentang boxer paras pinggang: ikut dagu tiap kumpulan caption + HOOK y=1500 + RAIL side="right" + CAPTION_Y_CTA="below" (contoh boxer_corak.py)
+#   berdiri, bongkok sekejap tunjuk pinggang: [(0, 655), (<bongkok>, 890), (<tegak>, 655)] (contoh taichi_patch_padang.py)
 #   berdiri + bongkok + duduk dalam satu klip: satu entri tiap kumpulan caption + RAIL side="right" + hide (contoh toilet_portable.py)
 #   duduk bersila, produk paras dada masa mula: [(0, 1080), (<produk turun>, 655)] + HOOK y=1360 + RAIL side="right" (contoh powerbank_gojodoq.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
@@ -92,6 +93,9 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="01 · PELEKAT", title="Terus *tampal*", items=[("Berpelekat", <t>), ("Tampal kat lubang air", <t>)]),
     # dict(kind="check", start=, end=, kicker="02 · TAPIS", title="Takkan *masuk*", items=[("Benang", <t>), ("Rambut", <t>), ("Takkan masuk lubang air", <t>)]),
     # dict(kind="check", start=, end=, kicker="03 · CARA GUNA", title="Tampal *saja*", items=[("Buka pelekat", <t>), ("Tampal saja", <t>)]),
+    # Patch herba (contoh projects/taichi_patch_padang.py) – hanya bila disebut:
+    # dict(kind="check", start=, end=, kicker="01 · HERBA", title="Pelekat *herba*", items=[("Pelekat herba", <t>), ("Bau pun herba", <t>)]),
+    # dict(kind="check", start=, end=, kicker="07 · LELAKI", title="Rasa *lemah*?", items=[("Terutama kaum lelaki", <t>), ("Yang dah rasa lemah", <t>)]),
     # Atau kad "SELAMAT" bila tiada perbandingan tapi disebut "tanpa X" (contoh projects/pelekat_tikus.py)
     # dict(kind="check", start=, end=, kicker="SELAMAT", title="Tanpa *racun*", items=[("Tanpa bahan kimia", <t>), ("Tanpa racun", <t>)]),
     # dict(kind="vs", start=, end=, kicker="ZAMAN SEKARANG", old="<lama>", new="<produk>", new_at=<bila nama produk disebut>),
