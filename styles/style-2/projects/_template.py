@@ -15,6 +15,10 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 # VOICE_BOOST = [(15.22, 16.06, 10)]  # masa ASAL: kuatkan perkataan yang disebut perlahan (dB) – contoh projects/wire_rope.py
 #   Pembuka aksi (jag tumbang, contoh projects/jag_tyeso.py): dB negatif membisukan hentakan + "ah", aksi kekal:
 #   VOICE_BOOST = [(0.0, 1.60, -80)] + EXTRA_SFX = [(<masa hentakan, selepas potong>, "pop", 0.5)]
+# Mod TANPA SUARA (unboxing / tangan sahaja, suara tak jelas – contoh projects/trimmer_kemei.py): potong ikut gambar guna REMOVE,
+#   teks ikut apa yang NAMPAK sahaja; CAPTION_Y = 1325 + HOOK x=230, y=1225; kad MODEL → DESIGN → DAPAT SEKALI → AKSESORI → CTA
+#   MIN_SILENCE = 999    # jangan potong ikut senyap
+#   AUDIO_END = 0.0      # bisu semua suara asal
 # DENOISE = True      # buang bunyi latar, kekalkan suara utama sahaja
 
 # --- overlay (build.py), masa ikut video SELEPAS dipotong (transkripsi cut.wav dari --cut-audio)
