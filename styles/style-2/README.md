@@ -22,7 +22,7 @@ Contoh yang diluluskan: `projects/boxer.py` (review boxer lelaki). Templat: `pro
 - **Potong senyap** > 0.3 s (PAD 0.15, jeda tinggal ~0.3 s supaya sambungan tak terputus); bahagian dalam `REMOVE` (aaa / emm / okay / ulangan / gagap) dibuang.
 - **Punch-in** 1.07 pada setiap jump cut (selang-seli, kepala tak terpotong).
 - **Suara utama sahaja**: bunyi latar dibuang (highpass + RNNoise + lowpass), suara −14 LUFS.
-- **Video gelap dicerahkan** (purata luma < 105 → `hyperframes media-treatment`).
+- **Video gelap dicerahkan** (purata luma bahagian yang tinggal selepas potong < 105 → `hyperframes media-treatment`).
 - **Sound effect**: pop (pil/ikon/chip), whoosh (kad masuk), click (✓, pangkah), sparkle (nama produk), ping (butang CTA).
 
 ## Aliran kerja
@@ -50,4 +50,9 @@ Gambar frame draf → preview video draf → render akhir selepas diluluskan.
 - **Cover duduk bersila di lantai, produk panjang di paras pinggang** → kotak cover di lantai bawah produk dengan `--y 1340` (contoh `projects/stand_roller.py`).
 - **"aa" melekat pada perkataan seterusnya** ("aa nak letak") → buang "aa" sahaja, "nak" kekal penuh; uji sambungan dengan transkripsi (contoh `projects/stand_roller.py`).
 - **Patch / koyok, duduk di meja, produk dipegang bawah dagu**: kapsyen `CAPTION_Y = 1330`, hook y=1470, kapsyen CTA di bawah butang; kad Dapat 1 pack → Cara pakai → Buka → Waktu → Jimat → Sesuai; cover `--y 1340` atas meja, bawah pek (contoh `projects/taichi_patch_5pack.py`).
+- **Balang / bekas simpanan, duduk bersila, balang dipegang bawah dagu**: kapsyen `CAPTION_Y = 1330`, hook y=1470, kapsyen CTA di bawah butang, `RAIL side="right"`; kad Simpan → Kedap udara → Kerepik → Jernih; cover `--y 640` di dada, tiga balang nampak (contoh `projects/balang_3_beradik.py`).
 - **Frame / bingkai gambar, produk lebar di dada–pinggang, muka di kiri**: kapsyen `CAPTION_Y = 1325`, hook y=1225, rel `side="right"`; kad Letak → Senang dilihat → Magnet → Buka & tutup → Tukar isi → Harga; cover `--y 1350` di kaki (contoh `projects/magnetic_frame.py`).
+- **Boxer / seluar bercorak, duduk bersila & bentang produk**: kad Getah pinggang (*steady*) → Selesa (tak ketat, tak longgar) → Corak (`vs`: Boxer biasa → Corak lain) → Kain (*lembut*); `CAPTION_YS` ikut dagu, hook y=1500 bawah produk, rel `side="right"`, kapsyen CTA `"below"`; cover `--y 1450`, 3 pil (contoh `projects/boxer_corak.py`).
+- **"Ui" sebelum sapaan** ("Ui geng") → buang "ui" sahaja, "geng" kekal dan disatukan dengan kapsyen ayat pertama (contoh `projects/boxer_corak.py`).
+- **Patch herba, berdiri di padang** (contoh `projects/taichi_patch_padang.py`): kad tambahan `HERBA` · Pelekat *herba* dan `LELAKI` · Rasa *lemah*? (hanya bila disebut); kapsyen turun sementara dengan `CAPTION_YS` bila badan membongkok tunjuk pinggang; kapsyen panjang dipecahkan bila sama paras dengan label rel; cover `--y 560` di dada, atas pek.
+- **Rakaman berangin**: tapis rumble dahulu (highpass + RNNoise + highpass 180 Hz) sebelum cari titik potong, dan transkripsi setiap bunyi pendek berasingan – "okey" pendek mudah terlepas (contoh `projects/taichi_patch_padang.py`).
