@@ -1,5 +1,6 @@
 # Toilet portable (Drive 1noZq3jfPwBwi6BnypwPS56XKUmuTbcB9)
 # Produk sama pernah: style-1 toilet.py / toilet_v2.py, style-3 potty.py / tandas.py, style-4 portable_toilet.py / portable_toilet_baldi.py
+# Cover: make_cover.py raw_blur.mp4 20.6 cover.png --style 2 --kicker "ada baldi · tempat tisu" --title "Portable *toilet*" --pills "Orang tua,Sakit lutut,Sangat kuat" --y 1450
 # RAW = raw_blur.mp4: plat kereta hitam & putih di latar dikaburkan (jejak ikut bingkai, masa ASAL 7.0-8.6, 10.05-11.7, 28.6-30.2; plat putih tepi kiri 11.1-11.65)
 REMOVE = [
     (0.0, 4.20),     # "ya, tu, haa" sebelum "Portable toilet"
