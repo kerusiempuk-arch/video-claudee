@@ -1,4 +1,5 @@
 # Pelekat Bismillah (Drive 1aLWc4fMKowhpCgn3UIqVSBaAQJB_KpLr)
+# Cover: make_cover.py raw.mp4 17.8 --style 2 --kicker "kereta · rumah" --title "Pelekat *Bismillah*" --pills "Cermin belakang,Dinding rumah,Mana-mana tempat" --y 1300
 REMOVE = [
     (0.0, 1.13),     # bunyi latar sebelum "Pelekat"
     (4.80, 5.54),    # "ok" + "a" sebelum "sesuai"
