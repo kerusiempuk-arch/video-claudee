@@ -22,6 +22,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 # CAPTION_Y_CTA = 655 # muka rendah dalam bingkai (dagu ~700–840): CAPTION_Y = 870 (atau 760 bila dagu ~700, drain_double_bowl.py), caption naik ke 655 masa CTA (contoh jaring_tingkap.py); dagu sampai ~910 → 900 + HOOK y=1330 (soldering_iron.py)
 # CAPTION_Y_CTA = "below"  # caption masa CTA di bawah butang kuning (tak tutup muka) – contoh drain_double_bowl2.py
 # CAPTION_YS = [(0, 655), (2.92, 930)]  # kamera naik turun: [(mula, y), ...] letak bawah dagu ikut masa (contoh drain_double_bowl2.py)
+#   berdiri + bongkok + duduk dalam satu klip: satu entri tiap kumpulan caption + RAIL side="right" + hide (contoh toilet_portable.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
 CAPTIONS = [  # (tamat_kumpulan, [(perkataan, mula, gaya)]) — gaya "" / "box" (kotak putih) / "serif" (serif italik). Max ~4 perkataan
@@ -79,6 +80,7 @@ CARDS = [
     # dict(kind="icon", start=, end=, kicker="04 · SELAMAT", title="Lagi *selamat*", icon="shield"),
     # Tengah video (pilihan): kad "check" untuk barang yang dapat bersama produk, cth (projects/colgate.py)
     # dict(kind="check", start=, end=, kicker="02 · DAPAT SEKALI", title="Bonus *berus gigi*", items=[("Ubat gigi Colgate", <t>), ("Berus gigi", <t>)]),
+    # Portable toilet (contoh projects/toilet_portable.py): CARA GUNA → SESUAI "Untuk *siapa*" → BALDI → TANPA BALDI → KUAT; CTA mula pada "ada tempat tisu"
     # Tahap disebut satu-satu (contoh projects/soldering_iron.py): satu kad, tanda tiap warna + tahap bila disebut
     # dict(kind="check", start=, end=, kicker="03 · 3 TAHAP", title="Tahap *kepanasan*", items=[("Hijau – low", <t>), ("Biru – medium", <t>), ("Merah – high", <t>)]),
     # Isi set > 3 barang (contoh projects/soldering_iron.py): pecah dua kad, "SATU SET" (barang) lepas tu "SIMPAN" (manual, kotak, tersusun)

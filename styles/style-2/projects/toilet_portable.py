@@ -2,6 +2,8 @@
 # Produk sama pernah: style-1 toilet.py / toilet_v2.py, style-3 potty.py / tandas.py, style-4 portable_toilet.py / portable_toilet_baldi.py
 # Cover: make_cover.py raw_blur.mp4 20.6 cover.png --style 2 --kicker "ada baldi · tempat tisu" --title "Portable *toilet*" --pills "Orang tua,Sakit lutut,Sangat kuat" --y 1450
 # RAW = raw_blur.mp4: plat kereta hitam & putih di latar dikaburkan (jejak ikut bingkai, masa ASAL 7.0-8.6, 10.05-11.7, 28.6-30.2; plat putih tepi kiri 11.1-11.65)
+# Plat (skrip umum): track-plate.py raw.mp4 raw_blur.mp4 --ref 8.2 --at 352,637 --auto 7.1,8.6 --auto 28.75,30.2,361,737 --keys "7.02,393,725;7.1,393,736"
+#   --keys "28.63,372,730;28.75,361,737" --keys "10.05,519,548;10.2,534,573;10.3,544,588;10.5,556,620;10.7,565,655;10.9,579,680;11.1,597,705;11.2,612,715;11.4,624,733;11.7,622,745" --fixed 11.1,11.65,8,779,60,46
 REMOVE = [
     (0.0, 4.20),     # "ya, tu, haa" sebelum "Portable toilet"
     (5.36, 5.97),    # "aa"
