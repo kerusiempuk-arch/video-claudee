@@ -30,4 +30,4 @@ HEADS = [
 IMAGES = []  # tiada gambar listing dihantar
 # CTA pada "nak simpan, boleh lipat" → ~3 s ("berminat, klik beg kuning" sahaja < 2 s)
 CTA = dict(start=23.1, text="Beli di beg kuning")
-# Selepas build.py: bash styles/style-3/scripts/boost-start.sh work/scaffolding3 1.00 0.86 0.98 1.5   ("S" pada "Scaffolding" tenggelam oleh denoise)
+# Selepas build.py: bash styles/style-3/scripts/boost-start.sh work/scaffolding3 1.00 0.86 0.98 0.8   ("S" pada "Scaffolding" tenggelam oleh denoise)
