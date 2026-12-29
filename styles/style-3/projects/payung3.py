@@ -2,7 +2,7 @@
 # Plat kereta di latar (perak 0–2.8 s, biru 1.5–7 s & 43–47.5 s) dikaburkan dulu:
 #   python -I styles/style-3/projects/payung3_tools/blur_plate_tm.py work/payung3/raw.mp4 work/payung3/rawb.mp4 work/payung3/tm.log 1.4,322,939,33,12,0,2.36
 # Bina: python3 -I styles/style-3/build.py work/payung3/rawb.mp4 styles/style-3/projects/payung3.py work/payung3/hf
-#   lepas tu: bash styles/style-3/projects/payung3_tools/naik_tajuk.sh work/payung3/hf
+#   lepas tu: bash styles/style-3/projects/payung3_tools/naik_tajuk.sh work/payung3/hf   (tajuk 9 &10 naik + pudar suara hujung 0.4 → 0.05 s)
 
 REMOVE = [
     (0.00, 0.48),    # bunyi sebelum "musim hujan"
@@ -12,13 +12,13 @@ REMOVE = [
     (26.86, 28.60),  # "aa" selepas "kita ikat aja"
     (46.20, 46.82),  # "klik beg" pertama (diulang)
 ]
-SRC_END = 47.50      # "…klik beg kuning" habis
-TAIL = 0.1
+SRC_END = 47.64      # "…klik beg kuning" habis 47.50 + ruang supaya pudar suara tak kena "kuning" (owner: "beg kuning terputus")
+TAIL = 0.14
 
 # Kepala di atas frame (y ~10–30 %) → tajuk di BAWAH (sama macam projects/payung.py).
 POSITION = "bottom"
 
-END = 38.00
+END = 38.14
 HEADS = [
     dict(start=0.0, end=4.38, kicker="Musim hujan", title="Sangat sesuai.",
          pills=[(2.95, "Payung macam ni")]),
