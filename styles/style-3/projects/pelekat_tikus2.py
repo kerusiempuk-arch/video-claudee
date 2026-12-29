@@ -29,7 +29,7 @@ HEADS = [
 ]
 IMAGES = [   # gambar listing (assets/products/pelekat_tikus); tiada kad masa gam ditunjuk depan kamera
     dict(src="assets/products/pelekat_tikus/listing/9_pek_produk.jpg", start=3.3, end=4.7),   # "ini pelekat dia"
-    dict(src="assets/products/pelekat_tikus/crop/tikus_melekat.jpg", start=8.8, end=10.2),    # "dia akan melekat"
+    dict(src="assets/products/pelekat_tikus/crop/getah.jpg", start=8.8, end=10.2),            # "dia akan melekat" (owner: getah, bukan gambar tikus)
     dict(src="assets/products/pelekat_tikus/crop/10pcs.jpg", start=11.4, end=12.8),           # "sepuluh pieces"
 ]
 CTA = dict(start=22.87, text="Beli di beg kuning", y=960)
