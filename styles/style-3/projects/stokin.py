@@ -30,3 +30,5 @@ IMAGES = [  # gambar listing owner (assets/products/stokin/crop di main); teks y
     dict(src="work/stokin/img/putih_santai.jpg", start=10.1, end=11.45),  # "santai" → putih dipakai, cawan kopi
 ]
 CTA = dict(start=13.62, y=1420, text="Beli di beg kuning")   # mula pada "beli baru" — "berminat" 14.5 terlalu lewat (CTA < 2 s)
+# Cover: python3 -I tools/cover/make_cover.py work/stokin/raw_blur.mp4 15.2 work/stokin/cover.png --style 3 --title "Stokin." \
+#   --kicker "Harga tak masuk akal" --pills "Anak sekolah,Jalan-jalan,Santai" --pos bottom --y 1480   (teks bawah stokin)
