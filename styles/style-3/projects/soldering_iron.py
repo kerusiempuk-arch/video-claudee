@@ -41,5 +41,9 @@ HEADS = [
     dict(start=38.58, end=41.34, kicker="Lampu merah · high", title="Paling panas."),
     dict(start=41.34, end=45.36, kicker="Senang guna", title="Semua lengkap."),
 ]
-IMAGES = []           # tiada gambar listing dari owner (setakat ni)
+IMAGES = [            # listing owner; hanya yang sepadan dengan apa disebut
+    dict(src="assets/products/soldering_iron_tanpa_wayar/crop/pemegang_muncung.jpg", start=2.3, end=3.7),   # nama produk
+    dict(src="assets/products/soldering_iron_tanpa_wayar/crop/set_kotak.jpg", start=18.7, end=20.1),        # "dalam satu kotak ni"
+    dict(src="assets/products/soldering_iron_tanpa_wayar/crop/stand.jpg", start=25.4, end=26.85),           # "stand dia" (footage: meja kosong)
+]
 CTA = dict(start=45.36, text="Beli di beg kuning")   # mula pada "harga pun sangat murah"
