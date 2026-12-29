@@ -27,7 +27,11 @@ HEADS = [
     dict(start=18.0, end=20.31, kicker="Letak di", title="Laluan tikus."),
     dict(start=20.31, end=22.87, kicker="Dia datang", title="Terus melekat.", pills=[(21.06, "Dia pijak")]),
 ]
-IMAGES = []   # tiada gambar listing dihantar
+IMAGES = [   # gambar listing (assets/products/pelekat_tikus); tiada kad masa gam ditunjuk depan kamera
+    dict(src="assets/products/pelekat_tikus/listing/9_pek_produk.jpg", start=3.3, end=4.7),   # "ini pelekat dia"
+    dict(src="assets/products/pelekat_tikus/crop/tikus_melekat.jpg", start=8.8, end=10.2),    # "dia akan melekat"
+    dict(src="assets/products/pelekat_tikus/crop/10pcs.jpg", start=11.4, end=12.8),           # "sepuluh pieces"
+]
 CTA = dict(start=22.87, text="Beli di beg kuning", y=960)
 # POST: python3 -I styles/style-3/projects/pelekat_tikus2.py work/v1/hf     (tajuk 2 ke y 1330 bawah pek; tajuk 7–9 ke paras dada y 640)
 if __name__ == "__main__":
