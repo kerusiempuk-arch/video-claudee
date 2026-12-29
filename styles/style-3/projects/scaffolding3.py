@@ -27,7 +27,11 @@ HEADS = [
          pills=[(18.7, "Senang angkat"), (19.9, "Bawa ke mana-mana")]),
     dict(start=21.3, end=23.1, kicker="Sekiranya", title="Dah siap."),
 ]
-IMAGES = []  # tiada gambar listing dihantar
+IMAGES = [  # gambar listing owner, disimpan dalam repo (assets/products/scaffolding/README.md)
+    dict(src="assets/products/scaffolding/p5.jpg", start=3.5, end=4.9),     # cara lipat pada "boleh lipat"
+    dict(src="assets/products/scaffolding/p4t.jpg", start=11.85, end=13.25), # cat dinding pada "mengecat"
+    dict(src="assets/products/scaffolding/p7.jpg", start=16.2, end=17.6),   # 4 aras pada "dia ada level dia"
+]
 # CTA pada "nak simpan, boleh lipat" → ~3 s ("berminat, klik beg kuning" sahaja < 2 s)
 CTA = dict(start=23.1, text="Beli di beg kuning")
 # Selepas build.py: bash styles/style-3/scripts/boost-start.sh work/scaffolding3 1.00 0.86 0.98 0.8   ("S" pada "Scaffolding" tenggelam oleh denoise)
