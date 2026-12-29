@@ -9,7 +9,7 @@ REMOVE = [
     (10.46, 10.98),  # "okay"
     (14.55, 15.76),  # "okay" + jeda
     (19.17, 20.06),  # "okay"
-    (21.10, 23.24),  # "dia sangat…" ayat tak habis, disebut semula
+    (21.10, 23.79),  # "dia sangat… susah" ayat tak habis, disebut semula
     (25.47, 25.90),  # "okay"
     (26.76, 27.84),  # jeda "dengan … aluminium"
 ]
@@ -19,7 +19,7 @@ TAIL = 0.1
 # Kepala di atas frame → tajuk, CTA & gradien di BAWAH.
 POSITION = "bottom"
 
-END = 21.54
+END = 20.99
 HEADS = [
     dict(start=0.0, end=2.62, kicker="Nak simpan lauk", title="Foil bag.", pills=[(0.9, "Aluminium foil")]),
     dict(start=2.62, end=7.84, kicker="Contoh", title="Satu bag.",
@@ -27,8 +27,8 @@ HEADS = [
     dict(start=7.84, end=12.0, kicker="Makanan", title="Lebih bersih.",
          pills=[(8.22, "Bag berlainan"), (10.55, "Lebih selamat")]),
     dict(start=12.0, end=14.74, kicker="Bukaan dia", title="Ada zip."),
-    dict(start=14.74, end=18.05, kicker="Nak buka", title="Senang."),
-    # 15.8–18.0 "dia susah nak …" — perkataan akhir tak jelas (bocor?), tunggu owner sahkan sebelum jadi pil
+    dict(start=14.74, end=17.50, kicker="Nak buka", title="Senang."),
+    # 15.8–17.5 "dia susah nak …" — perkataan akhir tak jelas (bocor?), tunggu owner sahkan sebelum jadi pil
 ]
 IMAGES = []          # tiada gambar listing dari owner
-CTA = dict(start=18.05, text="Beli di beg kuning")
+CTA = dict(start=17.50, text="Beli di beg kuning")
