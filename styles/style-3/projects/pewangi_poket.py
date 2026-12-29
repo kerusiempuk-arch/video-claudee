@@ -34,4 +34,4 @@ IMAGES = [  # gambar listing owner (guna semula dari Style 1)
     dict(src="styles/style-1/projects/pewangi_poket_assets/rose_blossom.jpg", start=11.60, end=13.00),  # lencana "30 days"
 ]
 CTA = dict(start=28.44, text="Beli di beg kuning", y=1400)
-# Cover: make_cover.py <raw> 40.8 cover.png --style 3 --title "Pewangi Poket." --kicker "Perisa · Tahan 30 hari" --pills "Dalam kereta,Bilik tidur,Menyegarkan" --pos bottom --y 1500
+# Cover: make_cover.py <raw> 40.8 cover.png --style 3 --title "Pewangi Poket." --kicker "Pelbagai perisa · Tahan 30 hari" --pills "Dalam kereta,Bilik tidur,Menyegarkan" --pos bottom --y 1500
