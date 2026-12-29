@@ -21,4 +21,7 @@ HEADS = [
     {"start": 6.10, "end": 9.75, "kicker": "Nampak lagi", "title": "Menarik.",
      "pills": [(7.38, "Lagi bergaya"), (8.25, "Lagi garang")]},
 ]
+# Kad kereta di atas teks (tajuk di dada y 740), pada "pada kenderaan".
+IMG_TOP = 230
+IMAGES = [{"src": "assets/products/sticker_jimny/crop/kereta.jpg", "start": 4.60, "end": 6.05}]
 CTA = {"start": 9.75, "y": 780}
