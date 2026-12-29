@@ -22,3 +22,4 @@ HEADS = [
 ]
 IMAGES = []
 CTA = dict(start=23.0, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/flask/raw.mp4 22.0 work/flask/cover.png --style 3 --title "Jag Tyeso." --kicker "2,500 ml · Tak tumpah" --pills "Panas 12 jam,Sejuk 24 jam,Boleh berpusing" --pos bottom --y 1500
