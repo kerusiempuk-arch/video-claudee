@@ -20,5 +20,8 @@ HEADS = [
     dict(start=12.18, end=16.18, kicker="Pakai ini", title="Tak masuk rumah.", pills=[(12.68, "Serangga"), (13.25, "Nyamuk")]),
     dict(start=16.18, end=17.56, kicker="Harga", title="Sangat murah."),
 ]
-IMAGES = []   # tiada gambar listing dari owner
+IMAGES = [  # listing owner; kad ~1.4 s
+    dict(src="assets/products/jaring_tingkap/crop/gunting.jpg", start=2.95, end=4.35),            # 2/7 pada "DIY sendiri"
+    dict(src="assets/products/jaring_tingkap/crop/nyamuk_tak_masuk.jpg", start=13.2, end=14.6),   # 4/7 pada "serangga, nyamuk"
+]
 CTA = dict(start=17.56, text="Beli di beg kuning")   # pada "berminat" → 2.9 s
