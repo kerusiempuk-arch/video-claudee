@@ -34,6 +34,8 @@ IMAGES = [   # gambar listing (assets/products/pelekat_tikus); tiada kad masa ga
 ]
 CTA = dict(start=22.87, text="Beli di beg kuning", y=960)
 # POST: python3 -I styles/style-3/projects/pelekat_tikus2.py work/v1/hf     (tajuk 2 ke y 1330 bawah pek; tajuk 7–9 ke paras dada y 640)
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 38.1 work/v1/cover.png --style 3 --title "Pelekat Tikus." \
+#   --kicker "Satu pek · 10 pieces" --pills "Bergetah,Sangat kuat,Letak di laluan tikus" --pos bottom --y 1300
 if __name__ == "__main__":
     import glob, sys
     for n, y in {1: 1330, 6: 640, 7: 640, 8: 640}.items():
