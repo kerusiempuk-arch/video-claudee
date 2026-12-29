@@ -30,3 +30,5 @@ IMAGES = [  # listing owner, disimpan dalam assets/products/seluar_trek_sekolah/
     dict(src="assets/products/seluar_trek_sekolah/crop/dua_saiz.jpg", start=20.06, end=21.46),          # "pelbagai saiz"
 ]
 CTA = dict(start=21.46, text="Beli di beg kuning")
+# Cover: raw t 29.0 dicerahkan (curves 0.12→0.2, 0.5→0.6) → tools/cover/make_cover.py … --style 3 --title "Seluar Trek." \
+#   --kicker "Pakai sekolah · Kain tebal" --pills "Poket zip,Ada tali,Pelbagai saiz" --pos bottom --y 1540
