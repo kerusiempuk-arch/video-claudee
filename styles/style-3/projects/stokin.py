@@ -24,5 +24,9 @@ HEADS = [
          pills=[(8.32, "Anak sekolah"), (9.26, "Jalan-jalan"), (10.24, "Santai")]),
     dict(start=12.05, end=13.62, kicker="Tak nak basuh?", title="Buang saja."),
 ]
-IMAGES = []          # tiada gambar listing dihantar; stokin jelas dalam footage
+IMAGES = [  # gambar listing owner (assets/products/stokin/crop di main); teks yang tak disebut dipotong
+    dict(src="work/stokin/img/warna.jpg", start=1.72, end=3.05),          # "stokin, harga tak masuk akal" → 6 warna
+    dict(src="work/stokin/img/hitam_pakai.jpg", start=8.0, end=9.3),      # "untuk anak sekolah" → hitam dipakai
+    dict(src="work/stokin/img/putih_santai.jpg", start=10.1, end=11.45),  # "santai" → putih dipakai, cawan kopi
+]
 CTA = dict(start=13.62, y=1420, text="Beli di beg kuning")   # mula pada "beli baru" — "berminat" 14.5 terlalu lewat (CTA < 2 s)
