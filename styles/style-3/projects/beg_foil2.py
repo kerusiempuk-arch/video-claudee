@@ -27,8 +27,11 @@ HEADS = [
     dict(start=7.84, end=12.0, kicker="Makanan", title="Lebih bersih.",
          pills=[(8.22, "Bag berlainan"), (10.55, "Lebih selamat")]),
     dict(start=12.0, end=14.74, kicker="Bukaan dia", title="Ada zip."),
-    dict(start=14.74, end=17.50, kicker="Nak buka", title="Senang."),
-    # 15.8–17.5 "dia susah nak …" — perkataan akhir tak jelas (bocor?), tunggu owner sahkan sebelum jadi pil
+    dict(start=14.74, end=17.50, kicker="Nak buka", title="Senang.",
+         pills=[(15.95, "Susah nak bocor")]),   # "bocor" disahkan owner
 ]
-IMAGES = []          # tiada gambar listing dari owner
+IMAGES = []          # owner: tanpa gambar
 CTA = dict(start=17.50, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/vid/raw.mp4 29.1 work/vid/cover.png --style 3 --title "Foil Bag." \
+#   --kicker "Simpan lauk · Ada zip" --pills "Lebih bersih,Senang buka,Susah nak bocor" --pos bottom --y 1400
+#   (beg dipegang di pinggang → teks di BAWAH beg supaya kedua-dua beg nampak penuh)
