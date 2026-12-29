@@ -23,5 +23,11 @@ HEADS = [
     dict(start=9.24, end=11.94, kicker="Masukkan", title="Kabel pengecas.", pills=[(10.50, "Sebelah bawah sahaja")]),
     dict(start=11.94, end=14.42, kicker="Siap ada", title="Butang.", pills=[(13.0, "Sangat murah")]),
 ]
-IMAGES = []   # tiada gambar listing diberi
+# Gambar listing owner: 9 asal (p1–p9) + potongan (_crop) dalam beg_telefon_assets/ — disimpan untuk video akan datang (owner).
+_A = "styles/style-3/projects/beg_telefon_assets/"
+IMAGES = [
+    dict(src=_A + "p4_hujan_motor_crop.jpg", start=3.80, end=5.20),   # "naik motor, jalan-jalan"; tajuk + jalur Face ID/Scan (tak disebut) dibuang
+    dict(src=_A + "p8_cas_crop.jpg", start=7.70, end=9.10),           # "nak cas, tak payah buka"; tamat sebelum demo tunjuk lubang bawah
+    dict(src=_A + "p8_butang_crop.jpg", start=12.45, end=13.85),      # "siap ada butang"
+]
 CTA = dict(start=14.42, y=1390, text="Beli di beg kuning")
