@@ -33,3 +33,5 @@ HEADS = [
 IMAGES = []          # tiada gambar listing dihantar; footage sendiri tunjuk semua ciri
 # CTA mula pada "harga… berbaloi" (footage tamat terus selepas "beg kuning") → butang ~2.7 s
 CTA = dict(start=25.85, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/tandas2/raw.mp4 35.2 work/tandas2/cover.png --style 3 --title "Portable Toilet." \
+#   --kicker "Senang dibawa · Ada baldi" --pills "Tempat tangan,Tempat sandar,Tempat tisu" --pos bottom --y 1450   # teks bawah produk
