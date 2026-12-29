@@ -1,4 +1,5 @@
 # Soldering Iron tanpa wayar (USB, 3 tahap) (Drive 1qL3IFZFmfWTyyOp98ypYFbnzcD1rLuo1)
+# Cover: python3 -I tools/cover/make_cover.py work/soldering_iron3/raw.mp4 92.9 work/soldering_iron3/cover.png --style 3 --title "Soldering Iron." --kicker "Tanpa wayar · Portable" --pills "3 tahap panas,Satu set lengkap" --pos bottom --y 1370
 # Bina: python3 -I styles/style-3/build.py work/soldering_iron3/raw.mp4 styles/style-3/projects/soldering_iron.py work/soldering_iron3/hf
 # Produk sama (video lain) : styles/style-1/projects/soldering_iron_v2.py
 REMOVE = [
