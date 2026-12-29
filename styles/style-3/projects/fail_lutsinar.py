@@ -26,3 +26,5 @@ IMAGES = [  # listing owner, disimpan dalam assets/products/fail_lutsinar/ (logo
     dict(src="assets/products/fail_lutsinar/crop/l.jpg", start=5.95, end=7.35),       # "letak dokumen"
 ]
 CTA = dict(start=14.96, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/new/raw.mp4 24.4 work/new/cover.png --style 3 --title "Fail Lutsinar." \
+#   --kicker "Jernih · 24 pcs" --pills "Tebal,Susah nak koyak,Letak dokumen" --pos bottom --y 1420
