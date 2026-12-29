@@ -23,8 +23,8 @@ HEADS = [
          pills=[(4.50, "Camping"), (5.15, "Dalam kemah"), (5.97, "Ruang tamu")]),
     dict(start=7.87, end=11.00, kicker="Ada pelbagai", title="Perisa."),
     dict(start=11.00, end=13.20, kicker="Ketahanan dia", big=[(11.30, "30 hari")], sub="sangat lama."),
-    dict(start=13.20, end=20.28, kicker="Perisa dia", title="Semua ada.",   # paket kuning tulis "lemon tangy delight", dia sebut "orange"
-         pills=[(14.10, "Orange"), (14.70, "Rose"), (15.55, "Sea Breeze"), (16.72, "Berry Rush"), (18.30, "Jasmine Floral Delight")]),
+    dict(start=13.20, end=20.28, kicker="Perisa dia", title="Semua ada.",   # dia sebut "orange", paket tulis "lemon tangy delight" → owner pilih "Lemon"
+         pills=[(14.10, "Lemon"), (14.70, "Rose"), (15.55, "Sea Breeze"), (16.72, "Berry Rush"), (18.30, "Jasmine Floral Delight")]),
     dict(start=20.28, end=22.65, kicker="Boleh pilih", title="Ikut selera.", pills=[(21.20, "Masing-masing")]),
     dict(start=22.65, end=25.95, kicker="Benda simple", title="Masuk poket.", pills=[(24.45, "Sambil jalan")]),
     dict(start=25.95, end=28.44, kicker="Hirup bau", title="Nyaman.", pills=[(27.00, "Menyegarkan")]),
@@ -34,3 +34,4 @@ IMAGES = [  # gambar listing owner (guna semula dari Style 1)
     dict(src="styles/style-1/projects/pewangi_poket_assets/rose_blossom.jpg", start=11.60, end=13.00),  # lencana "30 days"
 ]
 CTA = dict(start=28.44, text="Beli di beg kuning", y=1400)
+# Cover: make_cover.py <raw> 40.8 cover.png --style 3 --title "Pewangi Poket." --kicker "Perisa · Tahan 30 hari" --pills "Dalam kereta,Bilik tidur,Menyegarkan" --pos bottom --y 1500
