@@ -14,12 +14,15 @@ TAIL = 0.1
 POSITION = "bottom"  # muka di y ~8–33 % → tajuk di bawah
 END = 19.33
 HEADS = [
-    dict(start=0.0, end=2.26, kicker="Tengok ni", title="Sangat banyak."),
+    dict(start=0.0, end=2.26, kicker="Tengok ni", title="Sangat banyak.", pills=[(0.80, "24 pcs")]),  # 24 pcs: dari listing
     dict(start=2.26, end=4.67, kicker="Warna", title="Lutsinar.", pills=[(3.11, "Jernih")]),
     dict(start=4.67, end=10.12, kicker="Boleh letak", title="Dokumen.",
          pills=[(5.02, "Kertas nota"), (7.32, "Sangat sesuai"), (8.70, "Sijil pun boleh")]),
     dict(start=10.12, end=13.52, kicker="Plastik dia", title="Sangat kuat.", pills=[(11.97, "Tebal · Susah nak koyak")]),
     dict(start=13.52, end=14.96, kicker="Harga", title="Sangat murah."),
 ]
-IMAGES = []
+IMAGES = [  # listing owner, disimpan dalam assets/products/fail_lutsinar/ (logo kedai & label bentuk dipotong)
+    dict(src="assets/products/fail_lutsinar/crop/produk.jpg", start=2.95, end=4.35),  # "warna lutsinar, warna jernih"
+    dict(src="assets/products/fail_lutsinar/crop/l.jpg", start=5.95, end=7.35),       # "letak dokumen"
+]
 CTA = dict(start=14.96, text="Beli di beg kuning")
