@@ -34,3 +34,6 @@ IMAGES = [  # produk/drain_sink_double_bowl/crop (listing owner)
     dict(src="work/new/img/injap.jpg", start=18.25, end=19.65),   # "binatang berbisa tak masuk" → injap anti-bau, lipas tak lepas
 ]
 CTA = dict(start=31.5, text="Beli di beg kuning")   # "berminat, dapatkan di beg kuning ni"
+# Cover: python3 -I tools/cover/make_cover.py work/new/raw.mp4 39.7 work/new/cover.png --style 3 --title "Drain Sinki." \
+#   --kicker "Double bowl · Boleh laras" --pills "Anti bau,Anti serangga,Tabung jernih" --pos bottom --y 1330
+#   (drain dipegang paras pinggang, dua mangkuk nampak penuh → teks di bawah produk)
