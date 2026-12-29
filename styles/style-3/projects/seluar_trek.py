@@ -27,3 +27,5 @@ HEADS = [
 ]
 IMAGES = []  # tiada gambar listing dihantar
 CTA = dict(start=21.16, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/seluar_trek/raw.mp4 7.1 work/seluar_trek/cover.png --style 3 --title "Seluar Trek." \
+#   --kicker "Untuk anak sekolah" --pills "Poket berzip,Getah kuat,Kain tebal" --pos bottom --y 1380
