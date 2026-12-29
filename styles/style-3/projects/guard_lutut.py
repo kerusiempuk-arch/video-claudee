@@ -12,12 +12,12 @@ REMOVE = [
     (20.68, 21.00),  # "'kay" pendek sebelum "dia akan tegak"
     (22.46, 22.88),  # "okay" sebelum "dia tak lembik"
 ]
-SRC_END = 31.72       # sebelum pusing keluar frame
-TAIL = 0.1
+SRC_END = 32.02       # "beg kuning ni" habis 31.63; fade-out 0.4 s build.py mesti mula SELEPAS itu (owner: "beg kuning terputus")
+TAIL = 0.4            # elak hujung senyap dipotong semula ke 31.69
 POSITION = "bottom"   # kepala di atas frame hampir sepanjang video
 
 # --- overlay, masa ikut video SELEPAS dipotong
-END = 24.72
+END = 25.01
 HEADS = [
     dict(start=0.0, end=3.21, kicker="Tengok ni", title="Lurus sendiri.",
          pills=[(0.76, "Aku bengkok"), (1.6, "Terus lurus")]),
