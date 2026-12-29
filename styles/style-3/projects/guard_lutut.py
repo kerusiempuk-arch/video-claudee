@@ -35,3 +35,4 @@ IMAGES = [  # gambar listing owner (styles/style-1/projects/guard_lutut_assets/)
     dict(src="work/guard_lutut/img/jogging.jpg", start=20.2, end=21.6),  # masa sebut "lebih selesa"
 ]
 CTA = dict(start=22.13, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/guard_lutut/raw.mp4 30.7 work/guard_lutut/cover.png --style 3 --title "Guard Lutut." --kicker "Elastik · Tegak sendiri" --pills "Span tambahan,Tebal,Lebih selesa" --pos bottom --y 1240
