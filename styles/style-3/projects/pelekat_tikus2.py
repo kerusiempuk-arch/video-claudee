@@ -7,7 +7,7 @@ REMOVE = [
     (12.25, 13.36),  # "okey, tengok" (tergantung)
     (15.86, 16.05),  # "okey"
     (17.95, 21.39),  # tunduk letak pek + "aa"
-    (24.66, 25.10),  # "okey"
+    (24.66, 25.29),  # "okey"
     (30.12, 39.28),  # CTA pertama + ulangan (guna yang terakhir)
 ]
 SRC_END = 42.75
@@ -15,7 +15,7 @@ TAIL = 0.1
 # Berdiri: muka di atas, produk di tengah → tajuk di bawah (y 1240). Duduk buka papan gam: papan di bawah →
 # tajuk "Sangat kuat / Laluan tikus / Terus melekat" + CTA di paras dada (POST di bawah, jalan SELEPAS build).
 POSITION = "bottom"
-END = 26.27
+END = 26.08
 HEADS = [
     dict(start=0.0, end=3.2, kicker="Nak tangkap tikus", title="Susah."),
     dict(start=3.2, end=7.32, kicker="Penyelesaian", title="Pelekat tikus.", pills=[(5.6, "Letak di laluan dia")]),
@@ -24,11 +24,11 @@ HEADS = [
     dict(start=12.83, end=14.73, kicker="Kita tengok", title="Dalam dia."),
     dict(start=14.73, end=16.5, kicker="Buka ni", title="Bergetah."),
     dict(start=16.5, end=18.0, kicker="Getah dia", title="Sangat kuat."),
-    dict(start=18.0, end=20.5, kicker="Letak di", title="Laluan tikus."),
-    dict(start=20.5, end=23.06, kicker="Dia datang", title="Terus melekat.", pills=[(21.25, "Dia pijak")]),
+    dict(start=18.0, end=20.31, kicker="Letak di", title="Laluan tikus."),
+    dict(start=20.31, end=22.87, kicker="Dia datang", title="Terus melekat.", pills=[(21.06, "Dia pijak")]),
 ]
 IMAGES = []   # tiada gambar listing dihantar
-CTA = dict(start=23.06, text="Beli di beg kuning", y=960)
+CTA = dict(start=22.87, text="Beli di beg kuning", y=960)
 # POST: python3 -I styles/style-3/projects/pelekat_tikus2.py work/v1/hf     (tajuk 2 ke y 1330 bawah pek; tajuk 7–9 ke paras dada y 640)
 if __name__ == "__main__":
     import glob, sys
