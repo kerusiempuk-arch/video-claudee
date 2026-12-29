@@ -25,3 +25,4 @@ HEADS = [
 IMG_TOP = 190
 IMAGES = [{"src": "assets/products/sticker_jimny/crop/kereta.jpg", "start": 4.60, "end": 6.05}]
 CTA = {"start": 9.75, "y": 780}
+# Cover: make_cover.py --style 3, t 5.6, "Jimny 4Sport.", "Sticker · Geng Jimny", "Lagi menarik,Lagi bergaya,Lagi garang", --pos bottom --y 700
