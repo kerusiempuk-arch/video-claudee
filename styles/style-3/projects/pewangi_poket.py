@@ -31,3 +31,5 @@ IMAGES = [  # gambar listing owner (guna semula dari style-1/pewangi_poket)
     dict(src="styles/style-1/projects/pewangi_poket_assets/6_perisa.jpg", start=10.04, end=11.44),  # "pelbagai pilihan bau"
 ]
 CTA = dict(start=17.26, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/new/raw.mp4 20.6 work/new/cover.png --style 3 --title "Pewangi Poket." \
+#   --kicker "5 bau · Senang dibawa" --pills "Dalam kereta,Dalam poket,Bawa motor" --pos bottom --y 1180   # bawah tangan, 5 paket jelas
