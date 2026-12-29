@@ -43,3 +43,6 @@ IMAGES = [  # listing payung yang owner pernah hantar (styles/style-1/projects/p
     dict(src="work/payung3/img/cara.jpg", start=24.00, end=25.40),   # "nak buka senang, nak kemas pun senang" → Cara Penggunaan Payung
 ]
 CTA = dict(start=35.28, text="Beli di beg kuning")   # "Berminat dengan payung auto ni, klik beg kuning"
+# Cover: python3 -I tools/cover/make_cover.py work/payung3/rawb.mp4 35.4 work/payung3/cover.png --style 3 --title "Payung Auto." \
+#   --kicker "Ada cangkuk · Lipat sendiri" --pills "Hujan · Panas,Senang kemas,Pemegang selesa" --pos bottom --y 700
+#   (teks di dada, antara muka dan pemegang cangkuk di pinggang)
