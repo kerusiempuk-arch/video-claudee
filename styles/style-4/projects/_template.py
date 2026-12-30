@@ -87,6 +87,9 @@ LABEL_Y = 46          # pil mono kiri atas
 # kepala bergerak naik ke tajuk → tamatkan tajuk (dan pil label) awal / lewatkan tajuk seterusnya; kapsyen teruskan
 # produk putih/cerah besar (dada–pinggang) → CAPTION_Y≈1700 + mula panel awal kalau kapsyen jatuh atas putih
 # ada langit atas kepala, dada tertutup produk → HEAD_Y≈80, HOOK x=40 y=40, LABELS kosong
+# dinding kuning/hijau terang di belakang kepala + baju gelap → HEAD_Y≈1150 (dada), bukan atas kepala
+# sticker kecil / produk nipis di pinggang → CAPTION_Y≈1780 (bawah produk), CTA y≈975 photo_y≈665 photo_h≈235 (atas produk)
+# dinding kosong atas kepala di awal, kepala naik kemudian → HOOK x=40 y=40, tamat sebelum kepala sampai ke kad
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
 # duduk, produk di riba, ada ruang atas kepala → HEAD_Y≈165, CAPTION_Y≈1690 (bawah produk)
 # senarai perisa/warna → satu HEADLINES ✓ setiap item, TIADA kapsyen semasa senarai (ulang tajuk + kena produk)
@@ -113,6 +116,7 @@ CTA = dict(at=0.0, y=1150, kicker="<KICKER>", name=[G(("Nama", False)), G(("Prod
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
     # produk di riba tertutup teks → y≈600 (blok teks naik ke paras dada, bawah dagu; lalai 1090)
     # produk dipegang di pinggang → y≈1180 (teks turun, seluruh produk nampak)
+    # produk nipis di pinggang → points=[] + y≈940–1010 (teks atas produk, produk nampak penuh)
     # dict(at=, label="…", kicker="…", name=[G(("Nama", False)), G(("Produk", True))], points=[...]),
 ]
 # BLUR_SHIRT = dict(...)   # owner minta kabur tulisan baju → tools/blur_shirt.py (contoh: projects/set_tap.py)

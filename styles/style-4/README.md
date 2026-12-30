@@ -232,3 +232,9 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Mencangkung di kiri, ada ruang atas kepala, dinding jubin putih**: `HOOK x=410, y=50` (kanan atas), `HEAD_Y=165`, `SHADE = True`, `CAPTION_Y=1500`.
 2. **Kepala naik ke paras tajuk separuh ayat**: tamatkan tajuk + pil label sebelum itu, kapsyen sahaja, sambung label bila kepala turun (dua entri `LABELS`).
 3. **Butang CTA < 2 s + bunyi barang di hujung**: senyapkan salinan raw selepas perkataan terakhir (`raw_m.mp4`), `SRC_END` = hujung fail, `TAIL` = hujung fail − hujung suara. Jalankan `--plan` semula pada `raw_m.mp4` sebelum isi masa overlay (potongan auto boleh beranjak ~0.1 s).
+
+## Pelajaran (Sticker Bismillah 3D – `projects/sticker_bismillah_3d.py`)
+1. **Dinding kuning/hijau terang di belakang kepala**: kata hijau lime hilang di atasnya → tajuk di dada atas baju gelap `HEAD_Y≈1150`. Semak snapshot supaya tak kena produk bila ia diangkat.
+2. **Sticker kecil / produk nipis dipegang di pinggang**: kapsyen di bawah produk `CAPTION_Y≈1780`, blok CTA di atas produk (`y≈975`, `photo_y≈665`, `photo_h≈235`) supaya tulisan produk tak tertutup.
+3. **Dinding kosong atas kepala di awal, kepala naik kemudian**: kad hook bucu kiri atas `HOOK x=40, y=40`, ditamatkan sebelum kepala sampai ke kad. Kegunaan pertama masuk `sub`, seterusnya tajuk ✓.
+4. **Cover produk nipis di pinggang**: `points=[]` dan blok teks `y≈940–1010` (atas produk) supaya seluruh produk nampak.

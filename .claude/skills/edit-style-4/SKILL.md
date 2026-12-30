@@ -112,6 +112,10 @@ Then fill (all overlay times = CUT times):
 - Panel title must not repeat item 01: title = the result ("Boleh **cas.**"), items = the details (Tak payah buka / Kabel belah bawah / Ada seal).
 - Big white/bright product covering chest to waist → white captions unreadable on it: `CAPTION_Y≈1700` (below the product), and if a caption still lands on the white area start the navy panel earlier, on that sentence. Sky above the head → `HOOK x=40, y=40`, `HEAD_Y≈80`, no label pills.
 - "Okay" running straight into the next word ("okay, harga") → Whisper can place "okay" over the start of that word: test short clips with different start points + RMS (0.02 s steps) before cutting, then check the word is still in the cut transcript.
+- Bright yellow/green wall behind the head (lime words vanish on it) + dark shirt → headlines on the chest `HEAD_Y≈1150`, not above the head. Example `projects/sticker_bismillah_3d.py`.
+- Small sticker / thin product held at the waist → captions below it `CAPTION_Y≈1780`, CTA block above it (`CTA y≈975`, `photo_y≈665`, `photo_h≈235`), so the writing on the product is never covered.
+- Empty wall above the head at the start, head rising later → hook card in the top-left corner `HOOK x=40, y=40`, ended before the head reaches the card; first uses go in the hook `sub`, the next ones as ✓ headlines.
+- Cover for a thin product at the waist → `points=[]` (no bullet list) and text block `y≈940–1010`, just above the product, so the whole product shows.
 - A sentence repeated with a different ending ("Dia ada dua jenis. Dia lepe, dekatlah." / "…dia leper dan dia bunga.") → keep the complete take.
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf
