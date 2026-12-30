@@ -30,6 +30,8 @@ PUNCH_Y = 0.25        # tiada muka (tangan + produk) → 0.5
 # BRIGHTEN = dict(shadows=0.30, blacks=0.08)   # baju cerah (biru/putih) + tajuk di dada → cerahkan bahagian gelap sahaja, tajuk hijau kekal jelas
 # BRIGHTEN = dict(shadows=0.25, blacks=0.06)   # langit/baju dah cerah tapi YAVG ~100 → bahagian gelap sahaja (warna tak pudar)
 
+# BRIGHTEN = dict(exposure=0.32, shadows=0.12)  # gelap sedikit (YAVG ~100) + produk berwarna-warni → cerah, hitam kekal pekat
+
 # ---------- overlay – masa ikut video SELEPAS dipotong
 END = 0.0
 HEAD_Y = 105          # tajuk atas (di atas kepala; naikkan/turunkan ikut snapshot)
@@ -83,6 +85,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # mencangkung di KIRI, ada ruang atas kepala, dinding putih → HOOK x=410 y=50, HEAD_Y≈165, SHADE = True, CAPTION_Y≈1500 (contoh: drain_double_bowl_valve.py)
 # kepala naik ke paras tajuk separuh ayat → tamatkan tajuk + pil label awal, kapsyen sahaja, sambung label bila kepala turun
 # butang CTA < 2 s + bunyi di hujung → senyapkan raw_m.mp4, SRC_END = hujung FAIL, TAIL = hujung fail − hujung suara
+# produk besar atas meja, orang duduk di belakang → HEAD_Y≈790, HOOK x=40 y≈1405, CAPTION_Y≈1745 (ninjago_banglo.py)
+# baju krim + meja/lantai marmar cerah, produk berwarna → CAPTION_PILL, bukan SHADE (jalur gelap melintang produk)
 # CAPTION_PILL = True   # produk cerah/pucat (kapsyen susah dibaca) → kapsyen dalam pil gelap
 # SHADE = True          # latar cerah/hijau di belakang tajuk & kapsyen → bayang gelap lembut (hilang semasa CTA)
 # SHADE_END = 0.0       # tamatkan SHADE awal (masa SELEPAS potong, cth. dalam panel) → close-up produk/label selepas itu tak gelap
@@ -121,6 +125,7 @@ CTA = dict(at=0.0, y=1150, kicker="<KICKER>", name=[G(("Nama", False)), G(("Prod
 # CTA pilihan: photo_y=680, photo_right=40, photo_w=340, photo_h=255 (gambar produk paras dada kanan – jangan tutup muka)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
     # produk di riba tertutup teks → y≈600 (blok teks naik ke paras dada, bawah dagu; lalai 1090)
+    # produk di bawah frame → y≈610 + satu point pendek; produk di atas + meja kosong di bawah → y≈1230
     # produk dipegang di pinggang → y≈1180 (teks turun, seluruh produk nampak)
     # produk nipis di pinggang → points=[] + y≈940–1010 (teks atas produk, produk nampak penuh)
     # dict(at=, label="…", kicker="…", name=[G(("Nama", False)), G(("Produk", True))], points=[...]),

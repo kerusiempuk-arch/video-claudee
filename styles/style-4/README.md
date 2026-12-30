@@ -251,3 +251,10 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 2. **Produk dibuka di dada semasa CTA, ada ruang kosong di kanan kepala**: gambar CTA di tepi kepala `photo_y≈330` – tak tutup produk atau muka.
 3. **Berdiri di kiri, kepala di atas frame, produk di pinggang kanan**: tajuk di dada `HEAD_Y≈700`, pil label di bawah tajuk `LABEL_Y≈780`, kad hook `x=40, y≈610` (560 kena dagu), kapsyen `CAPTION_Y≈1640` + `CAPTION_PILL`. `SHADE` dipakai di sini kerana tajuk jatuh atas tingkap terang; kalau tajuk hanya atas baju krim, jangan guna.
 4. **Senarai warna** ("warna oren, warna pink…"): satu tajuk ✓ setiap warna, tiada kapsyen semasa senarai, ditutup "Warna **lain** ✓" kalau disebut.
+
+## Pelajaran (Ninjago rumah banglo – `projects/ninjago_banglo.py`)
+1. **Produk besar atas meja, orang duduk di belakang**: tajuk di dada `HEAD_Y≈790`, kad hook kiri bawah atas meja `HOOK x=40, y≈1405`, kapsyen di bawah produk `CAPTION_Y≈1745`. Shot produk memenuhi frame → pil label + kapsyen sahaja.
+2. **Baju krim + lantai/meja marmar cerah**: `CAPTION_PILL = True`, bukan `SHADE` – jalur gelap SHADE melintang atas produk walaupun tiada tajuk.
+3. **Footage gelap sedikit (YAVG ~100), produk berwarna-warni**: `BRIGHTEN = dict(exposure=0.32, shadows=0.12)` – cerah tapi hitam kekal pekat.
+4. **Cover ikut kedudukan produk**: produk di bawah frame → teks di dada `y≈610` + satu point pendek; produk di atas + meja kosong di bawah → `y≈1230`.
+5. **Render lebih laju**: sentiasa `hyperframes render … -w 3` (auto pilih 1 worker sahaja).
