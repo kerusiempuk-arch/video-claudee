@@ -16,6 +16,7 @@ REMOVE = [
     # bunyi pendek/perlahan di awal video boleh jadi nama produk ("Fail"), bukan "haa" → jangan buang; kuatkan dalam raw_m.mp4
     # masih bercakap selepas "beg kuning" → senyapkan hujung dalam raw_m.mp4 (lihat fail_zip.py)
     # "okay" rapat dengan perkataan seterusnya ("okay, harga") → semak klip pendek + RMS 0.02 s dulu
+    # Whisper boleh letak "okay" lewat (~0.6 s) → REMOVE memotong awal perkataan seterusnya ("an-ti"); cari letusan bunyi sebenar dengan RMS 0.04 s
     # (mula, tamat),  # "aa" / "okay" / ayat ulang (simpan ayat pembuka/lengkap)
 ]
 # MIN_SILENCE = 0.6  # potongan auto memotong suku kata ("ba-sah", "da-patkan") → naikkan + buang jeda manual dalam REMOVE
@@ -34,6 +35,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # kepala di atas frame + tajuk di dada (HEAD_Y≈640) → LABEL_Y≈730 (pil di bawah tajuk, tak kena rambut/muka)
 # ada ruang atas kepala (tajuk bertindih pil label pada 80/105) → HEAD_Y≈165
 # mencangkung, ada sedikit ruang atas kepala + kepala di kanan → HEAD_Y≈80, LABEL_Y≈160 (pil DI BAWAH tajuk, kiri), HOOK x=20 y≈110, CAPTION_Y≈1640
+# berdiri, dinding kosong di atas kepala masa hook → HOOK x=40 y≈14 (kiri atas) walaupun tajuk di dada (HEAD_Y≈640)
+# close-up filter / hos melintang di dada → tiada HEADLINES masa itu, hanya LABELS ("filter jernih", "salur fleksibel") + kapsyen
 # tiada muka (badan + produk sahaja) → HEAD_Y≈165, PUNCH_Y 0.5
 # kepala dekat atas tapi ada sedikit ruang → HEAD_Y≈80 + tamatkan pil label sebelum senarai ✓/✗
 # tajuk panjang bertindih pil label → label satu perkataan ("pokok") atau label hanya semasa tajuk pendek

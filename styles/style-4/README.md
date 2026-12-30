@@ -222,3 +222,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 2. **Langit/baju dah cerah tapi pencerahan auto masih aktif** (YAVG ~100): warna jadi pudar → `BRIGHTEN = dict(shadows=0.25, blacks=0.06)` (bahagian gelap sahaja).
 3. **Beberapa pujian pendek berturut-turut, tiada spesifikasi**: satu panel bertajuk pujian pertama ("Sangat **harum.**"), 3 item dari ayat lain (Ada 6 perisa / Senang dibawa / Harga murah). Item 01 jangan ulang tajuk.
 4. **Render laju**: `tools/render.sh <hf> <draft|high> <out.mp4>` (4 worker + headless-shell, ~2 fps berbanding ~0.7 fps). Jalankan di latar, jangan serentak dengan `check`.
+
+## Pelajaran (Drain Sink Double Bowl 2 – `projects/drain_double_bowl2.py`)
+1. **Berdiri, dinding kosong di atas kepala masa hook**: kad hook kiri atas `HOOK x=40, y≈14` walaupun tajuk di paras dada (`HEAD_Y≈640`) – di y 40 kad kena rambut. Semak snapshot.
+2. **Close-up filter, atau hos melintang di dada**: tiada tajuk besar masa itu – pil label ("filter jernih", "salur fleksibel") + kapsyen sahaja supaya produk tak tertutup.
+3. **Whisper letak "okay" lewat ~0.6 s** sebelum "anti odour": potongan ikut masa itu membuang "an-" dan meninggalkan "okay" sebenar. Semak RMS (langkah 0.04 s) dari hujung ayat sebelumnya, tamatkan `REMOVE` dalam senyap sebelum perkataan seterusnya, kemudian transkrip semula klip potongan.
