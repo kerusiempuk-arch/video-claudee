@@ -71,8 +71,10 @@ LABEL_Y = 46          # pil mono kiri atas
 # produk lutsinar → PHOTO masa produk depan baju (latar sekata); tajuk panel jangan ulang item 01
 # CAPTION_PILL = True   # produk cerah/pucat (kapsyen susah dibaca) → kapsyen dalam pil gelap
 # SHADE = True          # latar cerah/hijau di belakang tajuk & kapsyen → bayang gelap lembut (hilang semasa CTA)
+# SHADE_END = 0.0       # tamatkan SHADE awal (masa SELEPAS potong, cth. dalam panel) → close-up produk/label selepas itu tak gelap
 # VIDEO_AT = {5.22: 4.25}   # TIADA MUKA sahaja: {mula segmen ASAL (--plan): mula gambar} – produk yang nampak = yang disebut; audio kekal
 # CTA_DARK = True       # produk cerah/pucat → bahagian bawah CTA lebih gelap
+# berdiri di KIRI, kepala di atas, produk di pinggang kanan → HEAD_Y≈700, LABEL_Y≈780, HOOK x=40 y≈610, CAPTION_Y≈1640 + CAPTION_PILL + SHADE
 # kepala bergerak naik ke tajuk → tamatkan tajuk (dan pil label) awal / lewatkan tajuk seterusnya; kapsyen teruskan
 # produk putih/cerah besar (dada–pinggang) → CAPTION_Y≈1700 + mula panel awal kalau kapsyen jatuh atas putih
 # ada langit atas kepala, dada tertutup produk → HEAD_Y≈80, HOOK x=40 y=40, LABELS kosong
@@ -97,6 +99,7 @@ PANELS = [  # panel navy skrin penuh + senarai 01/02/03 + gambar produk + PiP
 CTA = dict(at=0.0, y=1150, kicker="<KICKER>", name=[G(("Nama", False)), G(("Produk", True))],
            desc=G(("Ciri 1. ", False), ("Ciri 2", True), (".", False)), button="Tekan beg kuning", button_at=0.0)
 # produk dipegang di kanan semasa CTA → photo_y≈560 (kurang menutup produk di tangan)
+# produk dibuka di dada semasa CTA + ruang kosong di kanan kepala → photo_y≈330 (tepi kepala, tak tutup produk/muka)
 # CTA pilihan: photo_y=680, photo_right=40, photo_w=340, photo_h=255 (gambar produk paras dada kanan – jangan tutup muka)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
     # produk di riba tertutup teks → y≈600 (blok teks naik ke paras dada, bawah dagu; lalai 1090)

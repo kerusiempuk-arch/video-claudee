@@ -216,3 +216,9 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Produk putih/cerah yang besar menutup dada sampai pinggang**: kapsyen putih tak terbaca atas produk → turunkan ke bawah produk `CAPTION_Y≈1700`; kalau masih jatuh atas bahagian putih, mulakan panel navy lebih awal (pada ayat itu). Semak snapshot setiap kapsyen.
 2. **Ada langit di atas kepala, dada tertutup produk**: kad hook bucu kiri atas `HOOK x=40, y=40`, tajuk `HEAD_Y≈80`, tiada pil label (`LABELS` kosong).
 3. **"Okay" rapat dengan perkataan seterusnya** ("okay, harga pun…"): Whisper boleh letak hujung "okay" atas awal perkataan itu. Semak beberapa klip pendek dengan titik mula berbeza + RMS (langkah 0.02 s) sebelum potong – potong lewat 0.17 s sahaja menghilangkan "harga".
+
+## Pelajaran (Fail Daun pelbagai warna – `projects/fail_daun_warna.py`)
+1. **`SHADE_END`**: jalur gelap `SHADE` boleh ditamatkan awal (masa selepas potong, cth. dalam panel) supaya close-up produk / kertas label selepas itu tak gelap. Tanpa tetapan ini ia hilang pada mula CTA seperti biasa.
+2. **Produk dibuka di dada semasa CTA, ada ruang kosong di kanan kepala**: gambar CTA di tepi kepala `photo_y≈330` – tak tutup produk atau muka.
+3. **Berdiri di kiri, kepala di atas frame, produk di pinggang kanan**: tajuk di dada `HEAD_Y≈700`, pil label di bawah tajuk `LABEL_Y≈780`, kad hook `x=40, y≈610` (560 kena dagu), kapsyen `CAPTION_Y≈1640` + `CAPTION_PILL`, `SHADE`.
+4. **Senarai warna** ("warna oren, warna pink…"): satu tajuk ✓ setiap warna, tiada kapsyen semasa senarai, ditutup "Warna **lain** ✓" kalau disebut.

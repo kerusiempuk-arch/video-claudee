@@ -19,8 +19,7 @@ LABEL_Y = 780         # pil di bawah tajuk (kepala di kiri atas)
 CAPTION_Y = 1640
 CAPTION_PILL = True   # fail lutsinar/cerah di belakang kapsyen
 SHADE = True          # baju krim + tingkap cerah di belakang tajuk
-# SELEPAS build: hilangkan SHADE pada 22.9 (dalam panel) supaya kertas label tak gelap masa close-up:
-#   sed -i '/tl.to("#shade"/s/}, 28.56)/}, 22.9)/' work/<nama>/hf/index.html
+SHADE_END = 22.9      # tamat dalam panel → kertas label tak gelap masa close-up
 PHOTO = dict(at=36.0, crop=(200, 740, 880, 740))   # semua warna dibuka macam kipas
 G = lambda *p: list(p)   # [("teks", hijau?)]
 CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)]) – tiada semasa senarai warna
