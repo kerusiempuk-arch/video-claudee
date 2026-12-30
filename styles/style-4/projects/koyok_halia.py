@@ -10,8 +10,7 @@ REMOVE = [
     (8.44, 9.10),    # "okey, haa"
     (10.64, 11.14),  # "aa" sebelum "drive"
     (13.38, 15.93),  # "ataupun outstation" (ambilan pertama, ada suara lain) → simpan yang kedua
-    (18.72, 19.05),  # "aa" sebelum "lenguh"
-    (20.42, 22.64),  # "lenguh betis, tampal kat betis" diulang
+    (18.72, 20.93),  # "aa" + "lenguh betis, tampal kat be–" (hujung "betis" putus) → simpan ambilan kedua yang lengkap
     (23.80, 24.21),  # "aa" sebelum "sebelum"
     (26.04, 26.30),  # "okey" sebelum "sangat"
 ]
@@ -23,7 +22,7 @@ PUNCH_Y = 0.25
 BRIGHTEN = None
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
-END = 19.91
+END = 20.25
 HEAD_Y = 720          # kepala di atas frame, pek di pinggang → tajuk di dada
 LABEL_Y = 800
 CAPTION_Y = 1700
@@ -43,11 +42,11 @@ CAPTIONS = [
     (10.46, [("balik", 9.68, False), ("kampung", 9.84, True)]),
     (11.70, [("ataupun", 10.52, False), ("outstation", 10.92, True)]),
     (12.98, [("tampal", 11.90, False), ("kat", 12.24, False), ("bahu ni", 12.38, True)]),
-    (13.60, [("Lenguh", 13.02, False), ("betis", 13.22, True)]),
-    (14.36, [("tampal", 13.70, False), ("kat", 13.94, False), ("betis", 14.08, True)]),
-    (15.44, [("Sakit", 14.40, False), ("tapak kaki", 14.76, True)]),
-    (16.48, [("sebelum", 15.60, False), ("tidur tu", 15.86, True)]),
-    (17.24, [("cuba", 16.56, False), ("tampal", 16.80, True)]),
+    (13.62, [("Lenguh", 13.03, False), ("betis", 13.29, True)]),
+    (14.66, [("tampal", 13.67, False), ("kat", 14.03, False), ("betis", 14.17, True)]),
+    (15.80, [("Sakit", 14.74, False), ("tapak kaki", 15.12, True)]),
+    (16.82, [("sebelum", 15.94, False), ("tidur tu", 16.20, True)]),
+    (17.58, [("cuba", 16.90, False), ("tampal", 17.14, True)]),
 ]
 HOOK = dict(end=3.62, x=40, y=745, kicker="Dah repeat banyak kali", title="Koyok.", title_at=0.35,
             sub=[(G(("Sangat ", False), ("berpuas hati", True)), 2.72)])
@@ -63,12 +62,12 @@ HEADLINES = [  # baju biru kehijauan → tajuk putih, ✓ sahaja hijau
     (10.92, 11.75, G(("Outstation", False), (" ✓", True))),
 ]
 PANELS = [
-    dict(start=11.82, end=17.26, label="bila lenguh", title=("Cuba", "tampal."),
-         items=[(12.24, "01", G(("Kat ", False), ("bahu", True))), (13.02, "02", G(("Lenguh ", False), ("betis", True))),
-                (14.40, "03", G(("Sakit ", False), ("tapak kaki", True))), (15.60, "04", G(("Sebelum ", False), ("tidur", True)))]),
+    dict(start=11.82, end=17.60, label="bila lenguh", title=("Cuba", "tampal."),
+         items=[(12.24, "01", G(("Kat ", False), ("bahu", True))), (13.03, "02", G(("Lenguh ", False), ("betis", True))),
+                (14.74, "03", G(("Sakit ", False), ("tapak kaki", True))), (15.94, "04", G(("Sebelum ", False), ("tidur", True)))]),
 ]
-CTA = dict(at=17.30, y=1150, kicker="SANGAT MEMBANTU", name=[G(("Koyok", False)), G(("Halia", True))],
-           desc=G(("Bahu · betis · ", False), ("tapak kaki", True)), button="Tekan beg kuning", button_at=17.65)
+CTA = dict(at=17.64, y=1150, kicker="SANGAT MEMBANTU", name=[G(("Koyok", False)), G(("Halia", True))],
+           desc=G(("Bahu · betis · ", False), ("tapak kaki", True)), button="Tekan beg kuning", button_at=17.99)
 COVERS = [  # at = masa ASAL
     dict(at=11.7, y=1330, label="koyok halia", kicker="Bila lenguh", name=[G(("Koyok", False)), G(("Halia", True))], points=[]),
     dict(at=26.7, y=1130, label="koyok halia", kicker="Cuba tampal", name=[G(("Koyok", False)), G(("Halia", True))],
