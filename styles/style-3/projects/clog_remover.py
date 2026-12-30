@@ -1,6 +1,7 @@
 # Clog remover / spring pembuka saluran tersumbat guna drill (Drive 1QGpr912hPrkHaXZV-bDVJQbJ_mdmfzIj) — Style 3
 # RAW = work/clog_remover/np.mp4 (3 plat kereta di latar dikaburkan: biru, perak, putih)
 # Plat: salin clog_remover_assets/{trk,pos,blur}.py + trk.json ke work/clog_remover/ (dengan raw.mp4), jalankan blur.py di situ → np.mp4
+# Cover: make_cover.py work/clog_remover/np.mp4 15.1 … --style 3 --title "Clog Remover." --kicker "Buang sumbat · Senang" --pills "Saluran air rumah,Sambung pada drill,Tak payah upah tukang" --pos bottom --y 1430
 POSITION = "bottom"   # muka di y 5–25 % sepanjang video → tajuk di bawah
 REMOVE = [
     (0.00, 8.20),     # demo tak jadi ("tercabut pula") + "terus kerja" + "haa" — buka terus "Ini adalah clog remover"
