@@ -1,4 +1,4 @@
-# Pelekat Lipas (lipas, cicak, semut) (Drive 1bzLQCrf6oSAlh_eNyxkMGOlWo6gRdJs8)
+# Pelekat Lipas (lipas, cicak, semut) (Drive 1bzLQCrf6oSAlh_eNyxkMGOlWo6gRdJs8) – diluluskan, render akhir siap
 REMOVE = [
     (6.14, 6.62),    # "haa" selepas "rumah"
     (9.32, 9.74),    # "nah"
