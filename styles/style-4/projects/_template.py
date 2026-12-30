@@ -113,6 +113,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # produk di pinggang semasa CTA → CTA y≈1250; cover y≈1330–1350
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
 # duduk, produk di riba, ada ruang atas kepala → HEAD_Y≈165, CAPTION_Y≈1690 (bawah produk)
+# duduk di luar rumah, banyak langit atas kepala → HEAD_Y≈165, HOOK x=40 y≈60, CAPTION_Y≈1510 (atas seluar gelap), CTA y≈1250 photo_y≈400 (gambar di langit)
+# "apa jadi lepas guna" → PANEL tajuk = hasil ("Dia akan melekat."), item = langkah ikut urutan (jangan ulang hasil)
 # senarai perisa/warna → satu HEADLINES ✓ setiap item, TIADA kapsyen semasa senarai (ulang tajuk + kena produk)
 PHOTO = dict(at=0.0, crop=(40, 830, 1000, 760))   # gambar produk (masa ASAL, crop dalam 1080×1920); sepasang tegak (kasut) → ≈900×1000
 # ada gambar listing owner → PHOTO = dict(file="styles/style-1/projects/<nama>_assets/<gambar>.jpg") (dari root repo)
