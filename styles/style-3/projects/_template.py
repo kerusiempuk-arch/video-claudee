@@ -6,7 +6,7 @@ REMOVE = [
     # (mula, tamat),  # "aaa" / "emm" / "okay" / ulangan pertama / gagap / ayat tak habis
 ]
 SRC_END = 99.0        # 0.1–0.3 s selepas perkataan CTA terakhir ("…beg kuning ni") — tamat terus (owner); potong SEBELUM orang jalan keluar frame
-TAIL = 0.1            # tamat terus selepas ayat CTA (owner); CTA tetap >= 2 s sebab mula pada "tekan beg kuning"
+TAIL = 0.1            # 0.35 (dgn SRC_END 0.35 s selepas perkataan akhir) supaya fade-out tak makan "kuning ni" – contoh drain_double3; tamat terus selepas ayat CTA (owner); CTA tetap >= 2 s sebab mula pada "tekan beg kuning"
 # PUNCH = 1.07        # punch-in segmen selang-seli
 # BRIGHTEN = "auto"   # atau {"exposure": 0.4, "shadows": 0.25, "blacks": 0.08}; None = matikan
 # DENOISE = True
