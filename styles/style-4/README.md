@@ -302,3 +302,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 2. **Seluar panjang / produk tinggi dalam kad gambar 500×380**: tunjuk seluruh produk, tambah ruang putih di kiri kanan (ffmpeg `pad`, nisbah 500:380). Potong di lutut → nampak macam seluar pendek.
 3. **"Aa" pendek melekat pada perkataan** ("aa warna", "aa tak macam"): Whisper gabungkan dengan perkataan. Spektrogram ASAL: "aa" = blok vokal rata, perkataan bermula bila jalur itu berubah → tamatkan `REMOVE` di situ, transkrip semula. Letusan pendek sebelum k/t boleh jadi suku kata ("a-ku") – kekalkan.
 4. **Render**: sentiasa guna `tools/render.sh` untuk draf dan akhir. `render` biasa 1 worker ambil 10+ minit untuk video 27 s. Tarik `main` terbaru sebelum mula supaya alat terbaru ada.
+
+## Pelajaran (Tai Chi Wellness Patch, langit biru – `projects/taichi_patch_langit.py`)
+1. **"Lelaki, okey"**: suku kata "-ki" datang selepas jeda kecil (~0.15 s) dan nampak macam permulaan "okey" → jangan potong. Mula `REMOVE` selepas "-ki" tamat, kemudian semak spektrogram klip POTONGAN (Whisper tetap tulis "lelaki" walaupun "-ki" hilang).
+2. **Berdiri, kepala dekat atas frame, produk dipegang di dada** (~560–1070 semasa punch-in): tajuk di perut `HEAD_Y≈1110`, kapsyen `CAPTION_Y≈1450` – produk tak tertutup.
+3. **Berdiri di kiri, langit kosong di kanan pada awal video**: kad hook kanan atas `HOOK x≈530, y≈80` (tajuk pendek sahaja).

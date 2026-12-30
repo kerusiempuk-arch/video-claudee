@@ -12,6 +12,7 @@ REMOVE = [
     # "okay" sebelum perkataan lain ("okay, lutsinar") → uji klip pendek dari 2–3 titik mula, tamatkan REMOVE sebelum mula sebenar perkataan
     # perkataan tergantung separuh ("Wellne– Wellness", ditanda [PANJANG]) → semak RMS ASAL, buang yang separuh
     # suku kata akhir sebelum "okey" ("memban-tu, okey") → mula REMOVE selepas suku kata akhir
+    # "lelaki, okey" → "-ki" selepas jeda kecil BUKAN permulaan "okey": mula REMOVE selepas "-ki", semak spektrogram klip potongan
     # gagap perkataan berulang ("pokok, pokok") → simpan perkataan PERTAMA yang lengkap (semak RMS), buang yang kedua
     # bunyi pendek selepas jeda kecil boleh jadi suku kata ("me-TER", "GAN-tung") → semak spektrogram ASAL; ragu-ragu jangan potong
     # bunyi pendek/perlahan di awal video boleh jadi nama produk ("Fail"), bukan "haa" → jangan buang; kuatkan dalam raw_m.mp4
@@ -74,6 +75,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # duduk atas produk, kepala di atas frame → HEAD_Y≈640, HOOK x=40 y≈880 (y 1150 kena kapsyen 1380)
 # berdiri, kepala di atas, produk dipegang ke kanan + punch-in (dagu ~780) → HEAD_Y≈870, HOOK x=40 y≈880
 # kepala di bucu atas + produk dipegang di dada → HEAD_Y≈1450 (bawah produk), CAPTION_Y≈1640, HOOK x=40 y≈1250
+# berdiri, kepala dekat atas, produk dipegang di dada (~560-1070) → HEAD_Y≈1110 (perut), CAPTION_Y≈1450
+# berdiri di KIRI, langit kosong di kanan → HOOK x≈530 y≈80 (kanan atas, tajuk pendek)
 # berdiri di KANAN, produk besar di kiri → HOOK x=40 y≈470, HEAD_Y≈560 (bawah dagu)
 # babak akhir diambil dari jauh → CTA photo_y≈1130 (paras pinggang, tak kena dagu)
 # berdiri, kepala dekat atas, pek kecil dihulur ke kanan (dada/pinggang) → HEAD_Y≈1445, LABEL_Y≈1335, CAPTION_Y≈1610, HOOK x=40 y≈1190; CTA y≈1200, photo_y≈520
