@@ -115,7 +115,6 @@ Then fill (all overlay times = CUT times):
 - Cream shirt + light marble table/floor, colourful product → `CAPTION_PILL = True` and no `SHADE` (its dark band also runs across the product).
 - Slightly dark footage (YAVG ~100) with a colourful product → `BRIGHTEN = dict(exposure=0.32, shadows=0.12)`: brighter while blacks stay deep (`shadows=0.30, blacks=0.08` looks washed out here).
 - Cover text by product position: product in the lower part of the frame → `y≈610` with one short point (text on the chest, whole product visible); product at the top with an empty table below → `y≈1230`.
-- **Always render with `-w 3`** (4-core / 16 GB machine; auto picks 1 worker), draft and final, as a background task.
 - Panel title must not repeat item 01: title = the result ("Boleh **cas.**"), items = the details (Tak payah buka / Kabel belah bawah / Ada seal).
 - Big white/bright product covering chest to waist → white captions unreadable on it: `CAPTION_Y≈1700` (below the product), and if a caption still lands on the white area start the navy panel earlier, on that sentence. Sky above the head → `HOOK x=40, y=40`, `HEAD_Y≈80`, no label pills.
 - "Okay" running straight into the next word ("okay, harga") → Whisper can place "okay" over the start of that word: test short clips with different start points + RMS (0.02 s steps) before cutting, then check the word is still in the cut transcript.

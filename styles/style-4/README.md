@@ -257,4 +257,3 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 2. **Baju krim + lantai/meja marmar cerah**: `CAPTION_PILL = True`, bukan `SHADE` – jalur gelap SHADE melintang atas produk walaupun tiada tajuk.
 3. **Footage gelap sedikit (YAVG ~100), produk berwarna-warni**: `BRIGHTEN = dict(exposure=0.32, shadows=0.12)` – cerah tapi hitam kekal pekat.
 4. **Cover ikut kedudukan produk**: produk di bawah frame → teks di dada `y≈610` + satu point pendek; produk di atas + meja kosong di bawah → `y≈1230`.
-5. **Render lebih laju**: sentiasa `hyperframes render … -w 3` (auto pilih 1 worker sahaja).
