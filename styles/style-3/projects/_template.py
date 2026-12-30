@@ -11,9 +11,9 @@ TAIL = 0.1            # 0.14 (dgn SRC_END 0.14 s selepas perkataan akhir) cukup 
 # BRIGHTEN = "auto"   # atau {"exposure": 0.4, "shadows": 0.25, "blacks": 0.08}; None = matikan
 # DENOISE = True
 # NO_VOICE = True    # video TANPA suara pitch: tiada potong-senyap, audio video dibuang (SFX sahaja; lagu ditambah di TikTok). Contoh projects/kasut.py
-# POSITION = "top"   # "bottom" bila kepala di atas frame (tajuk tutup muka) → tajuk, CTA & gradien di bawah (contoh projects/extension.py)
+# POSITION = "top"   # "bottom" bila kepala di atas frame (tajuk tutup muka) → tajuk, CTA & gradien di bawah (contoh projects/extension.py); "chest" bila muka di atas + produk lebar di pinggang → teks di dada (contoh projects/sticker_jimny.py)
 # FADE_OUT = 0.05    # pudar suara hujung (s)
-# HEAD_Y = 190        # atas label kecil (bottom: 1240; produk kecil di pinggang: 1340 + CTA y=1400, contoh projects/pewangi_poket.py); IMG_TOP = 470 (bottom: 190); IMG_W = 1000
+# HEAD_Y = 190        # atas label kecil (bottom: 1240; produk kecil di pinggang: 1340 + CTA y=1400, contoh projects/pewangi_poket2.py); IMG_TOP = 470 (bottom: 190); IMG_W = 1000
 
 # --- overlay, masa ikut video SELEPAS dipotong (transkripsi cut.wav dari --cut-audio). TIADA subtitle bawah.
 END = 0.0             # dari --plan
