@@ -20,7 +20,7 @@ LABEL_Y = 46
 CAPTION_Y = 1700      # bawah stiker putih
 CAPTION_PILL = True   # batu/kertas putih di belakang kapsyen
 CTA_DARK = True       # stiker putih di belakang teks CTA
-PHOTO = dict(at=3.0, crop=(0, 640, 1080, 820))
+PHOTO = dict(file="assets/products/stiker_hilux/kanan_kiri.jpg")   # gambar listing owner (rupa bila dah pasang)
 G = lambda *p: list(p)   # [("teks", hijau?)]
 CAPTIONS = [
     (1.40, [("Stiker", 0.15, False), ("Hilux", 0.80, True)]),
