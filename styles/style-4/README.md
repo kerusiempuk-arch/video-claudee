@@ -216,3 +216,9 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Produk putih/cerah yang besar menutup dada sampai pinggang**: kapsyen putih tak terbaca atas produk → turunkan ke bawah produk `CAPTION_Y≈1700`; kalau masih jatuh atas bahagian putih, mulakan panel navy lebih awal (pada ayat itu). Semak snapshot setiap kapsyen.
 2. **Ada langit di atas kepala, dada tertutup produk**: kad hook bucu kiri atas `HOOK x=40, y=40`, tajuk `HEAD_Y≈80`, tiada pil label (`LABELS` kosong).
 3. **"Okay" rapat dengan perkataan seterusnya** ("okay, harga pun…"): Whisper boleh letak hujung "okay" atas awal perkataan itu. Semak beberapa klip pendek dengan titik mula berbeza + RMS (langkah 0.02 s) sebelum potong – potong lewat 0.17 s sahaja menghilangkan "harga".
+
+## Pelajaran (Stiker Hilux video ke-2 – `projects/stiker_hilux_v2.py`)
+1. **Ayat penting tenggelam oleh angin / bunyi kertas** (selepas denoise jatuh ~8 dB): kuatkan julat itu sahaja dalam `raw_m.mp4` (highpass 180 Hz + 7 dB + limiter, arahan dalam config), build guna `raw_m.mp4`, kemudian transkrip semula suara yang dah dipotong.
+2. **Stiker masih dalam kertas putih** (reka bentuk tak nampak): `PHOTO` = gambar listing yang dah dipasang. Potong keluar logo penjual lain; susun kanan + kiri dalam satu crop ~4:3. Simpan dalam `assets/products/<produk>/`.
+3. **Batu / stiker putih di belakang teks**: `CAPTION_PILL = True` + `CTA_DARK = True`.
+4. **Hujung perkataan perlahan terpotong** ("Hilu-**x**"): potongan auto anggap desis itu senyap → `MIN_SILENCE = 0.6` dan buang jeda sebenar secara manual dalam `REMOVE`; semak spektrogram video ASAL.

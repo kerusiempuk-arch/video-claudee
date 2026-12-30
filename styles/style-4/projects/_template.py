@@ -19,6 +19,8 @@ REMOVE = [
     # (mula, tamat),  # "aa" / "okay" / ayat ulang (simpan ayat pembuka/lengkap)
 ]
 # MIN_SILENCE = 0.6  # potongan auto memotong suku kata ("ba-sah", "da-patkan") → naikkan + buang jeda manual dalam REMOVE
+#                      juga bila hujung perkataan perlahan terpotong ("Hilu-x") – semak spektrogram di setiap potongan auto
+# ayat penting tenggelam angin / bunyi kertas → kuatkan julat itu sahaja dalam raw_m.mp4 (arahan: stiker_hilux_v2.py)
 # SRC_END = 0.0      # potong selepas ni (pilihan)
 PAD = 0.12            # nafas di tepi jeda – 0.06 bunyi awal/hujung perkataan terpotong ("sangat sesuai")
 MIN_SILENCE = 0.36
@@ -70,6 +72,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # shot dekat tangan + produk (cara guna) → tiada HEADLINES masa itu, hanya LABELS "cara guna" + kapsyen
 # produk lutsinar → PHOTO masa produk depan baju (latar sekata); tajuk panel jangan ulang item 01
 # CAPTION_PILL = True   # produk cerah/pucat (kapsyen susah dibaca) → kapsyen dalam pil gelap
+# stiker putih + batu/simen cerah → CAPTION_PILL = True + CTA_DARK = True
+# stiker masih dalam kertas putih → PHOTO = gambar listing yang dah dipasang (assets/products/…), potong logo penjual lain
 # SHADE = True          # latar cerah/hijau di belakang tajuk & kapsyen → bayang gelap lembut (hilang semasa CTA)
 # VIDEO_AT = {5.22: 4.25}   # TIADA MUKA sahaja: {mula segmen ASAL (--plan): mula gambar} – produk yang nampak = yang disebut; audio kekal
 # CTA_DARK = True       # produk cerah/pucat → bahagian bawah CTA lebih gelap
