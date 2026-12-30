@@ -216,3 +216,9 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Produk putih/cerah yang besar menutup dada sampai pinggang**: kapsyen putih tak terbaca atas produk → turunkan ke bawah produk `CAPTION_Y≈1700`; kalau masih jatuh atas bahagian putih, mulakan panel navy lebih awal (pada ayat itu). Semak snapshot setiap kapsyen.
 2. **Ada langit di atas kepala, dada tertutup produk**: kad hook bucu kiri atas `HOOK x=40, y=40`, tajuk `HEAD_Y≈80`, tiada pil label (`LABELS` kosong).
 3. **"Okay" rapat dengan perkataan seterusnya** ("okay, harga pun…"): Whisper boleh letak hujung "okay" atas awal perkataan itu. Semak beberapa klip pendek dengan titik mula berbeza + RMS (langkah 0.02 s) sebelum potong – potong lewat 0.17 s sahaja menghilangkan "harga".
+
+## Pelajaran (Perfume Poket – `projects/perfume_poket.py`)
+1. **Berdiri di luar rumah, produk di kedua-dua tangan paras dada/perut**: semua teks di bawah produk – `HEAD_Y≈1400`, `HOOK x=40, y≈1220`, `CAPTION_Y≈1640`, `SHADE = True`, CTA `y≈1230` + `photo_y≈1130` supaya gambar CTA tak menutup produk di tangan. Tamatkan pil label sebelum kepala naik.
+2. **Langit/baju dah cerah tapi pencerahan auto masih aktif** (YAVG ~100): warna jadi pudar → `BRIGHTEN = dict(shadows=0.25, blacks=0.06)` (bahagian gelap sahaja).
+3. **Beberapa pujian pendek berturut-turut, tiada spesifikasi**: satu panel bertajuk pujian pertama ("Sangat **harum.**"), 3 item dari ayat lain (Ada 6 perisa / Senang dibawa / Harga murah). Item 01 jangan ulang tajuk.
+4. **Render laju**: `tools/render.sh <hf> <draft|high> <out.mp4>` (4 worker + headless-shell, ~2 fps berbanding ~0.7 fps). Jalankan di latar, jangan serentak dengan `check`.

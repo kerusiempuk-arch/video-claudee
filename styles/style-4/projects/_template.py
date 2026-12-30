@@ -25,6 +25,7 @@ MIN_SILENCE = 0.36
 TAIL = 1.0            # video pendek, butang CTA < 2 s → 1.5 + CTA mula sebaik ayat terakhir tamat
 PUNCH_Y = 0.25        # tiada muka (tangan + produk) → 0.5
 # BRIGHTEN = dict(shadows=0.30, blacks=0.08)   # baju cerah (biru/putih) + tajuk di dada → cerahkan bahagian gelap sahaja, tajuk hijau kekal jelas
+# BRIGHTEN = dict(shadows=0.25, blacks=0.06)   # langit/baju dah cerah tapi YAVG ~100 → bahagian gelap sahaja (warna tak pudar)
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
 END = 0.0
@@ -44,6 +45,7 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri, kepala di atas, beg besar dipegang di dada → HEAD_Y≈800, HOOK x=40 y≈620
 # berdiri, kepala dekat atas, produk panjang dipegang di pinggang (dada kosong) → HEAD_Y≈640, HOOK x=40 y≈1220, CAPTION_Y≈1640
 # berdiri, kepala dekat atas, produk di kedua-dua tangan paras pinggang → HEAD_Y≈720, HOOK x=40 y≈700, CAPTION_Y≈1640
+# berdiri di luar rumah, produk di KEDUA-DUA tangan paras dada/perut → HEAD_Y≈1400, HOOK x=40 y≈1220, CAPTION_Y≈1640, SHADE True, CTA y≈1230 photo_y≈1130 (perfume_poket.py)
 # berdiri di luar rumah (seluruh badan), produk di paras perut → HEAD_Y≈520, HOOK x=40 y≈1010
 # kepala rendah dalam satu shot (tajuk kena dagu) → mula tajuk + label pada potongan shot berikutnya
 # kapsyen atas rumput/ranting → kata kunci putih (False), bukan hijau
@@ -91,6 +93,7 @@ LABELS = [  # (mula, tamat, teks)
 HEADLINES = [  # (mula, tamat, [("teks", hijau?)]) – satu baris, ≤ ~16 huruf
 ]
 PANELS = [  # panel navy skrin penuh + senarai 01/02/03 + gambar produk + PiP
+    # beberapa pujian pendek berturut-turut → satu panel: tajuk = pujian pertama ("Sangat harum."), 3 item dari ayat lain (jangan ulang tajuk)
     # dict(start=, end=, label="spesifikasi", title=("Panas", "5 jam"), items=[(masa, "01", "teks"), ...]),
 ]
 # SFX_QUIET = [(mula, tamat)]   # ayat penting (cth. "sangat sesuai") → tiada whoosh/pop menutup suara

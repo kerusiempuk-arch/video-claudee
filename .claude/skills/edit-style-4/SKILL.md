@@ -56,6 +56,9 @@ Then fill (all overlay times = CUT times):
 - Standing, head at the top, big bag held at the chest → `HEAD_Y≈800`, `HOOK x=40, y≈620`.
 - Standing, head near the top, long product held at the waist (chest free, chin ~530, product from ~720) → `HEAD_Y≈640` (chest), `HOOK x=40, y≈1220` (below the product), `CAPTION_Y≈1640`. Example `projects/drain_double_bowl.py`.
 - Standing, head near the top, product held in both hands at the waist (tissue packs) → `HEAD_Y≈720` (chest, above the product), `HOOK x=40, y≈700`, `CAPTION_Y≈1640` (below the product). Example `projects/tisu_gantung.py`.
+- Standing outdoors, head near the top, product fanned out in BOTH hands at chest/belly level → all text below the product: `HEAD_Y≈1400`, `HOOK x=40, y≈1220`, `CAPTION_Y≈1640`, `SHADE = True`, `CTA y≈1230` with `photo_y≈1130` so the CTA photo doesn't cover the packs in the hands. End the label pill before the head rises to the top-left. Example `projects/perfume_poket.py`.
+- Sunny footage (bright sky / shirt) that still triggers auto-brighten (YAVG ~100) → sky and shirt look washed out: `BRIGHTEN = dict(shadows=0.25, blacks=0.06)` (dark parts only, no exposure).
+- Several short praise lines in a row with no specs ("Sangat harum baunya. Senang dibawa. Harga sangat murah.") → ONE panel titled with the first praise ("Sangat **harum.**"), 3 items from other sentences (Ada 6 perisa / Senang dibawa / Harga murah); never repeat the title as item 01.
 - Standing outdoors (full body), product held at the belly → `HEAD_Y≈520` (chest; 640 overlaps the product), `HOOK x=40, y≈1010`, captions stay at 1380. Head lower in one shot so the headline touches the chin → start that headline + label at the next shot's cut. Check the preview every 0.5 s, not only a few snapshots.
 - Captions over grass/branches → key words white (`False`) instead of green; keep green over the shirt/trousers/panel.
 - Whisper merges a half-said word with its full repeat ("Wellne– Wellness" → one [PANJANG] word) → check RMS/spectrogram of the ORIGINAL, remove the half, keep the full one. A last syllable after a tiny gap before "okey" ("memban-tu, okey") belongs to the word → start `REMOVE` after it.
@@ -105,7 +108,7 @@ Then fill (all overlay times = CUT times):
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf
 cd $W/hf && $HF check            # 0 errors; small-text (mono label) + contrast warnings on footage are accepted
 $HF snapshot --at …              # hook, each headline, panel, CTA → send contact sheet
-$HF render -q draft -o ../preview.mp4      # after "okay render": -q high -o ../final.mp4
+cd - && styles/style-4/tools/render.sh $W/hf draft $W/preview.mp4   # ~3x faster (4 workers + headless-shell); run in background, never at the same time as `check`; after "okay render": high $W/final.mp4
 python3 -I styles/style-4/tools/cover.py $W/raw.mp4 <project> $W/cover   # cover.png + cover2.png
 ```
 After the final render, bring the sound to −14 LUFS: `styles/style-4/tools/final_audio.sh $W/final.mp4 $W/hantar.mp4` (picture untouched) and send that file as the final.
