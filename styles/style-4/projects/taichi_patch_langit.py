@@ -9,7 +9,7 @@ REMOVE = [
     (11.02, 11.43),  # klik angin sebelum "bertenaga"
     (13.70, 14.06),  # "okey" sebelum "Cara"
     (19.92, 20.70),  # angin selepas "membantu"
-    (22.50, 23.38),  # "okey" selepas "lelaki"
+    (22.82, 23.38),  # "okey" selepas "lelaki" ("-ki" bunyi 22.56–22.74, jangan potong)
     (27.58, 28.30),  # "aaa" sebelum "asyik"
     (30.36, 30.635), # "okey" rapat depan "harga" ("har-" mula 30.66)
 ]
@@ -19,7 +19,7 @@ TAIL = 1.0
 PUNCH_Y = 0.25
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
-END = 27.71
+END = 28.03
 HEAD_Y = 1110         # patch dipegang di dada (sampai ~1070 semasa punch-in) → tajuk di perut, bawah patch
 LABEL_Y = 46
 CAPTION_Y = 1450
@@ -40,29 +40,29 @@ CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)]) – atas rumput: kata k
     (14.24, [("kat", 13.28, False), ("belakang", 13.56, True), ("ni,", 13.96, False)]),
     (15.65, [("ataupun", 14.28, False), ("kat", 14.76, False), ("depan.", 15.04, True)]),
     (17.20, [("Membantu", 15.80, False), ("memperkuatkan", 16.36, False)]),
-    (18.30, [("lagi", 17.22, False), ("tenaga", 17.46, True), ("lelaki.", 17.88, True)]),
-    (19.55, [("Yang", 18.36, False), ("lesu-lesu,", 18.68, True)]),
-    (20.72, [("dia", 19.60, False), ("selalu", 19.74, False), ("balik", 20.32, False)]),
-    (22.10, [("kerja", 20.74, False), ("penat-penat", 21.08, True), ("tu,", 21.74, False)]),
-    (23.16, [("asyik", 22.14, False), ("nak", 22.36, False), ("baring", 22.52, True), ("saja,", 22.90, False)]),
-    (24.03, [("cuba", 23.18, True), ("benda", 23.56, False), ("ni.", 23.80, False)]),
-    (25.02, [("Harga", 24.05, False), ("pun", 24.38, False), ("sangat", 24.52, False), ("murah.", 24.78, True)]),
+    (18.62, [("lagi", 17.22, False), ("tenaga", 17.46, True), ("lelaki.", 17.88, True)]),
+    (19.87, [("Yang", 18.68, False), ("lesu-lesu,", 19.00, True)]),
+    (21.04, [("dia", 19.92, False), ("selalu", 20.06, False), ("balik", 20.64, False)]),
+    (22.42, [("kerja", 21.06, False), ("penat-penat", 21.40, True), ("tu,", 22.06, False)]),
+    (23.48, [("asyik", 22.46, False), ("nak", 22.68, False), ("baring", 22.84, True), ("saja,", 23.22, False)]),
+    (24.35, [("cuba", 23.50, True), ("benda", 23.88, False), ("ni.", 24.12, False)]),
+    (25.34, [("Harga", 24.37, False), ("pun", 24.70, False), ("sangat", 24.84, False), ("murah.", 25.10, True)]),
 ]
 HOOK = dict(end=4.02, x=530, y=80, kicker="Wellness patch", title="Tai Chi.", title_at=0.0,
             sub=[(G(("Satu ", False), ("pack", True), (", ", False)), 2.02), (G(("5 patch", True), (".", False)), 2.86)])
 LABELS = [  # (mula, tamat, teks)
-    (18.36, 22.10, "balik kerja"),
+    (18.68, 22.42, "balik kerja"),
 ]
 HEADLINES = [  # (mula, tamat, [("teks", hijau?)])
     (5.08, 6.40, G(("Kaum ", False), ("lelaki.", True))),
     (6.44, 8.08, G(("Rasa ", False), ("lemah?", True))),
     (8.34, 10.30, G(("Nak ", False), ("bertenaga?", True))),
-    (15.80, 18.28, G(("Bantu ", False), ("tenaga lelaki", True))),
-    (18.36, 20.28, G(("Selalu ", False), ("lesu?", True))),
-    (20.32, 22.10, G(("Balik kerja ", False), ("penat?", True))),
-    (22.14, 23.14, G(("Asyik ", False), ("baring?", True))),
-    (23.18, 24.02, G(("Cuba ", False), ("ini.", True))),
-    (24.05, 25.00, G(("Harga ", False), ("murah ✓", True))),
+    (15.80, 18.60, G(("Bantu ", False), ("tenaga lelaki", True))),
+    (18.68, 20.60, G(("Selalu ", False), ("lesu?", True))),
+    (20.64, 22.42, G(("Balik kerja ", False), ("penat?", True))),
+    (22.46, 23.46, G(("Asyik ", False), ("baring?", True))),
+    (23.50, 24.34, G(("Cuba ", False), ("ini.", True))),
+    (24.37, 25.32, G(("Harga ", False), ("murah ✓", True))),
 ]
 PANELS = [
     dict(start=10.90, end=15.70, label="cara guna", title=("Cara", "pakai."),
@@ -70,9 +70,9 @@ PANELS = [
                 (13.28, "02", G(("Bahagian ", False), ("belakang", True))),
                 (14.76, "03", G(("Atau bahagian ", False), ("depan", True)))]),
 ]
-CTA = dict(at=25.04, y=1150, kicker="TENAGA LELAKI", name=[G(("Tai Chi", False)), G(("Wellness Patch", True))],
+CTA = dict(at=25.36, y=1150, kicker="TENAGA LELAKI", name=[G(("Tai Chi", False)), G(("Wellness Patch", True))],
            desc=G(("Satu pack 5 patch. ", False), ("Harga murah", True), (".", False)),
-           button="Tekan beg kuning", button_at=25.25)
+           button="Tekan beg kuning", button_at=25.57)
 COVERS = [  # at = masa ASAL
     dict(at=1.4, label="kaum lelaki", kicker="Satu pack 5 patch", name=[G(("Tai Chi", False)), G(("Wellness Patch", True))],
          points=[G(("Bantu ", False), ("tenaga lelaki", True))]),
