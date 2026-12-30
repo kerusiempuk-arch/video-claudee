@@ -1,37 +1,35 @@
-# Pewangi poket aer (Drive 1x-9Kd_OswYgaBOT0o-cufHkzeqTNGxZe). Bina: python3 -I styles/style-3/build.py <raw.mp4> <fail ini> <work_dir>
+# Pewangi poket aer 5 bau (Drive 1DrVKuf2jvMNpLlqyl77k230b5g0BrXM6) — Style 3 (produk sama: style-1/pewangi_poket, _v2, style-2/perfume_poket, style-4/pewangi_poket, _perisa; video lain)
+# Bina: python3 -I styles/style-3/build.py work/new/raw.mp4 styles/style-3/projects/pewangi_poket.py work/new/hf
 
-# --- potongan, masa ikut video ASAL. Senyap > 0.3 s dipotong automatik.
 REMOVE = [
-    (0.00, 0.44),    # jeda sebelum perkataan pertama
-    (4.20, 5.42),    # "aa, letak…" (tak habis; diulang "kalau pergi camping, letak dalam kemah")
-    (10.04, 11.02),  # "aa"
-    (16.56, 19.46),  # "aa" + "haa, orange" (diulang penuh: "… perisa orange ada")
-    (29.36, 30.63),  # "okay, haa"
-    (32.63, 33.43),  # "haa"
-    (37.08, 38.45),  # "okay, haa"
+    (2.00, 2.69),    # "aa ni"
+    (4.98, 5.26),    # "haa" sebelum "lemon"
+    (12.55, 13.22),  # "okay"
+    (15.66, 16.57),  # "okay" + "haa"
+    (20.05, 20.39),  # "haa" sebelum "letak dalam poket"
+    (23.40, 27.56),  # "okay" + "berminat … dapatkan" pertama (diulang penuh selepas ni)
 ]
-SRC_END = 44.10      # selepas "beg kuning ni", sebelum dia berpaling (44.2)
+SRC_END = 30.45      # selepas "beg kuning"; 30.6 dia mula jalan keluar
 TAIL = 0.1
-POSITION = "bottom"  # kepala di atas frame
-HEAD_Y = 1340        # rendah sikit daripada biasa (1240): paket di pinggang (y ~1130–1500) lebih nampak, pil masih atas kapsyen TikTok
+BRIGHTEN = {"exposure": 0.25, "shadows": 0.35, "blacks": 0.05}  # dinding kuning terang, orang gelap (sama macam style-1/pewangi_poket_v2)
 
-# --- overlay, masa ikut video SELEPAS dipotong
-END = 31.24
+# Kepala di atas frame → tajuk, CTA & gradien di BAWAH
+POSITION = "bottom"
+
+END = 19.98
 HEADS = [
-    dict(start=0.0, end=4.30, kicker="Nak wangi", title="Pewangi poket.", pills=[(1.47, "Dalam kereta"), (2.75, "Bilik tidur")]),
-    dict(start=4.30, end=7.87, kicker="Di mana saja", title="Sangat sesuai.",
-         pills=[(4.50, "Camping"), (5.15, "Dalam kemah"), (5.97, "Ruang tamu")]),
-    dict(start=7.87, end=11.00, kicker="Ada pelbagai", title="Perisa."),
-    dict(start=11.00, end=13.20, kicker="Ketahanan dia", big=[(11.30, "30 hari")], sub="sangat lama."),
-    dict(start=13.20, end=20.28, kicker="Perisa dia", title="Semua ada.",   # dia sebut "orange", paket tulis "lemon tangy delight" → owner pilih "Lemon"
-         pills=[(14.10, "Lemon"), (14.70, "Rose"), (15.55, "Sea Breeze"), (16.72, "Berry Rush"), (18.30, "Jasmine Floral Delight")]),
-    dict(start=20.28, end=22.65, kicker="Boleh pilih", title="Ikut selera.", pills=[(21.20, "Masing-masing")]),
-    dict(start=22.65, end=25.95, kicker="Benda simple", title="Masuk poket.", pills=[(24.45, "Sambil jalan")]),
-    dict(start=25.95, end=28.44, kicker="Hirup bau", title="Nyaman.", pills=[(27.00, "Menyegarkan")]),
+    dict(start=0.0, end=1.98, kicker="Nak rumah", title="Sentiasa wangi."),
+    dict(start=1.98, end=4.24, kicker="Penyelesaian", title="Pewangi poket.", pills=[(2.80, "Pelbagai perisa")]),
+    dict(start=4.24, end=10.04, kicker="Perisa", title="Semua ada.",
+         pills=[(4.30, "Lemon"), (5.29, "Rose"), (6.27, "Sea breeze"), (7.24, "Berry"), (8.60, "Jasmine")]),
+    dict(start=10.04, end=11.56, kicker="Pelbagai", title="Pilihan bau."),
+    dict(start=11.56, end=13.10, kicker="Senang dibawa", title="Ke mana-mana."),
+    dict(start=13.10, end=17.26, kicker="Letak mana", title="Semua boleh.",
+         pills=[(13.30, "Dalam kereta"), (14.36, "Dalam poket"), (15.26, "Bawa motor")]),
 ]
-IMAGES = [  # gambar listing owner (guna semula dari Style 1)
-    dict(src="styles/style-1/projects/pewangi_poket_assets/6_perisa.jpg", start=8.30, end=9.70),
-    dict(src="styles/style-1/projects/pewangi_poket_assets/rose_blossom.jpg", start=11.60, end=13.00),  # lencana "30 days"
+IMAGES = [  # gambar listing owner (guna semula dari style-1/pewangi_poket)
+    dict(src="styles/style-1/projects/pewangi_poket_assets/6_perisa.jpg", start=10.04, end=11.44),  # "pelbagai pilihan bau"
 ]
-CTA = dict(start=28.44, text="Beli di beg kuning", y=1400)
-# Cover: make_cover.py <raw> 40.8 cover.png --style 3 --title "Pewangi Poket." --kicker "Pelbagai perisa · Tahan 30 hari" --pills "Dalam kereta,Bilik tidur,Menyegarkan" --pos bottom --y 1500
+CTA = dict(start=17.26, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/new/raw.mp4 20.6 work/new/cover.png --style 3 --title "Pewangi Poket." \
+#   --kicker "5 bau · Senang dibawa" --pills "Dalam kereta,Dalam poket,Bawa motor" --pos bottom --y 1180   # bawah tangan, 5 paket jelas
