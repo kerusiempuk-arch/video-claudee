@@ -1,5 +1,5 @@
 # Gambar listing – beg telefon waterproof (dari owner, disimpan untuk video akan datang, semua style)
-Dah dicrop daripada screenshot; `_crop` = potongan sedia guna tanpa teks.
+`listing/` = 9 gambar asal (dah dicrop daripada screenshot); `crop/` = potongan sedia guna tanpa teks: p4_hujan_motor_crop, p8_butang_crop, p8_cas_crop.
 
 | Fail | Isi | Sesuai bila disebut |
 |---|---|---|
