@@ -217,8 +217,30 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 2. **Ada langit di atas kepala, dada tertutup produk**: kad hook bucu kiri atas `HOOK x=40, y=40`, tajuk `HEAD_Y≈80`, tiada pil label (`LABELS` kosong).
 3. **"Okay" rapat dengan perkataan seterusnya** ("okay, harga pun…"): Whisper boleh letak hujung "okay" atas awal perkataan itu. Semak beberapa klip pendek dengan titik mula berbeza + RMS (langkah 0.02 s) sebelum potong – potong lewat 0.17 s sahaja menghilangkan "harga".
 
+## Pelajaran (Perfume Poket – `projects/perfume_poket.py`)
+1. **Berdiri di luar rumah, produk di kedua-dua tangan paras dada/perut**: semua teks di bawah produk – `HEAD_Y≈1400`, `HOOK x=40, y≈1220`, `CAPTION_Y≈1640`, `SHADE = True`, CTA `y≈1230` + `photo_y≈1130` supaya gambar CTA tak menutup produk di tangan. Tamatkan pil label sebelum kepala naik.
+2. **Langit/baju dah cerah tapi pencerahan auto masih aktif** (YAVG ~100): warna jadi pudar → `BRIGHTEN = dict(shadows=0.25, blacks=0.06)` (bahagian gelap sahaja).
+3. **Beberapa pujian pendek berturut-turut, tiada spesifikasi**: satu panel bertajuk pujian pertama ("Sangat **harum.**"), 3 item dari ayat lain (Ada 6 perisa / Senang dibawa / Harga murah). Item 01 jangan ulang tajuk.
+4. **Render laju**: `tools/render.sh <hf> <draft|high> <out.mp4>` (4 worker + headless-shell, ~2 fps berbanding ~0.7 fps). Jalankan di latar, jangan serentak dengan `check`.
+
+## Pelajaran (Drain Sink Double Bowl 2 – `projects/drain_double_bowl2.py`)
+1. **Berdiri, dinding kosong di atas kepala masa hook**: kad hook kiri atas `HOOK x=40, y≈14` walaupun tajuk di paras dada (`HEAD_Y≈640`) – di y 40 kad kena rambut. Semak snapshot.
+2. **Close-up filter, atau hos melintang di dada**: tiada tajuk besar masa itu – pil label ("filter jernih", "salur fleksibel") + kapsyen sahaja supaya produk tak tertutup.
+3. **Whisper letak "okay" lewat ~0.6 s** sebelum "anti odour": potongan ikut masa itu membuang "an-" dan meninggalkan "okay" sebenar. Semak RMS (langkah 0.04 s) dari hujung ayat sebelumnya, tamatkan `REMOVE` dalam senyap sebelum perkataan seterusnya, kemudian transkrip semula klip potongan.
+
+## Pelajaran (Drain Sink Double Bowl, valve lutsinar – `projects/drain_double_bowl_valve.py`)
+1. **Mencangkung di kiri, ada ruang atas kepala, dinding jubin putih**: `HOOK x=410, y=50` (kanan atas), `HEAD_Y=165`, `SHADE = True`, `CAPTION_Y=1500`.
+2. **Kepala naik ke paras tajuk separuh ayat**: tamatkan tajuk + pil label sebelum itu, kapsyen sahaja, sambung label bila kepala turun (dua entri `LABELS`).
+3. **Butang CTA < 2 s + bunyi barang di hujung**: senyapkan salinan raw selepas perkataan terakhir (`raw_m.mp4`), `SRC_END` = hujung fail, `TAIL` = hujung fail − hujung suara. Jalankan `--plan` semula pada `raw_m.mp4` sebelum isi masa overlay (potongan auto boleh beranjak ~0.1 s).
+
+## Pelajaran (Sticker Bismillah 3D – `projects/sticker_bismillah_3d.py`)
+1. **Dinding kuning/hijau terang di belakang kepala**: kata hijau lime hilang di atasnya → tajuk di dada atas baju gelap `HEAD_Y≈1150`. Semak snapshot supaya tak kena produk bila ia diangkat.
+2. **Sticker kecil / produk nipis dipegang di pinggang**: kapsyen di bawah produk `CAPTION_Y≈1780`, blok CTA di atas produk (`y≈975`, `photo_y≈665`, `photo_h≈235`) supaya tulisan produk tak tertutup.
+3. **Dinding kosong atas kepala di awal, kepala naik kemudian**: kad hook bucu kiri atas `HOOK x=40, y=40`, ditamatkan sebelum kepala sampai ke kad. Kegunaan pertama masuk `sub`, seterusnya tajuk ✓.
+4. **Cover produk nipis di pinggang**: `points=[]` dan blok teks `y≈940–1010` (atas produk) supaya seluruh produk nampak.
+
 ## Pelajaran (Fail Daun pelbagai warna – `projects/fail_daun_warna.py`)
 1. **`SHADE_END`**: jalur gelap `SHADE` boleh ditamatkan awal (masa selepas potong, cth. dalam panel) supaya close-up produk / kertas label selepas itu tak gelap. Tanpa tetapan ini ia hilang pada mula CTA seperti biasa.
 2. **Produk dibuka di dada semasa CTA, ada ruang kosong di kanan kepala**: gambar CTA di tepi kepala `photo_y≈330` – tak tutup produk atau muka.
-3. **Berdiri di kiri, kepala di atas frame, produk di pinggang kanan**: tajuk di dada `HEAD_Y≈700`, pil label di bawah tajuk `LABEL_Y≈780`, kad hook `x=40, y≈610` (560 kena dagu), kapsyen `CAPTION_Y≈1640` + `CAPTION_PILL`, `SHADE`.
+3. **Berdiri di kiri, kepala di atas frame, produk di pinggang kanan**: tajuk di dada `HEAD_Y≈700`, pil label di bawah tajuk `LABEL_Y≈780`, kad hook `x=40, y≈610` (560 kena dagu), kapsyen `CAPTION_Y≈1640` + `CAPTION_PILL`. `SHADE` dipakai di sini kerana tajuk jatuh atas tingkap terang; kalau tajuk hanya atas baju krim, jangan guna.
 4. **Senarai warna** ("warna oren, warna pink…"): satu tajuk ✓ setiap warna, tiada kapsyen semasa senarai, ditutup "Warna **lain** ✓" kalau disebut.
