@@ -78,6 +78,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri, kepala dekat atas, produk dipegang di dada (~560-1070) → HEAD_Y≈1110 (perut), CAPTION_Y≈1450
 # berdiri di KIRI, langit kosong di kanan → HOOK x≈530 y≈80 (kanan atas, tajuk pendek)
 # berdiri di KANAN, produk besar di kiri → HOOK x=40 y≈470, HEAD_Y≈560 (bawah dagu)
+# kain/tikar besar dibentang (dada–kaki tertutup), kepala dekat atas → teks atas kain: HOOK x=40 y≈900, LABEL_Y≈1170, HEAD_Y≈1290, CAPTION_Y≈1510, SHADE + CTA_DARK = True
+# "harga … berbaloi" sebelum "Berminat…" → CTA mula pada ayat harga, kicker "HARGA BERBALOI", button_at sebelum "Berminat…" (butang ≥ 2 s)
 # babak akhir diambil dari jauh → CTA photo_y≈1130 (paras pinggang, tak kena dagu)
 # berdiri, kepala dekat atas, pek kecil dihulur ke kanan (dada/pinggang) → HEAD_Y≈1445, LABEL_Y≈1335, CAPTION_Y≈1610, HOOK x=40 y≈1190; CTA y≈1200, photo_y≈520
 # baju berbelang kuning/hijau + seluar gelap di pinggang → HEAD_Y≈1400, LABEL_Y≈1310, CAPTION_Y≈1580, HOOK x=40 y≈1040 (teks atas seluar)

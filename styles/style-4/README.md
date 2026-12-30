@@ -311,3 +311,7 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 ## Pelajaran (Pelekat Lipas – `projects/pelekat_lipas_semut.py`)
 1. **Duduk, kepala dekat atas, produk dikipas di dada, seluar gelap**: semua teks di bawah produk – `HEAD_Y≈1465`, pil label tepat di atas tajuk `LABEL_Y≈1375`, `CAPTION_Y≈1650`, kad hook `HOOK x=40, y≈1290`, teks cover `y≈1290`. Tajuk pendek supaya tak bertindih barang di tangan sebelah lagi (paket umpan).
 2. **Langkah penggunaan disebut berturut-turut**: satu panel "cara guna" – tajuk = langkah utama ("Tabur **umpan.**"), item 01/02/03 = langkah + hasil yang disebut (Buka seal / Tabur umpan ni / Cicak, lipas akan datang).
+
+## Pelajaran (Tikar Kemping dua warna – `projects/tikar_kemping.py`)
+1. **Kain/tikar besar dibentang, kepala dekat atas frame**: semua teks diletak atas kain – `HOOK x=40, y≈900`, `LABEL_Y≈1170`, `HEAD_Y≈1290`, `CAPTION_Y≈1510`, dengan `SHADE = True` dan `CTA_DARK = True`. Semak snapshot.
+2. **Harga disebut sebelum "Berminat…"**: mulakan CTA pada ayat harga (kicker "HARGA BERBALOI"), butang muncul sebelum "Berminat…" supaya kelihatan ≥ 2 s.
