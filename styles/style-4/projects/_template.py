@@ -24,6 +24,8 @@ PAD = 0.12            # nafas di tepi jeda – 0.06 bunyi awal/hujung perkataan 
 MIN_SILENCE = 0.36
 TAIL = 1.0            # video pendek, butang CTA < 2 s → 1.5 + CTA mula sebaik ayat terakhir tamat
 PUNCH_Y = 0.25        # tiada muka (tangan + produk) → 0.5
+# muka gelap depan dinding cerah / video 60–120 fps / render lambat → tools/prep_bright.sh raw.mp4 raw_b.mp4 [--no-bright], RAW = raw_b.mp4, BRIGHTEN = None
+# TXT_SHADOW = "0 0 4px rgba(0,0,0,1), 0 0 14px rgba(0,0,0,.95), 0 2px 26px rgba(0,0,0,.85)"   # tajuk hijau atas baju krim
 # BRIGHTEN = dict(shadows=0.30, blacks=0.08)   # baju cerah (biru/putih) + tajuk di dada → cerahkan bahagian gelap sahaja, tajuk hijau kekal jelas
 
 # ---------- overlay – masa ikut video SELEPAS dipotong
@@ -40,6 +42,7 @@ LABEL_Y = 46          # pil mono kiri atas
 # kepala di bucu atas frame (tiada ruang) → HEAD_Y≈640, HOOK y≈420, CAPTION_Y≈1640
 # duduk bersila, kepala di bucu atas + produk di riba → HEAD_Y≈640, HOOK x=40 y≈420, CAPTION_Y≈1640
 # berdiri, kepala di atas frame (shot lebar + close-up) → HEAD_Y≈800, HOOK x=40 y≈620
+# berdiri, kepala di kiri atas, produk di kedua-dua tangan → HEAD_Y≈720, LABEL_Y≈800, HOOK x=40 y≈890, CAPTION_Y≈1640, cover y≈500
 # sticker / khat panjang melintang → HEAD_Y≈150, HOOK x=40 y≈1170, CAPTION_Y≈1500, CTA y≈1230, cover y≈1130–1195 (jangan tutup tulisan)
 # berdiri, kepala di atas, beg besar dipegang di dada → HEAD_Y≈800, HOOK x=40 y≈620
 # berdiri, kepala dekat atas, produk panjang dipegang di pinggang (dada kosong) → HEAD_Y≈640, HOOK x=40 y≈1220, CAPTION_Y≈1640

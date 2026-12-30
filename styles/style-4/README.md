@@ -216,3 +216,10 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Produk putih/cerah yang besar menutup dada sampai pinggang**: kapsyen putih tak terbaca atas produk → turunkan ke bawah produk `CAPTION_Y≈1700`; kalau masih jatuh atas bahagian putih, mulakan panel navy lebih awal (pada ayat itu). Semak snapshot setiap kapsyen.
 2. **Ada langit di atas kepala, dada tertutup produk**: kad hook bucu kiri atas `HOOK x=40, y=40`, tajuk `HEAD_Y≈80`, tiada pil label (`LABELS` kosong).
 3. **"Okay" rapat dengan perkataan seterusnya** ("okay, harga pun…"): Whisper boleh letak hujung "okay" atas awal perkataan itu. Semak beberapa klip pendek dengan titik mula berbeza + RMS (langkah 0.02 s) sebelum potong – potong lewat 0.17 s sahaja menghilangkan "harga".
+
+## Pelajaran (Tisu Gantung dapur – `projects/tisu_gantung_dapur.py`)
+1. **Muka gelap depan dinding cerah**: YAVG tinggi (118) jadi auto-cerah tak hidup → `tools/prep_bright.sh raw.mp4 raw_b.mp4` (cerahkan bahagian gelap sahaja), guna `raw_b.mp4` sebagai RAW untuk build + cover, `BRIGHTEN = None`.
+2. **Video 60/120 fps atau render lambat**: sediakan salinan 30 fps dahulu dengan alat yang sama (`--no-bright` kalau cahaya sudah okay). Draf turun daripada 10+ minit kepada ~2 minit.
+3. **Tajuk hijau atas baju krim**: `TXT_SHADOW` lebih pekat, bukan `SHADE` (jalur gelap kena dagu semasa hook). Pek cerah di belakang teks CTA → `CTA_DARK = True`.
+4. **Berdiri, kepala di kiri atas, produk di kedua-dua tangan**: `HEAD_Y≈720`, `LABEL_Y≈800` (pil bawah tajuk), `HOOK x=40, y≈890`, `CAPTION_Y≈1640`.
+5. **Cover, produk di paras pinggang**: teks di dada `y≈500` supaya pek nampak penuh.

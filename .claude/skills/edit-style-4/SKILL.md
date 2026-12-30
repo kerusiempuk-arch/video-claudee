@@ -100,6 +100,10 @@ Then fill (all overlay times = CUT times):
 - Panel title must not repeat item 01: title = the result ("Boleh **cas.**"), items = the details (Tak payah buka / Kabel belah bawah / Ada seal).
 - Big white/bright product covering chest to waist → white captions unreadable on it: `CAPTION_Y≈1700` (below the product), and if a caption still lands on the white area start the navy panel earlier, on that sentence. Sky above the head → `HOOK x=40, y=40`, `HEAD_Y≈80`, no label pills.
 - "Okay" running straight into the next word ("okay, harga") → Whisper can place "okay" over the start of that word: test short clips with different start points + RMS (0.02 s steps) before cutting, then check the word is still in the cut transcript.
+- **Dark face in front of a bright wall** (YAVG ≥ 110, so auto-brighten stays off) → look at the face, not the YAVG: `styles/style-4/tools/prep_bright.sh raw.mp4 raw_b.mp4` (lifts the dark parts only), use `raw_b.mp4` as RAW for build + cover, `BRIGHTEN = None`.
+- **Raw above 30 fps (60/120 fps phone video) or a slow render** → prepare a 30 fps copy first with the same tool (`--no-bright` if the light is fine). The per-frame brightness filter renders at ~1 frame/s; with it baked into the copy a draft takes ~2 min instead of 10+.
+- Green headlines on a cream/beige shirt → darker text shadow `TXT_SHADOW = "0 0 4px rgba(0,0,0,1), 0 0 14px rgba(0,0,0,.95), 0 2px 26px rgba(0,0,0,.85)"`, not `SHADE` (its dark band touches the chin when the head is low during the hook). Bright pack behind the CTA text → `CTA_DARK = True`.
+- Standing, head top-left, packs in both hands → `HEAD_Y≈720`, `LABEL_Y≈800` (pill below the headline), `HOOK x=40, y≈890`, `CAPTION_Y≈1640`; covers `y≈500` (text on the chest, whole pack visible). Example `projects/tisu_gantung_dapur.py`.
 - A sentence repeated with a different ending ("Dia ada dua jenis. Dia lepe, dekatlah." / "…dia leper dan dia bunga.") → keep the complete take.
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf
