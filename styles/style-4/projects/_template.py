@@ -49,6 +49,9 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri, kepala dekat atas, produk panjang dipegang di pinggang (dada kosong) → HEAD_Y≈640, HOOK x=40 y≈1220, CAPTION_Y≈1640
 # berdiri, kepala dekat atas, produk di kedua-dua tangan paras pinggang → HEAD_Y≈720, HOOK x=40 y≈700, CAPTION_Y≈1640
 # berdiri di luar rumah, produk di KEDUA-DUA tangan paras dada/perut → HEAD_Y≈1400, HOOK x=40 y≈1220, CAPTION_Y≈1640, SHADE True, CTA y≈1230 photo_y≈1130 (perfume_poket.py)
+# berdiri, kepala dekat atas, dinding kiri atas kosong, fail di pinggang → HEAD_Y≈700, HOOK x=40 y≈110, CAPTION_Y≈1640, cover y≈1330
+# kepala turun ke paras tajuk semasa senarai kegunaan → semua dalam satu PANEL "Sangat sesuai." (jangan tutup muka)
+# baju krim + dinding cerah, tajuk di dada → JANGAN guna SHADE (jalur gelap di dada); CTA_DARK = True sahaja
 # berdiri di luar rumah (seluruh badan), produk di paras perut → HEAD_Y≈520, HOOK x=40 y≈1010
 # kepala rendah dalam satu shot (tajuk kena dagu) → mula tajuk + label pada potongan shot berikutnya
 # kapsyen atas rumput/ranting → kata kunci putih (False), bukan hijau
