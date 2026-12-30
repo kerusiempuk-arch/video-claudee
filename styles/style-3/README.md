@@ -31,6 +31,13 @@ Rujukan: video boxer (Drive `1hHKM5lkYPdj2YYQVw6qiHSPtgzrcHYP5`), dibina semula 
 | Subtitle | **Tiada subtitle bawah** (arahan owner) |
 | Warna | Putih, kuning `#FFD21F`, hijau `#22C55E`, gelap `#12141A` |
 
+## Pelajaran `projects/pelekat_tikus2.py` (owner: simpan)
+- **Kedudukan tajuk ikut babak** (`y=` pada tajuk): berdiri (muka atas, produk tengah) → bawah 1240, atau 1330 kalau kena produk. Duduk, produk/demo di bawah → paras dada `y=640`, CTA `y=960` (bawah dagu, atas produk).
+- **Produk tikus**: guna gambar getah, bukan gambar tikus sebenar (`assets/products/pelekat_tikus/crop/getah.jpg`).
+- **Potongan gambar listing**: semak tepi bawah, buang garis kelabu nipis dari screenshot sebelum tampal/pad putih.
+- **"Okey" sebelum perkataan lain**: hujung "-key" boleh tertinggal; transkrip preview dua kali, tanpa prompt dan dengan `--prompt "Aaa, okey, emm."`.
+- **Cover**: duduk, produk dipegang dekat dada → teks di bawah, `--pos bottom --y 1300`.
+
 ## Struktur biasa
 Hook (masalah/situasi + pil) → masalah → **Penyelesaian** (nama produk + kad gambar) → kelebihan (satu tajuk setiap satu, pil untuk butiran) → saiz (nombor besar) → combo/jimat (nombor besar) → CTA.
 
