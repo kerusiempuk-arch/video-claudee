@@ -14,6 +14,7 @@ REMOVE = [
 ]
 SRC_END = 32.02       # "beg kuning ni" habis 31.63; fade-out 0.4 s build.py mesti mula SELEPAS itu (owner: "beg kuning terputus")
 TAIL = 0.4            # elak hujung senyap dipotong semula ke 31.69
+FADE_OUT = 0.4        # sama seperti video akhir yang dihantar
 POSITION = "bottom"   # kepala di atas frame hampir sepanjang video
 
 # --- overlay, masa ikut video SELEPAS dipotong
