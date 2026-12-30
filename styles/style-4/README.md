@@ -216,3 +216,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Produk putih/cerah yang besar menutup dada sampai pinggang**: kapsyen putih tak terbaca atas produk → turunkan ke bawah produk `CAPTION_Y≈1700`; kalau masih jatuh atas bahagian putih, mulakan panel navy lebih awal (pada ayat itu). Semak snapshot setiap kapsyen.
 2. **Ada langit di atas kepala, dada tertutup produk**: kad hook bucu kiri atas `HOOK x=40, y=40`, tajuk `HEAD_Y≈80`, tiada pil label (`LABELS` kosong).
 3. **"Okay" rapat dengan perkataan seterusnya** ("okay, harga pun…"): Whisper boleh letak hujung "okay" atas awal perkataan itu. Semak beberapa klip pendek dengan titik mula berbeza + RMS (langkah 0.02 s) sebelum potong – potong lewat 0.17 s sahaja menghilangkan "harga".
+
+## Pelajaran (Pewangi Poket kereta & bilik – `projects/pewangi_poket_kereta.py`)
+1. **Berdiri, kepala dekat atas, pek kecil dihulur ke kanan paras dada/pinggang**: semua teks di bawah produk – `HEAD_Y≈1445`, `LABEL_Y≈1335`, `CAPTION_Y≈1610`, `HOOK x=40, y≈1190`, `SHADE = True` (baju pucat). Pada `HEAD_Y 1400` tajuk rapat dengan pek dalam shot punch-in.
+2. **Gambar produk CTA**: produk dipegang di dada semasa CTA dan ruang kanan atas kosong → `photo_y≈520`, `y≈1200` supaya pek di tangan tak tertutup.
+3. **"Aa" bersambung terus dengan "letak"**: potong di tengah bunyi (di mana jalur "aa" mula turun ke "l" dalam spektrogram), bukan seluruh bunyi – kalau tidak "le-" hilang. Transkrip semula klip selepas potong.
