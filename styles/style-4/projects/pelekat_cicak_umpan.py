@@ -1,4 +1,4 @@
-# Pelekat Cicak & Lipas + umpan (Drive 1HhMtYDKEjgo7mvXOuBpJ4IIhaSIMBkqf)
+# Pelekat Cicak & Lipas + umpan (Drive 1HhMtYDKEjgo7mvXOuBpJ4IIhaSIMBkqf) – diluluskan, render akhir siap
 REMOVE = [
     (3.78, 4.32),    # jeda + "haa"
     (5.66, 6.44),    # "okay" + "haa"
