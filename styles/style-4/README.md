@@ -296,3 +296,9 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 2. **Produk disapu pada kereta (muka hanya di awal dan akhir)**: `HEAD_Y 165`, `CAPTION_Y 1480`, `SHADE = True` (langit / kaca cerah), kad hook kiri paras dada `HOOK x=40, y≈770`. Shot yang ada muka di atas → tiada tajuk, kapsyen sahaja.
 3. **Plat kereta hanya nampak semasa berjalan ke tempat lain** (ayat "nanti dulu"): buang terus bahagian itu dalam `REMOVE`, tak perlu kaburkan. Semak frame (5 fps) bahagian yang disimpan di kiri kanan potongan.
 4. **Cover dengan botol kecil dipegang di paras pinggang** (y ~1310): naikkan blok teks ke `y≈740` dalam dict `COVERS` (bawah dagu) supaya botol tak tertutup.
+
+## Pelajaran (Seluar Trek sekolah – `projects/seluar_trek_sekolah.py`)
+1. **Baju berbelang kuning/hijau di dada, seluar gelap dipegang di pinggang**: teks hijau hilang di atas belang → semua teks di atas kain seluar: `HEAD_Y≈1400`, `LABEL_Y≈1310` (pil atas tajuk), `CAPTION_Y≈1580`, `HOOK x=40, y≈1040`; cover `y≈1180`. Semak snapshot.
+2. **Seluar panjang / produk tinggi dalam kad gambar 500×380**: tunjuk seluruh produk, tambah ruang putih di kiri kanan (ffmpeg `pad`, nisbah 500:380). Potong di lutut → nampak macam seluar pendek.
+3. **"Aa" pendek melekat pada perkataan** ("aa warna", "aa tak macam"): Whisper gabungkan dengan perkataan. Spektrogram ASAL: "aa" = blok vokal rata, perkataan bermula bila jalur itu berubah → tamatkan `REMOVE` di situ, transkrip semula. Letusan pendek sebelum k/t boleh jadi suku kata ("a-ku") – kekalkan.
+4. **Render**: sentiasa guna `tools/render.sh` untuk draf dan akhir. `render` biasa 1 worker ambil 10+ minit untuk video 27 s. Tarik `main` terbaru sebelum mula supaya alat terbaru ada.

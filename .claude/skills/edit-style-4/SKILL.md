@@ -151,6 +151,10 @@ Then fill (all overlay times = CUT times):
 - Product applied on a car (face only at the start and end) → `HEAD_Y 165`, `CAPTION_Y 1480`, `SHADE = True`, `HOOK x=40, y≈770`; no headline in shots with the face at the top. Example `projects/gris_sintetik.py`.
 - Number plate visible only while walking between spots → cut that part in `REMOVE` instead of blurring; check the kept frames on both sides of the cut (5 fps).
 - Cover with a small jar held at the waist (y ~1310) → raise the cover text to `y≈740` (below the chin) so the jar isn't covered.
+- Yellow/green striped shirt on the chest, dark trousers held at the waist → all text over the dark fabric: `HEAD_Y≈1400`, `LABEL_Y≈1310` (pill above the headline), `CAPTION_Y≈1580`, `HOOK x=40, y≈1040`, cover text `y≈1180`. Example `projects/seluar_trek_sekolah.py`.
+- Long trousers / tall product in the 500×380 photo card → show the WHOLE product with white padding left and right (ffmpeg `pad` to 500:380); cropped at the knee it looks like shorts.
+- Short "aa" glued to the next word ("aa warna", "aa tak macam"; Whisper hides it inside the word) → spectrogram of the ORIGINAL: "aa" is a flat vowel block, the word starts where the bands begin to move; end the `REMOVE` there and re-transcribe. A short burst right before k/t can be a syllable ("a-ku") → keep it.
+- Always render draft and final with `tools/render.sh`, never plain `render` (1 worker, 10+ min for 27 s). If the session branch lacks the tool it is behind `main` → merge `origin/main` before starting.
 - A sentence repeated with a different ending ("Dia ada dua jenis. Dia lepe, dekatlah." / "…dia leper dan dia bunga.") → keep the complete take.
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf

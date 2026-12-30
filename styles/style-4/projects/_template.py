@@ -77,6 +77,7 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri di KANAN, produk besar di kiri → HOOK x=40 y≈470, HEAD_Y≈560 (bawah dagu)
 # babak akhir diambil dari jauh → CTA photo_y≈1130 (paras pinggang, tak kena dagu)
 # berdiri, kepala dekat atas, pek kecil dihulur ke kanan (dada/pinggang) → HEAD_Y≈1445, LABEL_Y≈1335, CAPTION_Y≈1610, HOOK x=40 y≈1190; CTA y≈1200, photo_y≈520
+# baju berbelang kuning/hijau + seluar gelap di pinggang → HEAD_Y≈1400, LABEL_Y≈1310, CAPTION_Y≈1580, HOOK x=40 y≈1040 (teks atas seluar)
 # berdiri, alat kecil dipegang di dada/pinggang → HEAD_Y≈1400, CAPTION_Y≈1580, HOOK x=40 y≈1120, CTA photo_y≈860
 # berdiri, kepala dekat atas, pek kecil dipegang di dada, baju gelap → HEAD_Y≈1400, CAPTION_Y≈1640, HOOK x=40 y≈1230, CTA y≈1270 (pewangi_poket_rumah.py)
 # item panel: jangan "Boleh tahan" sahaja (maksud "bolehlah") → ciri lain yang disebut
@@ -127,6 +128,7 @@ LABEL_Y = 46          # pil mono kiri atas
 # "apa jadi lepas guna" → PANEL tajuk = hasil ("Dia akan melekat."), item = langkah ikut urutan (jangan ulang hasil)
 # senarai perisa/warna → satu HEADLINES ✓ setiap item, TIADA kapsyen semasa senarai (ulang tajuk + kena produk)
 PHOTO = dict(at=0.0, crop=(40, 830, 1000, 760))   # gambar produk (masa ASAL, crop dalam 1080×1920); sepasang tegak (kasut) → ≈900×1000
+# seluar panjang / produk tinggi → seluruh produk + ruang putih kiri kanan (pad 500:380), jangan potong di lutut
 # ada gambar listing owner → PHOTO = dict(file="styles/style-1/projects/<nama>_assets/<gambar>.jpg") (dari root repo)
 G = lambda *p: list(p)   # [("teks", hijau?)]
 CAPTIONS = [  # (group_end, [(perkataan, mula, hijau?)])  – 1–3 perkataan; tiada semasa CTA (auto)
