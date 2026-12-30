@@ -100,6 +100,10 @@ Then fill (all overlay times = CUT times):
 - Panel title must not repeat item 01: title = the result ("Boleh **cas.**"), items = the details (Tak payah buka / Kabel belah bawah / Ada seal).
 - Big white/bright product covering chest to waist → white captions unreadable on it: `CAPTION_Y≈1700` (below the product), and if a caption still lands on the white area start the navy panel earlier, on that sentence. Sky above the head → `HOOK x=40, y=40`, `HEAD_Y≈80`, no label pills.
 - "Okay" running straight into the next word ("okay, harga") → Whisper can place "okay" over the start of that word: test short clips with different start points + RMS (0.02 s steps) before cutting, then check the word is still in the cut transcript.
+- "Haa" right before "sapu" (or any word starting with "s") → find the onset of the "s" in the high-frequency energy (3.5–7 kHz, 0.02 s steps) of the ORIGINAL and end the `REMOVE` just before it; plain RMS shows a quiet "s" as silence and the word loses its start.
+- Product applied on a car (face only at the start and end) → `HEAD_Y 165`, `CAPTION_Y 1480`, `SHADE = True`, `HOOK x=40, y≈770`; no headline in shots with the face at the top. Example `projects/gris_sintetik.py`.
+- Number plate visible only while walking between spots → cut that part in `REMOVE` instead of blurring; check the kept frames on both sides of the cut (5 fps).
+- Cover with a small jar held at the waist (y ~1310) → raise the cover text to `y≈740` (below the chin) so the jar isn't covered.
 - A sentence repeated with a different ending ("Dia ada dua jenis. Dia lepe, dekatlah." / "…dia leper dan dia bunga.") → keep the complete take.
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf

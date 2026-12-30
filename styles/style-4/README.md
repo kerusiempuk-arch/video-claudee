@@ -216,3 +216,9 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Produk putih/cerah yang besar menutup dada sampai pinggang**: kapsyen putih tak terbaca atas produk → turunkan ke bawah produk `CAPTION_Y≈1700`; kalau masih jatuh atas bahagian putih, mulakan panel navy lebih awal (pada ayat itu). Semak snapshot setiap kapsyen.
 2. **Ada langit di atas kepala, dada tertutup produk**: kad hook bucu kiri atas `HOOK x=40, y=40`, tajuk `HEAD_Y≈80`, tiada pil label (`LABELS` kosong).
 3. **"Okay" rapat dengan perkataan seterusnya** ("okay, harga pun…"): Whisper boleh letak hujung "okay" atas awal perkataan itu. Semak beberapa klip pendek dengan titik mula berbeza + RMS (langkah 0.02 s) sebelum potong – potong lewat 0.17 s sahaja menghilangkan "harga".
+
+## Pelajaran (Gris Sintetik – `projects/gris_sintetik.py`)
+1. **"Haa" rapat dengan "sapu"** ("haa, sapu tu saja"): cari mula bunyi "s" pada tenaga frekuensi tinggi (3.5–7 kHz, langkah 0.02 s) dalam audio ASAL dan tamatkan `REMOVE` tepat sebelumnya – ikut RMS biasa, "s" yang perlahan nampak macam senyap dan "sapu" hilang huruf awal (Whisper tulis "tunggu").
+2. **Produk disapu pada kereta (muka hanya di awal dan akhir)**: `HEAD_Y 165`, `CAPTION_Y 1480`, `SHADE = True` (langit / kaca cerah), kad hook kiri paras dada `HOOK x=40, y≈770`. Shot yang ada muka di atas → tiada tajuk, kapsyen sahaja.
+3. **Plat kereta hanya nampak semasa berjalan ke tempat lain** (ayat "nanti dulu"): buang terus bahagian itu dalam `REMOVE`, tak perlu kaburkan. Semak frame (5 fps) bahagian yang disimpan di kiri kanan potongan.
+4. **Cover dengan botol kecil dipegang di paras pinggang** (y ~1310): naikkan blok teks ke `y≈740` dalam dict `COVERS` (bawah dagu) supaya botol tak tertutup.
