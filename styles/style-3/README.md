@@ -40,6 +40,11 @@ Rujukan: video boxer (Drive `1hHKM5lkYPdj2YYQVw6qiHSPtgzrcHYP5`), dibina semula 
 - **"Okey" sebelum perkataan lain**: hujung "-key" boleh tertinggal; transkrip preview dua kali, tanpa prompt dan dengan `--prompt "Aaa, okey, emm."`.
 - **Cover**: duduk, produk dipegang dekat dada → teks di bawah, `--pos bottom --y 1300`.
 
+## Pelajaran `projects/stokin.py` (owner: simpan)
+- **Produk putih/cerah di paras pinggang** + `POSITION = "bottom"`: turunkan teks — `HEAD_Y = 1390`, CTA `y=1420` — supaya tajuk putih tak tenggelam atas produk.
+- **Plat beberapa kereta, kerap terlindung tangan/produk**: `scripts/blur-plate-multi.py` (arahan penuh di kepala projek); lihat semua helaian semakan.
+- **Cover**: produk di kedua-dua tangan paras pinggang → teks bawah produk, `--pos bottom --y 1480`.
+
 ## Struktur biasa
 Hook (masalah/situasi + pil) → masalah → **Penyelesaian** (nama produk + kad gambar) → kelebihan (satu tajuk setiap satu, pil untuk butiran) → saiz (nombor besar) → combo/jimat (nombor besar) → CTA.
 
@@ -60,5 +65,6 @@ Gambar frame draf → preview video draf → render akhir selepas diluluskan.
 - `fonts/` — Plus Jakarta Sans (OFL). `sfx/` — sound effect.
 - `scripts/crop-listing.py` — potong screenshot listing jadi gambar segi empat (beri semua screenshot sekali gus).
 - `scripts/blur-plate-car.py` — kaburkan plat kereta kecil di latar sebelum bina (contoh `projects/payung3.py`).
+- `scripts/blur-plate-multi.py` — sama, untuk beberapa plat yang kerap terlindung / separuh di tepi kiri (contoh `projects/stokin.py`).
 - `scripts/boost-start.sh` — kuatkan perkataan pertama yang lembut bila RNNoise menenggelamkannya (jalan selepas `build.py`; contoh `projects/paip_singki2.py`).
 - `scripts/download-drive.sh`, `scripts/find-fillers.sh`, `scripts/energy.py` — muat turun, cari "aaa/okay", jeda dan titik potong.
