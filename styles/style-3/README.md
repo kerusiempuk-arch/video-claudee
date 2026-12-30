@@ -45,6 +45,12 @@ Rujukan: video boxer (Drive `1hHKM5lkYPdj2YYQVw6qiHSPtgzrcHYP5`), dibina semula 
 - **Plat beberapa kereta, kerap terlindung tangan/produk**: `scripts/blur-plate-multi.py` (arahan penuh di kepala projek); lihat semua helaian semakan.
 - **Cover**: produk di kedua-dua tangan paras pinggang → teks bawah produk, `--pos bottom --y 1480`.
 
+## Pelajaran `projects/clog_remover.py` (owner: simpan)
+- **Hujung "beg kuning ni"** tak boleh terkena pudaran suara (`FADE_OUT`): semak perkataan terakhir sekuat perkataan lain. Perlu ruang → `SRC_END` = perkataan terakhir + 0.4, `TAIL = 0.5`; kamera jatuh selepas itu → tahan frame akhir (`blur-plate-track.py --hold`).
+- **Plat kereta parkir, kamera banyak bergerak**: `scripts/blur-plate-track.py` (jejak belakang kereta, baju/kulit di depan plat tak kabur); lihat semua helaian semakan.
+- **"okay" selepas "tukang"** mungkin hujung "tu-kang": transkrip dulu sebelum potong.
+- **Cover**: spring/hos merentang dada–pinggang → teks bawah produk, `--pos bottom --y 1430`.
+
 ## Struktur biasa
 Hook (masalah/situasi + pil) → masalah → **Penyelesaian** (nama produk + kad gambar) → kelebihan (satu tajuk setiap satu, pil untuk butiran) → saiz (nombor besar) → combo/jimat (nombor besar) → CTA.
 
