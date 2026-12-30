@@ -1,5 +1,11 @@
 # Stokin pelbagai warna (Drive 1CpXJAvztkYOykCQd8lCwRPJswVIUiuNI) — Style 3
-# Plat kereta latar dikaburkan dulu: .venv-style1/bin/python -I styles/style-3/projects/stokin_blur_plat.py work/stokin/raw.mp4 work/stokin/raw_blur.mp4 work/stokin/v/chk
+# Plat 2 kereta latar dikaburkan dulu:
+#   .venv-style1/bin/python -I styles/style-3/scripts/blur-plate-multi.py work/stokin/raw.mp4 work/stokin/raw_blur.mp4 --area 0,850,560,450 \
+#     --plate "2.167:84,1108,64,32:0.5-1.76,1.98-2.83,10.7-11.06,14.42-15.46" --plate "0.667:82,1108,64,34:0-1.21" \
+#     --edge "11.066,30,1057;11.133,24,1053;11.233,18,1045;11.333,10,1036;11.433,8,1030;11.533,8,1027;11.633,8,1020;11.716,6,1015" \
+#     --edge "14.216,6,990;14.266,8,992;14.333,18,985;14.416,26,980" \
+#     --edge "15.466,50,1068;15.483,48,1070;15.533,38,1076;15.583,14,1085;15.633,6,1092" --check work/stokin/semak.jpg
+# Gambar: assets/products/stokin/crop → work/stokin/img. Produk sama: style-1 stokin.py (video lain).
 # Bina: python3 -I styles/style-3/build.py work/stokin/raw_blur.mp4 styles/style-3/projects/stokin.py work/stokin/hf
 
 REMOVE = [
