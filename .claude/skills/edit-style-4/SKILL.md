@@ -118,6 +118,10 @@ Then fill (all overlay times = CUT times):
 - Small sticker / thin product held at the waist → captions below it `CAPTION_Y≈1780`, CTA block above it (`CTA y≈975`, `photo_y≈665`, `photo_h≈235`), so the writing on the product is never covered.
 - Empty wall above the head at the start, head rising later → hook card in the top-left corner `HOOK x=40, y=40`, ended before the head reaches the card; first uses go in the hook `sub`, the next ones as ✓ headlines.
 - Cover for a thin product at the waist → `points=[]` (no bullet list) and text block `y≈940–1010`, just above the product, so the whole product shows.
+- **Dark face in front of a bright wall** (YAVG ≥ 110, so auto-brighten stays off) → look at the face, not the YAVG: `styles/style-4/tools/prep_bright.sh raw.mp4 raw_b.mp4` (lifts the dark parts only), use `raw_b.mp4` as RAW for build + cover, `BRIGHTEN = None`.
+- **Raw above 30 fps (60/120 fps phone video) or a slow render** → prepare a 30 fps copy first with the same tool (`--no-bright` if the light is fine). The per-frame brightness filter renders at ~1 frame/s; with it baked into the copy a draft takes ~2 min instead of 10+. Use together with `tools/render.sh`.
+- Cream/beige shirt (no `SHADE`, see above) and the green headline words still look weak → darker text shadow `TXT_SHADOW = "0 0 4px rgba(0,0,0,1), 0 0 14px rgba(0,0,0,.95), 0 2px 26px rgba(0,0,0,.85)"`. Bright pack behind the CTA text → `CTA_DARK = True`.
+- Standing, head top-left, packs in both hands → `HEAD_Y≈720`, `LABEL_Y≈800` (pill below the headline), `HOOK x=40, y≈890`, `CAPTION_Y≈1640`; covers `y≈500` (text on the chest, whole pack visible). Example `projects/tisu_gantung_dapur.py`.
 - A sentence repeated with a different ending ("Dia ada dua jenis. Dia lepe, dekatlah." / "…dia leper dan dia bunga.") → keep the complete take.
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf

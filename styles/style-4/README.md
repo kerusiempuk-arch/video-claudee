@@ -239,6 +239,13 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 3. **Dinding kosong atas kepala di awal, kepala naik kemudian**: kad hook bucu kiri atas `HOOK x=40, y=40`, ditamatkan sebelum kepala sampai ke kad. Kegunaan pertama masuk `sub`, seterusnya tajuk ✓.
 4. **Cover produk nipis di pinggang**: `points=[]` dan blok teks `y≈940–1010` (atas produk) supaya seluruh produk nampak.
 
+## Pelajaran (Tisu Gantung dapur – `projects/tisu_gantung_dapur.py`)
+1. **Muka gelap depan dinding cerah**: YAVG tinggi (118) jadi auto-cerah tak hidup → `tools/prep_bright.sh raw.mp4 raw_b.mp4` (cerahkan bahagian gelap sahaja), guna `raw_b.mp4` sebagai RAW untuk build + cover, `BRIGHTEN = None`.
+2. **Video 60/120 fps atau render lambat**: sediakan salinan 30 fps dahulu dengan alat yang sama (`--no-bright` kalau cahaya sudah okay). Draf turun daripada 10+ minit kepada ~2 minit.
+3. **Tajuk hijau atas baju krim**: `TXT_SHADOW` lebih pekat, bukan `SHADE` (jalur gelap kena dagu semasa hook). Pek cerah di belakang teks CTA → `CTA_DARK = True`.
+4. **Berdiri, kepala di kiri atas, produk di kedua-dua tangan**: `HEAD_Y≈720`, `LABEL_Y≈800` (pil bawah tajuk), `HOOK x=40, y≈890`, `CAPTION_Y≈1640`.
+5. **Cover, produk di paras pinggang**: teks di dada `y≈500` supaya pek nampak penuh.
+
 ## Pelajaran (Fail Daun pelbagai warna – `projects/fail_daun_warna.py`)
 1. **`SHADE_END`**: jalur gelap `SHADE` boleh ditamatkan awal (masa selepas potong, cth. dalam panel) supaya close-up produk / kertas label selepas itu tak gelap. Tanpa tetapan ini ia hilang pada mula CTA seperti biasa.
 2. **Produk dibuka di dada semasa CTA, ada ruang kosong di kanan kepala**: gambar CTA di tepi kepala `photo_y≈330` – tak tutup produk atau muka.
