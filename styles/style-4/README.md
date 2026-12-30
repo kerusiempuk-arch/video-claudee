@@ -307,3 +307,7 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **"Lelaki, okey"**: suku kata "-ki" datang selepas jeda kecil (~0.15 s) dan nampak macam permulaan "okey" → jangan potong. Mula `REMOVE` selepas "-ki" tamat, kemudian semak spektrogram klip POTONGAN (Whisper tetap tulis "lelaki" walaupun "-ki" hilang).
 2. **Berdiri, kepala dekat atas frame, produk dipegang di dada** (~560–1070 semasa punch-in): tajuk di perut `HEAD_Y≈1110`, kapsyen `CAPTION_Y≈1450` – produk tak tertutup.
 3. **Berdiri di kiri, langit kosong di kanan pada awal video**: kad hook kanan atas `HOOK x≈530, y≈80` (tajuk pendek sahaja).
+
+## Pelajaran (Pelekat Lipas – `projects/pelekat_lipas_semut.py`)
+1. **Duduk, kepala dekat atas, produk dikipas di dada, seluar gelap**: semua teks di bawah produk – `HEAD_Y≈1465`, pil label tepat di atas tajuk `LABEL_Y≈1375`, `CAPTION_Y≈1650`, kad hook `HOOK x=40, y≈1290`, teks cover `y≈1290`. Tajuk pendek supaya tak bertindih barang di tangan sebelah lagi (paket umpan).
+2. **Langkah penggunaan disebut berturut-turut**: satu panel "cara guna" – tajuk = langkah utama ("Tabur **umpan.**"), item 01/02/03 = langkah + hasil yang disebut (Buka seal / Tabur umpan ni / Cicak, lipas akan datang).

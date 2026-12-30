@@ -107,6 +107,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # produk besar atas meja, orang duduk di belakang → HEAD_Y≈790, HOOK x=40 y≈1405, CAPTION_Y≈1745 (ninjago_banglo.py)
 # baju krim + meja/lantai marmar cerah, produk berwarna → CAPTION_PILL, bukan SHADE (jalur gelap melintang produk)
 # produk disapu pada kereta (muka hanya awal/akhir) → HEAD_Y 165, CAPTION_Y 1480, SHADE = True, HOOK x=40 y≈770
+# duduk, kepala dekat atas, produk dikipas di dada, seluar gelap → HEAD_Y≈1465, LABEL_Y≈1375 (pil atas tajuk), CAPTION_Y≈1650, HOOK x=40 y≈1290, cover y≈1290 (pelekat_lipas_semut.py)
+# langkah penggunaan disebut berturut-turut → satu PANEL "cara guna": tajuk = langkah utama, 01/02/03 = langkah + hasil
 # CAPTION_PILL = True   # produk cerah/pucat (kapsyen susah dibaca) → kapsyen dalam pil gelap
 # stiker putih + batu/simen cerah → CAPTION_PILL = True + CTA_DARK = True
 # stiker masih dalam kertas putih → PHOTO = gambar listing yang dah dipasang (assets/products/…), potong logo penjual lain
