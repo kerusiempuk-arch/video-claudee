@@ -38,9 +38,10 @@ PUNCH = C.get("PUNCH", 1.07)
 TAIL = C.get("TAIL", 0.0)
 FADE_OUT = C.get("FADE_OUT", 0.05)   # pudar suara di hujung (s); 0.4 dulu memotong perkataan terakhir ("beg kuning")
 POSITION = C.get("POSITION", "top")   # "top" (biasa) / "bottom" (bila kepala di atas frame → tajuk, CTA, gradien di bawah)
-HEAD_Y = C.get("HEAD_Y", 1240 if POSITION == "bottom" else 190)   # atas label kecil (px, kanvas 1080×1920)
-CTA_Y = 1300 if POSITION == "bottom" else 200                       # default CTA["y"]
-IMG_TOP = C.get("IMG_TOP", 190 if POSITION == "bottom" else 470)   # atas kad gambar produk (bottom: atas tajuk y 1240)
+                                      # / "chest" (muka di atas + produk di pinggang → teks di dada, gradien di belakang teks sahaja)
+HEAD_Y = C.get("HEAD_Y", {"bottom": 1240, "chest": 740}.get(POSITION, 190))   # atas label kecil (px, kanvas 1080×1920)
+CTA_Y = {"bottom": 1300, "chest": HEAD_Y + 40}.get(POSITION, 200)                       # default CTA["y"]
+IMG_TOP = C.get("IMG_TOP", 190 if POSITION in ("bottom", "chest") else 470)   # atas kad gambar produk (bottom/chest: atas tajuk; chest: gambar melintang sahaja)
 IMG_W = C.get("IMG_W", 1000)         # lebar kad gambar produk
 DENOISE = C.get("DENOISE", True)
 DARK_Y = C.get("DARK_Y", 105)
@@ -170,12 +171,16 @@ def scene(cid, css, body, js):
 
 
 def build_shade(end):
-    """Gradien gelap di atas (atau di bawah bila POSITION="bottom") sepanjang video supaya tajuk putih jelas."""
+    """Gradien gelap di atas (bawah bila POSITION="bottom", belakang teks di dada bila "chest") sepanjang video supaya tajuk putih jelas."""
     body = f'    <div id="sh" class="clip" data-start="0" data-duration="{f2(end)}"></div>'
     if POSITION == "bottom":
         css = """
     #sh { position: absolute; left: 0; top: 1000px; width: 1080px; height: 920px;
       background: linear-gradient(0deg, rgba(18,20,26,.80) 0%, rgba(18,20,26,.55) 45%, rgba(18,20,26,0) 100%); }"""
+    elif POSITION == "chest":
+        css = f"""
+    #sh {{ position: absolute; left: 0; top: {HEAD_Y - 120}px; width: 1080px; height: 480px;
+      background: linear-gradient(180deg, rgba(18,20,26,0) 0%, rgba(18,20,26,.40) 35%, rgba(18,20,26,.40) 60%, rgba(18,20,26,0) 100%); }}"""
     else:
         css = """
     #sh { position: absolute; left: 0; top: 0; width: 1080px; height: 820px;
