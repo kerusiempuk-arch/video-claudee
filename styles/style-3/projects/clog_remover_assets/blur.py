@@ -39,5 +39,7 @@ while len(b:=rd.stdout.read(1080*1920*3))==1080*1920*3:
     if 10.4<t<15.95:blur(f,x+977,y+float(np.interp(t,[11.0,11.1,11.2,11.3,11.4,12.4,12.7],[74,80,92,102,108,108,76])),110,64)
     if t>9.85:x,y=gb(t);blur(f,x,y,96,54)
     b=f.tobytes()
+  if t<=26.8:hold=b
+  else:b=hold   # tahan frame akhir (kamera jatuh ke tanah) supaya fade audio tak kena 'kuning ni'
   wr.stdin.write(b)
 wr.stdin.close();wr.wait();print(i)

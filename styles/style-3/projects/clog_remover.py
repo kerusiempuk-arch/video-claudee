@@ -10,9 +10,9 @@ REMOVE = [
     (21.86, 22.72),   # "okay"
     (25.25, 25.37),   # nafas; "tu…kang" habis di 25.21 (whisper baca "-kang" sebagai "okay")
 ]
-SRC_END = 26.90       # kamera jatuh ke tanah selepas ni
-TAIL = 0.1
-END = 15.42
+SRC_END = 27.32       # 'kuning ni' habis 26.86; build.py fade 0.4 s di hujung → mesti lepas perkataan. Gambar ditahan dari 26.80 (blur.py)
+TAIL = 0.5
+END = 15.84
 HEADS = [
     dict(start=0.0, end=1.95, kicker="Kenalkan", title="Clog Remover."),
     dict(start=1.95, end=7.2, kicker="Fungsi dia", title="Buang sumbat.",
