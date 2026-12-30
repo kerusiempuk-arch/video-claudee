@@ -227,3 +227,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Berdiri, dinding kosong di atas kepala masa hook**: kad hook kiri atas `HOOK x=40, y≈14` walaupun tajuk di paras dada (`HEAD_Y≈640`) – di y 40 kad kena rambut. Semak snapshot.
 2. **Close-up filter, atau hos melintang di dada**: tiada tajuk besar masa itu – pil label ("filter jernih", "salur fleksibel") + kapsyen sahaja supaya produk tak tertutup.
 3. **Whisper letak "okay" lewat ~0.6 s** sebelum "anti odour": potongan ikut masa itu membuang "an-" dan meninggalkan "okay" sebenar. Semak RMS (langkah 0.04 s) dari hujung ayat sebelumnya, tamatkan `REMOVE` dalam senyap sebelum perkataan seterusnya, kemudian transkrip semula klip potongan.
+
+## Pelajaran (Drain Sink Double Bowl, valve lutsinar – `projects/drain_double_bowl_valve.py`)
+1. **Mencangkung di kiri, ada ruang atas kepala, dinding jubin putih**: `HOOK x=410, y=50` (kanan atas), `HEAD_Y=165`, `SHADE = True`, `CAPTION_Y=1500`.
+2. **Kepala naik ke paras tajuk separuh ayat**: tamatkan tajuk + pil label sebelum itu, kapsyen sahaja, sambung label bila kepala turun (dua entri `LABELS`).
+3. **Butang CTA < 2 s + bunyi barang di hujung**: senyapkan salinan raw selepas perkataan terakhir (`raw_m.mp4`), `SRC_END` = hujung fail, `TAIL` = hujung fail − hujung suara. Jalankan `--plan` semula pada `raw_m.mp4` sebelum isi masa overlay (potongan auto boleh beranjak ~0.1 s).

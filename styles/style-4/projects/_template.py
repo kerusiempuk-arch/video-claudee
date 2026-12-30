@@ -77,6 +77,9 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri, kepala dekat atas, produk di paras pinggang → HEAD_Y≈640, HOOK x=40 y≈640, CAPTION_Y≈1500
 # shot dekat tangan + produk (cara guna) → tiada HEADLINES masa itu, hanya LABELS "cara guna" + kapsyen
 # produk lutsinar → PHOTO masa produk depan baju (latar sekata); tajuk panel jangan ulang item 01
+# mencangkung di KIRI, ada ruang atas kepala, dinding putih → HOOK x=410 y=50, HEAD_Y≈165, SHADE = True, CAPTION_Y≈1500 (contoh: drain_double_bowl_valve.py)
+# kepala naik ke paras tajuk separuh ayat → tamatkan tajuk + pil label awal, kapsyen sahaja, sambung label bila kepala turun
+# butang CTA < 2 s + bunyi di hujung → senyapkan raw_m.mp4, SRC_END = hujung FAIL, TAIL = hujung fail − hujung suara
 # CAPTION_PILL = True   # produk cerah/pucat (kapsyen susah dibaca) → kapsyen dalam pil gelap
 # SHADE = True          # latar cerah/hijau di belakang tajuk & kapsyen → bayang gelap lembut (hilang semasa CTA)
 # VIDEO_AT = {5.22: 4.25}   # TIADA MUKA sahaja: {mula segmen ASAL (--plan): mula gambar} – produk yang nampak = yang disebut; audio kekal
