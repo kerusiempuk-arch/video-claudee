@@ -12,7 +12,7 @@ REMOVE = [
 SRC_END = 25.15      # selepas ni kamera/produk bergerak
 TAIL = 0.3
 BRIGHTEN = dict(exposure=0.32, shadows=0.12)   # cerah tapi hitam kekal pekat
-SHADE = True          # baju krim + lantai marmar cerah di belakang tajuk & kapsyen
+CAPTION_PILL = True   # kapsyen atas lantai marmar / blok berwarna (SHADE buat jalur gelap melintang produk)
 PAD = 0.12
 MIN_SILENCE = 0.36
 PUNCH_Y = 0.25
