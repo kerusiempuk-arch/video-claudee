@@ -1,8 +1,8 @@
 # Payung auto pemegang cangkuk (Drive 1OJmyRW7oIIxDO-0_E4tYtewI-fMOMa3M) — Style 3
 # Plat kereta di latar (perak 0–2.8 s, biru 1.5–7 s & 43–47.5 s) dikaburkan dulu:
-#   python -I styles/style-3/projects/payung3_tools/blur_plate_tm.py work/payung3/raw.mp4 work/payung3/rawb.mp4 work/payung3/tm.log 1.4,322,939,33,12,0,2.36
+#   python -I styles/style-3/scripts/blur-plate-car.py work/payung3/raw.mp4 work/payung3/rawb.mp4 --plate 1.4,322,939,33,12,0,2.36 \
+#     --search 0,850,700,1200 --fixed 2.30,2.53,456,942,46,58 --blue 1.5,7.2 --blue 42.5,48.8 --log work/payung3/tm.log
 # Bina: python3 -I styles/style-3/build.py work/payung3/rawb.mp4 styles/style-3/projects/payung3.py work/payung3/hf
-#   lepas tu: bash styles/style-3/projects/payung3_tools/naik_tajuk.sh work/payung3/hf   (tajuk 9 &10 naik + pudar suara hujung 0.4 → 0.05 s)
 
 REMOVE = [
     (0.00, 0.48),    # bunyi sebelum "musim hujan"
@@ -33,9 +33,9 @@ HEADS = [
     dict(start=19.00, end=21.94, kicker="Kemudian", title="Ikat tali saja."),
     dict(start=21.94, end=25.95, kicker="Terus kemas", title="Sangat mudah.",
          pills=[(24.00, "Senang buka"), (24.50, "Senang kemas")]),
-    dict(start=25.95, end=28.25, kicker="Pemegang lain", title="Ada cangkuk."),
+    dict(start=25.95, end=28.25, y=740, kicker="Pemegang lain", title="Ada cangkuk."),
     # 28.25–29.75: tiada tajuk — close-up cangkuk dibiar nampak penuh
-    dict(start=29.75, end=33.16, kicker="Lepas guna", title="Sangkut saja.",
+    dict(start=29.75, end=33.16, y=740, kicker="Lepas guna", title="Sangkut saja.",
          pills=[(30.75, "Boleh gantung"), (31.75, "Tak jatuh")]),
     dict(start=33.16, end=35.28, kicker="Pemegang dia", title="Sangat selesa."),
 ]

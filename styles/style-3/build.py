@@ -36,6 +36,7 @@ MIN_SIL = C.get("MIN_SILENCE", 0.30)
 PAD = C.get("PAD", 0.06)
 PUNCH = C.get("PUNCH", 1.07)
 TAIL = C.get("TAIL", 0.0)
+FADE_OUT = C.get("FADE_OUT", 0.05)   # pudar suara di hujung (s); 0.4 dulu memotong perkataan terakhir ("beg kuning")
 POSITION = C.get("POSITION", "top")   # "top" (biasa) / "bottom" (bila kepala di atas frame → tajuk, CTA, gradien di bawah)
 HEAD_Y = C.get("HEAD_Y", 1240 if POSITION == "bottom" else 190)   # atas label kecil (px, kanvas 1080×1920)
 CTA_Y = 1300 if POSITION == "bottom" else 200                       # default CTA["y"]
@@ -217,7 +218,10 @@ def build_head(cid, h):
     if pills:
         main += '      <div class="pills">' + "".join(
             f'<div class="pill" id="{cid}-p{j}">{esc(t)}</div>' for j, (at, t) in enumerate(pills)) + '</div>\n'
-    body = (f'    <div id="{cid}-w" class="clip hd" data-start="0" data-duration="{f2(d)}" style="top:{HEAD_Y}px" '
+    css = HEAD_CSS
+    if "y" in h:   # tajuk ini sahaja di tempat lain (cth. dada, luar gradien) → bayang lebih kuat supaya terbaca
+        css += (f"\n    #{cid}-k, #{cid}-t, #{cid}-sub {{ text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 4px 30px rgba(0,0,0,.65); }}")
+    body = (f'    <div id="{cid}-w" class="clip hd" data-start="0" data-duration="{f2(d)}" style="top:{h.get("y", HEAD_Y)}px" '
             f'data-layout-allow-overflow>\n'
             f'      <div class="kick" id="{cid}-k">{esc(h.get("kicker", ""))}</div>\n{main}    </div>')
     js = f'    tl.fromTo("#{cid}-k", {{ opacity: 0, y: -8 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }}, 0);\n'
@@ -250,7 +254,7 @@ def build_head(cid, h):
         out_ids = out_ids[:-1] + ", " + ", ".join(f'"#{cid}-p{j}"' for j in range(len(pills))) + "]"
     if not h.get("hold"):
         js += f'    tl.to({out_ids}, {{ opacity: 0, filter: "blur(14px)", duration: 0.28, ease: "power2.in" }}, {f2(d - 0.3)});\n'
-    return scene(cid, HEAD_CSS, body, js)
+    return scene(cid, css, body, js)
 
 
 def build_image(cid, im, fname):
@@ -301,7 +305,7 @@ def build_index(keep, end, hosts, sfx_dur):
                     f'data-media-start="{a}" data-duration="{d}" data-track-index="0"></video>')
         if not NO_VOICE:
             auds.append(f'      <audio id="vo{i}" src="voice.m4a" data-start="{f2(at)}" data-media-start="{a}" data-duration="{d}" data-volume="1" '
-                        f'data-fade-in="0.015" data-fade-out="{0.4 if i == len(keep) - 1 else 0.015}" data-track-index="1"></audio>')
+                        f'data-fade-in="0.015" data-fade-out="{FADE_OUT if i == len(keep) - 1 else 0.015}" data-track-index="1"></audio>')
         at += d
     sfx, lanes = [], []
     for k, (t, name, vol) in enumerate(sorted(e for e in SFX + [tuple(x) for x in C.get("EXTRA_SFX", [])] if e[0] < end)):
