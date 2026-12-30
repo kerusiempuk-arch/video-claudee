@@ -16,6 +16,7 @@ REMOVE = [
     # bunyi pendek selepas jeda kecil boleh jadi suku kata ("me-TER", "GAN-tung") → semak spektrogram ASAL; ragu-ragu jangan potong
     # bunyi pendek/perlahan di awal video boleh jadi nama produk ("Fail"), bukan "haa" → jangan buang; kuatkan dalam raw_m.mp4
     # masih bercakap selepas "beg kuning" → senyapkan hujung dalam raw_m.mp4 (lihat fail_zip.py)
+    # video pendek, bunyi lain selepas "beg kuning" → senyapkan bunyi sahaja (raw_m.mp4), jangan SRC_END (butang < 2 s)
     # "okay" rapat dengan perkataan seterusnya ("okay, harga") → semak klip pendek + RMS 0.02 s dulu
     # Whisper boleh letak "okay" lewat (~0.6 s) → REMOVE memotong awal perkataan seterusnya ("an-ti"); cari letusan bunyi sebenar dengan RMS 0.04 s
     # (mula, tamat),  # "aa" / "okay" / ayat ulang (simpan ayat pembuka/lengkap)
@@ -51,6 +52,7 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri, kepala di atas frame (shot lebar + close-up) → HEAD_Y≈800, HOOK x=40 y≈620
 # berdiri, kepala di kiri atas, produk di kedua-dua tangan → HEAD_Y≈720, LABEL_Y≈800, HOOK x=40 y≈890, CAPTION_Y≈1640, cover y≈500
 # sticker / khat panjang melintang → HEAD_Y≈150, HOOK x=40 y≈1170, CAPTION_Y≈1500, CTA y≈1230, cover y≈1130–1195 (jangan tutup tulisan)
+# khat panjang dipegang rendah (bawah produk ~1310) → CTA y≈1325, cover y≈1290 (contoh: sticker_bismillah2.py)
 # berdiri, kepala di atas, beg besar dipegang di dada → HEAD_Y≈800, HOOK x=40 y≈620
 # berdiri, kepala dekat atas, produk panjang dipegang di pinggang (dada kosong) → HEAD_Y≈640, HOOK x=40 y≈1220, CAPTION_Y≈1640
 # berdiri, kepala dekat atas, produk di kedua-dua tangan paras pinggang → HEAD_Y≈720, HOOK x=40 y≈700, CAPTION_Y≈1640
@@ -87,6 +89,7 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri, kepala dekat atas, produk di paras pinggang → HEAD_Y≈640, HOOK x=40 y≈640, CAPTION_Y≈1500
 # shot dekat tangan + produk (cara guna) → tiada HEADLINES masa itu, hanya LABELS "cara guna" + kapsyen
 # produk lutsinar → PHOTO masa produk depan baju (latar sekata); tajuk panel jangan ulang item 01
+# ayat pujian pendek sebelum CTA → PANEL "Sangat menarik.", satu item setiap ayat (Warna dia / Dia lutsinar / Harga murah)
 # mencangkung di KIRI, ada ruang atas kepala, dinding putih → HOOK x=410 y=50, HEAD_Y≈165, SHADE = True, CAPTION_Y≈1500 (contoh: drain_double_bowl_valve.py)
 # kepala naik ke paras tajuk separuh ayat → tamatkan tajuk + pil label awal, kapsyen sahaja, sambung label bila kepala turun
 # butang CTA < 2 s + bunyi di hujung → senyapkan raw_m.mp4, SRC_END = hujung FAIL, TAIL = hujung fail − hujung suara

@@ -274,3 +274,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 2. **Produk putih + dinding/meja cerah**: `CAPTION_PILL = True`, `SHADE = True`, `CAPTION_Y≈1640`.
 3. **Senarai warna terus sebelum CTA**: satu panel "Pelbagai warna." (5 item muat), tiada kapsyen semasa panel.
 4. **Produk di pinggang**: CTA `y≈1250`, teks cover `y≈1330–1350` supaya kurang menutup produk.
+
+## Pelajaran (Sticker Bismillah 2 – `projects/sticker_bismillah2.py`)
+1. **Khat panjang dipegang rendah** (bawah produk ~1310 px): turunkan teks supaya tak menutup tulisan – `CTA y≈1325`, cover `y≈1290` (bukan 1230 / 1130–1195). Semak frame pertama CTA dan setiap frame cover.
+2. **Ayat pujian pendek sebelum CTA** ("Warna sangat menarik. Dia lutsinar. Harga sangat murah."): satu panel "Sangat **menarik.**", satu item setiap ayat, item 01 jangan ulang tajuk ("**Warna** dia" / "Dia **lutsinar**" / "Harga **murah**").
+3. **Video pendek, ada bunyi lain selepas "beg kuning"**: jangan potong hujung dengan `SRC_END` (butang CTA jadi < 2 s) – senyapkan bunyi sahaja dalam `raw_m.mp4`, gambar kekal sampai habis.
