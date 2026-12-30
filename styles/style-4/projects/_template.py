@@ -54,6 +54,9 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri di KANAN, produk besar di kiri → HOOK x=40 y≈470, HEAD_Y≈560 (bawah dagu)
 # babak akhir diambil dari jauh → CTA photo_y≈1130 (paras pinggang, tak kena dagu)
 # berdiri, alat kecil dipegang di dada/pinggang → HEAD_Y≈1400, CAPTION_Y≈1580, HOOK x=40 y≈1120, CTA photo_y≈860
+# berdiri, kepala dekat atas, pek kecil dipegang di dada, baju gelap → HEAD_Y≈1400, CAPTION_Y≈1640, HOOK x=40 y≈1230, CTA y≈1270 (pewangi_poket_rumah.py)
+# item panel: jangan "Boleh tahan" sahaja (maksud "bolehlah") → ciri lain yang disebut
+# label jenama di tepi skrin + kamera bergerak → blur_label.py: beberapa --scene pendek + --fix, semak SETIAP frame di sambungan
 # hook pendek terus senarai kegunaan → 2 kegunaan pertama dalam HOOK sub, seterusnya tajuk ✓
 # kepala di tengah frame + ada ruang atas → HOOK x≈300 y≈30 (tengah atas; x 560 tajuk terkeluar skrin)
 # banding "lama vs baru" → hook sub "Yang lama vs yang baru.", label "frame lama" + senarai ✗, panel "frame baru" menjawabnya

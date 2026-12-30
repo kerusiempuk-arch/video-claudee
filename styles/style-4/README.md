@@ -216,3 +216,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Produk putih/cerah yang besar menutup dada sampai pinggang**: kapsyen putih tak terbaca atas produk → turunkan ke bawah produk `CAPTION_Y≈1700`; kalau masih jatuh atas bahagian putih, mulakan panel navy lebih awal (pada ayat itu). Semak snapshot setiap kapsyen.
 2. **Ada langit di atas kepala, dada tertutup produk**: kad hook bucu kiri atas `HOOK x=40, y=40`, tajuk `HEAD_Y≈80`, tiada pil label (`LABELS` kosong).
 3. **"Okay" rapat dengan perkataan seterusnya** ("okay, harga pun…"): Whisper boleh letak hujung "okay" atas awal perkataan itu. Semak beberapa klip pendek dengan titik mula berbeza + RMS (langkah 0.02 s) sebelum potong – potong lewat 0.17 s sahaja menghilangkan "harga".
+
+## Pelajaran (Pewangi Poket rumah & kereta – `projects/pewangi_poket_rumah.py`)
+1. **Berdiri, kepala dekat atas, pek kecil dipegang di dada, baju gelap**: semua teks di bawah pek – tajuk `HEAD_Y≈1400`, kapsyen `CAPTION_Y≈1640`, kad hook `x=40, y≈1230`, `CTA y≈1270` (tak menutup pek di tangan).
+2. **Item panel**: jangan guna "Boleh tahan" sahaja (orang faham "bolehlah"). Ganti dengan ciri lain yang disebut ("Bau **menyamankan**"); tempoh ditulis penuh ("Sampai **30 hari**").
+3. **Label jenama lain di tepi skrin semasa kamera bergerak**: pecahkan `tools/blur_label.py` kepada beberapa `--scene` pendek (frame rujukan sendiri) + `--fix` bila label separuh keluar frame. Semak SETIAP frame di sambungan babak dan semasa label masuk/keluar, sebelum render pratonton.
