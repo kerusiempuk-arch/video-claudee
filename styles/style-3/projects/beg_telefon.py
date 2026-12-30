@@ -31,3 +31,5 @@ IMAGES = [
     dict(src=_A + "p8_butang_crop.jpg", start=12.45, end=13.85),      # "siap ada butang"
 ]
 CTA = dict(start=14.42, y=1390, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/beg_telefon/raw.mp4 20.2 work/beg_telefon/cover.png --style 3 --title "Beg Telefon." \
+#   --kicker "Waterproof · Boleh cas" --pills "Hujan lebih selamat,Siap butang,Sangat murah" --pos bottom --y 1330   # teks bawah tangan, muka + produk nampak
