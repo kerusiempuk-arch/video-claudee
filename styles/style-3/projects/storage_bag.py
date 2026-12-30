@@ -42,3 +42,6 @@ HEADS = [
 ]
 IMAGES = []  # tiada gambar listing dari owner
 CTA = dict(start=28.54, text="Beli di beg kuning")
+# Cover: python3 -I tools/cover/make_cover.py work/beg_simpan/raw.mp4 8.4 work/beg_simpan/cover.png --style 3 --title "Storage Bag." \
+#   --kicker "3 pieces · Sangat besar" --pills "Zip dua,Tebal,Ada tangkai" --pos top --y 95 --bright 0.12
+#   (dinding kosong di atas kepala → teks di atas; --pos bottom menggelapkan beg)
