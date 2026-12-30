@@ -76,6 +76,10 @@ LABEL_Y = 46          # pil mono kiri atas
 # kepala bergerak naik ke tajuk → tamatkan tajuk (dan pil label) awal / lewatkan tajuk seterusnya; kapsyen teruskan
 # produk putih/cerah besar (dada–pinggang) → CAPTION_Y≈1700 + mula panel awal kalau kapsyen jatuh atas putih
 # ada langit atas kepala, dada tertutup produk → HEAD_Y≈80, HOOK x=40 y=40, LABELS kosong
+# kamera bergerak: kepala di bucu atas / close-up dulu, kemudian shot lebar → HOOK x=40 y≈690, HEADLINES mula pada shot lebar sahaja, HEAD_Y≈110
+# produk putih + dinding/meja cerah → CAPTION_PILL = True + SHADE = True, CAPTION_Y≈1640
+# senarai warna terus sebelum CTA → satu PANEL "Pelbagai warna." (sehingga 5 item), tiada kapsyen
+# produk di pinggang semasa CTA → CTA y≈1250; cover y≈1330–1350
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
 # duduk, produk di riba, ada ruang atas kepala → HEAD_Y≈165, CAPTION_Y≈1690 (bawah produk)
 # senarai perisa/warna → satu HEADLINES ✓ setiap item, TIADA kapsyen semasa senarai (ulang tajuk + kena produk)

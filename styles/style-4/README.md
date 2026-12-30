@@ -216,3 +216,10 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Produk putih/cerah yang besar menutup dada sampai pinggang**: kapsyen putih tak terbaca atas produk → turunkan ke bawah produk `CAPTION_Y≈1700`; kalau masih jatuh atas bahagian putih, mulakan panel navy lebih awal (pada ayat itu). Semak snapshot setiap kapsyen.
 2. **Ada langit di atas kepala, dada tertutup produk**: kad hook bucu kiri atas `HOOK x=40, y=40`, tajuk `HEAD_Y≈80`, tiada pil label (`LABELS` kosong).
 3. **"Okay" rapat dengan perkataan seterusnya** ("okay, harga pun…"): Whisper boleh letak hujung "okay" atas awal perkataan itu. Semak beberapa klip pendek dengan titik mula berbeza + RMS (langkah 0.02 s) sebelum potong – potong lewat 0.17 s sahaja menghilangkan "harga".
+
+## Pelajaran (Set Sudu Travel – `projects/set_sudu_travel.py`)
+1. **Kamera bergerak** (kepala di bucu atas + close-up tangan, kemudian shot lebar): hook di kiri paras dada (`HOOK x=40, y≈690`), tajuk hanya bermula pada shot lebar (`HEAD_Y≈110`); sebelum itu pil label + kapsyen sahaja. Tamatkan pil label sebelum tajuk panjang.
+2. **Produk putih + dinding/meja cerah**: `CAPTION_PILL = True`, `SHADE = True`, `CAPTION_Y≈1640`.
+3. **Senarai warna terus sebelum CTA**: satu panel "Pelbagai warna." (5 item muat), tiada kapsyen semasa panel.
+4. **Produk di pinggang**: CTA `y≈1250`, teks cover `y≈1330–1350` supaya kurang menutup produk.
+5. **Render lebih laju**: `-w 3` di latar belakang (~9 min untuk akhir 34 s; satu worker ~18 min untuk draf).

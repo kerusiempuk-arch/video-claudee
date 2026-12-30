@@ -100,13 +100,18 @@ Then fill (all overlay times = CUT times):
 - Panel title must not repeat item 01: title = the result ("Boleh **cas.**"), items = the details (Tak payah buka / Kabel belah bawah / Ada seal).
 - Big white/bright product covering chest to waist → white captions unreadable on it: `CAPTION_Y≈1700` (below the product), and if a caption still lands on the white area start the navy panel earlier, on that sentence. Sky above the head → `HOOK x=40, y=40`, `HEAD_Y≈80`, no label pills.
 - "Okay" running straight into the next word ("okay, harga") → Whisper can place "okay" over the start of that word: test short clips with different start points + RMS (0.02 s steps) before cutting, then check the word is still in the cut transcript.
+- Camera moves: head at the top edge and hand close-ups first, then wider with room above the head → `HOOK x=40, y≈690` (left, chest), **no `HEADLINES` until the wide shot starts** (label pill + captions only), then `HEAD_Y≈110`; end a label pill before a longer headline ("Terus masuk."). Example `projects/set_sudu_travel.py`.
+- White product + pale wall/table → `CAPTION_PILL = True` + `SHADE = True`, `CAPTION_Y≈1640` (below the product at the waist).
+- Colour list right before the CTA while the head is near the top → ONE panel "Pelbagai **warna.**" with one item per colour (5 fit), no captions during it, instead of one ✓ headline per colour.
+- Product held at the waist during the CTA → `CTA y≈1250`; cover text `y≈1330–1350` so it covers less of the product.
 - A sentence repeated with a different ending ("Dia ada dua jenis. Dia lepe, dekatlah." / "…dia leper dan dia bunga.") → keep the complete take.
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf
 cd $W/hf && $HF check            # 0 errors; small-text (mono label) + contrast warnings on footage are accepted
 $HF snapshot --at …              # hook, each headline, panel, CTA → send contact sheet
-$HF render -q draft -o ../preview.mp4      # after "okay render": -q high -o ../final.mp4
+$HF render -q draft -w 3 -o ../preview.mp4      # after "okay render": -q high -w 3 -o ../final.mp4
 python3 -I styles/style-4/tools/cover.py $W/raw.mp4 <project> $W/cover   # cover.png + cover2.png
 ```
+Renders take ~10–20 min: run them in the background with `-w 3` (3 workers on 4 cores: ~9 min for a 34 s final; one worker took ~18 min for the draft).
 After the final render, bring the sound to −14 LUFS: `styles/style-4/tools/final_audio.sh $W/final.mp4 $W/hantar.mp4` (picture untouched) and send that file as the final.
 Send final.mp4 + cover.png + cover2.png, commit the project config, push.
