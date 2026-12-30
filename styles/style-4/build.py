@@ -406,7 +406,8 @@ def video_start(a, d):
 
 
 def shade_html():
-    """SHADE: jalur gelap lembut di belakang tajuk (HEAD_Y) dan kapsyen (CAPTION_Y)."""
+    """SHADE: jalur gelap lembut di belakang tajuk (HEAD_Y) dan kapsyen (CAPTION_Y).
+    Hilang pada SHADE_END (pilihan, masa SELEPAS potong) atau mula CTA."""
     if not SHADE:
         return "", ""
     c = lambda o: f"rgba(5,9,15,{o})"
@@ -417,7 +418,7 @@ def shade_html():
         head = f"linear-gradient(to bottom,{c(0)} {h - 120}px,{c(.55)} {h - 10}px,{c(.55)} {h + 110}px,{c(0)} {h + 250}px)"
     cap = f"linear-gradient(to bottom,{c(0)} {k - 120}px,{c(.5)} {k - 10}px,{c(.5)} {k + 80}px,{c(0)} {k + 220}px)"
     return (f'\n        <div id="shade" style="position:absolute;inset:0;background:{head},{cap}"></div>',
-            f'      tl.to("#shade", {{ opacity: 0, duration: 0.3 }}, {C["CTA"]["at"]});\n')
+            f'      tl.to("#shade", {{ opacity: 0, duration: 0.3 }}, {C.get("SHADE_END", C["CTA"]["at"])});\n')
 
 
 def build_index(keep, end):
