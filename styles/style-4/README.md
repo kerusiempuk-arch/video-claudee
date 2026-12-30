@@ -216,3 +216,10 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Produk putih/cerah yang besar menutup dada sampai pinggang**: kapsyen putih tak terbaca atas produk → turunkan ke bawah produk `CAPTION_Y≈1700`; kalau masih jatuh atas bahagian putih, mulakan panel navy lebih awal (pada ayat itu). Semak snapshot setiap kapsyen.
 2. **Ada langit di atas kepala, dada tertutup produk**: kad hook bucu kiri atas `HOOK x=40, y=40`, tajuk `HEAD_Y≈80`, tiada pil label (`LABELS` kosong).
 3. **"Okay" rapat dengan perkataan seterusnya** ("okay, harga pun…"): Whisper boleh letak hujung "okay" atas awal perkataan itu. Semak beberapa klip pendek dengan titik mula berbeza + RMS (langkah 0.02 s) sebelum potong – potong lewat 0.17 s sahaja menghilangkan "harga".
+
+## Pelajaran (Beg Telefon Waterproof – `projects/beg_telefon.py`)
+1. **Berdiri, kepala dekat atas tapi kamera bergerak (dagu sampai ~650), produk di pinggang**: `HEAD_Y≈740`, `LABEL_Y≈850` (pil bawah tajuk), `HOOK x=40, y≈770`, `CAPTION_Y≈1730` (1640 kena produk).
+2. **Baju krim/cerah di belakang tajuk**: `SHADE = True`.
+3. **Muka gelap di depan dinding terang** (YAVG ≥ 110, pencerahan auto tak jalan): `BRIGHTEN = dict(exposure=0.22, shadows=0.30, blacks=0.05)`.
+4. **Produk dipegang di tengah semasa CTA**: `CTA y≈1230` + `photo_y≈560` supaya teks dan kad gambar kurang menutup produk.
+5. **Render lebih cepat**: `--workers 3` (4 teras, RAM lapang ≥ 8 GB) – 6 minit, berbanding 10 minit tanpa pilihan ini.

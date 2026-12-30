@@ -44,6 +44,10 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri, kepala di atas, beg besar dipegang di dada → HEAD_Y≈800, HOOK x=40 y≈620
 # berdiri, kepala dekat atas, produk panjang dipegang di pinggang (dada kosong) → HEAD_Y≈640, HOOK x=40 y≈1220, CAPTION_Y≈1640
 # berdiri, kepala dekat atas, produk di kedua-dua tangan paras pinggang → HEAD_Y≈720, HOOK x=40 y≈700, CAPTION_Y≈1640
+# berdiri, kepala dekat atas tapi kamera bergerak (dagu sampai ~650), produk di pinggang → HEAD_Y≈740, LABEL_Y≈850, HOOK x=40 y≈770, CAPTION_Y≈1730
+# baju krim/cerah di belakang tajuk → SHADE = True
+# muka gelap depan dinding terang (YAVG ≥ 110, auto tak cerahkan) → BRIGHTEN = dict(exposure=0.22, shadows=0.30, blacks=0.05)
+# produk dipegang di tengah semasa CTA → CTA y≈1230, photo_y≈560
 # berdiri di luar rumah (seluruh badan), produk di paras perut → HEAD_Y≈520, HOOK x=40 y≈1010
 # kepala rendah dalam satu shot (tajuk kena dagu) → mula tajuk + label pada potongan shot berikutnya
 # kapsyen atas rumput/ranting → kata kunci putih (False), bukan hijau

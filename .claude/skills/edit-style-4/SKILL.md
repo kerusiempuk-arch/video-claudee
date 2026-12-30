@@ -56,6 +56,10 @@ Then fill (all overlay times = CUT times):
 - Standing, head at the top, big bag held at the chest → `HEAD_Y≈800`, `HOOK x=40, y≈620`.
 - Standing, head near the top, long product held at the waist (chest free, chin ~530, product from ~720) → `HEAD_Y≈640` (chest), `HOOK x=40, y≈1220` (below the product), `CAPTION_Y≈1640`. Example `projects/drain_double_bowl.py`.
 - Standing, head near the top, product held in both hands at the waist (tissue packs) → `HEAD_Y≈720` (chest, above the product), `HOOK x=40, y≈700`, `CAPTION_Y≈1640` (below the product). Example `projects/tisu_gantung.py`.
+- Standing, head near the top but the camera moves (chin reaches ~650 in some shots), product held at the waist → `HEAD_Y≈740` (chest), `LABEL_Y≈850` (pill below the headline), `HOOK x=40, y≈770`, `CAPTION_Y≈1730` (1640 lands on the product). Example `projects/beg_telefon.py`.
+- Cream/pale shirt behind chest headlines → `SHADE = True`.
+- Dark face in front of a bright wall (YAVG ≥ 110, so auto-brighten doesn't trigger) → `BRIGHTEN = dict(exposure=0.22, shadows=0.30, blacks=0.05)`.
+- Product held in the centre (chest–waist) during the CTA → `CTA y≈1230` + `photo_y≈560` so the text and the photo card cover less of the product.
 - Standing outdoors (full body), product held at the belly → `HEAD_Y≈520` (chest; 640 overlaps the product), `HOOK x=40, y≈1010`, captions stay at 1380. Head lower in one shot so the headline touches the chin → start that headline + label at the next shot's cut. Check the preview every 0.5 s, not only a few snapshots.
 - Captions over grass/branches → key words white (`False`) instead of green; keep green over the shirt/trousers/panel.
 - Whisper merges a half-said word with its full repeat ("Wellne– Wellness" → one [PANJANG] word) → check RMS/spectrogram of the ORIGINAL, remove the half, keep the full one. A last syllable after a tiny gap before "okey" ("memban-tu, okey") belongs to the word → start `REMOVE` after it.
@@ -105,8 +109,9 @@ Then fill (all overlay times = CUT times):
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf
 cd $W/hf && $HF check            # 0 errors; small-text (mono label) + contrast warnings on footage are accepted
 $HF snapshot --at …              # hook, each headline, panel, CTA → send contact sheet
-$HF render -q draft -o ../preview.mp4      # after "okay render": -q high -o ../final.mp4
+$HF render -q draft --workers 3 -o ../preview.mp4      # after "okay render": -q high --workers 3 -o ../final.mp4
 python3 -I styles/style-4/tools/cover.py $W/raw.mp4 <project> $W/cover   # cover.png + cover2.png
 ```
+Render with `--workers 3` (4 cores, ≥ 8 GB free RAM: 6 min for a 20 s video; the default took 10 min) and run it in the background.
 After the final render, bring the sound to −14 LUFS: `styles/style-4/tools/final_audio.sh $W/final.mp4 $W/hantar.mp4` (picture untouched) and send that file as the final.
 Send final.mp4 + cover.png + cover2.png, commit the project config, push.
