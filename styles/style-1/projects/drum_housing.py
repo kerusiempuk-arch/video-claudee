@@ -58,7 +58,7 @@ PHOTOS = []
 BIG_WORDS = []
 COVERS = [  # at = masa video ASAL
     dict(at=1.4, name="Drum Housing", points=["Mesin rumput", "Tak berkarat", "Sangat padu"], text_up=-480),
-    dict(at=18.0, name="Drum Housing", points=["Mesin rumput", "Tak berkarat", "Berkualiti"], text_up=-480),
+    dict(at=11.2, name="Drum Housing", points=["Mesin rumput", "Tak berkarat", "Berkualiti"], text_up=-540),
 ]
 CTA = dict(title="padu", title_at=17.62, title_y=230, card_at=17.90, card_y=1460,
            card_label="Drum Housing", name="Drum Housing", tags="mesin rumput · tak berkarat · padu",
