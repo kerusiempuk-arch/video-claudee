@@ -315,3 +315,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 ## Pelajaran (Tikar Kemping dua warna – `projects/tikar_kemping.py`)
 1. **Kain/tikar besar dibentang, kepala dekat atas frame**: semua teks diletak atas kain – `HOOK x=40, y≈900`, `LABEL_Y≈1170`, `HEAD_Y≈1290`, `CAPTION_Y≈1510`, dengan `SHADE = True` dan `CTA_DARK = True`. Semak snapshot.
 2. **Harga disebut sebelum "Berminat…"**: mulakan CTA pada ayat harga (kicker "HARGA BERBALOI"), butang muncul sebelum "Berminat…" supaya kelihatan ≥ 2 s.
+
+## Pelajaran (Paip Sinki Berkembar – `projects/paip_sinki_berkembar.py`)
+1. **Botol/bekas hijau berjenama di latar + kamera banyak bergerak**: `tools/blur_green.py raw.mp4 raw_b.mp4` (cari ikut warna, tanpa jejak; tangan dan penutup botol kekal tajam). Jangan guna kalau produk sendiri hijau. Semak pada saiz penuh, termasuk tub kecil di sebelah botol.
+2. **Demo sinki/paip (muka kiri atas, paip di tengah, close-up air)**: semua teks di bawah – `HEAD_Y≈1400`, `LABEL_Y≈1290`, `CAPTION_Y≈1580`, `SHADE = True`, `HOOK x=430, y=36`, CTA `y≈1200`, `photo_y≈330`.
+3. **Muka gelap depan jubin putih**: `tools/prep_bright.sh … --soft` (kecerahan penuh jadikan dinding pudar).

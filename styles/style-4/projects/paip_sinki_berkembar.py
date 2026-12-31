@@ -1,7 +1,7 @@
 # Paip Sinki Berkembar / double (Drive 1O2TNeuLzWNwZ3-tcFkEkF2hoO2ijsCXp)
-# RAW = raw_c.mp4 (label jenama botol sabun dikaburkan + muka gelap dicerahkan sedikit; prep_bright.sh terlalu pudar pada dinding putih):
-#   .venv-style1/bin/python styles/style-4/projects/paip_sinki_berkembar_assets/blur_green.py raw.mp4 raw_b.mp4
-#   ffmpeg -i raw_b.mp4 -vf "curves=all='0/0 0.1/0.135 0.3/0.36 0.6/0.62 1/0.98',eq=saturation=1.06" -c:v libx264 -crf 14 -g 15 -pix_fmt yuv420p -c:a copy raw_c.mp4
+# RAW = raw_c.mp4 (label jenama botol sabun dikaburkan + muka gelap dicerahkan sedikit; prep_bright.sh biasa terlalu pudar pada dinding putih):
+#   .venv-style1/bin/python styles/style-4/tools/blur_green.py raw.mp4 raw_b.mp4
+#   styles/style-4/tools/prep_bright.sh raw_b.mp4 raw_c.mp4 --soft
 REMOVE = [
     (0.00, 0.24),
     (6.85, 7.50),    # "okay"

@@ -162,6 +162,9 @@ Then fill (all overlay times = CUT times):
 - Long trousers / tall product in the 500×380 photo card → show the WHOLE product with white padding left and right (ffmpeg `pad` to 500:380); cropped at the knee it looks like shorts.
 - Short "aa" glued to the next word ("aa warna", "aa tak macam"; Whisper hides it inside the word) → spectrogram of the ORIGINAL: "aa" is a flat vowel block, the word starts where the bands begin to move; end the `REMOVE` there and re-transcribe. A short burst right before k/t can be a syllable ("a-ku") → keep it.
 - Always render draft and final with `tools/render.sh`, never plain `render` (1 worker, 10+ min for 27 s). If the session branch lacks the tool it is behind `main` → merge `origin/main` before starting.
+- Green bottle/tub with another brand's label in the background while the camera moves or zooms a lot → `styles/style-4/tools/blur_green.py raw.mp4 raw_b.mp4` (finds it by colour, no tracking; skips hands and the bottle cap), then use `raw_b.mp4` as RAW. Not when the product itself is green. Example `projects/paip_sinki_berkembar.py`.
+- Sink/tap demo: face top-left, tap in the middle, then close-ups of hands + water → all text at the bottom over the sink: `HEAD_Y≈1400`, `LABEL_Y≈1290`, `CAPTION_Y≈1580`, `SHADE = True`, `PUNCH_Y 0.4`, hook card top-right `HOOK x=430, y=36` (short titles only), CTA `y≈1200`, `photo_y≈330`, `CTA_DARK = True`; cover text `y≈1230–1290`. Example `projects/paip_sinki_berkembar.py`.
+- Dark face in front of white tiles/wall where the full `prep_bright.sh` looks washed out → `tools/prep_bright.sh raw.mp4 raw_c.mp4 --soft`, `BRIGHTEN = None`.
 - A sentence repeated with a different ending ("Dia ada dua jenis. Dia lepe, dekatlah." / "…dia leper dan dia bunga.") → keep the complete take.
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf

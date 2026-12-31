@@ -1,8 +1,17 @@
-# Kabur label botol/tub hijau di latar (tanpa jejak): topeng = cecair hijau pekat + sekitarnya, tolak kulit
+"""Style 4 – kaburkan label jenama pada botol/bekas HIJAU di latar (sabun pinggan dsb.) ikut WARNA, tanpa jejak.
+
+Sesuai bila kamera banyak bergerak / zoom dan blur_label.py susah menjejak. Topeng = cecair/plastik hijau pekat + sekitarnya;
+kulit (tangan di depan) dan penutup botol tak dikaburkan. Hanya 2/3 atas frame. Untuk video 1080x1920 (output 30 fps), audio disalin.
+Jangan guna kalau PRODUK sendiri hijau. Warna lain -> tools/blur_label.py.
+
+Guna (dari root repo): .venv-style1/bin/python styles/style-4/tools/blur_green.py <raw.mp4> <raw_b.mp4>
+Guna raw_b.mp4 sebagai RAW untuk build + cover. LIHAT frame (3 fps) – pastikan label tak terbaca. Contoh: projects/paip_sinki_berkembar.py.
+"""
 import cv2,numpy as np,subprocess,sys
+if len(sys.argv)!=3: sys.exit(__doc__)
 R,O=sys.argv[1:3];W,H=1080,1920
 p=subprocess.Popen(["ffmpeg","-v","error","-i",R,"-fps_mode","cfr","-r","30","-f","rawvideo","-pix_fmt","bgr24","-"],stdout=subprocess.PIPE)
-q=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r","30","-i","-","-i",R,"-map","0:v","-map","1:a","-c:v","libx264","-crf","14","-preset","veryfast","-g","15","-pix_fmt","yuv420p","-c:a","copy",O],stdin=subprocess.PIPE)
+q=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r","30","-i","-","-i",R,"-map","0:v","-map","1:a?","-c:v","libx264","-crf","14","-preset","veryfast","-g","15","-pix_fmt","yuv420p","-c:a","copy",O],stdin=subprocess.PIPE)
 E=lambda n:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(n,n))
 while len(b:=p.stdout.read(W*H*3))==W*H*3:
     f=np.frombuffer(b,np.uint8).reshape(H,W,3); s=cv2.resize(f,(270,480),interpolation=cv2.INTER_AREA); h=cv2.cvtColor(s,cv2.COLOR_BGR2HSV)
@@ -11,9 +20,14 @@ while len(b:=p.stdout.read(W*H*3))==W*H*3:
     for k in range(1,n):
         # penutup botol (hijau, tiada tulisan) = komponen kecil di atas komponen yang jauh lebih besar -> biar
         cap=any(st[j,4]>2.5*st[k,4] and 15<ce[j][1]-ce[k][1]<90 and abs(ce[j][0]-ce[k][0])<30 for j in range(1,n))
-        if st[k,4]>45 and not cap: m[l==k]=255
+        if st[k,4]>45 and not cap:
+            m[l==k]=255; x,y,w,h_=st[k,:4]
+            if h_<1.3*w and w<60: m[y:min(330,y+int(h_*1.9)),x:x+w]=255   # tub pendek: label selalunya di BAWAH bahagian hijau
     if m.any():
         m=cv2.dilate(cv2.morphologyEx(cv2.copyMakeBorder(m,20,20,20,20,cv2.BORDER_CONSTANT),cv2.MORPH_CLOSE,E(17))[20:-20,20:-20],E(9))
+        # penuhkan setiap bekas (hull) + ruang tepi supaya huruf putih/gelap/oren pada label turut tertutup
+        for c in cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)[0]: cv2.fillConvexPoly(m,cv2.convexHull(c),255)
+        m=cv2.dilate(m,E(7))
         sk=cv2.inRange(h,(0,60,20),(14,190,215)); sk=cv2.morphologyEx(sk,cv2.MORPH_OPEN,E(7)); m[sk>0]=0
         a=cv2.GaussianBlur(cv2.resize(m,(W,H)).astype(np.float32)/255,(0,0),5)[...,None]
         # purata berwajaran dalam topeng sahaja -> warna paip/tangan tak meleleh masuk
