@@ -254,3 +254,10 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - **Berdiri, muka tinggi, baju gelap kosong** → `CAPTION_Y = 900`, `HOOK y=660` + `title_color` putih, `CTA title_y=660` putih, `card_y=1460`; muka dan produk tak tertutup.
 - **Drain sink** → hook "Ada filter / Anti odour / Anti bau", 4 kelebihan (injap one way · nampak & mudah dicuci · jarak boleh adjust · fleksibel & tahan), bunyi `"drop"`; guna hanya isi yang disebut.
 - **Cover, berdiri pegang paip panjang di pinggang** → `text_up=-560` (bawah produk).
+
+## Tali berlubang vs tali biasa, muka rendah bawah bumbung (`projects/tali_ampaian_lubang_v2.py`)
+- **Perkataan berakhir "-pat / -kat / -tup"** → suku kata terakhir boleh datang selepas senyap ~0.15 s ("mera…pat") dan nampak macam bunyi pendek; jangan potong. Transkrip semula suara yang dah dipotong: kalau perkataan jadi pendek ("merap"), hujungnya terpotong.
+- **"nah" bersambung dengan perkataan berikutnya** ("nah ini") → potong "nah" sahaja, "ini" kekal.
+- **Berdiri, muka rendah (dagu ~950), bumbung kosong di atas** → `CAPTION_Y = 1040`, `CARD_Y = 1450`, `HOOK y=100`, CTA `title_y=200, card_y=1460`, sticker kiri atas, gambar kanan bawah (y 1230); baju merah hati → kapsyen kuning.
+- **Banding dengan tali biasa** → pilihan hook "Tali berlubang / Tali biasa", sticker masalah tali biasa (✗), kemudian 3 kelebihan.
+- **Cover** → muka + pegang tali `text_up=-380`; tali dari dekat `text_up=-480`.
