@@ -117,6 +117,12 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **Bright sky, face slightly dark (YAVG ~120, auto does nothing)** → light touch only: `BRIGHTEN = {"exposure": 0.1, "shadows": 0.3, "blacks": 0.05}`.
 - **Cover, seated speaker with the packets in both hands** → `text_up=-240` when they are held at chest level, `text_up=-560` when held at belly level.
 
+## Saved lessons: clog/slipper, hands first then speaker, light-blue shirt (`projects/slipper_fashion.py`)
+- **Speaker turns away, or another noise starts, right after "beg kuning"** (no room for the ~0.45 s tail) → prepare a new RAW: freeze the last good frame and mute the audio after the word, `ffmpeg -i raw.mp4 -vf "trim=0:T,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=0.6" -af "volume=0:enable='gte(t,T2)',apad=whole_dur=T+0.6" -t T+0.6 -c:v libx264 -preset veryfast -crf 13 -pix_fmt yuv420p -c:a aac -b:a 256k raw_e.mp4` (write T+0.6 as a number; T = end of the voiced "kuning", T2 = just before the noise), use it for `build.py` and `cover.py`, `SRC_END` = T + ~0.42, `TAIL = 0.45`; write the command in the project config.
+- **"anti-grip" said in the footage** (wrong word, owner's rule) → cut it from the voice and leave it out of captions/stickers; keep "anti-slip" only. Re-transcribe to confirm "-slip" and the next word are whole.
+- **Standing speaker, light-blue shirt, slippers held at the waist at the CTA** → `title_y=850, card_y=1480`, short title (≤ ~5 letters, "kemas") so it stays on the shirt; `CAPTION_Y = 680`, yellow `CAPTION_ACCENT`; hands only for most of the video → `PUNCH_Y = 0.4`.
+- **Cover, slipper close-up in the hands filling the upper/middle frame** → `text_up=-600` (text below the slippers).
+
 ## Environment notes
 - Network: `drive.google.com`, `drive.usercontent.google.com`, `huggingface.co`, `us.aws.cdn.hf.co`, `raw.githubusercontent.com` (RNNoise model) — cloud environment **"video-claudee"** has the Drive/HF hosts; its setup script installs hyperframes + whisper.cpp. **If the session runs in "Default"** (Drive download fails with `CONNECT tunnel failed, 403` / `drive.usercontent.google.com` refused): call `get_environment`, then `switch_environment` to "video-claudee" (`network_only`) and retry. HuggingFace `429 Too Many Requests` on the Whisper model → wait ~60 s and retry.
 - Whisper download: use `HF_HUB_DISABLE_XET=1` (the tool sets it). Pass numpy audio to faster-whisper (new PyAV breaks file paths).
