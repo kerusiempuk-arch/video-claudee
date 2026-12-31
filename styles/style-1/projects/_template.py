@@ -5,11 +5,12 @@ REMOVE = [
 ]
 SRC_END = 99.0        # hujung SUARA perkataan terakhir CTA ("… beg kuning") + ~0.5 s — kurang daripada itu "-ning" dipudarkan/terputus (gris_pintu, soldering_iron_v2); jangan lebih, owner tak mahu hujung senyap (atau orang keluar frame / kamera jatuh)
 TAIL = 0.45           # kekalkan ~0.45 s terakhir itu: build.py pudarkan suara 0.4 s terakhir (kalau 0, build.py potong semula senyap dan "kuning" terputus)
+# SILENCE_DB = -200   # video demo (potong/ketuk) yang aksinya senyap: matikan potongan auto, semua potongan manual dalam REMOVE + EXTRA_SFX = [(t, "whoosh", 0.5)] setiap hayunan (sabit.py); footage tamat rapat dgn "kuning" -> tpad/apad 0.5 s dulu (SKILL.md)
 PUNCH_Y = 0.25        # punch-in fokus ke atas (muka); tiada muka (tangan + produk) → 0.5
 
 # ---------- overlay (build.py) – masa ikut video SELEPAS dipotong
 END = 0.0             # tempoh selepas potongan (build.py --plan)
-CAPTION_Y = 680       # muka rendah di awal (dagu ~1080) + kemudian dekat kamera -> 1120 (jaring_tingkap); baju bercorak di dada tapi kosong di perut -> 900 (+ CTA title_y=740); atas, paras dada (pilihan user); kena muka -> 700–760 (duduk: 760; berdiri + kerap tunduk lihat produk: 740; berdiri rapat ke kamera: 890); muka rendah dalam frame / duduk atas produk (kerusi) -> 900; duduk bersila di lantai jauh dari kamera (tikar) -> 800 + PUNCH_Y 0.12; mencangkung, muka kanan atas -> 760 + HOOK y=1185 & CARD_Y 1450 (pelekat_tikus)
+CAPTION_Y = 680       # produk lebar dipegang di dada -> 1160 + CTA title_y=1310 putih, card_y=1460, sticker y 225/295/365, cover text_up=-480 (pelekat_lipas); muka rendah di awal (dagu ~1080) + kemudian dekat kamera -> 1120 (jaring_tingkap); baju bercorak di dada tapi kosong di perut -> 900 (+ CTA title_y=740); atas, paras dada (pilihan user); kena muka -> 700–760 (duduk: 760; berdiri + kerap tunduk lihat produk: 740; berdiri rapat ke kamera: 890); muka rendah dalam frame / duduk atas produk (kerusi) -> 900; duduk bersila di lantai jauh dari kamera (tikar) -> 800 + PUNCH_Y 0.12; mencangkung, muka kanan atas -> 760 + HOOK y=1185 & CARD_Y 1450 (pelekat_tikus)
 CARD_Y = 1420       # kad hook rendah supaya produk tak tertutup
 ZOOM = 0.04
 # CAPTION_ACCENT = (255, 212, 59, 255)   # paksa warna; default auto: baju/latar biru, baju ungu/merah → kuning; latar KELABU (pintu kereta, logam) tak dikesan auto → paksa kuning; kapsyen atas produk hitam -> paksa kuning ni; kain/produk hijau → guna baris ni; produk ungu/biru di tangan / baju kelabu-biru / kelabu + latar hijau -> paksa kuning ; produk ada zip/pam biru -> paksa kuning

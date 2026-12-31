@@ -30,7 +30,10 @@ di BAWAH, atas produk, bawah kapsyen: `HOOK y=1190`, `CARD_Y = 1480` (y 940 terl
 - Kata kunci diwarnakan: biru-ungu `(110,123,255)` secara default; **kuning `(255,212,59)` automatik** bila baju/latar biru di paras kapsyen (`build.py` kira piksel biru ≥ 10 % — termasuk baju corak biru) **atau baju ungu / ungu-kelabu** (piksel ungu ≥ 15 % — `projects/penggali_lubang.py`) **atau baju merah/marun** (piksel merah ≥ 20 % — `projects/jag_tyeso.py`); keputusan dicetak. Paksa dengan `CAPTION_ACCENT = (…)` dalam config projek. **Baju biru muda yang hanya nampak sebahagian video** (cth. masa CTA) boleh terlepas had (build cetak ~9 %) → paksa kuning `(255, 212, 59, 255)`, `projects/clog_remover.py`. **Produk ada bahagian biru di paras kapsyen** (zip beg, pam) tapi auto masih pilih biru (kesan < 10 %) → paksa `CAPTION_ACCENT = (255, 212, 59, 255)`, `projects/beg_vakum_v2.py`.
   **Kapsyen jatuh atas produk/pakaian hitam** (cth. seluar trek hitam) → biru-ungu susah dibaca: paksa kuning `CAPTION_ACCENT = (255, 212, 59, 255)`, `projects/seluar_trek_sekolah.py`. **Produk/kain hijau di paras kapsyen** (biru tenggelam, tidak dikesan auto) → tetapkan sendiri `CAPTION_ACCENT = (255, 212, 59, 255)`, `projects/tikar_camping.py`. **Produk ungu/biru di tangan, di belakang kapsyen** (auto boleh terlepas sebab ia lihat baju/latar) → paksa kuning `CAPTION_ACCENT = (255, 212, 59, 255)`, `projects/guard_lutut_v3.py`. **Baju kelabu-biru** (auto 0 %) → paksa kuning yang sama, `projects/soldering_iron_v2.py`. **Baju kelabu/khaki + latar hijau** → biru kurang jelas, paksa kuning yang sama, `projects/pewangi_poket_v2.py`.
 
+- **Produk lebar dipegang di dada (kipas pelekat)** → kapsyen di bawah produk `CAPTION_Y = 1160`, CTA `title_y=1310` putih, `card_y=1460`; 3 sticker di atas produk y 225 / 295 / 365; cover `text_up=-480`, `projects/pelekat_lipas.py`.
+
 ## Potongan (wajib setiap video)
+- **Bunyi/perkataan lain < 0.45 s selepas perkataan CTA terakhir** → senyapkan audio video asal selepas perkataan itu dahulu (`volume=0:enable='gte(t,T)'`), guna fail itu sebagai RAW; jangan pendekkan ekor. Rujukan: `projects/pelekat_lipas.py`.
 - Buang **senyap > 0.3s** (auto, `build.py`).
 - Buang **"aaa", "eh", "emm", "okay"** — semua filler.
 - Bunyi pendek perlahan antara ayat ("ha", "okay" 0.1–0.3s) selalunya **tak dikesan** bila transkrip video asal (bising).
@@ -218,3 +221,9 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - **Tajuk CTA atas produk/seluar gelap** → putih, antara tangan dan kad: `title_y=1270, title_color=(255, 255, 255), card_y=1460`. Tajuk hook atas seluar gelap → `title_color` putih juga.
 - **Ayat pembuka senaraikan tempat letak produk** → 3 pilihan hook = 3 tempat itu ("Bawah dapur / Belakang almari / Bawah katil"), kicker + tajuk = nama produk.
 - **Cover orang mencangkung pegang produk di dada/perut** → `text_up=-560` (teks di bawah produk).
+
+## Produk panjang dipegang di dada, muka tinggi (`projects/wiper_nakamichi.py`)
+- Tajuk hook di bawah produk: `HOOK y=1180`, `CARD_Y = 1460`, `CAPTION_Y = 800` (y=100 menutup mata).
+- **Ayat pembuka "kita tengok dalam sebelum aku tukar"** → 2 pilihan hook = langkah itu ("Tengok dalam / Tukar wiper"), kicker = jenis produk, tajuk = jenama.
+- **CTA, produk panjang di kiri dan kanan badan** → tajuk di dada antara dua produk: `title_y=930, card_y=1460`; `title_at` selepas produk diangkat ke tepi, kad ~0.5 s kemudian.
+- **Cover** → `text_up=-600` (teks bawah produk); close-up logo di separuh bawah gambar → `text_up=520` (teks atas produk).
