@@ -56,8 +56,8 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
 COVERS = [
-    dict(at=24.0, name="Balang 3 Beradik", points=["2.3 litre", "3.8 litre", "6.5 litre"]),
-    dict(at=15.7, name="Balang 3 Beradik", points=["Warna cerah", "Pemegang cantik", "Harga berbaloi"]),
+    dict(at=24.4, text_up=130, name="Balang 3 Beradik", points=["2.3 litre", "3.8 litre", "6.5 litre"]),
+    dict(at=15.4, name="Balang 3 Beradik", points=["Warna cerah", "Pemegang cantik", "Harga berbaloi"]),
 ]
 CTA = dict(title="berbaloi", title_at=16.28, title_y=230, card_at=17.26, card_y=1460,
            card_label="Balang 3 Beradik", name="Balang 3 Beradik", tags="2.3L · 3.8L · 6.5L",
