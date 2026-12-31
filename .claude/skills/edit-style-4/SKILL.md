@@ -176,6 +176,11 @@ Then fill (all overlay times = CUT times):
 - Reason + result said in one go ("hanger berada dalam lubang, jadinya pakaian cepat kering") → ONE panel: title = the result ("Cepat **kering.**"), items = the reasons (Hanger dalam lubang / Tak merapat / Walaupun pakaian banyak). Start the panel on a caption boundary, otherwise a caption begun before it stays at 1380 on top of the product photo.
 - Captions over patterned/plaid cloth → every word white (`False`); green is hard to read there. Headlines may stay green.
 - "Haa" glued to "jadinya" → cut too early it leaves a "nah": on a spectrogram of the ORIGINAL compare with a clean "jadinya" elsewhere in the video (ja-di + nya = 2 blocks after the "haa" block) and end the `REMOVE` in the small gap right before the "j", then re-transcribe the cut clip.
+- Standing, head at the very top, chest free, small product held at the waist (y ≥ ~1280) → ALL text on the chest above the product: `HEAD_Y≈780`, `LABEL_Y≈880`, `CAPTION_Y≈1130`, `HOOK x=40, y≈690`, `CTA y≈840` with `photo_y≈790` (no `CTA_DARK`, it dims the product), cover text `y≈690`. Example `projects/travel_adapter.py`.
+- Bright blue/cyan shirt behind the text → headlines, captions and CTA desc in **white only** (only the ✓ and the panel captions green) + the darker `TXT_SHADOW`.
+- Product part that opens/folds ("bahagian bumi boleh buka, boleh tutup") → show it full screen first (label pill + captions, no headline), start the panel only after the movement has been seen; item 01 = the movement, then its benefits.
+- Cover B for a small product → close-up frame of the product (sharp, feature visible) with the text on the dark area below it (`y≈1130`), `points=[]`.
+- Filler "apa ni" in the middle of a sentence ("lebih… apa ni, lebih memudahkan") → remove it together with the hanging word before it and keep the complete phrase after it.
 - A sentence repeated with a different ending ("Dia ada dua jenis. Dia lepe, dekatlah." / "…dia leper dan dia bunga.") → keep the complete take.
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf
