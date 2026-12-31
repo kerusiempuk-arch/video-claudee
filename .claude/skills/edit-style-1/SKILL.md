@@ -187,6 +187,13 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **Strong wind** (raw level never drops below −38 dB, so the automatic pause cut misses pauses and hides "aa"/"okey") → make a denoised copy first: `ffmpeg -i raw.mp4 -af "highpass=f=90,arnndn=m=$HOME/.cache/style1/cb.rnnn,lowpass=f=9000" -ac 1 -ar 16000 dn.wav`, read the pauses and fillers off its 50 ms energy + `showspectrumpic`, and put each one in `REMOVE` by hand; then transcribe the `--cut-audio` output to confirm no word was clipped.
 - **Cover B, product close-up** → pick the frame just before the camera gets closest, where plain shirt is still visible above the product, `text_up=600` (text on the shirt, product fully clear).
 
+## Saved lessons: wide white product held at the chest, only its back visible (`projects/stiker_hilux.py`)
+- **Wide white product at chest level (sticker sheet, paper, poster)** → white captions vanish on it: put them below the product, `CAPTION_Y = 1200`, `CARD_Y = 1420`, yellow `CAPTION_ACCENT = (255, 212, 59, 255)`; `HOOK y=60` on the sky.
+- **Face reaching the top edge at the CTA** (`title_y=200` covers it) → black title on the white product: `title_y=780, card_y=1460`; head near the top edge → `PUNCH_Y = 0.02`.
+- **Footage shows only the blank back of the product** → owner's listing photo on top of the white sheet when the matching line is said ("kanan dan kiri"): x 560, y 770, width 460 (above the captions). Reusing an older photo → ask the owner to confirm it is the same design.
+- **Cover in that position** → `text_up=-380` (text below the product).
+- **"okey" glued in front of "sangat"** — Whisper may not write it: a short burst with rising pitch just before the "s" noise on the spectrogram (same shape as another "okey" in the video). End the `REMOVE` where the "s" noise starts, then re-transcribe to confirm "sangat" is whole.
+
 ## Environment notes
 - Network: `drive.google.com`, `drive.usercontent.google.com`, `huggingface.co`, `us.aws.cdn.hf.co`, `raw.githubusercontent.com` (RNNoise model) — cloud environment **"video-claudee"** has the Drive/HF hosts; its setup script installs hyperframes + whisper.cpp. **If the session runs in "Default"** (Drive download fails with `CONNECT tunnel failed, 403` / `drive.usercontent.google.com` refused): call `get_environment`, then `switch_environment` to "video-claudee" (`network_only`) and retry. HuggingFace `429 Too Many Requests` on the Whisper model → wait ~60 s and retry.
 - Whisper download: use `HF_HUB_DISABLE_XET=1` (the tool sets it). Pass numpy audio to faster-whisper (new PyAV breaks file paths).
