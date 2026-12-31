@@ -273,3 +273,9 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - **Gambar listing** → kanan atas di ruang langit, bawah sticker: x 680, y 440, lebar 345 (supaya produk di tangan tak tertutup).
 - **Angin kuat** → jeda tak dipotong automatik; cari jeda dan "aa"/"okey" pada suara yang dah ditapis (RNNoise), masukkan manual dalam `REMOVE`.
 - **Cover close-up** → frame yang masih ada baju kosong di atas produk, `text_up=600`.
+
+## Demo tanpa suara, tangan + bahagian motor (`projects/gris_rantai.py`)
+- **Suara tak boleh guna** (bunyi penggera sepanjang rakaman, sembang tak jelas) → senyapkan audio asal, `SILENCE_DB = -200`, semua potongan manual, `CAPTIONS = []`; sound effect kekal. Teks hanya dari apa yang nampak / pernah disebut dalam video produk sama (minta owner sahkan).
+- **Demo cara guna** → label "langkah 1 / 3": produk → ambil → sapu, satu sticker "… ✓" setiap langkah.
+- **Tangan + motor, tiada muka** → `PUNCH_Y = 0.5`, `HOOK y=100`, `CARD_Y = 1450`, CTA `title_y=230, card_y=1500`.
+- **Cover, balang di tengah frame** → `text_up=-620` (−540 kena balang); balang lebih tinggi bersama berus → `-540`.
