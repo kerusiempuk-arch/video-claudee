@@ -239,3 +239,9 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - **Muka di tepi kanan, kereta/produk di kiri, baju biru muda** → `CAPTION_Y = 800`, kapsyen kuning, sticker di kiri, `HOOK y=100`, CTA `title_y=200, card_y=1460`. Ada air → `SFX_WHOOSH = "drop"`.
 - **Susunan**: masalah "watermark ✗ / sangat banyak ✗" selepas hook → 1/3 langkah ("sapu ✓ / biarkan dulu ✓ / sapu saja ✓") → 2/3 "dah polish ✓ / belum polish ✗" → 3/3 ujian air ("lancar ✓ / air turun laju ✓"), kemudian bahagian belum sapu ("watermark ✗ / belum sapu ✗").
 - **Cover**: pegang botol di kiri + muka kanan → `text_up=-380`; close-up botol di tangan atas cermin → `text_up=-640`.
+
+## Tukar alat rosak, mencangkung muka kanan + produk di bawah (`projects/drain_sink_kembar.py`)
+- **Kapsyen menutup bahagian penting produk dalam satu close-up** → `CAPTION_Y_RANGES = [(mula, tamat, y)]` (masa cut): kapsyen yang bermula dalam julat itu sahaja guna `y` lain, yang lain kekal `CAPTION_Y`.
+- **Cerita "yang lama dah rosak"** → tajuk hook = masalah ("bocor."), 3 pilihan "Drain lama / Tadah baldi / Tukar baru", tajuk CTA "baru."
+- `CAPTION_Y = 940`, `HOOK y=60`, `CARD_Y = 1450`, CTA `title_y=200, card_y=1460`, sticker di kiri, kapsyen kuning (baju merah).
+- **Cover**: A = frame ayat penutup (mata pandang kamera, produk rendah) `text_up=0`; B = close-up `text_up=-540`.

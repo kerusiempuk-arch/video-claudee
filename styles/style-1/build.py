@@ -40,6 +40,7 @@ PUNCH = C.get("PUNCH", 1.08)
 TAIL = C.get("TAIL", 0.0)
 PUNCH_Y = C.get("PUNCH_Y", 0.35)
 CAPTION_Y = C.get("CAPTION_Y", 680)   # atas, paras dada (pilihan user)
+CAPTION_Y_RANGES = C.get("CAPTION_Y_RANGES", [])   # [(mula, tamat, y)] masa cut – kapsyen yang bermula dalam julat ni guna y lain (close-up produk)
 CARD_Y = C.get("CARD_Y", 1420)   # kad hook rendah sikit supaya produk yang dipegang tak tertutup
 ZOOM = C.get("ZOOM", 0.05)
 DENOISE = C.get("DENOISE", True)
@@ -397,7 +398,9 @@ def build_captions(caps):
         g1 = min(g_end, nxt)
         spans = " ".join(f'<span class="cw{" hi" if hi else ""}" id="cp{i}w{j}">{esc(w)}</span>'
                          for j, (w, ws, hi) in enumerate(words))
-        body.append(f'    <div id="cp{i}" class="clip cap" data-start="{f2(g0)}" data-duration="{f2(g1 - g0)}">{spans}</div>')
+        cy = next((y for a, b, y in CAPTION_Y_RANGES if a <= g0 < b), None)
+        pos = f' style="top:{cy - 50}px"' if cy is not None else ""
+        body.append(f'    <div id="cp{i}" class="clip cap"{pos} data-start="{f2(g0)}" data-duration="{f2(g1 - g0)}">{spans}</div>')
         for j, (w, ws, hi) in enumerate(words):
             js += (f'    tl.fromTo("#cp{i}w{j}", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.15, ease: "power3.out" }}, '
                    f'{f2(max(g0, ws))});\n')

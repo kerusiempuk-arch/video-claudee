@@ -130,6 +130,12 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **Long wiping / water-spraying stretches with only unclear chatter** → cut them whole; keep only lines that can be understood, and list the unclear ones for the owner.
 - **Cover**: A = holding the bottle up on the left, face right → `text_up=-380`; B = bottle close-up in the hand over the glass → `text_up=-640` (−380 covers the bottle).
 
+## Saved lessons: replacing a broken part, squatting speaker on the right, product low (`projects/drain_sink_kembar.py`)
+- **Close-up where the normal caption height covers the product's key detail** (clear filter at y 880–1225) → `CAPTION_Y_RANGES = [(start, end, y)]` in the project config (cut times; every caption group that starts inside the range uses that y, the rest keep `CAPTION_Y`), e.g. `[(20.60, 25.38, 1290)]` puts the captions below the filter.
+- **"The old one is broken, I'm replacing it" story** → hook title = the problem ("bocor"), kicker "<product> dah", 3 options = old part / what they put up with / new part ("Drain lama / Tadah baldi / Tukar baru"), `HOOK end` at the end of "pakai yang ini"; CTA title = "baru".
+- **Squatting speaker, face on the right (chin down to y ~890 at the CTA), product across the bottom** → `CAPTION_Y = 940`, `HOOK y=60`, `CARD_Y = 1450`, CTA `title_y=200, card_y=1460`, stickers on the left (x 50/80, y 260/340/420). Maroon shirt + grey product → yellow `CAPTION_ACCENT`; kitchen → `SFX_WHOOSH = "drop"`.
+- **Cover in that position** → A = frame from the closing CTA line (eyes at the camera, whole product low in the frame) with `text_up=0` (110 covers the mouth); B = close-up of the detail in the upper/middle frame → `text_up=-540`.
+
 ## Environment notes
 - Network: `drive.google.com`, `drive.usercontent.google.com`, `huggingface.co`, `us.aws.cdn.hf.co`, `raw.githubusercontent.com` (RNNoise model) — cloud environment **"video-claudee"** has the Drive/HF hosts; its setup script installs hyperframes + whisper.cpp. **If the session runs in "Default"** (Drive download fails with `CONNECT tunnel failed, 403` / `drive.usercontent.google.com` refused): call `get_environment`, then `switch_environment` to "video-claudee" (`network_only`) and retry. HuggingFace `429 Too Many Requests` on the Whisper model → wait ~60 s and retry.
 - Whisper download: use `HF_HUB_DISABLE_XET=1` (the tool sets it). Pass numpy audio to faster-whisper (new PyAV breaks file paths).

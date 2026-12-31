@@ -12,8 +12,7 @@ PUNCH_Y = 0.35
 # ---------- overlay (build.py) – masa ikut video SELEPAS dipotong
 END = 31.40
 CAPTION_Y = 940       # mencangkung, muka kanan (dagu sampai y ~890 di CTA)
-# Selepas build.py: kapsyen close-up penapis jernih (cp22–cp26) diturunkan ke y 1290 supaya penapis tak tertutup:
-#   sed -i -E 's/(<div id="cp2[2-6]" class="clip cap")/\1 style="top:1240px"/' <work_dir>/compositions/captions.html
+CAPTION_Y_RANGES = [(20.60, 25.38, 1290)]   # close-up filter jernih: kapsyen di bawah filter
 CARD_Y = 1450
 ZOOM = 0.04
 SFX_WHOOSH = "drop"   # produk dapur / sinki
