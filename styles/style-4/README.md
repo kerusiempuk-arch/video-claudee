@@ -315,3 +315,37 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 ## Pelajaran (Tikar Kemping dua warna – `projects/tikar_kemping.py`)
 1. **Kain/tikar besar dibentang, kepala dekat atas frame**: semua teks diletak atas kain – `HOOK x=40, y≈900`, `LABEL_Y≈1170`, `HEAD_Y≈1290`, `CAPTION_Y≈1510`, dengan `SHADE = True` dan `CTA_DARK = True`. Semak snapshot.
 2. **Harga disebut sebelum "Berminat…"**: mulakan CTA pada ayat harga (kicker "HARGA BERBALOI"), butang muncul sebelum "Berminat…" supaya kelihatan ≥ 2 s.
+
+## Pelajaran (T-shirt microfiber – `projects/baju_microfiber.py`)
+1. **Baju dibentang depan dinding kuning cerah** (hijau lime tak nampak pada dinding): semua teks atas kain – `HOOK x=40, y≈960`, `LABEL_Y≈1225`, `HEAD_Y≈1330`, `CAPTION_Y≈1530`, cover `y≈1290`, dengan `SHADE = True` dan `CTA_DARK = True`.
+2. **Dinding kosong di kanan kepala semasa CTA**: `photo_y≈330`, `CTA y≈1200` – gambar produk di dinding, muka dan baju tak tertutup.
+3. **"Apa lagi? Sementara stok masih ada, dapatkan di beg kuning"**: CTA mula pada "Apa lagi?" (kicker "STOK MASIH ADA"), butang ~1 s kemudian supaya kelihatan ≥ 2 s.
+
+## Pelajaran (Slipper Viral – `projects/slipper_viral.py`)
+1. **Berdiri, produk di pinggang, kemudian close-up tanpa muka**: kad hook di bawah produk `HOOK x=40, y≈1370`, `CAPTION_Y≈1720`, tajuk `HEAD_Y≈165` + pil label hanya masa muka tiada dalam frame; bila muka nampak → kapsyen atau panel sahaja.
+2. **CTA, produk di pinggang**: gambar produk di dinding kosong tepi kepala `photo_y≈300`, teks `y≈1290`, `CTA_DARK = False`.
+3. **"Okay, nah" antara setiap ayat** (Whisper selalu tak tulis): "okay" = letusan "k" ~0.1 s bersendirian, "nah" = blok vokal rata ~0.2 s. Buang dari senyap sebelum "okay" hingga lekuk tenaga selepas "nah". Letusan "k" juga boleh jadi suku kata ("ya-**kin**") → uji klip pendek dahulu.
+
+## Pelajaran (Paip Singki boleh bengkuk – `projects/paip_singki_bengkuk.py`)
+1. **Awal video gelap, bahagian lain cerah**: cerahkan setiap bahagian berasingan dalam `raw_b.mp4` (dua `curves` dengan `enable` ikut masa, pertukaran tepat di tempat potongan), `BRIGHTEN = None`.
+2. **Produk di pinggang sampai bawah frame, muka di atas**: pil label di dada (`LABEL_Y≈1010`), tiada kapsyen pada ayat pendek itu.
+3. **Close-up produk tanpa muka**: tajuk atas sahaja (`HEAD_Y≈165`), tiada kapsyen; tajuk tamat sebelum muka masuk ke frame.
+4. **Paip dipegang di dada/pinggang semasa CTA**: `CTA y≈1325`, `photo_y≈790` – muka dan kepala paip kekal nampak.
+
+## Pelajaran (Koyok Halia – `projects/koyok_halia.py`)
+1. **Baju biru kehijauan cerah, kepala di atas frame, pek dipegang di pinggang**: tajuk putih di dada `HEAD_Y≈720` (✓ sahaja hijau), pil label di bawah tajuk `LABEL_Y≈800`, kad hook `HOOK x=40, y≈745` (655 kena dagu), kapsyen di bawah produk `CAPTION_Y≈1700` dengan `CAPTION_PILL = True`, `CTA_DARK = True`.
+2. **Tempat tampal disebut berturut-turut** (bahu / betis / tapak kaki / sebelum tidur): satu panel "Cuba **tampal.**" berlabel "bila lenguh", satu item setiap tempat.
+3. **Ayat diulang**: semak suku kata akhir setiap ambilan pada spektrogram video ASAL – Whisper tetap menulis "betis" walaupun hanya "be–" yang berbunyi. Simpan ambilan yang lengkap.
+4. **"Aa / haa / okey" sebelum hampir setiap ayat**: transkrip tak menulis kebanyakannya → semak permulaan setiap ayat (RMS 0.02 s + spektrogram), tamatkan `REMOVE` dalam jeda sebelum perkataan sebenar.
+
+## Pelajaran (Kerusi Lipat coklat – `projects/kerusi_lipat_supertribe.py`)
+1. **Kerusi besar dibuka di depan badan**, kepala di kanan atas, dinding kiri atas kosong: kad hook di dinding `HOOK x=40, y=40`; label, tajuk dan kapsyen atas kain kerusi (`LABEL_Y≈1170`, `HEAD_Y≈1290`, `CAPTION_Y≈1510`) dengan `SHADE` + `CTA_DARK = True`. Close-up kaki → pil label + kapsyen sahaja.
+2. **Kamera menggelap sendiri di tengah video**: `tools/brighten_ramp.sh` – cari julat gelap (YAVG setiap 0.25 s), kemudian cerahkan julat itu sahaja dengan peralihan lembut.
+3. **Kotak berjenama berwarna terang di latar + kamera laju**: `tools/blur_color.py` – kabur ikut warna dalam `--area`, tanpa jejakan. Produk dan tangan mesti di luar kawasan itu atau berlainan warna.
+
+## Pelajaran (Puzzle Matematik – `projects/puzzle_matematik.py`)
+1. **Tangan + produk sahaja, produk di atas/tengah frame**: semua teks di bawah produk (`HEAD_Y≈1400`, `LABEL_Y≈1310`, `CAPTION_Y≈1580`, `HOOK x=40, y≈1230`, `SHADE` + `CTA_DARK = True`), cover `y≈1170`.
+2. **Footage gelap + kebiruan**: cerahkan dan betulkan warna dalam salinan `raw_b.mp4` sebelum build (arahan di atas config projek), `BRIGHTEN = None`.
+3. **"Aa" pendek melekat sebelum perkataan** ("aa bagi", "aa dengan", "aa boleh") tak muncul dalam transkrip → semak spektrogram ASAL di setiap awal ayat.
+4. **Senarai operasi matematik**: satu panel dengan simbol (Tambah +, Tolak −, Darab ×, Bahagi ÷, Sama dengan =).
+5. **CTA tanpa muka**: gambar produk di bucu kanan atas (`photo_y≈130`, `CTA y≈1190`).
