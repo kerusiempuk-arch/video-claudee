@@ -143,6 +143,12 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **"lekat kat mana-mana tempat yang sesuai" said right before the CTA** → CTA title "sesuai".
 - **Cover, standing speaker, products held at belly level, chin at y ~720** → `text_up=10` (text just below the chin; 130 covers the mouth). Close-up of the product in the upper half → `text_up=-600`.
 
+## Saved lessons: transparent product, hands only, 3 sizes (`projects/balang_3_beradik.py`)
+- **Transparent product (jar/glass) with hands moving behind the captions** → blue keywords are unreadable on skin and the auto check reads 0 % → force yellow `CAPTION_ACCENT = (255, 212, 59, 255)`.
+- **Opening line names the product + its 3 sizes** ("balang 3 beradik, 2.3 litre, 3.8 litre, 6.5 litre") → the 3 sizes = the 3 hook options, `select_at` = when each size is spoken, `HOOK end` right after the last size; CTA tags = the same sizes in short form ("2.3L · 3.8L · 6.5L").
+- **Dim room with dark hands even though YAVG is fine (~112, auto does nothing)** → brighten lightly: `BRIGHTEN = {"exposure": 0.2, "shadows": 0.25, "blacks": 0.05}`.
+- **Four items said in a row and no face in the video** → 4 stacked "… ✓" stickers, y 260/340/420/500 (x 50/80 alternating), each popping when said, all ending together before the next section (captions stay at 680).
+
 ## Environment notes
 - Network: `drive.google.com`, `drive.usercontent.google.com`, `huggingface.co`, `us.aws.cdn.hf.co`, `raw.githubusercontent.com` (RNNoise model) — cloud environment **"video-claudee"** has the Drive/HF hosts; its setup script installs hyperframes + whisper.cpp. **If the session runs in "Default"** (Drive download fails with `CONNECT tunnel failed, 403` / `drive.usercontent.google.com` refused): call `get_environment`, then `switch_environment` to "video-claudee" (`network_only`) and retry. HuggingFace `429 Too Many Requests` on the Whisper model → wait ~60 s and retry.
 - Whisper download: use `HF_HUB_DISABLE_XET=1` (the tool sets it). Pass numpy audio to faster-whisper (new PyAV breaks file paths).
