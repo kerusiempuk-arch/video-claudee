@@ -17,6 +17,13 @@ di BAWAH, atas produk, bawah kapsyen: `HOOK y=1190`, `CARD_Y = 1480` (y 940 terl
 **Produk waterproof / dua keadaan dibanding** ("belah bawah basah, belah atas tak basah") → 2 pilihan kad = dua keadaan itu
 "Bawah: basah / Atas: tak basah", kicker nama produk, tajuk "waterproof.", `projects/tikar_kemping.py`.
 
+**Muka tinggi semasa hook + baju cerah** → tajuk pendek putih di paras dada: `HOOK y=640, title_color=(255, 255, 255)`, `CAPTION_Y = 940`;
+CTA `title_y=200, card_y=1460`, `projects/magnetic_frame_v3.py`.
+**Produk rata yang disebut saiznya (frame, poster)** → kicker "<produk> saiz", tajuk = saiz ("A3."), pilihan kad = saiz + contoh isi
+"Saiz A3 / Poster lukisan"; sahkan saiz dengan owner masa preview, `projects/magnetic_frame_v3.py`.
+**"lekat kat mana-mana tempat yang sesuai" disebut tepat sebelum CTA** → tajuk CTA "sesuai.", `projects/magnetic_frame_v3.py`.
+**Cover: orang berdiri, produk di paras perut** → `text_up=10` (teks bawah dagu), `projects/magnetic_frame_v3.py`.
+
 ## Kapsyen
 - **Tanpa kapsyen**: `CAPTIONS = []` (cth. video sabun – owner minta buang subtitle tengah).
 - Ikut suara, **1–3 perkataan** satu masa, muncul ikut masa sebenar setiap perkataan (Whisper).
@@ -43,6 +50,8 @@ di BAWAH, atas produk, bawah kapsyen: `HOOK y=1190`, `CARD_Y = 1480` (y 940 terl
 - **Ayat penutup/CTA diulang beberapa kali** ("berminat dengan … ni" ×3, "dapatkan" tak habis) → buang SEMUA cubaan awal dengan satu `REMOVE`, simpan hanya take terakhir yang lengkap sampai "… beg/bakul kuning".
 - Setiap jump cut tukar zoom (punch-in 1.08) supaya nampak sengaja. Fokus ke atas (muka, `PUNCH_Y = 0.25`); **video tanpa muka (tangan + produk sahaja) → `PUNCH_Y = 0.5`** (ke tengah, produk). Muka hanya di awal & hujung, tengah video tangan + produk → `PUNCH_Y = 0.4` (`projects/ninjago_kapal.py`).
 - Potong hujung bila orang keluar frame / kamera jatuh.
+
+- **Suku kata "-ka" dalam "buka" kadang dikesan sebagai "okay"** → jangan potong; banding dengan "buka" lain dalam video yang sama (tenaga/spektrogram). Rujukan: `projects/magnetic_frame_v3.py`.
 
 ## Bunyi: suara utama sahaja (wajib)
 - Bunyi latar yang tak perlu (angin, kipas, jalan raya, dengung, bunyi lain) **dibuang** — auto dalam `build.py`:
@@ -239,6 +248,19 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - **Muka di tepi kanan, kereta/produk di kiri, baju biru muda** → `CAPTION_Y = 800`, kapsyen kuning, sticker di kiri, `HOOK y=100`, CTA `title_y=200, card_y=1460`. Ada air → `SFX_WHOOSH = "drop"`.
 - **Susunan**: masalah "watermark ✗ / sangat banyak ✗" selepas hook → 1/3 langkah ("sapu ✓ / biarkan dulu ✓ / sapu saja ✓") → 2/3 "dah polish ✓ / belum polish ✗" → 3/3 ujian air ("lancar ✓ / air turun laju ✓"), kemudian bahagian belum sapu ("watermark ✗ / belum sapu ✗").
 - **Cover**: pegang botol di kiri + muka kanan → `text_up=-380`; close-up botol di tangan atas cermin → `text_up=-640`.
+
+## Pelajaran video drain sink double bowl v2 (`projects/sink_double_bowl_v2.py`)
+- **Kamera terjunam ke lantai masa ayat pembuka** → ganti gambar segmen itu sahaja (≤ ~2 s) dengan bahagian lain yang nampak muka + produk penuh; suara kekal. Arahan ffmpeg di atas config; bina guna `raw_m.mp4`, cover guna `raw.mp4`.
+- **Berdiri, muka tinggi, baju gelap kosong** → `CAPTION_Y = 900`, `HOOK y=660` + `title_color` putih, `CTA title_y=660` putih, `card_y=1460`; muka dan produk tak tertutup.
+- **Drain sink** → hook "Ada filter / Anti odour / Anti bau", 4 kelebihan (injap one way · nampak & mudah dicuci · jarak boleh adjust · fleksibel & tahan), bunyi `"drop"`; guna hanya isi yang disebut.
+- **Cover, berdiri pegang paip panjang di pinggang** → `text_up=-560` (bawah produk).
+
+## Tali berlubang vs tali biasa, muka rendah bawah bumbung (`projects/tali_ampaian_lubang_v2.py`)
+- **Perkataan berakhir "-pat / -kat / -tup"** → suku kata terakhir boleh datang selepas senyap ~0.15 s ("mera…pat") dan nampak macam bunyi pendek; jangan potong. Transkrip semula suara yang dah dipotong: kalau perkataan jadi pendek ("merap"), hujungnya terpotong.
+- **"nah" bersambung dengan perkataan berikutnya** ("nah ini") → potong "nah" sahaja, "ini" kekal.
+- **Berdiri, muka rendah (dagu ~950), bumbung kosong di atas** → `CAPTION_Y = 1040`, `CARD_Y = 1450`, `HOOK y=100`, CTA `title_y=200, card_y=1460`, sticker kiri atas, gambar kanan bawah (y 1230); baju merah hati → kapsyen kuning.
+- **Banding dengan tali biasa** → pilihan hook "Tali berlubang / Tali biasa", sticker masalah tali biasa (✗), kemudian 3 kelebihan.
+- **Cover** → muka + pegang tali `text_up=-380`; tali dari dekat `text_up=-480`.
 
 ## Tukar alat rosak, mencangkung muka kanan + produk di bawah (`projects/drain_sink_kembar.py`)
 - **Kapsyen menutup bahagian penting produk dalam satu close-up** → `CAPTION_Y_RANGES = [(mula, tamat, y)]` (masa cut): kapsyen yang bermula dalam julat itu sahaja guna `y` lain, yang lain kekal `CAPTION_Y`.
