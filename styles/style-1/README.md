@@ -284,3 +284,8 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - **Demo cara guna** → label "langkah 1 / 3": produk → ambil → sapu, satu sticker "… ✓" setiap langkah.
 - **Tangan + motor, tiada muka** → `PUNCH_Y = 0.5`, `HOOK y=100`, `CARD_Y = 1450`, CTA `title_y=230, card_y=1500`.
 - **Cover, balang di tengah frame** → `text_up=-620` (−540 kena balang); balang lebih tinggi bersama berus → `-540`.
+
+## Mop + baldi di lantai, orang berdiri (`projects/mop_joybos.py`)
+- Baldi di tengah frame tanpa muka → kapsyen di atas (`CAPTION_Y_RANGES` y 300) atau di bawah baldi (y 1500–1640), tajuk hook di lantai `y=1230`, `CARD_Y = 1480`.
+- Hook tamat sebaik ayat pembuka habis kalau kamera terus bergerak; kad CTA keluar selepas nama produk disebut (`card_y=1520`).
+- "okey" pendek vs hujung perkataan ("ko-tor", "lan-tai"): bandingkan spektrogram dulu (SKILL.md).
