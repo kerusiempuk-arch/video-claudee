@@ -17,6 +17,13 @@ di BAWAH, atas produk, bawah kapsyen: `HOOK y=1190`, `CARD_Y = 1480` (y 940 terl
 **Produk waterproof / dua keadaan dibanding** ("belah bawah basah, belah atas tak basah") → 2 pilihan kad = dua keadaan itu
 "Bawah: basah / Atas: tak basah", kicker nama produk, tajuk "waterproof.", `projects/tikar_kemping.py`.
 
+**Muka tinggi semasa hook + baju cerah** → tajuk pendek putih di paras dada: `HOOK y=640, title_color=(255, 255, 255)`, `CAPTION_Y = 940`;
+CTA `title_y=200, card_y=1460`, `projects/magnetic_frame_v3.py`.
+**Produk rata yang disebut saiznya (frame, poster)** → kicker "<produk> saiz", tajuk = saiz ("A3."), pilihan kad = saiz + contoh isi
+"Saiz A3 / Poster lukisan"; sahkan saiz dengan owner masa preview, `projects/magnetic_frame_v3.py`.
+**"lekat kat mana-mana tempat yang sesuai" disebut tepat sebelum CTA** → tajuk CTA "sesuai.", `projects/magnetic_frame_v3.py`.
+**Cover: orang berdiri, produk di paras perut** → `text_up=10` (teks bawah dagu), `projects/magnetic_frame_v3.py`.
+
 ## Kapsyen
 - **Tanpa kapsyen**: `CAPTIONS = []` (cth. video sabun – owner minta buang subtitle tengah).
 - Ikut suara, **1–3 perkataan** satu masa, muncul ikut masa sebenar setiap perkataan (Whisper).
@@ -30,7 +37,10 @@ di BAWAH, atas produk, bawah kapsyen: `HOOK y=1190`, `CARD_Y = 1480` (y 940 terl
 - Kata kunci diwarnakan: biru-ungu `(110,123,255)` secara default; **kuning `(255,212,59)` automatik** bila baju/latar biru di paras kapsyen (`build.py` kira piksel biru ≥ 10 % — termasuk baju corak biru) **atau baju ungu / ungu-kelabu** (piksel ungu ≥ 15 % — `projects/penggali_lubang.py`) **atau baju merah/marun** (piksel merah ≥ 20 % — `projects/jag_tyeso.py`); keputusan dicetak. Paksa dengan `CAPTION_ACCENT = (…)` dalam config projek. **Baju biru muda yang hanya nampak sebahagian video** (cth. masa CTA) boleh terlepas had (build cetak ~9 %) → paksa kuning `(255, 212, 59, 255)`, `projects/clog_remover.py`. **Produk ada bahagian biru di paras kapsyen** (zip beg, pam) tapi auto masih pilih biru (kesan < 10 %) → paksa `CAPTION_ACCENT = (255, 212, 59, 255)`, `projects/beg_vakum_v2.py`.
   **Kapsyen jatuh atas produk/pakaian hitam** (cth. seluar trek hitam) → biru-ungu susah dibaca: paksa kuning `CAPTION_ACCENT = (255, 212, 59, 255)`, `projects/seluar_trek_sekolah.py`. **Produk/kain hijau di paras kapsyen** (biru tenggelam, tidak dikesan auto) → tetapkan sendiri `CAPTION_ACCENT = (255, 212, 59, 255)`, `projects/tikar_camping.py`. **Produk ungu/biru di tangan, di belakang kapsyen** (auto boleh terlepas sebab ia lihat baju/latar) → paksa kuning `CAPTION_ACCENT = (255, 212, 59, 255)`, `projects/guard_lutut_v3.py`. **Baju kelabu-biru** (auto 0 %) → paksa kuning yang sama, `projects/soldering_iron_v2.py`. **Baju kelabu/khaki + latar hijau** → biru kurang jelas, paksa kuning yang sama, `projects/pewangi_poket_v2.py`.
 
+- **Produk lebar dipegang di dada (kipas pelekat)** → kapsyen di bawah produk `CAPTION_Y = 1160`, CTA `title_y=1310` putih, `card_y=1460`; 3 sticker di atas produk y 225 / 295 / 365; cover `text_up=-480`, `projects/pelekat_lipas.py`.
+
 ## Potongan (wajib setiap video)
+- **Bunyi/perkataan lain < 0.45 s selepas perkataan CTA terakhir** → senyapkan audio video asal selepas perkataan itu dahulu (`volume=0:enable='gte(t,T)'`), guna fail itu sebagai RAW; jangan pendekkan ekor. Rujukan: `projects/pelekat_lipas.py`.
 - Buang **senyap > 0.3s** (auto, `build.py`).
 - Buang **"aaa", "eh", "emm", "okay"** — semua filler.
 - Bunyi pendek perlahan antara ayat ("ha", "okay" 0.1–0.3s) selalunya **tak dikesan** bila transkrip video asal (bising).
@@ -40,6 +50,8 @@ di BAWAH, atas produk, bawah kapsyen: `HOOK y=1190`, `CARD_Y = 1480` (y 940 terl
 - **Ayat penutup/CTA diulang beberapa kali** ("berminat dengan … ni" ×3, "dapatkan" tak habis) → buang SEMUA cubaan awal dengan satu `REMOVE`, simpan hanya take terakhir yang lengkap sampai "… beg/bakul kuning".
 - Setiap jump cut tukar zoom (punch-in 1.08) supaya nampak sengaja. Fokus ke atas (muka, `PUNCH_Y = 0.25`); **video tanpa muka (tangan + produk sahaja) → `PUNCH_Y = 0.5`** (ke tengah, produk). Muka hanya di awal & hujung, tengah video tangan + produk → `PUNCH_Y = 0.4` (`projects/ninjago_kapal.py`).
 - Potong hujung bila orang keluar frame / kamera jatuh.
+
+- **Suku kata "-ka" dalam "buka" kadang dikesan sebagai "okay"** → jangan potong; banding dengan "buka" lain dalam video yang sama (tenaga/spektrogram). Rujukan: `projects/magnetic_frame_v3.py`.
 
 ## Bunyi: suara utama sahaja (wajib)
 - Bunyi latar yang tak perlu (angin, kipas, jalan raya, dengung, bunyi lain) **dibuang** — auto dalam `build.py`:
@@ -218,3 +230,27 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - **Tajuk CTA atas produk/seluar gelap** → putih, antara tangan dan kad: `title_y=1270, title_color=(255, 255, 255), card_y=1460`. Tajuk hook atas seluar gelap → `title_color` putih juga.
 - **Ayat pembuka senaraikan tempat letak produk** → 3 pilihan hook = 3 tempat itu ("Bawah dapur / Belakang almari / Bawah katil"), kicker + tajuk = nama produk.
 - **Cover orang mencangkung pegang produk di dada/perut** → `text_up=-560` (teks di bawah produk).
+
+## Produk panjang dipegang di dada, muka tinggi (`projects/wiper_nakamichi.py`)
+- Tajuk hook di bawah produk: `HOOK y=1180`, `CARD_Y = 1460`, `CAPTION_Y = 800` (y=100 menutup mata).
+- **Ayat pembuka "kita tengok dalam sebelum aku tukar"** → 2 pilihan hook = langkah itu ("Tengok dalam / Tukar wiper"), kicker = jenis produk, tajuk = jenama.
+- **CTA, produk panjang di kiri dan kanan badan** → tajuk di dada antara dua produk: `title_y=930, card_y=1460`; `title_at` selepas produk diangkat ke tepi, kad ~0.5 s kemudian.
+- **Cover** → `text_up=-600` (teks bawah produk); close-up logo di separuh bawah gambar → `text_up=520` (teks atas produk).
+
+## Slipper/clog, tangan dulu kemudian orang, baju biru muda (`projects/slipper_fashion.py`)
+- **Orang terus berpusing / ada bunyi lain sebaik lepas "beg kuning"** → bekukan frame terakhir (~0.4 s) dan senyapkan bunyi selepas perkataan itu (buat `raw_e.mp4` dahulu, arahan ffmpeg di baris atas config projek), supaya "-ning" tak dipudarkan.
+- **"anti-grip" disebut** → buang dari suara dan kapsyen; kekalkan "anti-slip" sahaja.
+- **CTA: berdiri, slipper dipegang di paras perut** → `title_y=850, card_y=1480`, tajuk pendek ("kemas"); kapsyen kuning.
+- **Cover close-up slipper di tangan** → `text_up=-600` (teks di bawah slipper).
+
+## Demo cuci/polish kereta: kereta itu subjek video (`projects/glass_polish.py`)
+- **Plate besar kereta itu sendiri nampak hampir sepanjang video, kamera bergerak, plate senget / separuh keluar frame** → `styles/style-1/tools/blur_plate_shape.py <raw> <out> --ref T:<4 bucu plate> … --range A:B … --check c.jpg` (kabur ikut bentuk plate, tangan di depan kekal tajam). Beri 2–4 rujukan (jarak/sudut berbeza, kering & basah), proses bahagian yang dipakai sahaja, lihat semua helaian semakan.
+- **Muka di tepi kanan, kereta/produk di kiri, baju biru muda** → `CAPTION_Y = 800`, kapsyen kuning, sticker di kiri, `HOOK y=100`, CTA `title_y=200, card_y=1460`. Ada air → `SFX_WHOOSH = "drop"`.
+- **Susunan**: masalah "watermark ✗ / sangat banyak ✗" selepas hook → 1/3 langkah ("sapu ✓ / biarkan dulu ✓ / sapu saja ✓") → 2/3 "dah polish ✓ / belum polish ✗" → 3/3 ujian air ("lancar ✓ / air turun laju ✓"), kemudian bahagian belum sapu ("watermark ✗ / belum sapu ✗").
+- **Cover**: pegang botol di kiri + muka kanan → `text_up=-380`; close-up botol di tangan atas cermin → `text_up=-640`.
+
+## Pelajaran video drain sink double bowl v2 (`projects/sink_double_bowl_v2.py`)
+- **Kamera terjunam ke lantai masa ayat pembuka** → ganti gambar segmen itu sahaja (≤ ~2 s) dengan bahagian lain yang nampak muka + produk penuh; suara kekal. Arahan ffmpeg di atas config; bina guna `raw_m.mp4`, cover guna `raw.mp4`.
+- **Berdiri, muka tinggi, baju gelap kosong** → `CAPTION_Y = 900`, `HOOK y=660` + `title_color` putih, `CTA title_y=660` putih, `card_y=1460`; muka dan produk tak tertutup.
+- **Drain sink** → hook "Ada filter / Anti odour / Anti bau", 4 kelebihan (injap one way · nampak & mudah dicuci · jarak boleh adjust · fleksibel & tahan), bunyi `"drop"`; guna hanya isi yang disebut.
+- **Cover, berdiri pegang paip panjang di pinggang** → `text_up=-560` (bawah produk).
