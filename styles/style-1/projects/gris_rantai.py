@@ -35,7 +35,7 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
 COVERS = [
-    dict(at=8.0, name="Gris Sintetik", points=["Rantai motor", "Warna jernih", "Sapu saja"], text_up=-540),
+    dict(at=8.0, name="Gris Sintetik", points=["Rantai motor", "Warna jernih", "Sapu saja"], text_up=-620),
     dict(at=13.5, name="Gris Sintetik", points=["Rantai motor", "Warna jernih", "Sapu saja"], text_up=-540),
 ]
 CTA = dict(title="rantai", title_at=14.20, title_y=230, card_at=14.70, card_y=1500,
