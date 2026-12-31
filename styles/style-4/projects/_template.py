@@ -1,19 +1,24 @@
 # <Nama produk> (Drive <id>)
 # jenama lain di latar (baldi cat, botol) → kaburkan dahulu: styles/style-4/tools/blur_label.py
+# kotak jenama berwarna terang + kamera laju → tools/blur_color.py (kabur ikut warna dalam --area)
 # "beg kuning" di hujung tak jelas (angin / berpaling) → tools/replace_end.py (owner setuju dahulu), build guna raw_fix.mp4
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     # arahan kepada jurukamera di awal ("dekat… fokus") → buang, mula pada ayat produk pertama
     # bunyi angin luar rumah → jeda senyap tak dikesan auto: buang jeda secara manual di sini
     # bunyi barang berlaga antara ayat ("BUNYI PENDEK?", tiada perkataan dalam transkrip ASAL) → buang di sini
+    # "lebih… apa ni, lebih memudahkan" → buang "lebih… apa ni", simpan frasa lengkap selepasnya
     # CTA diulang beberapa kali → simpan ambilan TERAKHIR yang terus ke "dapatkan di beg kuning"
     # hujung perkataan sebelum potongan terpotong ("ban…") → semak RMS, mula REMOVE selepas hujung sebenar perkataan
     # "aa" bersambung terus dengan "letak" → tamatkan REMOVE di tengah bunyi (mula "l" dalam spektrogram) supaya "le-" tak hilang
     # "okay" sebelum perkataan lain ("okay, lutsinar") → uji klip pendek dari 2–3 titik mula, tamatkan REMOVE sebelum mula sebenar perkataan
     # perkataan tergantung separuh ("Wellne– Wellness", ditanda [PANJANG]) → semak RMS ASAL, buang yang separuh
     # suku kata akhir sebelum "okey" ("memban-tu, okey") → mula REMOVE selepas suku kata akhir
+    # "okey" terbelah "o" + jeda + "-key" → buang KEDUA-DUANYA; tamat REMOVE selepas "-key", transkrip semula (mesin_rambut_kemei.py)
     # "lelaki, okey" → "-ki" selepas jeda kecil BUKAN permulaan "okey": mula REMOVE selepas "-ki", semak spektrogram klip potongan
     # gagap perkataan berulang ("pokok, pokok") → simpan perkataan PERTAMA yang lengkap (semak RMS), buang yang kedua
+    # ayat diulang → semak suku kata AKHIR setiap ambilan (spektrogram ASAL), simpan yang lengkap ("be–" vs "betis")
+    # "aa" sebelum hampir setiap ayat (transkrip tak tulis) → semak permulaan SETIAP ayat, RMS 0.02 s
     # bunyi pendek selepas jeda kecil boleh jadi suku kata ("me-TER", "GAN-tung") → semak spektrogram ASAL; ragu-ragu jangan potong
     # bunyi pendek/perlahan di awal video boleh jadi nama produk ("Fail"), bukan "haa" → jangan buang; kuatkan dalam raw_m.mp4
     # masih bercakap selepas "beg kuning" → senyapkan hujung dalam raw_m.mp4 (lihat fail_zip.py)
@@ -21,7 +26,10 @@ REMOVE = [
     # "okay" rapat dengan perkataan seterusnya ("okay, harga") → semak klip pendek + RMS 0.02 s dulu
     # Whisper boleh letak "okay" lewat (~0.6 s) → REMOVE memotong awal perkataan seterusnya ("an-ti"); cari letusan bunyi sebenar dengan RMS 0.04 s
     # "haa" rapat dengan "sapu" → cari mula bunyi "s" (3.5–7 kHz, 0.02 s) dalam ASAL, tamatkan REMOVE tepat sebelumnya
+    # "haa" rapat dengan "jadinya" → tinggal bunyi "nah" kalau potong awal: tamatkan REMOVE di celah kecil sebelum "j" (banding "jadinya" lain dalam spektrogram)
     # plat kereta hanya nampak semasa berjalan → buang bahagian itu, tak perlu kaburkan
+    # "okay, nah" antara setiap ayat → letusan "k" ~0.1 s + blok vokal ~0.2 s: buang dari senyap sebelum "okay" hingga lekuk selepas "nah" (jangan buang "ya-KIN")
+    # "aa" pendek sebelum perkataan ("aa bagi", "aa boleh") tak muncul dalam transkrip → semak spektrogram ASAL di SETIAP awal ayat
     # (mula, tamat),  # "aa" / "okay" / ayat ulang (simpan ayat pembuka/lengkap)
 ]
 # MIN_SILENCE = 0.6  # potongan auto memotong suku kata ("ba-sah", "da-patkan") → naikkan + buang jeda manual dalam REMOVE
@@ -32,6 +40,7 @@ PAD = 0.12            # nafas di tepi jeda – 0.06 bunyi awal/hujung perkataan 
 MIN_SILENCE = 0.36
 TAIL = 1.0            # video pendek, butang CTA < 2 s → 1.5 + CTA mula sebaik ayat terakhir tamat
 PUNCH_Y = 0.25        # tiada muka (tangan + produk) → 0.5
+# kamera menggelap sendiri di tengah video → tools/brighten_ramp.sh (cerahkan julat itu sahaja)
 # muka gelap depan dinding cerah / video 60–120 fps / render lambat → tools/prep_bright.sh raw.mp4 raw_b.mp4 [--no-bright], RAW = raw_b.mp4, BRIGHTEN = None
 # TXT_SHADOW = "0 0 4px rgba(0,0,0,1), 0 0 14px rgba(0,0,0,.95), 0 2px 26px rgba(0,0,0,.85)"   # tajuk hijau atas baju krim
 # BRIGHTEN = dict(shadows=0.30, blacks=0.08)   # baju cerah (biru/putih) + tajuk di dada → cerahkan bahagian gelap sahaja, tajuk hijau kekal jelas
@@ -43,6 +52,7 @@ PUNCH_Y = 0.25        # tiada muka (tangan + produk) → 0.5
 END = 0.0
 HEAD_Y = 105          # tajuk atas (di atas kepala; naikkan/turunkan ikut snapshot)
 LABEL_Y = 46          # pil mono kiri atas
+# bumbung/siling kosong atas kepala → HEAD_Y≈150, HOOK x=40 y≈60, kapsyen kekal 1380 (tali_ampaian3.py)
 # kepala di atas frame + tajuk di dada (HEAD_Y≈640) → LABEL_Y≈730 (pil di bawah tajuk, tak kena rambut/muka)
 # ada ruang atas kepala (tajuk bertindih pil label pada 80/105) → HEAD_Y≈165
 # mencangkung, ada sedikit ruang atas kepala + kepala di kanan → HEAD_Y≈80, LABEL_Y≈160 (pil DI BAWAH tajuk, kiri), HOOK x=20 y≈110, CAPTION_Y≈1640
@@ -70,6 +80,7 @@ LABEL_Y = 46          # pil mono kiri atas
 # produk dipegang di tengah semasa CTA → CTA y≈1230, photo_y≈560
 # berdiri di luar rumah (seluruh badan), produk di paras perut → HEAD_Y≈520, HOOK x=40 y≈1010
 # kepala rendah dalam satu shot (tajuk kena dagu) → mula tajuk + label pada potongan shot berikutnya
+# kapsyen atas kain bercorak → semua perkataan putih (False)
 # kapsyen atas rumput/ranting → kata kunci putih (False), bukan hijau
 # mencangkung, kepala di bucu atas (shot lebar + punch-in) → HEAD_Y≈800 (hook kanan atas OK kalau tak tutup muka)
 # duduk atas produk, kepala di atas frame → HEAD_Y≈640, HOOK x=40 y≈880 (y 1150 kena kapsyen 1380)
@@ -78,7 +89,14 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri, kepala dekat atas, produk dipegang di dada (~560-1070) → HEAD_Y≈1110 (perut), CAPTION_Y≈1450
 # berdiri di KIRI, langit kosong di kanan → HOOK x≈530 y≈80 (kanan atas, tajuk pendek)
 # berdiri di KANAN, produk besar di kiri → HOOK x=40 y≈470, HEAD_Y≈560 (bawah dagu)
+# kerusi besar dibuka di depan badan, dinding kiri atas kosong → teks atas kain (LABEL_Y≈1170, HEAD_Y≈1290, CAPTION_Y≈1510, SHADE + CTA_DARK), HOOK x=40 y=40
 # kain/tikar besar dibentang (dada–kaki tertutup), kepala dekat atas → teks atas kain: HOOK x=40 y≈900, LABEL_Y≈1170, HEAD_Y≈1290, CAPTION_Y≈1510, SHADE + CTA_DARK = True
+# jaring lutsinar besar dibentang (pinggang–kaki) → sama macam kain besar: semua teks atas jaring (jaring_tingkap.py)
+# produk jaring → PHOTO gambar gunting (crop/gunting.jpg), bukan tapak tangan (jaring tak nampak bila kecil)
+# "mere-PUT" (mereput) → "-put" selepas jeda ~0.2 s BUKAN "okey": jangan masukkan dalam REMOVE
+# baju dibentang depan dinding kuning (dada–lutut) → teks atas kain: HOOK x=40 y≈960, LABEL_Y≈1225, HEAD_Y≈1330, CAPTION_Y≈1530, cover y≈1290, SHADE + CTA_DARK = True (baju_microfiber.py)
+# dinding kosong di kanan kepala semasa CTA → photo_y≈330, CTA y≈1200 (gambar di dinding, muka + produk nampak)
+# "Apa lagi? Sementara stok masih ada…" → CTA mula pada "Apa lagi?", kicker "STOK MASIH ADA", button_at ~1 s kemudian (butang ≥ 2 s)
 # "harga … berbaloi" sebelum "Berminat…" → CTA mula pada ayat harga, kicker "HARGA BERBALOI", button_at sebelum "Berminat…" (butang ≥ 2 s)
 # babak akhir diambil dari jauh → CTA photo_y≈1130 (paras pinggang, tak kena dagu)
 # berdiri, kepala dekat atas, pek kecil dihulur ke kanan (dada/pinggang) → HEAD_Y≈1445, LABEL_Y≈1335, CAPTION_Y≈1610, HOOK x=40 y≈1190; CTA y≈1200, photo_y≈520
@@ -111,6 +129,21 @@ LABEL_Y = 46          # pil mono kiri atas
 # produk disapu pada kereta (muka hanya awal/akhir) → HEAD_Y 165, CAPTION_Y 1480, SHADE = True, HOOK x=40 y≈770
 # duduk, kepala dekat atas, produk dikipas di dada, seluar gelap → HEAD_Y≈1465, LABEL_Y≈1375 (pil atas tajuk), CAPTION_Y≈1650, HOOK x=40 y≈1290, cover y≈1290 (pelekat_lipas_semut.py)
 # langkah penggunaan disebut berturut-turut → satu PANEL "cara guna": tajuk = langkah utama, 01/02/03 = langkah + hasil
+# berdiri, kepala dekat atas, botol kecil di dada–pinggang, baju cerah → HEAD_Y≈1400, LABEL_Y≈1310, CAPTION_Y≈1580, HOOK x=40 y≈1080, SHADE + CTA_DARK = True, CTA y≈1200 photo_y≈300 photo_right≈690 (minyak_bidara.py)
+# ayat sebut penyakit (depresi, darah tinggi) → maklumkan & tanya owner sebelum buang; jangan tulis dalam tajuk/panel/CTA/cover
+# "harga sangat berbaloi" + pujian terus sebelum CTA → PANEL penutup "Sangat berbaloi." + 3 kelebihan
+# berdiri, kepala di bucu atas, dada kosong, produk kecil di pinggang (y ≥ ~1280) → HEAD_Y≈780, LABEL_Y≈880, CAPTION_Y≈1130, HOOK x=40 y≈690, CTA y≈840 photo_y≈790, cover y≈690 (travel_adapter.py)
+# baju biru/cyan cerah → tajuk + kapsyen putih sahaja (✓ hijau) + TXT_SHADOW gelap
+# bahagian produk boleh buka/lipat → tunjuk skrin penuh dulu (label + kapsyen), PANEL mula selepas itu
+# cover B produk kecil → frame dekat produk, teks di bahagian gelap di bawah (y≈1130, points=[])
+# tangan bekerja, hampir tiada muka (gunting rambut) → HEAD_Y≈165, HOOK x=40 y≈60, CAPTION_Y≈1560, SHADE + CAPTION_PILL + CTA_DARK, CTA photo_y≈400 (mesin_rambut_kemei.py)
+# skrin/lampu produk disebut selepas close-up tamat, tiada muka → VIDEO_AT supaya skrin nampak semasa disebut
+# "Berminat…" dekat hujung video → CTA mula pada pujian terakhir, button_at sebelum "Berminat…" (butang ≥ 2 s)
+# baju biru kehijauan cerah, kepala di atas, pek di pinggang → HEAD_Y≈720 (tajuk putih, ✓ sahaja hijau), LABEL_Y≈800, HOOK x=40 y≈745, CAPTION_Y≈1700, CAPTION_PILL + CTA_DARK (koyok_halia.py)
+# tempat tampal disebut berturut-turut → satu PANEL "bila lenguh": "Cuba tampal." (Kat bahu / Lenguh betis / Sakit tapak kaki / Sebelum tidur)
+# tangan + produk sahaja, produk di atas/tengah frame → HEAD_Y≈1400, LABEL_Y≈1310, CAPTION_Y≈1580, HOOK x=40 y≈1230, SHADE + CTA_DARK = True, CTA y≈1190 photo_y≈130, cover y≈1170 (puzzle_matematik.py)
+# footage gelap + kebiruan → raw_b.mp4 (curves + colorbalance, arahan: puzzle_matematik.py), BRIGHTEN = None
+# senarai operasi matematik → satu PANEL dengan simbol ("Tambah  +", "Tolak  −", …)
 # CAPTION_PILL = True   # produk cerah/pucat (kapsyen susah dibaca) → kapsyen dalam pil gelap
 # stiker putih + batu/simen cerah → CAPTION_PILL = True + CTA_DARK = True
 # stiker masih dalam kertas putih → PHOTO = gambar listing yang dah dipasang (assets/products/…), potong logo penjual lain
@@ -129,6 +162,12 @@ LABEL_Y = 46          # pil mono kiri atas
 # produk putih + dinding/meja cerah → CAPTION_PILL = True + SHADE = True, CAPTION_Y≈1640
 # senarai warna terus sebelum CTA → satu PANEL "Pelbagai warna." (sehingga 5 item), tiada kapsyen
 # produk di pinggang semasa CTA → CTA y≈1250; cover y≈1330–1350
+# berdiri, kepala di atas, produk di pinggang, kemudian close-up tanpa muka → HOOK x=40 y≈1370 (bawah produk), CAPTION_Y≈1720, HEAD_Y≈165, HEADLINES + LABELS hanya masa TIADA muka (slipper_viral.py)
+# CTA: produk di pinggang + dinding kosong tepi kepala → photo_y≈300, CTA y≈1290, CTA_DARK = False
+# awal video gelap, bahagian lain cerah → cerahkan berasingan (curves + enable ikut masa) dalam raw_b.mp4, BRIGHTEN = None (arahan: paip_singki_bengkuk.py)
+# produk di pinggang sampai bawah frame + muka di atas → pil LABELS di dada (LABEL_Y≈1010), tiada kapsyen pada ayat pendek itu
+# close-up produk penuh frame, tiada muka → tajuk atas sahaja (HEAD_Y≈165), tiada kapsyen; tamat sebelum muka masuk
+# paip boleh bengkuk dipegang di dada/pinggang semasa CTA → CTA y≈1325, photo_y≈790
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
 # duduk, produk di riba, ada ruang atas kepala → HEAD_Y≈165, CAPTION_Y≈1690 (bawah produk)
 # duduk di luar rumah, banyak langit atas kepala → HEAD_Y≈165, HOOK x=40 y≈60, CAPTION_Y≈1510 (atas seluar gelap), CTA y≈1250 photo_y≈400 (gambar di langit)
@@ -148,6 +187,7 @@ HEADLINES = [  # (mula, tamat, [("teks", hijau?)]) – satu baris, ≤ ~16 huruf
 ]
 PANELS = [  # panel navy skrin penuh + senarai 01/02/03 + gambar produk + PiP
     # beberapa pujian pendek berturut-turut → satu panel: tajuk = pujian pertama ("Sangat harum."), 3 item dari ayat lain (jangan ulang tajuk)
+    # sebab + hasil ("dalam lubang, jadinya cepat kering") → tajuk = hasil, 3 item = sebab; mula panel di sempadan kapsyen
     # dict(start=, end=, label="spesifikasi", title=("Panas", "5 jam"), items=[(masa, "01", "teks"), ...]),
 ]
 # SFX_QUIET = [(mula, tamat)]   # ayat penting (cth. "sangat sesuai") → tiada whoosh/pop menutup suara
@@ -159,6 +199,7 @@ CTA = dict(at=0.0, y=1150, kicker="<KICKER>", name=[G(("Nama", False)), G(("Prod
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
     # produk di riba tertutup teks → y≈600 (blok teks naik ke paras dada, bawah dagu; lalai 1090)
     # produk di bawah frame → y≈610 + satu point pendek; produk di atas + meja kosong di bawah → y≈1230
+    # close-up produk penuhi bawah frame → y≈240 (kiri atas) + points=[]
     # botol kecil di paras pinggang (y ~1310) → y≈740 (teks bawah dagu, botol nampak)
     # produk dipegang di pinggang → y≈1180 (teks turun, seluruh produk nampak)
     # produk nipis di pinggang → points=[] + y≈940–1010 (teks atas produk, produk nampak penuh)
