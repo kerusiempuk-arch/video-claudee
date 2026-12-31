@@ -71,6 +71,6 @@ CTA = dict(title="tajam", title_at=16.30, title_y=840, title_color=(255, 255, 25
            card_label="Sabit", name="Sabit Branok", tags="tajam · pelbagai saiz",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
 COVERS = [
-    dict(at=28.2, name="Sabit Branok", points=["Sekali potong", "Sangat tajam", "Pelbagai saiz"], text_up=-560),
+    dict(at=28.2, name="Sabit Branok", points=["Sekali potong", "Sangat tajam", "Pelbagai saiz"], text_up=-640),
     dict(at=26.0, name="Sabit Branok", points=["Sekali potong", "Sangat tajam", "Pelbagai saiz"], text_up=-560),
 ]
