@@ -91,6 +91,9 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri di KANAN, produk besar di kiri → HOOK x=40 y≈470, HEAD_Y≈560 (bawah dagu)
 # kerusi besar dibuka di depan badan, dinding kiri atas kosong → teks atas kain (LABEL_Y≈1170, HEAD_Y≈1290, CAPTION_Y≈1510, SHADE + CTA_DARK), HOOK x=40 y=40
 # kain/tikar besar dibentang (dada–kaki tertutup), kepala dekat atas → teks atas kain: HOOK x=40 y≈900, LABEL_Y≈1170, HEAD_Y≈1290, CAPTION_Y≈1510, SHADE + CTA_DARK = True
+# jaring lutsinar besar dibentang (pinggang–kaki) → sama macam kain besar: semua teks atas jaring (jaring_tingkap.py)
+# produk jaring → PHOTO gambar gunting (crop/gunting.jpg), bukan tapak tangan (jaring tak nampak bila kecil)
+# "mere-PUT" (mereput) → "-put" selepas jeda ~0.2 s BUKAN "okey": jangan masukkan dalam REMOVE
 # baju dibentang depan dinding kuning (dada–lutut) → teks atas kain: HOOK x=40 y≈960, LABEL_Y≈1225, HEAD_Y≈1330, CAPTION_Y≈1530, cover y≈1290, SHADE + CTA_DARK = True (baju_microfiber.py)
 # dinding kosong di kanan kepala semasa CTA → photo_y≈330, CTA y≈1200 (gambar di dinding, muka + produk nampak)
 # "Apa lagi? Sementara stok masih ada…" → CTA mula pada "Apa lagi?", kicker "STOK MASIH ADA", button_at ~1 s kemudian (butang ≥ 2 s)

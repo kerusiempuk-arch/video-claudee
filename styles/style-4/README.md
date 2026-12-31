@@ -349,3 +349,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 3. **"Aa" pendek melekat sebelum perkataan** ("aa bagi", "aa dengan", "aa boleh") tak muncul dalam transkrip → semak spektrogram ASAL di setiap awal ayat.
 4. **Senarai operasi matematik**: satu panel dengan simbol (Tambah +, Tolak −, Darab ×, Bahagi ÷, Sama dengan =).
 5. **CTA tanpa muka**: gambar produk di bucu kanan atas (`photo_y≈130`, `CTA y≈1190`).
+
+## Pelajaran (Jaring Tingkap – `projects/jaring_tingkap.py`)
+1. **Jaring lutsinar besar dibentang (pinggang–kaki)**: semua teks atas jaring macam tikar kemping – `HOOK x=40, y≈900`, `LABEL_Y≈1170`, `HEAD_Y≈1290`, `CAPTION_Y≈1510`, `SHADE = True`, `CTA_DARK = True`. Muka dan dada tak tertutup.
+2. **Gambar produk jaring**: guna gambar gunting (`assets/products/jaring_tingkap/crop/gunting.jpg`), bukan tapak tangan – dalam kad kecil jaringnya tak nampak.
+3. **"Mere-put"**: "-put" datang selepas jeda ~0.2 s dan nampak macam "okey" → jangan potong; uji transkrip klip dengan dan tanpa bunyi itu.
