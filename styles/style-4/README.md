@@ -337,3 +337,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 2. **Tempat tampal disebut berturut-turut** (bahu / betis / tapak kaki / sebelum tidur): satu panel "Cuba **tampal.**" berlabel "bila lenguh", satu item setiap tempat.
 3. **Ayat diulang**: semak suku kata akhir setiap ambilan pada spektrogram video ASAL – Whisper tetap menulis "betis" walaupun hanya "be–" yang berbunyi. Simpan ambilan yang lengkap.
 4. **"Aa / haa / okey" sebelum hampir setiap ayat**: transkrip tak menulis kebanyakannya → semak permulaan setiap ayat (RMS 0.02 s + spektrogram), tamatkan `REMOVE` dalam jeda sebelum perkataan sebenar.
+
+## Pelajaran (Kerusi Lipat coklat – `projects/kerusi_lipat_supertribe.py`)
+1. **Kerusi besar dibuka di depan badan**, kepala di kanan atas, dinding kiri atas kosong: kad hook di dinding `HOOK x=40, y=40`; label, tajuk dan kapsyen atas kain kerusi (`LABEL_Y≈1170`, `HEAD_Y≈1290`, `CAPTION_Y≈1510`) dengan `SHADE` + `CTA_DARK = True`. Close-up kaki → pil label + kapsyen sahaja.
+2. **Kamera menggelap sendiri di tengah video**: `tools/brighten_ramp.sh` – cari julat gelap (YAVG setiap 0.25 s), kemudian cerahkan julat itu sahaja dengan peralihan lembut.
+3. **Kotak berjenama berwarna terang di latar + kamera laju**: `tools/blur_color.py` – kabur ikut warna dalam `--area`, tanpa jejakan. Produk dan tangan mesti di luar kawasan itu atau berlainan warna.
