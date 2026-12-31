@@ -111,6 +111,9 @@ LABEL_Y = 46          # pil mono kiri atas
 # produk disapu pada kereta (muka hanya awal/akhir) → HEAD_Y 165, CAPTION_Y 1480, SHADE = True, HOOK x=40 y≈770
 # duduk, kepala dekat atas, produk dikipas di dada, seluar gelap → HEAD_Y≈1465, LABEL_Y≈1375 (pil atas tajuk), CAPTION_Y≈1650, HOOK x=40 y≈1290, cover y≈1290 (pelekat_lipas_semut.py)
 # langkah penggunaan disebut berturut-turut → satu PANEL "cara guna": tajuk = langkah utama, 01/02/03 = langkah + hasil
+# berdiri, kepala dekat atas, botol kecil di dada–pinggang, baju cerah → HEAD_Y≈1400, LABEL_Y≈1310, CAPTION_Y≈1580, HOOK x=40 y≈1080, SHADE + CTA_DARK = True, CTA y≈1200 photo_y≈300 photo_right≈690 (minyak_bidara.py)
+# ayat sebut penyakit (depresi, darah tinggi) → maklumkan & tanya owner sebelum buang; jangan tulis dalam tajuk/panel/CTA/cover
+# "harga sangat berbaloi" + pujian terus sebelum CTA → PANEL penutup "Sangat berbaloi." + 3 kelebihan
 # CAPTION_PILL = True   # produk cerah/pucat (kapsyen susah dibaca) → kapsyen dalam pil gelap
 # stiker putih + batu/simen cerah → CAPTION_PILL = True + CTA_DARK = True
 # stiker masih dalam kertas putih → PHOTO = gambar listing yang dah dipasang (assets/products/…), potong logo penjual lain
