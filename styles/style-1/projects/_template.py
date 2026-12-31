@@ -5,6 +5,7 @@ REMOVE = [
 ]
 SRC_END = 99.0        # hujung SUARA perkataan terakhir CTA ("… beg kuning") + ~0.5 s — kurang daripada itu "-ning" dipudarkan/terputus (gris_pintu, soldering_iron_v2); jangan lebih, owner tak mahu hujung senyap (atau orang keluar frame / kamera jatuh)
 TAIL = 0.45           # kekalkan ~0.45 s terakhir itu: build.py pudarkan suara 0.4 s terakhir (kalau 0, build.py potong semula senyap dan "kuning" terputus)
+# SILENCE_DB = -200   # video demo (potong/ketuk) yang aksinya senyap: matikan potongan auto, semua potongan manual dalam REMOVE + EXTRA_SFX = [(t, "whoosh", 0.5)] setiap hayunan (sabit.py); footage tamat rapat dgn "kuning" -> tpad/apad 0.5 s dulu (SKILL.md)
 PUNCH_Y = 0.25        # punch-in fokus ke atas (muka); tiada muka (tangan + produk) → 0.5
 
 # ---------- overlay (build.py) – masa ikut video SELEPAS dipotong
