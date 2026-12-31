@@ -181,6 +181,34 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **"nah" / "ha" before a sentence** ("nah, sangat senang", "nah, pasang ni") → a filler, cut it like "okay"; Whisper often hides it inside the next word, so look for a short voiced burst before it on the energy/spectrogram and re-transcribe both ways.
 - **Net product that lets air through** ("ada saluran angin masuk") → its own kelebihan "angin masih boleh masuk" with an "angin masuk ✓" sticker, followed by the "nyamuk & serangga tak masuk" kelebihan with "… ✗" stickers.
 
+## Saved lessons: standing outdoors, open sky above the head, strong wind (`projects/guard_lutut_v4.py`)
+- **Standing speaker outdoors, open sky above the head, product held at the waist** → `CAPTION_Y = 800` (chest), `HOOK y=100` and CTA `title_y=200`, both in normal black on the sky, `card_y=1520` (covers less of the product than 1460). Orange shirt + purple product → yellow `CAPTION_ACCENT`; head near the top edge in the middle part → `PUNCH_Y = 0.05`.
+- **Listing photos when the product is held low** (bottom-right covers it) → top-right in the sky, below the stickers: x 680, y 440, width 345, stickers above it at y 260/340, face on the left/centre; end the photo before the speaker moves right. Landscape photo while the face is on the right → bottom-left beside the legs (x 30, y 1440, width 380).
+- **Strong wind** (raw level never drops below −38 dB, so the automatic pause cut misses pauses and hides "aa"/"okey") → make a denoised copy first: `ffmpeg -i raw.mp4 -af "highpass=f=90,arnndn=m=$HOME/.cache/style1/cb.rnnn,lowpass=f=9000" -ac 1 -ar 16000 dn.wav`, read the pauses and fillers off its 50 ms energy + `showspectrumpic`, and put each one in `REMOVE` by hand; then transcribe the `--cut-audio` output to confirm no word was clipped.
+- **Cover B, product close-up** → pick the frame just before the camera gets closest, where plain shirt is still visible above the product, `text_up=600` (text on the shirt, product fully clear).
+
+## Saved lessons: wide white product held at the chest, only its back visible (`projects/stiker_hilux.py`)
+- **Wide white product at chest level (sticker sheet, paper, poster)** → white captions vanish on it: put them below the product, `CAPTION_Y = 1200`, `CARD_Y = 1420`, yellow `CAPTION_ACCENT = (255, 212, 59, 255)`; `HOOK y=60` on the sky.
+- **Face reaching the top edge at the CTA** (`title_y=200` covers it) → black title on the white product: `title_y=780, card_y=1460`; head near the top edge → `PUNCH_Y = 0.02`.
+- **Footage shows only the blank back of the product** → owner's listing photo on top of the white sheet when the matching line is said ("kanan dan kiri"): x 560, y 770, width 460 (above the captions). Reusing an older photo → ask the owner to confirm it is the same design.
+- **Cover in that position** → `text_up=-380` (text below the product).
+- **"okey" glued in front of "sangat"** — Whisper may not write it: a short burst with rising pitch just before the "s" noise on the spectrogram (same shape as another "okey" in the video). End the `REMOVE` where the "s" noise starts, then re-transcribe to confirm "sangat" is whole.
+
+## Saved lessons: demo without a usable voice, hands + motorbike part (`projects/gris_rantai.py`)
+- **Footage has no usable voice** (loud alarm/siren tone at 400–800 Hz through the whole recording, only unclear chatter, no sales line, no "beg kuning") → first try to filter it and re-transcribe; if nothing can be understood, make a silent demo: RAW = `ffmpeg -i raw.mp4 -map 0:v:0 -map 0:a:0 -c:v copy -af volume=0 -c:a aac -b:a 256k raw_mute.mp4`, `SILENCE_DB = -200`, every cut by hand in `REMOVE` (static shots, repeated actions), `TAIL = 0`, `CAPTIONS = []`; SFX stay on. `check` then warns `audio_clip_silent` — expected. Tell the owner at the preview why there is no voice, ask whether it is the right video / whether they want a voice-over, and suggest adding music in TikTok.
+- **Texts in a silent demo** → only what is visible (label, action) or was said in an earlier video of the same product; list the latter for the owner to confirm.
+- **How-to demo** → section label "langkah" instead of "kelebihan": 1 / 3 the product → 2 / 3 take it (dip the brush) → 3 / 3 apply it, one "… ✓" sticker each (x 50, y 260).
+- **Hands + motorbike part only, no face** → `PUNCH_Y = 0.5`, `HOOK y=100`, `CARD_Y = 1450`, CTA `title_y=230, card_y=1500` (chain and hand stay clear).
+- **Cover, jar held in the middle of the frame** → `text_up=-620` (−540 touches the jar); jar held higher, together with the brush → `text_up=-540`.
+
+## Saved lessons: small tool in the hand, close-ups on a lime wall, face only at start/end (`projects/testpen_v2.py`)
+- **Small product held in the hands (y ~330–1100) for most of the video, with a light/detail that must stay visible** → `CAPTION_Y = 1160` (below the product), `CARD_Y = 1450`, stickers on the left (x 60/80, y 260/340).
+- **Yellow-green (lime) wall + light-blue shirt** → force yellow `CAPTION_ACCENT = (255, 212, 59, 255)` (blue vanishes on the shirt; the build prints ~9 %, just under the limit); dark face/hands → `BRIGHTEN = {"exposure": 0.2, "shadows": 0.3, "blacks": 0.05}`.
+- **Face high only for the first ~1–2 s of the hook** → `HOOK y=50` (touches the hair, not the glasses).
+- **CTA, products held on the left and right of the body, face drops then rises** → `title_y=960, card_y=1460` (title at collar level, above the captions at 1160); set `title_at` ~0.5 s after `card_at`, once the face is up, so the title never covers the mouth (840 does).
+- **Result sticker ("tak menyala = putus")** → pop it only when the picture shows it (light already off), not while the light is still on.
+- **Cover** → A (face + product in both hands) `text_up=-560`; B (both products lit against the wall, no face) `text_up=-580` (−480 touches the tips).
+
 ## Environment notes
 - Network: `drive.google.com`, `drive.usercontent.google.com`, `huggingface.co`, `us.aws.cdn.hf.co`, `raw.githubusercontent.com` (RNNoise model) — cloud environment **"video-claudee"** has the Drive/HF hosts; its setup script installs hyperframes + whisper.cpp. **If the session runs in "Default"** (Drive download fails with `CONNECT tunnel failed, 403` / `drive.usercontent.google.com` refused): call `get_environment`, then `switch_environment` to "video-claudee" (`network_only`) and retry. HuggingFace `429 Too Many Requests` on the Whisper model → wait ~60 s and retry.
 - Whisper download: use `HF_HUB_DISABLE_XET=1` (the tool sets it). Pass numpy audio to faster-whisper (new PyAV breaks file paths).
