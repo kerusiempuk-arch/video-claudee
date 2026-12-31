@@ -365,3 +365,9 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Duduk di meja, produk dipegang di dada, bahagian depan meja kosong**: semua teks atas meja – `HEAD_Y≈1620`, `LABEL_Y≈1530`, `CAPTION_Y≈1760`; kad hook di dinding kosong kanan atas `HOOK x=530, y=80`; CTA `y≈1385`, `photo_y≈330`. Bungkusan cerah di belakang tajuk → `TXT_SHADOW` lebih gelap.
 2. **Nama produk panjang (3 baris) pada cover**: `y≈1200` + `points=[]` supaya teks tak terkeluar di bawah.
 3. **"Aa" tersembunyi** selepas nama produk / sebelum "Kalau…": semak bunyi ASAL walaupun transkrip tak tunjuk. Kalau yang tinggal hanya "ni" tergantung (~0.2 s), buang sekali dan mula pada "Khas untuk…". Lepas potong, anjak semua masa teks dan semak semula hujung kumpulan kapsyen.
+
+## Pelajaran (Set Penyapu – `projects/penyapu_set.py`)
+1. **Alat bertangkai panjang, kamera banyak bergerak**: `HEAD_Y≈700` (dada), `CAPTION_Y≈1640` + `CAPTION_PILL = True`, `HOOK x=40, y≈14` tamat (~2.7 s) sebelum kepala naik ke kad, CTA `y≈1190` + `photo_y≈780` (70 menutup muka), cover `y≈730` dengan `points=[]`.
+2. **Gambar produk kelabu/gelap**: ambil frame produk atas lantai cerah, bukan depan almari gelap yang berselerak.
+3. **Produk dilipat di paras tajuk**: tiada tajuk, hanya pil label "boleh lipat" + kapsyen.
+4. **Kabur jenama semasa kamera laju** (`blur_label.py`): frame rujukan pegun, templat = objek sebelah label (tombol dapur, penutup baldi, hujung hos), `--fix` bila label masuk/keluar frame, dan semak semula selepas setiap potongan – label boleh muncul balik.

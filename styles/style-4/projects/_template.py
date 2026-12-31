@@ -173,6 +173,10 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri, stand/bingkai besar di pinggang, dada kosong → HEAD_Y≈850, CAPTION_Y≈1690 + CAPTION_PILL + CTA_DARK; stand diangkat ke dada → tiada tajuk, pil label + kapsyen (stand_laras.py)
 # dinding kosong atas kepala ~2 s pertama sahaja → HOOK x=40 y=60 end≈2.05, kegunaan pertama terus jadi tajuk ✓
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
+# alat bertangkai panjang (penyapu/mop) + kamera banyak bergerak → HEAD_Y≈700, CAPTION_Y≈1640 + CAPTION_PILL, HOOK x=40 y≈14 (tamat ~2.7 s), CTA y≈1190 photo_y≈780, cover y≈730 points=[] (penyapu_set.py)
+# produk dilipat/dibuka di paras tajuk → tiada HEADLINES, pil label "boleh lipat" + kapsyen sahaja
+# PHOTO produk kelabu/gelap → frame atas lantai cerah, bukan depan almari gelap
+# blur_label.py + kamera laju → frame rujukan pegun, templat = objek sebelah label, semak semula selepas SETIAP potongan
 # duduk, produk di riba, ada ruang atas kepala → HEAD_Y≈165, CAPTION_Y≈1690 (bawah produk)
 # duduk di luar rumah, banyak langit atas kepala → HEAD_Y≈165, HOOK x=40 y≈60, CAPTION_Y≈1510 (atas seluar gelap), CTA y≈1250 photo_y≈400 (gambar di langit)
 # "apa jadi lepas guna" → PANEL tajuk = hasil ("Dia akan melekat."), item = langkah ikut urutan (jangan ulang hasil)
