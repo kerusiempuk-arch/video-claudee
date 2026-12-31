@@ -72,7 +72,7 @@ PHOTOS = []
 BIG_WORDS = []
 COVERS = [  # at = masa video ASAL
     dict(at=36.3, name="Test Pen", points=["Tanpa sentuh dawai", "Lebih selamat", "Kesan wayar putus"], text_up=-560),
-    dict(at=3.6, name="Test Pen", points=["Menyala", "Tanpa sentuh dawai", "Kesan wayar putus"], text_up=-480),
+    dict(at=3.6, name="Test Pen", points=["Menyala", "Tanpa sentuh dawai", "Kesan wayar putus"], text_up=-580),
 ]
 CTA = dict(title="selamat",
            title_at=26.25, title_y=960, card_at=25.70, card_y=1460,
