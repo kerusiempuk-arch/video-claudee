@@ -315,3 +315,13 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 ## Pelajaran (Tikar Kemping dua warna – `projects/tikar_kemping.py`)
 1. **Kain/tikar besar dibentang, kepala dekat atas frame**: semua teks diletak atas kain – `HOOK x=40, y≈900`, `LABEL_Y≈1170`, `HEAD_Y≈1290`, `CAPTION_Y≈1510`, dengan `SHADE = True` dan `CTA_DARK = True`. Semak snapshot.
 2. **Harga disebut sebelum "Berminat…"**: mulakan CTA pada ayat harga (kicker "HARGA BERBALOI"), butang muncul sebelum "Berminat…" supaya kelihatan ≥ 2 s.
+
+## Pelajaran (T-shirt microfiber – `projects/baju_microfiber.py`)
+1. **Baju dibentang depan dinding kuning cerah** (hijau lime tak nampak pada dinding): semua teks atas kain – `HOOK x=40, y≈960`, `LABEL_Y≈1225`, `HEAD_Y≈1330`, `CAPTION_Y≈1530`, cover `y≈1290`, dengan `SHADE = True` dan `CTA_DARK = True`.
+2. **Dinding kosong di kanan kepala semasa CTA**: `photo_y≈330`, `CTA y≈1200` – gambar produk di dinding, muka dan baju tak tertutup.
+3. **"Apa lagi? Sementara stok masih ada, dapatkan di beg kuning"**: CTA mula pada "Apa lagi?" (kicker "STOK MASIH ADA"), butang ~1 s kemudian supaya kelihatan ≥ 2 s.
+
+## Pelajaran (Slipper Viral – `projects/slipper_viral.py`)
+1. **Berdiri, produk di pinggang, kemudian close-up tanpa muka**: kad hook di bawah produk `HOOK x=40, y≈1370`, `CAPTION_Y≈1720`, tajuk `HEAD_Y≈165` + pil label hanya masa muka tiada dalam frame; bila muka nampak → kapsyen atau panel sahaja.
+2. **CTA, produk di pinggang**: gambar produk di dinding kosong tepi kepala `photo_y≈300`, teks `y≈1290`, `CTA_DARK = False`.
+3. **"Okay, nah" antara setiap ayat** (Whisper selalu tak tulis): "okay" = letusan "k" ~0.1 s bersendirian, "nah" = blok vokal rata ~0.2 s. Buang dari senyap sebelum "okay" hingga lekuk tenaga selepas "nah". Letusan "k" juga boleh jadi suku kata ("ya-**kin**") → uji klip pendek dahulu.
