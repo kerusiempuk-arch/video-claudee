@@ -267,3 +267,9 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - **Cerita "yang lama dah rosak"** → tajuk hook = masalah ("bocor."), 3 pilihan "Drain lama / Tadah baldi / Tukar baru", tajuk CTA "baru."
 - `CAPTION_Y = 940`, `HOOK y=60`, `CARD_Y = 1450`, CTA `title_y=200, card_y=1460`, sticker di kiri, kapsyen kuning (baju merah).
 - **Cover**: A = frame ayat penutup (mata pandang kamera, produk rendah) `text_up=0`; B = close-up `text_up=-540`.
+
+## Berdiri di luar, langit kosong + angin kuat (`projects/guard_lutut_v4.py`)
+- **Langit kosong atas kepala, produk di paras pinggang** → `CAPTION_Y = 800`, `HOOK y=100`, CTA `title_y=200, card_y=1520`, `PUNCH_Y = 0.05`, kapsyen kuning (baju oren, produk ungu).
+- **Gambar listing** → kanan atas di ruang langit, bawah sticker: x 680, y 440, lebar 345 (supaya produk di tangan tak tertutup).
+- **Angin kuat** → jeda tak dipotong automatik; cari jeda dan "aa"/"okey" pada suara yang dah ditapis (RNNoise), masukkan manual dalam `REMOVE`.
+- **Cover close-up** → frame yang masih ada baju kosong di atas produk, `text_up=600`.
