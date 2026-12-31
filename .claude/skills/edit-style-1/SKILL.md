@@ -83,6 +83,12 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **CTA title half over a dark background, half over a light shirt** → white: `title_y=840, title_color=(255, 255, 255), card_y=1460`.
 - **Cover, long product held diagonally across the belly** (−560 touches the handle) → `text_up=-640`.
 
+## Saved lessons: long thin product held at the chest, face high (`projects/wiper_nakamichi.py`)
+- **Face high in the frame during the hook and the product held at chest level** (title at `y=100` covers the eyes) → title below the product: `HOOK y=1180`, `CARD_Y = 1460`, `CAPTION_Y = 800`.
+- **Opening line "kita tengok dalam sebelum aku tukar"** → 2 hook options = those steps ("Tengok dalam / Tukar wiper"), kicker = product type, title = brand.
+- **Long products held upright on the left and right of the body at the CTA** → title on the shirt between them: `title_y=930, card_y=1460`; `title_at` only once the product has moved to the side (on the product name, not on "berminat"), card ~0.5 s later.
+- **Cover, long product held on both sides** → `text_up=-600` (text below the product); **logo close-up in the lower half** → `text_up=520` (text above the product).
+
 ## Environment notes
 - Network: `drive.google.com`, `drive.usercontent.google.com`, `huggingface.co`, `us.aws.cdn.hf.co`, `raw.githubusercontent.com` (RNNoise model) — cloud environment **"video-claudee"** has the Drive/HF hosts; its setup script installs hyperframes + whisper.cpp. **If the session runs in "Default"** (Drive download fails with `CONNECT tunnel failed, 403` / `drive.usercontent.google.com` refused): call `get_environment`, then `switch_environment` to "video-claudee" (`network_only`) and retry. HuggingFace `429 Too Many Requests` on the Whisper model → wait ~60 s and retry.
 - Whisper download: use `HF_HUB_DISABLE_XET=1` (the tool sets it). Pass numpy audio to faster-whisper (new PyAV breaks file paths).
