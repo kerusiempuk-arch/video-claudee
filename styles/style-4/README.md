@@ -325,3 +325,9 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Berdiri, produk di pinggang, kemudian close-up tanpa muka**: kad hook di bawah produk `HOOK x=40, y≈1370`, `CAPTION_Y≈1720`, tajuk `HEAD_Y≈165` + pil label hanya masa muka tiada dalam frame; bila muka nampak → kapsyen atau panel sahaja.
 2. **CTA, produk di pinggang**: gambar produk di dinding kosong tepi kepala `photo_y≈300`, teks `y≈1290`, `CTA_DARK = False`.
 3. **"Okay, nah" antara setiap ayat** (Whisper selalu tak tulis): "okay" = letusan "k" ~0.1 s bersendirian, "nah" = blok vokal rata ~0.2 s. Buang dari senyap sebelum "okay" hingga lekuk tenaga selepas "nah". Letusan "k" juga boleh jadi suku kata ("ya-**kin**") → uji klip pendek dahulu.
+
+## Pelajaran (Paip Singki boleh bengkuk – `projects/paip_singki_bengkuk.py`)
+1. **Awal video gelap, bahagian lain cerah**: cerahkan setiap bahagian berasingan dalam `raw_b.mp4` (dua `curves` dengan `enable` ikut masa, pertukaran tepat di tempat potongan), `BRIGHTEN = None`.
+2. **Produk di pinggang sampai bawah frame, muka di atas**: pil label di dada (`LABEL_Y≈1010`), tiada kapsyen pada ayat pendek itu.
+3. **Close-up produk tanpa muka**: tajuk atas sahaja (`HEAD_Y≈165`), tiada kapsyen; tajuk tamat sebelum muka masuk ke frame.
+4. **Paip dipegang di dada/pinggang semasa CTA**: `CTA y≈1325`, `photo_y≈790` – muka dan kepala paip kekal nampak.

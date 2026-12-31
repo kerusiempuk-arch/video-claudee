@@ -138,6 +138,10 @@ LABEL_Y = 46          # pil mono kiri atas
 # produk di pinggang semasa CTA → CTA y≈1250; cover y≈1330–1350
 # berdiri, kepala di atas, produk di pinggang, kemudian close-up tanpa muka → HOOK x=40 y≈1370 (bawah produk), CAPTION_Y≈1720, HEAD_Y≈165, HEADLINES + LABELS hanya masa TIADA muka (slipper_viral.py)
 # CTA: produk di pinggang + dinding kosong tepi kepala → photo_y≈300, CTA y≈1290, CTA_DARK = False
+# awal video gelap, bahagian lain cerah → cerahkan berasingan (curves + enable ikut masa) dalam raw_b.mp4, BRIGHTEN = None (arahan: paip_singki_bengkuk.py)
+# produk di pinggang sampai bawah frame + muka di atas → pil LABELS di dada (LABEL_Y≈1010), tiada kapsyen pada ayat pendek itu
+# close-up produk penuh frame, tiada muka → tajuk atas sahaja (HEAD_Y≈165), tiada kapsyen; tamat sebelum muka masuk
+# paip boleh bengkuk dipegang di dada/pinggang semasa CTA → CTA y≈1325, photo_y≈790
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
 # duduk, produk di riba, ada ruang atas kepala → HEAD_Y≈165, CAPTION_Y≈1690 (bawah produk)
 # duduk di luar rumah, banyak langit atas kepala → HEAD_Y≈165, HOOK x=40 y≈60, CAPTION_Y≈1510 (atas seluar gelap), CTA y≈1250 photo_y≈400 (gambar di langit)
