@@ -79,6 +79,9 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri di KIRI, langit kosong di kanan → HOOK x≈530 y≈80 (kanan atas, tajuk pendek)
 # berdiri di KANAN, produk besar di kiri → HOOK x=40 y≈470, HEAD_Y≈560 (bawah dagu)
 # kain/tikar besar dibentang (dada–kaki tertutup), kepala dekat atas → teks atas kain: HOOK x=40 y≈900, LABEL_Y≈1170, HEAD_Y≈1290, CAPTION_Y≈1510, SHADE + CTA_DARK = True
+# baju dibentang depan dinding kuning (dada–lutut) → teks atas kain: HOOK x=40 y≈960, LABEL_Y≈1225, HEAD_Y≈1330, CAPTION_Y≈1530, cover y≈1290, SHADE + CTA_DARK = True (baju_microfiber.py)
+# dinding kosong di kanan kepala semasa CTA → photo_y≈330, CTA y≈1200 (gambar di dinding, muka + produk nampak)
+# "Apa lagi? Sementara stok masih ada…" → CTA mula pada "Apa lagi?", kicker "STOK MASIH ADA", button_at ~1 s kemudian (butang ≥ 2 s)
 # "harga … berbaloi" sebelum "Berminat…" → CTA mula pada ayat harga, kicker "HARGA BERBALOI", button_at sebelum "Berminat…" (butang ≥ 2 s)
 # babak akhir diambil dari jauh → CTA photo_y≈1130 (paras pinggang, tak kena dagu)
 # berdiri, kepala dekat atas, pek kecil dihulur ke kanan (dada/pinggang) → HEAD_Y≈1445, LABEL_Y≈1335, CAPTION_Y≈1610, HOOK x=40 y≈1190; CTA y≈1200, photo_y≈520
