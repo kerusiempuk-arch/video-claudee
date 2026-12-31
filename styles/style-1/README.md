@@ -24,6 +24,10 @@ CTA `title_y=200, card_y=1460`, `projects/magnetic_frame_v3.py`.
 **"lekat kat mana-mana tempat yang sesuai" disebut tepat sebelum CTA** → tajuk CTA "sesuai.", `projects/magnetic_frame_v3.py`.
 **Cover: orang berdiri, produk di paras perut** → `text_up=10` (teks bawah dagu), `projects/magnetic_frame_v3.py`.
 
+**Duduk pegang kipas pelekat, muka naik turun dalam frame** → tajuk hook putih di dada (`HOOK y=630`, tamat sebelum muka turun ke tajuk),
+beberapa `CAPTION_Y_RANGES` ikut muka/produk, CTA `title_y=200, card_y=1460`; pembukaan pendek → 2 pilihan kad, ayat seterusnya jadi sticker
+sebelum "kelebihan 1 / 2"; cover `text_up=-620` (produk di perut) / `60` (pelekat terbuka di bawah), `projects/pelekat_tikus_v2.py`.
+
 ## Kapsyen
 - **Tanpa kapsyen**: `CAPTIONS = []` (cth. video sabun – owner minta buang subtitle tengah).
 - Ikut suara, **1–3 perkataan** satu masa, muncul ikut masa sebenar setiap perkataan (Whisper).
@@ -45,6 +49,7 @@ CTA `title_y=200, card_y=1460`, `projects/magnetic_frame_v3.py`.
 - Buang **"aaa", "eh", "emm", "okay"** — semua filler.
 - Bunyi pendek perlahan antara ayat ("ha", "okay" 0.1–0.3s) selalunya **tak dikesan** bila transkrip video asal (bising).
   Selepas `--cut-audio`, transkrip **suara bersih** dengan `--keep`: setiap `[FILLER]` dicetak bersama `REMOVE ≈ (asal_a, asal_b)` — masukkan dalam `REMOVE`, ulang sampai tiada filler.
+- **"Aa" pendek sebelum perkataan yang Whisper tak tulis** ("aa kita", "aa mana-mana") → semak spektrogram setiap awal ayat (blok rata ~0.1–0.25 s), potong sehingga celah sebelum perkataan. Rujukan: `projects/pelekat_tikus_v2.py`.
 - Buang **ulangan / gagap / ayat tak habis** — simpan sebutan TERAKHIR yang lengkap.
 - **"aa" yang melekat pada perkataan** ("aa dalam ni", "aa dia") → potong "aa" sahaja, perkataan kekal: cari lekuk tenaga / sempadan pada spektrogram (`showspectrumpic`) dan tamatkan `REMOVE` di situ (tepat ~0.01–0.03 s), kemudian transkrip semula. Rujukan: `projects/beg_vakum_v2.py`.
 - **Ayat penutup/CTA diulang beberapa kali** ("berminat dengan … ni" ×3, "dapatkan" tak habis) → buang SEMUA cubaan awal dengan satu `REMOVE`, simpan hanya take terakhir yang lengkap sampai "… beg/bakul kuning".
@@ -273,3 +278,9 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - **Gambar listing** → kanan atas di ruang langit, bawah sticker: x 680, y 440, lebar 345 (supaya produk di tangan tak tertutup).
 - **Angin kuat** → jeda tak dipotong automatik; cari jeda dan "aa"/"okey" pada suara yang dah ditapis (RNNoise), masukkan manual dalam `REMOVE`.
 - **Cover close-up** → frame yang masih ada baju kosong di atas produk, `text_up=600`.
+
+## Demo tanpa suara, tangan + bahagian motor (`projects/gris_rantai.py`)
+- **Suara tak boleh guna** (bunyi penggera sepanjang rakaman, sembang tak jelas) → senyapkan audio asal, `SILENCE_DB = -200`, semua potongan manual, `CAPTIONS = []`; sound effect kekal. Teks hanya dari apa yang nampak / pernah disebut dalam video produk sama (minta owner sahkan).
+- **Demo cara guna** → label "langkah 1 / 3": produk → ambil → sapu, satu sticker "… ✓" setiap langkah.
+- **Tangan + motor, tiada muka** → `PUNCH_Y = 0.5`, `HOOK y=100`, `CARD_Y = 1450`, CTA `title_y=230, card_y=1500`.
+- **Cover, balang di tengah frame** → `text_up=-620` (−540 kena balang); balang lebih tinggi bersama berus → `-540`.
