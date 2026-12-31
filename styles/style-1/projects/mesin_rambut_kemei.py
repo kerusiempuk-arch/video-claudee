@@ -1,4 +1,5 @@
 # Mesin gunting rambut Kemei, satu set dalam kotak (Drive 11yW4v4G3xadwYKe_Gn1LYHvyYfnVHIEx) — tangan + produk, tiada muka
+# Diluluskan owner; render akhir + cover
 # Senyapkan bunyi selepas "kuning" dulu, build guna raw_mute.mp4:
 #   ffmpeg -i raw.mp4 -map 0:v:0 -map 0:a:0 -c:v copy -af "volume=0:enable='gte(t,39.86)'" -c:a aac -b:a 256k raw_mute.mp4
 REMOVE = [
@@ -86,7 +87,7 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
 COVERS = [
-    dict(at=1.4, text_up=-300, name="Mesin Rambut Kemei", points=["Lengkap satu set", "Cas saja", "Bunyi smooth"]),
+    dict(at=1.4, text_up=-520, name="Mesin Rambut Kemei", points=["Lengkap satu set", "Cas saja", "Bunyi smooth"]),
     dict(at=34.5, text_up=-560, name="Mesin Rambut Kemei", points=["Indikator bateri", "Tak serabut wire", "Sesuai anak-anak"]),
 ]
 CTA = dict(title="lembut", title_at=25.70, title_y=230, card_at=26.54, card_y=1460,
