@@ -68,7 +68,10 @@ STICKERS = [  # (mula, tamat, teks, x, y, sudut)
 CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=35.95, name="Frame Magnetik", points=["Saiz A3", "Bermagnet", "Senang tukar"], text_up=10),   # pandang kamera, teks di dada
+    dict(at=29.75, name="Frame Magnetik", points=["Poster lukisan", "Gambar keluarga", "Lekat dinding"], text_up=-600),  # close-up, teks bawah produk
+]
 CTA = dict(title="sesuai", title_at=23.86, title_y=200, card_at=24.70, card_y=1460,
            card_label="Frame Magnetik", name="Frame Magnetik A3", tags="saiz A3 · bermagnet · senang tukar",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
