@@ -67,6 +67,6 @@ CTA = dict(title="kemas", title_at=26.11, title_y=850, card_at=26.19, card_y=148
            card_label="Slipper", name="Slipper Fashion", tags="selesa · anti-slip · ada tali",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
 COVERS = [  # at = masa video ASAL
-    dict(at=34.1, name="Slipper Fashion", points=["Kaki tak panas", "Anti-slip", "Ada tali"], text_up=0),
-    dict(at=1.0, name="Slipper Fashion", points=["Lebih selesa", "Tapak tebal", "Anti-slip"], text_up=0),
+    dict(at=34.1, name="Slipper Fashion", points=["Kaki tak panas", "Anti-slip", "Ada tali"], text_up=20),
+    dict(at=1.0, name="Slipper Fashion", points=["Lebih selesa", "Tapak tebal", "Anti-slip"], text_up=-600),
 ]
