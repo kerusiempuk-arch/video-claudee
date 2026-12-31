@@ -86,6 +86,6 @@ CTA = dict(title="baru",
            card_label="Drain sink", name="Drain Sink Berkembar", tags="anti odour · anti serangga",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
 COVERS = [
-    dict(at=15.4, text_up=-240, name="Drain Sink Berkembar", points=["Tak payah gam", "Anti odour", "Anti serangga"]),
+    dict(at=37.65, text_up=0, name="Drain Sink Berkembar", points=["Tak payah gam", "Anti odour", "Anti serangga"]),
     dict(at=24.8, text_up=-540, name="Drain Sink Berkembar", points=["Filter jernih", "Boleh buka", "Boleh cuci"]),
 ]
