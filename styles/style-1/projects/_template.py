@@ -2,7 +2,7 @@
 # ---------- potongan (build.py) – masa ikut video ASAL
 # Kamera terjunam ke lantai masa ayat pembuka -> ganti gambar segmen itu sahaja (suara kekal), arahan ffmpeg dalam sink_double_bowl_v2.py
 REMOVE = [
-    # (mula, tamat),  # "aaa" / "okay" / ulangan pertama / ayat tak habis — jangan makan bunyi AWAL perkataan selepasnya ("Pe-" dalam "Penutupnya") atau hujung perkataan sebelumnya; "anti-grip" -> buang, simpan "anti-slip" sahaja
+    # (mula, tamat),  # "aaa" / "okay" / ulangan pertama / ayat tak habis — jangan makan bunyi AWAL perkataan selepasnya ("Pe-" dalam "Penutupnya") atau hujung perkataan sebelumnya ("-ti" dalam "kapasiti" sebelum "okay", botol_tyeso_v2); "anti-grip" -> buang, simpan "anti-slip" sahaja
 ]
 SRC_END = 99.0        # hujung SUARA perkataan terakhir CTA ("… beg kuning") + ~0.5 s — kurang daripada itu "-ning" dipudarkan/terputus (gris_pintu, soldering_iron_v2); jangan lebih, owner tak mahu hujung senyap (atau orang keluar frame / kamera jatuh); bunyi klik sejurus selepas "kuning" -> senyapkan dalam raw dulu (balang, lihat SKILL.md)
 TAIL = 0.45           # kekalkan ~0.45 s terakhir itu: build.py pudarkan suara 0.4 s terakhir (kalau 0, build.py potong semula senyap dan "kuning" terputus); orang berpusing / bunyi lain sebaik lepas "kuning" -> bekukan frame akhir + senyapkan (raw_e.mp4, slipper_fashion)
@@ -24,6 +24,7 @@ ZOOM = 0.04
 #                     # malam + orang disuluh lampu (muka terlalu putih) -> {"exposure": 0.35, "shadows": 0.25, "blacks": 0.05}
 #                     # dinding terang + baju & muka gelap (auto kata "ok") -> {"exposure": 0.25, "shadows": 0.35, "blacks": 0.05}
 #                     # lawan cahaya (langit terang, muka + baju gelap) -> {"exposure": 0.2, "shadows": 0.5, "blacks": 0.1}
+#                     # muka gelap depan dinding cerah + baju kelabu gelap (auto kata ok) -> {"exposure": 0.2, "shadows": 0.3, "blacks": 0.05}
 # SFX_WHOOSH = "drop"  # ganti whoosh dengan titisan air (produk air / dapur / mesin basuh)
 # DENOISE = True      # buang bunyi latar, kekalkan suara utama sahaja
 
