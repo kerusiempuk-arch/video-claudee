@@ -61,8 +61,8 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
 COVERS = [  # at = masa video ASAL
-    dict(at=21.5, name="Perangkap Lipas", points=["ada umpan", "10 pieces", "harga murah"], text_up=-560),
-    dict(at=12.5, name="Perangkap Lipas", points=["lipas", "cicak", "serangga"], text_up=-560),
+    dict(at=21.6, name="Perangkap Lipas", points=["ada umpan", "10 pieces", "harga murah"], text_up=-620),
+    dict(at=12.2, name="Perangkap Lipas", points=["lipas", "cicak", "serangga"], text_up=-700),
 ]
 CTA = dict(title="murah", title_at=21.42, title_y=1270, title_color=(255, 255, 255), card_at=21.80, card_y=1460,
            card_label="Perangkap Lipas", name="Perangkap Lipas", tags="ada umpan · 10 pieces",
