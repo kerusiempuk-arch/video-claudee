@@ -76,6 +76,53 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **Opening line lists places to put the product** ("letak bawah dapur, ke belakang almari, ke bawah katil") → 3 hook options = 3 of those places ("Bawah dapur / Belakang almari / Bawah katil"), kicker + title = product name ("pelekat" / "tikus"), `HOOK end` at the end of the list; the summary said after it ("laluan tikus") → a "… ✓" sticker before section 1.
 - **Cover, squatting speaker holding the product at chest/belly** → `text_up=-560` (text below the product, over the legs).
 
+## Saved lessons: tool demo with silent action (`projects/sabit.py`)
+- **Demo video (chopping, pruning, hammering) where the action happens in silence** → the automatic pause cut deletes the action. Set `SILENCE_DB = -200` (switches the automatic cut off) and list every cut by hand in `REMOVE` (fillers, pauses), keeping ~0.6–0.8 s around each swing; add `EXTRA_SFX = [(t, "whoosh", 0.5), …]` just before each hit (cut times). Read the hit times off a spectrogram + frames every 0.25 s. "Sekali potong saja" said once per cut = demo, not a repeat → keep, with a "sekali potong ✓" sticker each time.
+- **Footage ends right after "kuning"** (< ~0.4 s left, so build.py's 0.4 s fade would eat "-ning") → pad the raw first: `ffmpeg -i raw.mp4 -vf tpad=stop_mode=clone:stop_duration=0.5 -af apad=pad_dur=0.5 -c:v libx264 -crf 14 -c:a aac -b:a 256k raw_pad.mp4`, use it as RAW, `SRC_END` = end of "kuning" + ~0.5 s, `TAIL = 0`. The padding is digital silence, so it also needs `SILENCE_DB = -200` (with -90 it is cut again) or `TAIL = 0.45`.
+- **Standing speaker far away, face high, dark trousers during the hook** → `HOOK y=1200, title_color=(255, 255, 255)`, `CARD_Y = 1450`, and a **short kicker** (≤ ~10 letters, "cuba guna") so it stays on the trousers; a long one is unreadable over grass.
+- **CTA title half over a dark background, half over a light shirt** → white: `title_y=840, title_color=(255, 255, 255), card_y=1460`.
+- **Cover, long product held diagonally across the belly** (−560 touches the handle) → `text_up=-640`.
+
+## Saved lessons: long thin product held at the chest, face high (`projects/wiper_nakamichi.py`)
+- **Face high in the frame during the hook and the product held at chest level** (title at `y=100` covers the eyes) → title below the product: `HOOK y=1180`, `CARD_Y = 1460`, `CAPTION_Y = 800`.
+- **Opening line "kita tengok dalam sebelum aku tukar"** → 2 hook options = those steps ("Tengok dalam / Tukar wiper"), kicker = product type, title = brand.
+- **Long products held upright on the left and right of the body at the CTA** → title on the shirt between them: `title_y=930, card_y=1460`; `title_at` only once the product has moved to the side (on the product name, not on "berminat"), card ~0.5 s later.
+- **Cover, long product held on both sides** → `text_up=-600` (text below the product); **logo close-up in the lower half** → `text_up=520` (text above the product).
+
+## Saved lessons: wide product held at the chest, standing outdoors (`projects/pelekat_lipas.py`)
+- **Wide product (fan of sheets) held at chest level, bottom edge ~y 1100** → `CAPTION_Y = 1160` (below the product), `HOOK y=60` in normal black (the white haze at the top makes a white title unreadable), CTA `title_y=1310, title_color=(255, 255, 255), card_y=1460` (white title between captions and card; `title_y=1235` overlaps the captions). Red/orange shirt → yellow `CAPTION_ACCENT`.
+- **Three stacked stickers above a product that reaches y ~420** → y 225 / 295 / 365 instead of 260 / 340 / 420, so the third one doesn't cover the product.
+- **Another word/noise starts < 0.45 s after the last CTA word** → don't shorten the tail (it fades out "-ning"); mute the raw after the word first: `ffmpeg -i raw.mp4 -map 0:v:0 -map 0:a:0 -c:v copy -af "volume=0:enable='gte(t,T)'" -c:a aac -b:a 256k raw_mute.mp4` (T = end of the last word), use `raw_mute.mp4` as RAW for `build.py`, `SRC_END` = T + ~0.4, `TAIL = 0.45`.
+- **Cover, standing speaker holding the product at chest level** → `text_up=-480` (text below the product, over the belly).
+
+## Saved lessons: standing speaker, head at the top edge, light-blue shirt, transparent jar (`projects/balang.py`)
+- **Head close to the top edge of the frame for most of the video** → `PUNCH_Y = 0.05` (punch-in doesn't cut the face off; 0.25 does).
+- **Face too high during the hook + light shirt** → hook title on the chest right below the captions: `HOOK y=865`, `CAPTION_Y = 780`, `CARD_Y = 1420`. Dark doorway beside the speaker → keep the title at shirt-sleeve height (lower down, y=960, its first letter vanishes on the dark background).
+- **Light-blue/cyan shirt** → `CAPTION_ACCENT = (255, 212, 59, 255)`; the black CTA title is readable on the chest → `title_y=930, card_y=1460`.
+- **Click/knock right after "beg kuning"** (< 0.5 s after the last syllable, so `SRC_END` can't leave room for the 0.4 s fade) → silence it in the raw first and use the output as RAW: `ffmpeg -i raw.mp4 -map 0:v -map 0:a -c:v copy -af "volume=0:enable='gte(t,<end of kuning + 0.2>)'" -c:a aac -b:a 256k raw_fix.mp4`; then `SRC_END` = end of "kuning" + ~0.5 s, `TAIL = 0.45` as usual.
+- **Opening line names 3 sizes** ("balang kecil, sederhana, besar") → 3 hook options = the sizes ("Kecil / Sederhana / Besar"), kicker + title = product type + main feature ("balang kedap" / "udara"); CTA tag "3 saiz".
+- **Speaker moves from the right to the left of the frame between two stickers** → first sticker on the left (x 60), ending before he moves; the next ones on the right (x 660–740).
+- **Cover B, product held at belly height with free shirt above it** → `text_up=110` (text on the chest, above the product, below the chin).
+
+## Saved lessons: spare part, face only in the first 2 s, then hands + product close-up (`projects/drum_housing.py`)
+- **Face only in the first ~2 s (chin ~y 700, rising), then hands + product close-ups over dark trousers** → `CAPTION_Y = 760`, `PUNCH_Y = 0.4`, `HOOK y=1235, title_color=(255, 255, 255)` with `CARD_Y = 1450` (white title below the product; at 1185 the kicker lands on the product), CTA `title_y=230, card_y=1460`.
+- **Turquoise / blue-green shirt** → force yellow `CAPTION_ACCENT = (255, 212, 59, 255)`.
+- **Spare part / repair product** → hook title = the problem ("rosak"), kicker "<mesin> dah", options = product + the machine it is for; then problem stickers as they are said ("pergi kedai nak repair", "tak boleh buka ✗"), a sticker "ini jawapan dia ✓" on "ini jawapan dia" (not a BIG_WORD: it covers the close-up product), then the kelebihan sections.
+- **Hand rubbing on metal right after a word** (Whisper stretches the word, `[PANJANG]`) → find the end of the last syllable on a spectrogram (`showspectrumpic`), then `REMOVE` from just after it to just before the next word's burst.
+- **Cover B, close-up of the product in the hand (upper/middle of the frame)** → pick a frame with the whole product visible and `text_up=-540` (text below the product).
+
+## Saved lessons: seated outdoors, face low, packets in both hands (`projects/pewangi_poket_v3.py`)
+- **Seated speaker, face low in the frame (chin down to y ~1010) with products held on both sides (y 560–1220)** → `CAPTION_Y = 1280` (captions below the products), `CARD_Y = 1450`, CTA `title_y=235, card_y=1460` (sky above the head). Head rises near the title at the end of the hook → `HOOK y=60`.
+- **Product photos in that position** → bottom-right over the trousers, below the captions, only after the hook card is gone: square photo x 620, y 1410, width 370; landscape x 540, y 1430, width 440.
+- **Bright sky, face slightly dark (YAVG ~120, auto does nothing)** → light touch only: `BRIGHTEN = {"exposure": 0.1, "shadows": 0.3, "blacks": 0.05}`.
+- **Cover, seated speaker with the packets in both hands** → `text_up=-240` when they are held at chest level, `text_up=-560` when held at belly level.
+
+## Saved lessons: clog/slipper, hands first then speaker, light-blue shirt (`projects/slipper_fashion.py`)
+- **Speaker turns away, or another noise starts, right after "beg kuning"** (no room for the ~0.45 s tail) → prepare a new RAW: freeze the last good frame and mute the audio after the word, `ffmpeg -i raw.mp4 -vf "trim=0:T,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=0.6" -af "volume=0:enable='gte(t,T2)',apad=whole_dur=T+0.6" -t T+0.6 -c:v libx264 -preset veryfast -crf 13 -pix_fmt yuv420p -c:a aac -b:a 256k raw_e.mp4` (write T+0.6 as a number; T = end of the voiced "kuning", T2 = just before the noise), use it for `build.py` and `cover.py`, `SRC_END` = T + ~0.42, `TAIL = 0.45`; write the command in the project config.
+- **"anti-grip" said in the footage** (wrong word, owner's rule) → cut it from the voice and leave it out of captions/stickers; keep "anti-slip" only. Re-transcribe to confirm "-slip" and the next word are whole.
+- **Standing speaker, light-blue shirt, slippers held at the waist at the CTA** → `title_y=850, card_y=1480`, short title (≤ ~5 letters, "kemas") so it stays on the shirt; `CAPTION_Y = 680`, yellow `CAPTION_ACCENT`; hands only for most of the video → `PUNCH_Y = 0.4`.
+- **Cover, slipper close-up in the hands filling the upper/middle frame** → `text_up=-600` (text below the slippers).
+
 ## Saved lessons: car-washing demo, the car itself is the subject (`projects/glass_polish.py`)
 - **Big plate of the car being worked on, visible almost the whole video, camera moving, plate tilted / half out of frame** → `styles/style-1/tools/blur_plate_shape.py <raw> <out> --ref T:x1,y1,…,x4,y4 [--ref …] --range A:B [--range …] --check c.jpg` (4 plate corners TL,TR,BR,BL in full pixels on 2–4 clear frames — different distance/angle, dry and wet; ranges = only the parts kept; SIFT + optical flow, blur follows the plate shape, hands in front stay sharp; ~4–5 min for 50 s of footage → run it as a background task). Look at the whole check sheet; a readable plate or a "TIADA kedudukan" line → add a `--ref` there.
 - **Face at the right edge, car/product on the left, light-blue shirt** → `CAPTION_Y = 800` (680 hits the chin at the CTA), yellow `CAPTION_ACCENT`, stickers on the left (x 50/80/110), `HOOK y=100`, CTA `title_y=200, card_y=1460` with a short title ("polish"). Water in the video → `SFX_WHOOSH = "drop"`.
