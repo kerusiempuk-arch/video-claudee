@@ -13,6 +13,7 @@ REMOVE = [
     # "okay" sebelum perkataan lain ("okay, lutsinar") → uji klip pendek dari 2–3 titik mula, tamatkan REMOVE sebelum mula sebenar perkataan
     # perkataan tergantung separuh ("Wellne– Wellness", ditanda [PANJANG]) → semak RMS ASAL, buang yang separuh
     # suku kata akhir sebelum "okey" ("memban-tu, okey") → mula REMOVE selepas suku kata akhir
+    # "okey" terbelah "o" + jeda + "-key" → buang KEDUA-DUANYA; tamat REMOVE selepas "-key", transkrip semula (mesin_rambut_kemei.py)
     # "lelaki, okey" → "-ki" selepas jeda kecil BUKAN permulaan "okey": mula REMOVE selepas "-ki", semak spektrogram klip potongan
     # gagap perkataan berulang ("pokok, pokok") → simpan perkataan PERTAMA yang lengkap (semak RMS), buang yang kedua
     # bunyi pendek selepas jeda kecil boleh jadi suku kata ("me-TER", "GAN-tung") → semak spektrogram ASAL; ragu-ragu jangan potong
@@ -123,6 +124,9 @@ LABEL_Y = 46          # pil mono kiri atas
 # baju biru/cyan cerah → tajuk + kapsyen putih sahaja (✓ hijau) + TXT_SHADOW gelap
 # bahagian produk boleh buka/lipat → tunjuk skrin penuh dulu (label + kapsyen), PANEL mula selepas itu
 # cover B produk kecil → frame dekat produk, teks di bahagian gelap di bawah (y≈1130, points=[])
+# tangan bekerja, hampir tiada muka (gunting rambut) → HEAD_Y≈165, HOOK x=40 y≈60, CAPTION_Y≈1560, SHADE + CAPTION_PILL + CTA_DARK, CTA photo_y≈400 (mesin_rambut_kemei.py)
+# skrin/lampu produk disebut selepas close-up tamat, tiada muka → VIDEO_AT supaya skrin nampak semasa disebut
+# "Berminat…" dekat hujung video → CTA mula pada pujian terakhir, button_at sebelum "Berminat…" (butang ≥ 2 s)
 # CAPTION_PILL = True   # produk cerah/pucat (kapsyen susah dibaca) → kapsyen dalam pil gelap
 # stiker putih + batu/simen cerah → CAPTION_PILL = True + CTA_DARK = True
 # stiker masih dalam kertas putih → PHOTO = gambar listing yang dah dipasang (assets/products/…), potong logo penjual lain
@@ -178,6 +182,7 @@ CTA = dict(at=0.0, y=1150, kicker="<KICKER>", name=[G(("Nama", False)), G(("Prod
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
     # produk di riba tertutup teks → y≈600 (blok teks naik ke paras dada, bawah dagu; lalai 1090)
     # produk di bawah frame → y≈610 + satu point pendek; produk di atas + meja kosong di bawah → y≈1230
+    # close-up produk penuhi bawah frame → y≈240 (kiri atas) + points=[]
     # botol kecil di paras pinggang (y ~1310) → y≈740 (teks bawah dagu, botol nampak)
     # produk dipegang di pinggang → y≈1180 (teks turun, seluruh produk nampak)
     # produk nipis di pinggang → points=[] + y≈940–1010 (teks atas produk, produk nampak penuh)

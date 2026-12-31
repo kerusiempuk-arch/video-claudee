@@ -181,6 +181,11 @@ Then fill (all overlay times = CUT times):
 - Product part that opens/folds ("bahagian bumi boleh buka, boleh tutup") → show it full screen first (label pill + captions, no headline), start the panel only after the movement has been seen; item 01 = the movement, then its benefits.
 - Cover B for a small product → close-up frame of the product (sharp, feature visible) with the text on the dark area below it (`y≈1130`), `points=[]`.
 - Filler "apa ni" in the middle of a sentence ("lebih… apa ni, lebih memudahkan") → remove it together with the hanging word before it and keep the complete phrase after it.
+- Hands at work, almost no face (haircut, product used on someone's head) → `HEAD_Y≈165`, `HOOK x=40, y≈60`, `CAPTION_Y≈1560` (over the shirt, below the head), `SHADE = True` + `CAPTION_PILL = True` (patterned/bright shirt), `CTA_DARK = True`, CTA `photo_y≈400` (sky, clear of the product in the hand). Example `projects/mesin_rambut_kemei.py`.
+- "Okey" split in two: "o" (looks like "aa"/"haa") + ~0.15 s gap + "-key" (short falling burst, same shape every time). Removing only the "o" leaves "-key" glued before the next word ("-key gunting", "-key menggunakan"). Zoom the spectrogram of the ORIGINAL (1 s windows), end the `REMOVE` right after "-key", then re-transcribe the cut clip: Whisper must no longer write "Okay". Opposite case: "-ki" of "lelaki" is a real syllable → keep it.
+- Feature with a screen/light ("indikator bateri") said after the camera has left the close-up → `VIDEO_AT` on that segment so the lit screen shows while it is said (no face in the segment only; check every shifted frame up to the segment end).
+- Short video, "Berminat…" too close to the end → start the `CTA` on the last praise line ("Dia sangat tajam", kicker "SANGAT TAJAM") and put `button_at` just before "Berminat…" (button ≥ 2 s).
+- Cover from a product close-up (product fills the lower frame) → text top-left `y≈240`, `points=[]`, on a frame where the screen is lit, so the whole product shows.
 - A sentence repeated with a different ending ("Dia ada dua jenis. Dia lepe, dekatlah." / "…dia leper dan dia bunga.") → keep the complete take.
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf
