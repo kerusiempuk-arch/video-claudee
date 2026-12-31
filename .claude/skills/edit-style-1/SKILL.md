@@ -89,6 +89,12 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **Long products held upright on the left and right of the body at the CTA** → title on the shirt between them: `title_y=930, card_y=1460`; `title_at` only once the product has moved to the side (on the product name, not on "berminat"), card ~0.5 s later.
 - **Cover, long product held on both sides** → `text_up=-600` (text below the product); **logo close-up in the lower half** → `text_up=520` (text above the product).
 
+## Saved lessons: wide product held at the chest, standing outdoors (`projects/pelekat_lipas.py`)
+- **Wide product (fan of sheets) held at chest level, bottom edge ~y 1100** → `CAPTION_Y = 1160` (below the product), `HOOK y=60` in normal black (the white haze at the top makes a white title unreadable), CTA `title_y=1310, title_color=(255, 255, 255), card_y=1460` (white title between captions and card; `title_y=1235` overlaps the captions). Red/orange shirt → yellow `CAPTION_ACCENT`.
+- **Three stacked stickers above a product that reaches y ~420** → y 225 / 295 / 365 instead of 260 / 340 / 420, so the third one doesn't cover the product.
+- **Another word/noise starts < 0.45 s after the last CTA word** → don't shorten the tail (it fades out "-ning"); mute the raw after the word first: `ffmpeg -i raw.mp4 -map 0:v:0 -map 0:a:0 -c:v copy -af "volume=0:enable='gte(t,T)'" -c:a aac -b:a 256k raw_mute.mp4` (T = end of the last word), use `raw_mute.mp4` as RAW for `build.py`, `SRC_END` = T + ~0.4, `TAIL = 0.45`.
+- **Cover, standing speaker holding the product at chest level** → `text_up=-480` (text below the product, over the belly).
+
 ## Environment notes
 - Network: `drive.google.com`, `drive.usercontent.google.com`, `huggingface.co`, `us.aws.cdn.hf.co`, `raw.githubusercontent.com` (RNNoise model) — cloud environment **"video-claudee"** has the Drive/HF hosts; its setup script installs hyperframes + whisper.cpp. **If the session runs in "Default"** (Drive download fails with `CONNECT tunnel failed, 403` / `drive.usercontent.google.com` refused): call `get_environment`, then `switch_environment` to "video-claudee" (`network_only`) and retry. HuggingFace `429 Too Many Requests` on the Whisper model → wait ~60 s and retry.
 - Whisper download: use `HF_HUB_DISABLE_XET=1` (the tool sets it). Pass numpy audio to faster-whisper (new PyAV breaks file paths).
