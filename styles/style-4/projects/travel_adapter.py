@@ -1,5 +1,6 @@
 # Travel Adapter fast charging, pin bumi boleh lipat + kabel (Drive 1yvk8zpM-Pu-sSSksVKNFoiJC6Kh2bqZA)
 # RAW = raw_b.mp4 (muka gelap depan dinding cerah): styles/style-4/tools/prep_bright.sh raw.mp4 raw_b.mp4
+# Final dihantar (−14 LUFS): 16.3 s
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (0.0, 0.72),     # bunyi pendek sebelum "fast" (mula "f" pada 0.76)
