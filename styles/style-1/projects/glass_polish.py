@@ -1,6 +1,7 @@
 # Glass polishing liquid – cermin belakang kereta (Drive 1lIY1yohzOjy-H4NQ2mzUQ2cKRtbPqBgx). Bina: python3 -I styles/style-1/build.py <raw_noplate.mp4> <fail ini> <work_dir>
 # RAW = raw_noplate.mp4 (plate besar kereta sendiri kelihatan hampir sepanjang video, dikaburkan ikut bentuk plate: SIFT + optical flow)
-# Skrip kabur plate: glass_polish_tools/ (track.py -> prop.py -> blur.py; laluan work/baru/, ref24/58/75.png = frame rujukan)
+# blur_plate_shape.py <raw> <out> --ref 24:411,1553,964,1520,968,1669,427,1740 --ref 58:485,1598,942,1514,951,1669,518,1827
+#   --ref 75:184,1469,815,1359,857,1540,213,1718 --range 18:28.5 --range 34:48.4 --range 56.8:63 --range 74.4:86.4 --range 92.7:104.1
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (0.00, 18.24),   # bual/arahan sebelum mula ("okay, dah boleh")

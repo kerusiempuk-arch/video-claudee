@@ -218,3 +218,9 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - **Tajuk CTA atas produk/seluar gelap** → putih, antara tangan dan kad: `title_y=1270, title_color=(255, 255, 255), card_y=1460`. Tajuk hook atas seluar gelap → `title_color` putih juga.
 - **Ayat pembuka senaraikan tempat letak produk** → 3 pilihan hook = 3 tempat itu ("Bawah dapur / Belakang almari / Bawah katil"), kicker + tajuk = nama produk.
 - **Cover orang mencangkung pegang produk di dada/perut** → `text_up=-560` (teks di bawah produk).
+
+## Demo cuci/polish kereta: kereta itu subjek video (`projects/glass_polish.py`)
+- **Plate besar kereta itu sendiri nampak hampir sepanjang video, kamera bergerak, plate senget / separuh keluar frame** → `styles/style-1/tools/blur_plate_shape.py <raw> <out> --ref T:<4 bucu plate> … --range A:B … --check c.jpg` (kabur ikut bentuk plate, tangan di depan kekal tajam). Beri 2–4 rujukan (jarak/sudut berbeza, kering & basah), proses bahagian yang dipakai sahaja, lihat semua helaian semakan.
+- **Muka di tepi kanan, kereta/produk di kiri, baju biru muda** → `CAPTION_Y = 800`, kapsyen kuning, sticker di kiri, `HOOK y=100`, CTA `title_y=200, card_y=1460`. Ada air → `SFX_WHOOSH = "drop"`.
+- **Susunan**: masalah "watermark ✗ / sangat banyak ✗" selepas hook → 1/3 langkah ("sapu ✓ / biarkan dulu ✓ / sapu saja ✓") → 2/3 "dah polish ✓ / belum polish ✗" → 3/3 ujian air ("lancar ✓ / air turun laju ✓"), kemudian bahagian belum sapu ("watermark ✗ / belum sapu ✗").
+- **Cover**: pegang botol di kiri + muka kanan → `text_up=-380`; close-up botol di tangan atas cermin → `text_up=-640`.
