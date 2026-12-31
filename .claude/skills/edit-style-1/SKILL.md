@@ -136,6 +136,13 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **Drain sink / product with several mechanical points** → hook options = the features said in the opening ("Ada filter / Anti odour / Anti bau"), kicker "drain sink, double", title "bowl"; 4 sections: "ada injap one way" → "nampak & mudah dicuci" → "jarak boleh adjust" → "fleksibel & tahan"; `SFX_WHOOSH = "drop"`; CTA title = the strength said just before the closing line ("tahan"). Only use points actually spoken.
 - **Cover, standing speaker holding a long pipe at the waist** → `text_up=-560` (text below the product, over the legs); cover B with the part pointed at beside the body → `text_up=-540`.
 
+## Saved lessons: flat product with a size (frame/poster), face high in the hook (`projects/magnetic_frame_v3.py`)
+- **Face high during the hook + light shirt** (title at y=100 covers the eyes) → short title in white at chest level: `HOOK y=640, title_color=(255, 255, 255)` (black kicker vanishes on a dark door behind), `CAPTION_Y = 940`; CTA `title_y=200, card_y=1460` when there is free wall above the head. Light-blue shirt → yellow `CAPTION_ACCENT`.
+- **Flat product sold by size (frame, poster) and the opening line says the size** → kicker "<product> saiz", title = the size ("A3"), 2 options = size + example of what goes in it ("Saiz A3 / Poster lukisan"). Whisper garbles spoken sizes ("E3", "eteri" = "A three") → ask the owner to confirm the size with the preview.
+- **"-ka" of "buka" is flagged as "okay"** (`[FILLER] Okay` right after "buka", ~0.1 s burst after a ~0.15 s gap) → it is the word's last syllable, keep it; compare with another "buka" in the same video on the energy/spectrogram before cutting.
+- **"lekat kat mana-mana tempat yang sesuai" said right before the CTA** → CTA title "sesuai".
+- **Cover, standing speaker, products held at belly level, chin at y ~720** → `text_up=10` (text just below the chin; 130 covers the mouth). Close-up of the product in the upper half → `text_up=-600`.
+
 ## Environment notes
 - Network: `drive.google.com`, `drive.usercontent.google.com`, `huggingface.co`, `us.aws.cdn.hf.co`, `raw.githubusercontent.com` (RNNoise model) — cloud environment **"video-claudee"** has the Drive/HF hosts; its setup script installs hyperframes + whisper.cpp. **If the session runs in "Default"** (Drive download fails with `CONNECT tunnel failed, 403` / `drive.usercontent.google.com` refused): call `get_environment`, then `switch_environment` to "video-claudee" (`network_only`) and retry. HuggingFace `429 Too Many Requests` on the Whisper model → wait ~60 s and retry.
 - Whisper download: use `HF_HUB_DISABLE_XET=1` (the tool sets it). Pass numpy audio to faster-whisper (new PyAV breaks file paths).
