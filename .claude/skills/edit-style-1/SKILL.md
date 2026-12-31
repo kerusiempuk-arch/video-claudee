@@ -209,6 +209,14 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **Result sticker ("tak menyala = putus")** → pop it only when the picture shows it (light already off), not while the light is still on.
 - **Cover** → A (face + product in both hands) `text_up=-560`; B (both products lit against the wall, no face) `text_up=-580` (−480 touches the tips).
 
+## Saved lessons: seated at a table, camera moves close then back, thin tool in the hand (`projects/soldering_iron_v3.py`)
+- **Face sinks low only near the end** (chin ~y 930, captions at 900 touch the beard) → keep `CAPTION_Y = 900` and lower just that part: `CAPTION_Y_RANGES = [(28.90, 35.14, 1010)]` (from the first low group to `END`, so the captions move once only).
+- **Close-up with a big face in the middle of the frame** (stickers at x 50–80 or 680–700 touch the glasses) → stickers far right: x 750–780, y 260/340/420, short text (≤ ~12 letters); check the right edge isn't cut off.
+- **Stickers beside the face and the next segment has the face on that side** → end them ~0.15 s before the jump cut (segment boundaries: `--plan`), not at the end of the word; check a still just after the cut.
+- **"nah" / "aa" / "haa" glued to the next word** ("nah dah tak pakai", "aa nak simpan", "haa nak buat kerja") → cut only that sound: read the dip / formant change on 20 ms energy + `showspectrumpic`, transcribe the window from 2–3 start points, and confirm on the cut voice that the next word is whole.
+- **Four parts of a set shown one by one, box, heat levels** → 4 sections: "lengkap satu set" → "simpan kemas dalam kotak" → "3 tahap kepanasan" (stickers "hijau: low / biru: medium / merah: hard" as said) → "kerja lagi senang"; "harga pun sangat murah" → CTA title "murah" (`title_y=200, card_y=1460`).
+- **Cover**: seated, thin product held at chest/belly → `text_up=-560` (text below the product); box close-up on the table without a face → `text_up=300` (text on the shirt, above the box).
+
 ## Environment notes
 - Network: `drive.google.com`, `drive.usercontent.google.com`, `huggingface.co`, `us.aws.cdn.hf.co`, `raw.githubusercontent.com` (RNNoise model) — cloud environment **"video-claudee"** has the Drive/HF hosts; its setup script installs hyperframes + whisper.cpp. **If the session runs in "Default"** (Drive download fails with `CONNECT tunnel failed, 403` / `drive.usercontent.google.com` refused): call `get_environment`, then `switch_environment` to "video-claudee" (`network_only`) and retry. HuggingFace `429 Too Many Requests` on the Whisper model → wait ~60 s and retry.
 - Whisper download: use `HF_HUB_DISABLE_XET=1` (the tool sets it). Pass numpy audio to faster-whisper (new PyAV breaks file paths).
