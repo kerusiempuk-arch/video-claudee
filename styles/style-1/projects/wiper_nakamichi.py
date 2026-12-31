@@ -72,8 +72,8 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
 COVERS = [
-    dict(at=52.0, name="Wiper Nakamichi", points=["16 & 24 inci", "Getah silikon", "Ada cover"]),
-    dict(at=48.6, name="Wiper Nakamichi", points=["Original", "Getah silikon"]),
+    dict(at=53.0, name="Wiper Nakamichi", points=["16 & 24 inci", "Getah silikon", "Ada cover"], text_up=-600),
+    dict(at=48.8, name="Wiper Nakamichi", points=["Original", "Getah silikon", "Ada cover"], text_up=520),
 ]
 CTA = dict(title="wiper", title_at=29.06, title_y=930, card_at=29.60, card_y=1460,
            card_label="Wiper Nakamichi", name="Wiper Nakamichi", tags="16 inci · 24 inci · silikon",
