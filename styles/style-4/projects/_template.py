@@ -4,6 +4,7 @@
 # "beg kuning" di hujung tak jelas (angin / berpaling) → tools/replace_end.py (owner setuju dahulu), build guna raw_fix.mp4
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
+    # "aa" selepas nama produk / sebelum "Kalau…" → semak ASAL walaupun transkrip kosong; "ni" tergantung ~0.2 s → buang sekali
     # arahan kepada jurukamera di awal ("dekat… fokus") → buang, mula pada ayat produk pertama
     # bunyi angin luar rumah → jeda senyap tak dikesan auto: buang jeda secara manual di sini
     # bunyi barang berlaga antara ayat ("BUNYI PENDEK?", tiada perkataan dalam transkrip ASAL) → buang di sini
@@ -124,6 +125,7 @@ LABEL_Y = 46          # pil mono kiri atas
 # mencangkung di KIRI, ada ruang atas kepala, dinding putih → HOOK x=410 y=50, HEAD_Y≈165, SHADE = True, CAPTION_Y≈1500 (contoh: drain_double_bowl_valve.py)
 # kepala naik ke paras tajuk separuh ayat → tamatkan tajuk + pil label awal, kapsyen sahaja, sambung label bila kepala turun
 # butang CTA < 2 s + bunyi di hujung → senyapkan raw_m.mp4, SRC_END = hujung FAIL, TAIL = hujung fail − hujung suara
+# duduk di meja, produk dipegang di dada, depan meja kosong → HEAD_Y≈1620, LABEL_Y≈1530, CAPTION_Y≈1760, HOOK x=530 y=80, CTA y≈1385 photo_y≈330 (taichi_patch_meja.py)
 # produk besar atas meja, orang duduk di belakang → HEAD_Y≈790, HOOK x=40 y≈1405, CAPTION_Y≈1745 (ninjago_banglo.py)
 # baju krim + meja/lantai marmar cerah, produk berwarna → CAPTION_PILL, bukan SHADE (jalur gelap melintang produk)
 # produk disapu pada kereta (muka hanya awal/akhir) → HEAD_Y 165, CAPTION_Y 1480, SHADE = True, HOOK x=40 y≈770
@@ -199,6 +201,7 @@ CTA = dict(at=0.0, y=1150, kicker="<KICKER>", name=[G(("Nama", False)), G(("Prod
 # produk dibuka di dada semasa CTA + ruang kosong di kanan kepala → photo_y≈330 (tepi kepala, tak tutup produk/muka)
 # CTA pilihan: photo_y=680, photo_right=40, photo_w=340, photo_h=255 (gambar produk paras dada kanan – jangan tutup muka)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
+    # nama produk panjang (3 baris) → y≈1200 + points=[] (teks tak terkeluar di bawah)
     # produk di riba tertutup teks → y≈600 (blok teks naik ke paras dada, bawah dagu; lalai 1090)
     # produk di bawah frame → y≈610 + satu point pendek; produk di atas + meja kosong di bawah → y≈1230
     # close-up produk penuhi bawah frame → y≈240 (kiri atas) + points=[]
