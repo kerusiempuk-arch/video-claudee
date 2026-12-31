@@ -21,6 +21,7 @@ General style notes from the first reference video: `STYLE_GUIDE.md`.
 - **Cover vehicle number plates** (Style 1: `styles/style-1/tools/blur_plate.py`; big plate of the car being filmed: `styles/style-1/tools/blur_plate_shape.py`; Style 2 / tiny background plates: `styles/style-2/scripts/blur-plate.py`; Style 3 / moving or blue cars: `styles/style-3/scripts/blur-plate-car.py` — before build).
 - Add fitting sound effects.
 - Send draft frames → draft preview video → final render after approval.
+- **Send the final video as a light file** (owner could not save a 70 MB render on the phone; ~25 MB for ~27 s worked). After the `-q high` render, re-encode and send only this version, named after the product, with `display: attach`: `ffmpeg -i final.mp4 -c:v libx264 -preset medium -crf 20 -maxrate 7M -bufsize 14M -profile:v high -level 4.1 -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -movflags +faststart <nama_produk>.mp4` (still 1080×1920; check that it decodes and its duration matches).
 - **Every time the final video is sent, send a cover photo with it** (frame showing the product + product name), **text in that style's own font and look** (`tools/cover/make_cover.py --style N`; Style 4: `styles/style-4/tools/cover.py`) — see each style's skill.
 - Commit and push work as you go.
 
