@@ -175,6 +175,12 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **Opening line "tengok aku angkat satu tangan saja"** (showing how easily the product lifts) → kicker "angkat satu", title "tangan", 2 options = product name + "Satu tangan saja"; `HOOK end` right after "saja". Don't write "ringan" unless it is said.
 - **Cover, big/tall product**: speaker beside it looking at the camera → `text_up=-420` (text below the top beam); product close-up without a face → `text_up=-60` (text near the middle, below the beam).
 
+## Saved lessons: net/cloth spread at waist level, face high (`projects/jaring_tingkap_v2.py`)
+- **Net/cloth spread at waist level by a standing speaker whose face is high in the frame** (title at y=100 covers the eyes) → hook title on the pale net: `HOOK y=1000` (normal black), `CAPTION_Y = 680`, `CARD_Y = 1420`, `PUNCH_Y = 0.05`; CTA `title_y=900, card_y=1460` (at 840 the black title touches the dark shirt). Grey-blue shirt → yellow `CAPTION_ACCENT`. Cover → `text_up=-240`.
+- **Camera pans while stickers are up, so the face changes side** → don't stack them on one side: end the first sticker just before the pan and put the next one on the other side (right x 700 → left x 50, y 260). Check stills every ~0.3 s across every sticker.
+- **"nah" / "ha" before a sentence** ("nah, sangat senang", "nah, pasang ni") → a filler, cut it like "okay"; Whisper often hides it inside the next word, so look for a short voiced burst before it on the energy/spectrogram and re-transcribe both ways.
+- **Net product that lets air through** ("ada saluran angin masuk") → its own kelebihan "angin masih boleh masuk" with an "angin masuk ✓" sticker, followed by the "nyamuk & serangga tak masuk" kelebihan with "… ✗" stickers.
+
 ## Environment notes
 - Network: `drive.google.com`, `drive.usercontent.google.com`, `huggingface.co`, `us.aws.cdn.hf.co`, `raw.githubusercontent.com` (RNNoise model) — cloud environment **"video-claudee"** has the Drive/HF hosts; its setup script installs hyperframes + whisper.cpp. **If the session runs in "Default"** (Drive download fails with `CONNECT tunnel failed, 403` / `drive.usercontent.google.com` refused): call `get_environment`, then `switch_environment` to "video-claudee" (`network_only`) and retry. HuggingFace `429 Too Many Requests` on the Whisper model → wait ~60 s and retry.
 - Whisper download: use `HF_HUB_DISABLE_XET=1` (the tool sets it). Pass numpy audio to faster-whisper (new PyAV breaks file paths).
