@@ -331,3 +331,9 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 2. **Produk di pinggang sampai bawah frame, muka di atas**: pil label di dada (`LABEL_Y≈1010`), tiada kapsyen pada ayat pendek itu.
 3. **Close-up produk tanpa muka**: tajuk atas sahaja (`HEAD_Y≈165`), tiada kapsyen; tajuk tamat sebelum muka masuk ke frame.
 4. **Paip dipegang di dada/pinggang semasa CTA**: `CTA y≈1325`, `photo_y≈790` – muka dan kepala paip kekal nampak.
+
+## Pelajaran (Koyok Halia – `projects/koyok_halia.py`)
+1. **Baju biru kehijauan cerah, kepala di atas frame, pek dipegang di pinggang**: tajuk putih di dada `HEAD_Y≈720` (✓ sahaja hijau), pil label di bawah tajuk `LABEL_Y≈800`, kad hook `HOOK x=40, y≈745` (655 kena dagu), kapsyen di bawah produk `CAPTION_Y≈1700` dengan `CAPTION_PILL = True`, `CTA_DARK = True`.
+2. **Tempat tampal disebut berturut-turut** (bahu / betis / tapak kaki / sebelum tidur): satu panel "Cuba **tampal.**" berlabel "bila lenguh", satu item setiap tempat.
+3. **Ayat diulang**: semak suku kata akhir setiap ambilan pada spektrogram video ASAL – Whisper tetap menulis "betis" walaupun hanya "be–" yang berbunyi. Simpan ambilan yang lengkap.
+4. **"Aa / haa / okey" sebelum hampir setiap ayat**: transkrip tak menulis kebanyakannya → semak permulaan setiap ayat (RMS 0.02 s + spektrogram), tamatkan `REMOVE` dalam jeda sebelum perkataan sebenar.

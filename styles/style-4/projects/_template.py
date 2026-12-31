@@ -16,6 +16,8 @@ REMOVE = [
     # "okey" terbelah "o" + jeda + "-key" → buang KEDUA-DUANYA; tamat REMOVE selepas "-key", transkrip semula (mesin_rambut_kemei.py)
     # "lelaki, okey" → "-ki" selepas jeda kecil BUKAN permulaan "okey": mula REMOVE selepas "-ki", semak spektrogram klip potongan
     # gagap perkataan berulang ("pokok, pokok") → simpan perkataan PERTAMA yang lengkap (semak RMS), buang yang kedua
+    # ayat diulang → semak suku kata AKHIR setiap ambilan (spektrogram ASAL), simpan yang lengkap ("be–" vs "betis")
+    # "aa" sebelum hampir setiap ayat (transkrip tak tulis) → semak permulaan SETIAP ayat, RMS 0.02 s
     # bunyi pendek selepas jeda kecil boleh jadi suku kata ("me-TER", "GAN-tung") → semak spektrogram ASAL; ragu-ragu jangan potong
     # bunyi pendek/perlahan di awal video boleh jadi nama produk ("Fail"), bukan "haa" → jangan buang; kuatkan dalam raw_m.mp4
     # masih bercakap selepas "beg kuning" → senyapkan hujung dalam raw_m.mp4 (lihat fail_zip.py)
@@ -127,6 +129,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # tangan bekerja, hampir tiada muka (gunting rambut) → HEAD_Y≈165, HOOK x=40 y≈60, CAPTION_Y≈1560, SHADE + CAPTION_PILL + CTA_DARK, CTA photo_y≈400 (mesin_rambut_kemei.py)
 # skrin/lampu produk disebut selepas close-up tamat, tiada muka → VIDEO_AT supaya skrin nampak semasa disebut
 # "Berminat…" dekat hujung video → CTA mula pada pujian terakhir, button_at sebelum "Berminat…" (butang ≥ 2 s)
+# baju biru kehijauan cerah, kepala di atas, pek di pinggang → HEAD_Y≈720 (tajuk putih, ✓ sahaja hijau), LABEL_Y≈800, HOOK x=40 y≈745, CAPTION_Y≈1700, CAPTION_PILL + CTA_DARK (koyok_halia.py)
+# tempat tampal disebut berturut-turut → satu PANEL "bila lenguh": "Cuba tampal." (Kat bahu / Lenguh betis / Sakit tapak kaki / Sebelum tidur)
 # CAPTION_PILL = True   # produk cerah/pucat (kapsyen susah dibaca) → kapsyen dalam pil gelap
 # stiker putih + batu/simen cerah → CAPTION_PILL = True + CTA_DARK = True
 # stiker masih dalam kertas putih → PHOTO = gambar listing yang dah dipasang (assets/products/…), potong logo penjual lain
