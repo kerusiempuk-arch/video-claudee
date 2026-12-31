@@ -88,4 +88,7 @@ BIG_WORDS = []
 CTA = dict(title="besar", title_at=31.24, title_y=200, card_at=32.26, card_y=1460,
            card_label="Jag Air Tyeso", name="Jag Air Tyeso", tags="2500 ml · tak tumpah · berpusing",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
-COVERS = []
+COVERS = [
+    dict(at=37.6, name="Jag Air Tyeso", points=["2500 ml", "Panas 12 jam", "Sejuk 24 jam"], text_up=-560),
+    dict(at=28.3, name="Jag Air Tyeso", points=["Tekan picu", "Tak tumpah", "Boleh berpusing"], text_up=-560),
+]
