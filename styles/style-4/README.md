@@ -381,3 +381,10 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Mop / alat lantai, kebanyakan shot lantai + baldi tanpa muka**: `HEAD_Y≈165`, `HOOK x=40, y≈60`, `CAPTION_Y≈1720` (bawah baldi) + `CAPTION_PILL = True`, `CTA_DARK = True`; tiada tajuk semasa muka di atas frame. CTA diambil dari jauh: `photo_y≈100` (kanan atas), `CTA y≈1230`. Cover B: frame baldi tinggi dalam skrin, teks di bawahnya `y≈1290`.
 2. **Kepala di bucu atas dalam mana-mana shot + tajuk di atas**: jangan guna `SHADE` (jalur gelap menutup muka) – guna `TXT_SHADOW` pekat.
 3. **Label jenama lain, kamera laju/zoom atau label separuh terlindung**: `tools/blur_keys.py` + `BLUR_KEYS` dalam config projek (kotak kunci dijejak optical flow dua arah). Semak juga frame SEBELUM kunci pertama.
+
+## Pelajaran (Scaffolding lipat – `projects/scaffolding_lipat.py`)
+1. **Orang berdiri di kanan, dinding kosong di bawah papan scaffolding**: semua teks atas dinding – `HOOK x=40, y≈1060`, `HEAD_Y≈1180`, kapsyen 1380, `CTA y≈1150` + `photo_y≈1130`, cover `y≈1130–1150`. Muka dan papan tak tertutup. Papan turun ke paras tajuk semasa diangkat → pil label sahaja.
+2. **Dinding kelabu cerah**: `CAPTION_PILL = True` + `TXT_SHADOW` pekat, bukan `SHADE` (nampak macam jalur gelap melintang).
+3. **Baldi cat berjenama keluar masuk frame, kamera bergerak**: `tools/blur_bucket.py` – penutup baldi dicari dalam setiap frame, badan baldi di bawahnya dikabur. Separuh terlindung / di tepi skrin → tambah `--key`.
+4. **Muka gelap, dinding cerah**: cerah lembut (`prep_bright.sh --soft`) – versi penuh memudarkan warna baju.
+5. **Gambar produk scaffolding**: `assets/products/scaffolding/p6_produk.jpg` (listing tanpa tulisan/orang) untuk `PHOTO`.

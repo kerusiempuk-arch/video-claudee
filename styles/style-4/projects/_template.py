@@ -2,6 +2,7 @@
 # jenama lain di latar (baldi cat, botol) → kaburkan dahulu: styles/style-4/tools/blur_label.py
 # kotak jenama berwarna terang + kamera laju → tools/blur_color.py (kabur ikut warna dalam --area)
 # "beg kuning" di hujung tak jelas (angin / berpaling) → tools/replace_end.py (owner setuju dahulu), build guna raw_fix.mp4
+# baldi cat berjenama keluar masuk frame (kamera bergerak) → tools/blur_bucket.py --lid (contoh: scaffolding_lipat.py)
 # kamera laju/zoom, label separuh terlindung → BLUR_KEYS = [{masa: (x, y, w, h), ...}] + tools/blur_keys.py (contoh: mop_putar.py)
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
@@ -91,6 +92,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri, kepala dekat atas, produk dipegang di dada (~560-1070) → HEAD_Y≈1110 (perut), CAPTION_Y≈1450
 # berdiri di KIRI, langit kosong di kanan → HOOK x≈530 y≈80 (kanan atas, tajuk pendek)
 # berdiri di KANAN, produk besar di kiri → HOOK x=40 y≈470, HEAD_Y≈560 (bawah dagu)
+# sama, tapi dinding kosong di bawah papan → semua teks atas dinding: HOOK x=40 y≈1060, HEAD_Y≈1180, CTA y≈1150 photo_y≈1130, cover y≈1130 (scaffolding_lipat.py)
+# dinding kelabu cerah di belakang teks → CAPTION_PILL = True + TXT_SHADOW pekat, bukan SHADE (jalur gelap)
 # kerusi besar dibuka di depan badan, dinding kiri atas kosong → teks atas kain (LABEL_Y≈1170, HEAD_Y≈1290, CAPTION_Y≈1510, SHADE + CTA_DARK), HOOK x=40 y=40
 # kain/tikar besar dibentang (dada–kaki tertutup), kepala dekat atas → teks atas kain: HOOK x=40 y≈900, LABEL_Y≈1170, HEAD_Y≈1290, CAPTION_Y≈1510, SHADE + CTA_DARK = True
 # jaring lutsinar besar dibentang (pinggang–kaki) → sama macam kain besar: semua teks atas jaring (jaring_tingkap.py)
