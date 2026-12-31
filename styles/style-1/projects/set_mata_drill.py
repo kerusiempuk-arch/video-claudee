@@ -66,9 +66,9 @@ SECTIONS = [
     (18.34, 23.30, "kelebihan", "4 / 4", "kes kemas, jimat ruang"),
 ]
 STICKERS = [
-    (4.46, 8.36, "mata drill ✓", 50, 225, 2.0),
-    (5.62, 8.36, "mata screwdriver ✓", 80, 295, -1.5),
-    (6.90, 8.36, "bermagnet ✓", 50, 365, 1.5),
+    (4.46, 7.46, "mata drill ✓", 50, 225, 2.0),
+    (5.62, 7.46, "mata screwdriver ✓", 80, 295, -1.5),
+    (6.90, 7.46, "bermagnet ✓", 50, 365, 1.5),
     (9.58, 12.40, "kayu ✓", 50, 225, 2.0),
     (11.02, 12.40, "zinc ✓", 80, 295, -1.5),
     (11.90, 12.40, "buka skru ✓", 50, 365, 1.5),
@@ -80,7 +80,7 @@ STICKERS = [
 ]
 CIRCLES = []
 COVERS = [
-    dict(at=35.2, name="Set Mata Drill", points=["10 pieces", "Bermagnet", "Kes kemas"], text_up=-660),
+    dict(at=35.2, name="Set Mata Drill", points=["10 pieces", "Bermagnet", "Kes kemas"], text_up=-690),
     dict(at=15.5, name="Set Mata Drill", points=["Kayu & zinc", "Buka skru", "Lubang sempit"], text_up=-560),
 ]
 PHOTOS = []
