@@ -187,6 +187,13 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **Strong wind** (raw level never drops below −38 dB, so the automatic pause cut misses pauses and hides "aa"/"okey") → make a denoised copy first: `ffmpeg -i raw.mp4 -af "highpass=f=90,arnndn=m=$HOME/.cache/style1/cb.rnnn,lowpass=f=9000" -ac 1 -ar 16000 dn.wav`, read the pauses and fillers off its 50 ms energy + `showspectrumpic`, and put each one in `REMOVE` by hand; then transcribe the `--cut-audio` output to confirm no word was clipped.
 - **Cover B, product close-up** → pick the frame just before the camera gets closest, where plain shirt is still visible above the product, `text_up=600` (text on the shirt, product fully clear).
 
+## Saved lessons: glossy black product in a box set, hands only (`projects/mesin_rambut_kemei.py`)
+- **Glossy black product filling the frame, no face** → hook title in white below the product's logo: `HOOK y=1080, title_color=(255, 255, 255)`, `CARD_Y = 1420`, `CAPTION_Y = 680`, `PUNCH_Y = 0.5`, yellow `CAPTION_ACCENT`; CTA `title_y=230, card_y=1460` in normal black. Captions landing on the lit logo → move only those groups with `CAPTION_Y_RANGES` (into the gap between logo and brand name).
+- **Close-up of the box contents (items at the top of the frame)** → stack the item stickers bottom-left instead of top-left: x 50/80, y 1300/1380/1460/1540, only after the hook card is gone.
+- **"Satu set" product in a box** → hook options "<use> / Beli satu set"; kelebihan 1 = "lengkap satu set" with one "… ✓" sticker per item, popping when it is named.
+- **Dim room + black product** (YAVG ~95) → `BRIGHTEN = {"exposure": 0.25, "shadows": 0.25, "blacks": 0.05}` (black stays black).
+- **Cover, long product upright in its box** → `text_up=-520` (text below the brand name, over the product's bottom end); product in the hand with a finger pointing at its display → `text_up=-560`.
+
 ## Environment notes
 - Network: `drive.google.com`, `drive.usercontent.google.com`, `huggingface.co`, `us.aws.cdn.hf.co`, `raw.githubusercontent.com` (RNNoise model) — cloud environment **"video-claudee"** has the Drive/HF hosts; its setup script installs hyperframes + whisper.cpp. **If the session runs in "Default"** (Drive download fails with `CONNECT tunnel failed, 403` / `drive.usercontent.google.com` refused): call `get_environment`, then `switch_environment` to "video-claudee" (`network_only`) and retry. HuggingFace `429 Too Many Requests` on the Whisper model → wait ~60 s and retry.
 - Whisper download: use `HF_HUB_DISABLE_XET=1` (the tool sets it). Pass numpy audio to faster-whisper (new PyAV breaks file paths).
