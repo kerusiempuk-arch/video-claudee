@@ -1,5 +1,7 @@
 # Stand beroda peti sejuk / mesin basuh, boleh laras (Drive 1DLQ6mqCyiLoe86Ec0FYFh-3cyi8kP_2M) — produk sama: styles/style-2 & style-3 projects/stand_peti.py
-# Jenama peti sejuk di latar (ELBA) dikaburkan dahulu: projects/stand_peti_assets/logo1.py (kesan) lalu logo2.py (betulkan + kabur) → raw_blur.mp4 = RAW untuk build + cover
+# Jenama peti sejuk di latar (ELBA) dikaburkan dahulu → raw_blur.mp4 = RAW untuk build + cover:
+#   .venv-style1/bin/python -I styles/style-4/tools/blur_logo_flat.py raw.mp4 raw_blur.mp4 check.jpg --ref 30.0:125,1155,70,24 --region 0,780,700,1520 \
+#     --span 3.54,4.12 --span 4.38,4.88 --span 9.75,10.32 --span 13.10,13.36 --span 24.24,25.38 --span 28.0,29.48
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (0.00, 0.52),    # senyap awal

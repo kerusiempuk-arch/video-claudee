@@ -349,3 +349,9 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 3. **"Aa" pendek melekat sebelum perkataan** ("aa bagi", "aa dengan", "aa boleh") tak muncul dalam transkrip → semak spektrogram ASAL di setiap awal ayat.
 4. **Senarai operasi matematik**: satu panel dengan simbol (Tambah +, Tolak −, Darab ×, Bahagi ÷, Sama dengan =).
 5. **CTA tanpa muka**: gambar produk di bucu kanan atas (`photo_y≈130`, `CTA y≈1190`).
+
+## Pelajaran (Stand Beroda peti sejuk – `projects/stand_peti.py`)
+1. **Jenama kecil pada permukaan licin & gelap** (ELBA pada pintu peti sejuk): `tools/blur_logo_flat.py` – logo dicari dalam setiap frame, tangan yang lalu di depannya kekal tajam. Jalankan sekali, kemudian betulkan julat tersasar dengan `--span`. Semak semua petak `check.jpg`.
+2. **Berdiri, kepala dekat atas, produk besar dipegang di pinggang, dada kosong**: `HEAD_Y≈640`, `LABEL_Y≈730`, `CAPTION_Y≈1700`, `HOOK x=24, y=40` (tajuk pendek), `CTA y≈1270` tanpa `CTA_DARK` (produk kelabu hilang dalam gelap).
+3. **Muka turun semasa CTA** (kamera berundur): gambar produk di bucu kanan atas – `photo_y≈80, photo_right=30, photo_w=310, photo_h=235`. Semak frame awal, tengah dan akhir CTA.
+4. **Cover produk besar di pinggang**: teks di dada `y≈440–520`, `points=[]`, supaya seluruh produk nampak.

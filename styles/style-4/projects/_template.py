@@ -170,6 +170,9 @@ LABEL_Y = 46          # pil mono kiri atas
 # duduk di luar rumah, banyak langit atas kepala → HEAD_Y≈165, HOOK x=40 y≈60, CAPTION_Y≈1510 (atas seluar gelap), CTA y≈1250 photo_y≈400 (gambar di langit)
 # "apa jadi lepas guna" → PANEL tajuk = hasil ("Dia akan melekat."), item = langkah ikut urutan (jangan ulang hasil)
 # senarai perisa/warna → satu HEADLINES ✓ setiap item, TIADA kapsyen semasa senarai (ulang tajuk + kena produk)
+# berdiri, kepala dekat atas, produk besar di pinggang, dada kosong → HEAD_Y≈640, LABEL_Y≈730, CAPTION_Y≈1700, HOOK x=24 y=40, CTA y≈1270; cover y≈440–520 points=[] (stand_peti.py)
+# muka turun semasa CTA → photo_y≈80, photo_right=30, photo_w=310, photo_h=235 (bucu kanan atas)
+# jenama kecil pada permukaan licin gelap (pintu peti sejuk) → tools/blur_logo_flat.py dahulu
 PHOTO = dict(at=0.0, crop=(40, 830, 1000, 760))   # gambar produk (masa ASAL, crop dalam 1080×1920); sepasang tegak (kasut) → ≈900×1000
 # seluar panjang / produk tinggi → seluruh produk + ruang putih kiri kanan (pad 500:380), jangan potong di lutut
 # ada gambar listing owner → PHOTO = dict(file="styles/style-1/projects/<nama>_assets/<gambar>.jpg") (dari root repo)
