@@ -1,4 +1,5 @@
 # Mesin gunting rambut Kemei (Drive 14DS-_B4Pn30Usa2Gd27yieysQx70y9co)
+# Diluluskan owner; render akhir + cover dihantar
 # RAW = raw_b.mp4: styles/style-4/tools/prep_bright.sh raw.mp4 raw_b.mp4
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
