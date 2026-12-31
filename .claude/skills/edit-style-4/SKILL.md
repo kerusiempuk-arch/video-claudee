@@ -165,6 +165,10 @@ Then fill (all overlay times = CUT times):
 - Long trousers / tall product in the 500×380 photo card → show the WHOLE product with white padding left and right (ffmpeg `pad` to 500:380); cropped at the knee it looks like shorts.
 - Short "aa" glued to the next word ("aa warna", "aa tak macam"; Whisper hides it inside the word) → spectrogram of the ORIGINAL: "aa" is a flat vowel block, the word starts where the bands begin to move; end the `REMOVE` there and re-transcribe. A short burst right before k/t can be a syllable ("a-ku") → keep it.
 - Always render draft and final with `tools/render.sh`, never plain `render` (1 worker, 10+ min for 27 s). If the session branch lacks the tool it is behind `main` → merge `origin/main` before starting.
+- Empty ceiling/roof above the head (head from ~y 250 down, also in punch-ins) → `HEAD_Y≈150` (165 touches the hair in punch-ins), `HOOK x=40, y≈60` (top-left), `LABEL_Y 46`, captions stay at 1380. Example `projects/tali_ampaian3.py`.
+- Reason + result said in one go ("hanger berada dalam lubang, jadinya pakaian cepat kering") → ONE panel: title = the result ("Cepat **kering.**"), items = the reasons (Hanger dalam lubang / Tak merapat / Walaupun pakaian banyak). Start the panel on a caption boundary, otherwise a caption begun before it stays at 1380 on top of the product photo.
+- Captions over patterned/plaid cloth → every word white (`False`); green is hard to read there. Headlines may stay green.
+- "Haa" glued to "jadinya" → cut too early it leaves a "nah": on a spectrogram of the ORIGINAL compare with a clean "jadinya" elsewhere in the video (ja-di + nya = 2 blocks after the "haa" block) and end the `REMOVE` in the small gap right before the "j", then re-transcribe the cut clip.
 - A sentence repeated with a different ending ("Dia ada dua jenis. Dia lepe, dekatlah." / "…dia leper dan dia bunga.") → keep the complete take.
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf
