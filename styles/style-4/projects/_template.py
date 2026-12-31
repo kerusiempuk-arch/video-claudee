@@ -4,6 +4,7 @@
 # "beg kuning" di hujung tak jelas (angin / berpaling) → tools/replace_end.py (owner setuju dahulu), build guna raw_fix.mp4
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
+    # "aa" selepas nama produk / sebelum "Kalau…" → semak ASAL walaupun transkrip kosong; "ni" tergantung ~0.2 s → buang sekali
     # arahan kepada jurukamera di awal ("dekat… fokus") → buang, mula pada ayat produk pertama
     # bunyi angin luar rumah → jeda senyap tak dikesan auto: buang jeda secara manual di sini
     # bunyi barang berlaga antara ayat ("BUNYI PENDEK?", tiada perkataan dalam transkrip ASAL) → buang di sini
@@ -91,6 +92,9 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri di KANAN, produk besar di kiri → HOOK x=40 y≈470, HEAD_Y≈560 (bawah dagu)
 # kerusi besar dibuka di depan badan, dinding kiri atas kosong → teks atas kain (LABEL_Y≈1170, HEAD_Y≈1290, CAPTION_Y≈1510, SHADE + CTA_DARK), HOOK x=40 y=40
 # kain/tikar besar dibentang (dada–kaki tertutup), kepala dekat atas → teks atas kain: HOOK x=40 y≈900, LABEL_Y≈1170, HEAD_Y≈1290, CAPTION_Y≈1510, SHADE + CTA_DARK = True
+# jaring lutsinar besar dibentang (pinggang–kaki) → sama macam kain besar: semua teks atas jaring (jaring_tingkap.py)
+# produk jaring → PHOTO gambar gunting (crop/gunting.jpg), bukan tapak tangan (jaring tak nampak bila kecil)
+# "mere-PUT" (mereput) → "-put" selepas jeda ~0.2 s BUKAN "okey": jangan masukkan dalam REMOVE
 # baju dibentang depan dinding kuning (dada–lutut) → teks atas kain: HOOK x=40 y≈960, LABEL_Y≈1225, HEAD_Y≈1330, CAPTION_Y≈1530, cover y≈1290, SHADE + CTA_DARK = True (baju_microfiber.py)
 # dinding kosong di kanan kepala semasa CTA → photo_y≈330, CTA y≈1200 (gambar di dinding, muka + produk nampak)
 # "Apa lagi? Sementara stok masih ada…" → CTA mula pada "Apa lagi?", kicker "STOK MASIH ADA", button_at ~1 s kemudian (butang ≥ 2 s)
@@ -121,6 +125,7 @@ LABEL_Y = 46          # pil mono kiri atas
 # mencangkung di KIRI, ada ruang atas kepala, dinding putih → HOOK x=410 y=50, HEAD_Y≈165, SHADE = True, CAPTION_Y≈1500 (contoh: drain_double_bowl_valve.py)
 # kepala naik ke paras tajuk separuh ayat → tamatkan tajuk + pil label awal, kapsyen sahaja, sambung label bila kepala turun
 # butang CTA < 2 s + bunyi di hujung → senyapkan raw_m.mp4, SRC_END = hujung FAIL, TAIL = hujung fail − hujung suara
+# duduk di meja, produk dipegang di dada, depan meja kosong → HEAD_Y≈1620, LABEL_Y≈1530, CAPTION_Y≈1760, HOOK x=530 y=80, CTA y≈1385 photo_y≈330 (taichi_patch_meja.py)
 # produk besar atas meja, orang duduk di belakang → HEAD_Y≈790, HOOK x=40 y≈1405, CAPTION_Y≈1745 (ninjago_banglo.py)
 # baju krim + meja/lantai marmar cerah, produk berwarna → CAPTION_PILL, bukan SHADE (jalur gelap melintang produk)
 # produk disapu pada kereta (muka hanya awal/akhir) → HEAD_Y 165, CAPTION_Y 1480, SHADE = True, HOOK x=40 y≈770
@@ -165,6 +170,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # produk di pinggang sampai bawah frame + muka di atas → pil LABELS di dada (LABEL_Y≈1010), tiada kapsyen pada ayat pendek itu
 # close-up produk penuh frame, tiada muka → tajuk atas sahaja (HEAD_Y≈165), tiada kapsyen; tamat sebelum muka masuk
 # paip boleh bengkuk dipegang di dada/pinggang semasa CTA → CTA y≈1325, photo_y≈790
+# berdiri, stand/bingkai besar di pinggang, dada kosong → HEAD_Y≈850, CAPTION_Y≈1690 + CAPTION_PILL + CTA_DARK; stand diangkat ke dada → tiada tajuk, pil label + kapsyen (stand_laras.py)
+# dinding kosong atas kepala ~2 s pertama sahaja → HOOK x=40 y=60 end≈2.05, kegunaan pertama terus jadi tajuk ✓
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
 # duduk, produk di riba, ada ruang atas kepala → HEAD_Y≈165, CAPTION_Y≈1690 (bawah produk)
 # duduk di luar rumah, banyak langit atas kepala → HEAD_Y≈165, HOOK x=40 y≈60, CAPTION_Y≈1510 (atas seluar gelap), CTA y≈1250 photo_y≈400 (gambar di langit)
@@ -197,12 +204,14 @@ CTA = dict(at=0.0, y=1150, kicker="<KICKER>", name=[G(("Nama", False)), G(("Prod
 # produk dibuka di dada semasa CTA + ruang kosong di kanan kepala → photo_y≈330 (tepi kepala, tak tutup produk/muka)
 # CTA pilihan: photo_y=680, photo_right=40, photo_w=340, photo_h=255 (gambar produk paras dada kanan – jangan tutup muka)
 COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/kegunaan
+    # nama produk panjang (3 baris) → y≈1200 + points=[] (teks tak terkeluar di bawah)
     # produk di riba tertutup teks → y≈600 (blok teks naik ke paras dada, bawah dagu; lalai 1090)
     # produk di bawah frame → y≈610 + satu point pendek; produk di atas + meja kosong di bawah → y≈1230
     # close-up produk penuhi bawah frame → y≈240 (kiri atas) + points=[]
     # botol kecil di paras pinggang (y ~1310) → y≈740 (teks bawah dagu, botol nampak)
     # produk dipegang di pinggang → y≈1180 (teks turun, seluruh produk nampak)
     # produk nipis di pinggang → points=[] + y≈940–1010 (teks atas produk, produk nampak penuh)
+    # produk besar (stand/bingkai) → points=[]; produk di dada → y≈1455 (teks di bawahnya); produk di pinggang → y≈600 (teks di dada)
     # dict(at=, label="…", kicker="…", name=[G(("Nama", False)), G(("Produk", True))], points=[...]),
 ]
 # BLUR_SHIRT = dict(...)   # owner minta kabur tulisan baju → tools/blur_shirt.py (contoh: projects/set_tap.py)

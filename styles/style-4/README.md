@@ -355,3 +355,13 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 2. **Berdiri, kepala dekat atas, produk besar dipegang di pinggang, dada kosong**: `HEAD_Y≈640`, `LABEL_Y≈730`, `CAPTION_Y≈1700`, `HOOK x=24, y=40` (tajuk pendek), `CTA y≈1270` tanpa `CTA_DARK` (produk kelabu hilang dalam gelap).
 3. **Muka turun semasa CTA** (kamera berundur): gambar produk di bucu kanan atas – `photo_y≈80, photo_right=30, photo_w=310, photo_h=235`. Semak frame awal, tengah dan akhir CTA.
 4. **Cover produk besar di pinggang**: teks di dada `y≈440–520`, `points=[]`, supaya seluruh produk nampak.
+
+## Pelajaran (Jaring Tingkap – `projects/jaring_tingkap.py`)
+1. **Jaring lutsinar besar dibentang (pinggang–kaki)**: semua teks atas jaring macam tikar kemping – `HOOK x=40, y≈900`, `LABEL_Y≈1170`, `HEAD_Y≈1290`, `CAPTION_Y≈1510`, `SHADE = True`, `CTA_DARK = True`. Muka dan dada tak tertutup.
+2. **Gambar produk jaring**: guna gambar gunting (`assets/products/jaring_tingkap/crop/gunting.jpg`), bukan tapak tangan – dalam kad kecil jaringnya tak nampak.
+3. **"Mere-put"**: "-put" datang selepas jeda ~0.2 s dan nampak macam "okey" → jangan potong; uji transkrip klip dengan dan tanpa bunyi itu.
+
+## Pelajaran (Tai Chi Wellness Patch di meja – `projects/taichi_patch_meja.py`)
+1. **Duduk di meja, produk dipegang di dada, bahagian depan meja kosong**: semua teks atas meja – `HEAD_Y≈1620`, `LABEL_Y≈1530`, `CAPTION_Y≈1760`; kad hook di dinding kosong kanan atas `HOOK x=530, y=80`; CTA `y≈1385`, `photo_y≈330`. Bungkusan cerah di belakang tajuk → `TXT_SHADOW` lebih gelap.
+2. **Nama produk panjang (3 baris) pada cover**: `y≈1200` + `points=[]` supaya teks tak terkeluar di bawah.
+3. **"Aa" tersembunyi** selepas nama produk / sebelum "Kalau…": semak bunyi ASAL walaupun transkrip tak tunjuk. Kalau yang tinggal hanya "ni" tergantung (~0.2 s), buang sekali dan mula pada "Khas untuk…". Lepas potong, anjak semua masa teks dan semak semula hujung kumpulan kapsyen.
