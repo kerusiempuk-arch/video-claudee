@@ -22,6 +22,7 @@ REMOVE = [
     # Whisper boleh letak "okay" lewat (~0.6 s) → REMOVE memotong awal perkataan seterusnya ("an-ti"); cari letusan bunyi sebenar dengan RMS 0.04 s
     # "haa" rapat dengan "sapu" → cari mula bunyi "s" (3.5–7 kHz, 0.02 s) dalam ASAL, tamatkan REMOVE tepat sebelumnya
     # plat kereta hanya nampak semasa berjalan → buang bahagian itu, tak perlu kaburkan
+    # "okay, nah" antara setiap ayat → letusan "k" ~0.1 s + blok vokal ~0.2 s: buang dari senyap sebelum "okay" hingga lekuk selepas "nah" (jangan buang "ya-KIN")
     # (mula, tamat),  # "aa" / "okay" / ayat ulang (simpan ayat pembuka/lengkap)
 ]
 # MIN_SILENCE = 0.6  # potongan auto memotong suku kata ("ba-sah", "da-patkan") → naikkan + buang jeda manual dalam REMOVE
@@ -129,6 +130,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # produk putih + dinding/meja cerah → CAPTION_PILL = True + SHADE = True, CAPTION_Y≈1640
 # senarai warna terus sebelum CTA → satu PANEL "Pelbagai warna." (sehingga 5 item), tiada kapsyen
 # produk di pinggang semasa CTA → CTA y≈1250; cover y≈1330–1350
+# berdiri, kepala di atas, produk di pinggang, kemudian close-up tanpa muka → HOOK x=40 y≈1370 (bawah produk), CAPTION_Y≈1720, HEAD_Y≈165, HEADLINES + LABELS hanya masa TIADA muka (slipper_viral.py)
+# CTA: produk di pinggang + dinding kosong tepi kepala → photo_y≈300, CTA y≈1290, CTA_DARK = False
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
 # duduk, produk di riba, ada ruang atas kepala → HEAD_Y≈165, CAPTION_Y≈1690 (bawah produk)
 # duduk di luar rumah, banyak langit atas kepala → HEAD_Y≈165, HOOK x=40 y≈60, CAPTION_Y≈1510 (atas seluar gelap), CTA y≈1250 photo_y≈400 (gambar di langit)
