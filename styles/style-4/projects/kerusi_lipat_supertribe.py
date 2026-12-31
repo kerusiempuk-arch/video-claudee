@@ -1,9 +1,8 @@
 # Kerusi lipat serba guna – video 2, warna coklat (Drive 1WXw1dxQ-6c_cdjSEv8VXq9wRntasve12)
 # RAW: 1) tools/prep_bright.sh raw.mp4 raw_b0.mp4   (muka gelap depan dinding cerah)
 #      2) ffmpeg -i raw_b0.mp4 -c:v copy -af "volume=0:enable='gte(t,30.36)'" -c:a aac -b:a 192k raw_b.mp4   (bising selepas "beg kuning")
-#      3) projects/kerusi_lipat_supertribe_assets/blur_kotak.py raw_b.mp4 raw_k.mp4   (kotak oren jenama lain di latar)
-#      4) ffmpeg -i raw_k.mp4 -vf "eq=eval=frame:gamma='1+0.3*clip(min((t-4.3)/0.8,(9.6-t)/1.2),0,1)+0.32*clip(min((t-13.9)/0.6,(18.4-t)/1),0,1)+0.2*clip(min((t-20.6)/0.8,(25-t)/0.5),0,1)'" -c:v libx264 -crf 14 -g 15 -c:a copy raw_g.mp4
-#         (kamera menggelap sendiri di beberapa bahagian) → build + cover guna raw_g.mp4
+#      3) tools/blur_color.py raw_b.mp4 raw_k.mp4 --range 21.4,25.6 --range 30.4,99 --area 0,1000,420,1920   (kotak oren jenama lain di latar)
+#      4) tools/brighten_ramp.sh raw_k.mp4 raw_g.mp4 4.3,9.6,0.3 13.9,18.4,0.32 20.6,25,0.2   (kamera menggelap sendiri) → build + cover guna raw_g.mp4
 REMOVE = [
     (4.40, 4.68),    # "okay" sebelum "dia ada span"
     (9.98, 11.07),   # "aa" + jeda + "haa" sebelum "bawa"

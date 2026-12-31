@@ -1,5 +1,6 @@
 # <Nama produk> (Drive <id>)
 # jenama lain di latar (baldi cat, botol) → kaburkan dahulu: styles/style-4/tools/blur_label.py
+# kotak jenama berwarna terang + kamera laju → tools/blur_color.py (kabur ikut warna dalam --area)
 # "beg kuning" di hujung tak jelas (angin / berpaling) → tools/replace_end.py (owner setuju dahulu), build guna raw_fix.mp4
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
@@ -38,6 +39,7 @@ PAD = 0.12            # nafas di tepi jeda – 0.06 bunyi awal/hujung perkataan 
 MIN_SILENCE = 0.36
 TAIL = 1.0            # video pendek, butang CTA < 2 s → 1.5 + CTA mula sebaik ayat terakhir tamat
 PUNCH_Y = 0.25        # tiada muka (tangan + produk) → 0.5
+# kamera menggelap sendiri di tengah video → tools/brighten_ramp.sh (cerahkan julat itu sahaja)
 # muka gelap depan dinding cerah / video 60–120 fps / render lambat → tools/prep_bright.sh raw.mp4 raw_b.mp4 [--no-bright], RAW = raw_b.mp4, BRIGHTEN = None
 # TXT_SHADOW = "0 0 4px rgba(0,0,0,1), 0 0 14px rgba(0,0,0,.95), 0 2px 26px rgba(0,0,0,.85)"   # tajuk hijau atas baju krim
 # BRIGHTEN = dict(shadows=0.30, blacks=0.08)   # baju cerah (biru/putih) + tajuk di dada → cerahkan bahagian gelap sahaja, tajuk hijau kekal jelas
@@ -86,6 +88,7 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri, kepala dekat atas, produk dipegang di dada (~560-1070) → HEAD_Y≈1110 (perut), CAPTION_Y≈1450
 # berdiri di KIRI, langit kosong di kanan → HOOK x≈530 y≈80 (kanan atas, tajuk pendek)
 # berdiri di KANAN, produk besar di kiri → HOOK x=40 y≈470, HEAD_Y≈560 (bawah dagu)
+# kerusi besar dibuka di depan badan, dinding kiri atas kosong → teks atas kain (LABEL_Y≈1170, HEAD_Y≈1290, CAPTION_Y≈1510, SHADE + CTA_DARK), HOOK x=40 y=40
 # kain/tikar besar dibentang (dada–kaki tertutup), kepala dekat atas → teks atas kain: HOOK x=40 y≈900, LABEL_Y≈1170, HEAD_Y≈1290, CAPTION_Y≈1510, SHADE + CTA_DARK = True
 # baju dibentang depan dinding kuning (dada–lutut) → teks atas kain: HOOK x=40 y≈960, LABEL_Y≈1225, HEAD_Y≈1330, CAPTION_Y≈1530, cover y≈1290, SHADE + CTA_DARK = True (baju_microfiber.py)
 # dinding kosong di kanan kepala semasa CTA → photo_y≈330, CTA y≈1200 (gambar di dinding, muka + produk nampak)
