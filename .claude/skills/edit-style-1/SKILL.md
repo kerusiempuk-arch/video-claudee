@@ -95,6 +95,15 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **Another word/noise starts < 0.45 s after the last CTA word** → don't shorten the tail (it fades out "-ning"); mute the raw after the word first: `ffmpeg -i raw.mp4 -map 0:v:0 -map 0:a:0 -c:v copy -af "volume=0:enable='gte(t,T)'" -c:a aac -b:a 256k raw_mute.mp4` (T = end of the last word), use `raw_mute.mp4` as RAW for `build.py`, `SRC_END` = T + ~0.4, `TAIL = 0.45`.
 - **Cover, standing speaker holding the product at chest level** → `text_up=-480` (text below the product, over the belly).
 
+## Saved lessons: standing speaker, head at the top edge, light-blue shirt, transparent jar (`projects/balang.py`)
+- **Head close to the top edge of the frame for most of the video** → `PUNCH_Y = 0.05` (punch-in doesn't cut the face off; 0.25 does).
+- **Face too high during the hook + light shirt** → hook title on the chest right below the captions: `HOOK y=865`, `CAPTION_Y = 780`, `CARD_Y = 1420`. Dark doorway beside the speaker → keep the title at shirt-sleeve height (lower down, y=960, its first letter vanishes on the dark background).
+- **Light-blue/cyan shirt** → `CAPTION_ACCENT = (255, 212, 59, 255)`; the black CTA title is readable on the chest → `title_y=930, card_y=1460`.
+- **Click/knock right after "beg kuning"** (< 0.5 s after the last syllable, so `SRC_END` can't leave room for the 0.4 s fade) → silence it in the raw first and use the output as RAW: `ffmpeg -i raw.mp4 -map 0:v -map 0:a -c:v copy -af "volume=0:enable='gte(t,<end of kuning + 0.2>)'" -c:a aac -b:a 256k raw_fix.mp4`; then `SRC_END` = end of "kuning" + ~0.5 s, `TAIL = 0.45` as usual.
+- **Opening line names 3 sizes** ("balang kecil, sederhana, besar") → 3 hook options = the sizes ("Kecil / Sederhana / Besar"), kicker + title = product type + main feature ("balang kedap" / "udara"); CTA tag "3 saiz".
+- **Speaker moves from the right to the left of the frame between two stickers** → first sticker on the left (x 60), ending before he moves; the next ones on the right (x 660–740).
+- **Cover B, product held at belly height with free shirt above it** → `text_up=110` (text on the chest, above the product, below the chin).
+
 ## Environment notes
 - Network: `drive.google.com`, `drive.usercontent.google.com`, `huggingface.co`, `us.aws.cdn.hf.co`, `raw.githubusercontent.com` (RNNoise model) — cloud environment **"video-claudee"** has the Drive/HF hosts; its setup script installs hyperframes + whisper.cpp. **If the session runs in "Default"** (Drive download fails with `CONNECT tunnel failed, 403` / `drive.usercontent.google.com` refused): call `get_environment`, then `switch_environment` to "video-claudee" (`network_only`) and retry. HuggingFace `429 Too Many Requests` on the Whisper model → wait ~60 s and retry.
 - Whisper download: use `HF_HUB_DISABLE_XET=1` (the tool sets it). Pass numpy audio to faster-whisper (new PyAV breaks file paths).
