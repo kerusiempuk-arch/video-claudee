@@ -1,13 +1,20 @@
-# Kabur nama "ColourLite" (baldi cat di latar) untuk mop_putar.py – kotak kunci + optical flow. Guna: .venv-style1/bin/python -I <fail ini> raw30.mp4 raw_blur.mp4 semak.jpg
-import cv2,numpy as np,subprocess,sys
-RAW,OUT,CHK=sys.argv[1:4];W,H,F=1080,1920,30
-G=[ # kumpulan kotak kunci (masa ASAL: x,y,w,h) pada nama jenama
- {12.45:(990,-40,90,60),12.6:(980,-10,100,60),12.8:(980,20,100,80),13.0:(990,45,90,80),13.3:(990,95,90,70),13.6:(990,120,90,75)},
- {14.7:(990,130,90,75),15.0:(1000,195,80,75),15.2:(955,240,125,115),15.4:(915,370,190,100),15.5:(870,415,220,130),15.8:(735,915,200,95),16.2:(690,1042,158,80),16.6:(712,1138,150,70),17.0:(725,1238,150,70),17.1:(725,1258,150,70)},
- {18.03:(890,850,175,80),18.1:(895,820,175,72),18.3:(925,758,170,66),18.5:(930,735,150,80),18.7:(960,700,120,80)},
- {20.6:(1000,500,90,120),20.8:(990,590,100,80),21.2:(865,640,205,82),21.6:(820,668,215,72),22.0:(805,680,200,70),22.2:(792,755,190,70),22.4:(792,790,190,70)},
- {24.4:(905,1452,180,80),25.6:(905,1490,215,95),26.4:(915,1605,205,100),26.7:(930,1660,150,90)},
- {32.7:(1000,1580,110,110),33.2:(1000,1565,110,105),35.7:(990,1560,120,115),36.7:(980,1545,130,115),38.2:(1035,1535,60,80),38.5:(1035,1535,60,80)}]
+"""Style 4 – kaburkan nama JENAMA LAIN di latar bila kamera banyak bergerak / objek separuh terlindung atau di tepi frame.
+
+Kotak kunci (dari config projek) dijejak dengan optical flow ke depan + ke belakang, kemudian digabung – skala pun ikut.
+Beza dengan blur_label.py (satu templat setiap --scene, saiz tetap): sesuai bila zoom/pan laju dan tangan/produk lalu di depan label.
+
+Dalam config projek (masa ASAL, piksel 1080x1920; satu dict = satu babak berterusan, 2+ kunci):
+  BLUR_KEYS = [{15.4: (x, y, w, h), 15.8: (x, y, w, h)}, ...]     # kotak ketat pada nama jenama; boleh terkeluar tepi frame
+Guna (dari root repo; RAW mesti 30 fps → tools/prep_bright.sh raw.mp4 raw30.mp4 --no-bright):
+  .venv-style1/bin/python -I styles/style-4/tools/blur_keys.py <raw30.mp4> <projects/nama.py> <raw_blur.mp4> <semak.jpg>
+Kunci setiap 0.2–0.4 s semasa kamera laju, 1–2 s semasa tenang. LIHAT semak.jpg (10 frame/saat): nama masih nampak →
+tambah / besarkan kunci pada masa itu. Guna raw_blur.mp4 sebagai RAW untuk build + cover. Contoh: projects/mop_putar.py.
+"""
+import cv2,numpy as np,subprocess,sys,runpy
+RAW,PROJ,OUT,CHK=sys.argv[1:5];W,H,F=1080,1920,30
+G=runpy.run_path(PROJ)["BLUR_KEYS"]
+fps=subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=r_frame_rate","-of","csv=p=0",RAW],text=True).strip().strip(",")
+if fps!="30/1": sys.exit(f"RAW mesti 30 fps (sekarang {fps}) – jalankan tools/prep_bright.sh dahulu")
 def frames():
     p=subprocess.Popen(["ffmpeg","-v","error","-i",RAW,"-f","rawvideo","-pix_fmt","bgr24","-"],stdout=subprocess.PIPE)
     while len(b:=p.stdout.read(W*H*3))==W*H*3: yield np.frombuffer(b,np.uint8).reshape(H,W,3)

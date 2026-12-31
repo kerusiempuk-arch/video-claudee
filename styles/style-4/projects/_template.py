@@ -1,6 +1,7 @@
 # <Nama produk> (Drive <id>)
 # jenama lain di latar (baldi cat, botol) → kaburkan dahulu: styles/style-4/tools/blur_label.py
 # "beg kuning" di hujung tak jelas (angin / berpaling) → tools/replace_end.py (owner setuju dahulu), build guna raw_fix.mp4
+# kamera laju/zoom, label separuh terlindung → BLUR_KEYS = [{masa: (x, y, w, h), ...}] + tools/blur_keys.py (contoh: mop_putar.py)
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     # arahan kepada jurukamera di awal ("dekat… fokus") → buang, mula pada ayat produk pertama
@@ -129,6 +130,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # produk putih + dinding/meja cerah → CAPTION_PILL = True + SHADE = True, CAPTION_Y≈1640
 # senarai warna terus sebelum CTA → satu PANEL "Pelbagai warna." (sehingga 5 item), tiada kapsyen
 # produk di pinggang semasa CTA → CTA y≈1250; cover y≈1330–1350
+# mop/alat lantai, kebanyakan shot tiada muka → HEAD_Y≈165, HOOK x=40 y≈60, CAPTION_Y≈1720 + CAPTION_PILL, CTA y≈1230 photo_y≈100 (mop_putar.py)
+# kepala di bucu atas dalam mana-mana shot + tajuk di atas → JANGAN guna SHADE (muka gelap), guna TXT_SHADOW
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
 # duduk, produk di riba, ada ruang atas kepala → HEAD_Y≈165, CAPTION_Y≈1690 (bawah produk)
 # duduk di luar rumah, banyak langit atas kepala → HEAD_Y≈165, HOOK x=40 y≈60, CAPTION_Y≈1510 (atas seluar gelap), CTA y≈1250 photo_y≈400 (gambar di langit)

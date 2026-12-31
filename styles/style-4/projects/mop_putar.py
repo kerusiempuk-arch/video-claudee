@@ -1,5 +1,5 @@
 # Mop putar + baldi Joybos (Drive 1S8aD6M6k1kmrcZjJzsKFDAT3tWs1_muQ)
-# 1) styles/style-4/tools/prep_bright.sh raw.mp4 raw30.mp4 --no-bright   2) projects/mop_putar_blur.py raw30.mp4 raw_blur.mp4 semak.jpg → RAW = raw_blur.mp4 (build + cover)
+# 1) styles/style-4/tools/prep_bright.sh raw.mp4 raw30.mp4 --no-bright   2) tools/blur_keys.py raw30.mp4 <projek> raw_blur.mp4 semak.jpg → RAW = raw_blur.mp4 (build + cover)
 # ---------- potongan (build.py) – masa ikut video ASAL
 REMOVE = [
     (0.00, 0.42),    # "haa" sebelum "nak mop lantai"
@@ -79,3 +79,12 @@ COVERS = [  # at = masa video ASAL
     dict(at=12.0, y=1290, label="mop + baldi", kicker="Tekan saja", name=[G(("Mop", False)), G(("Berputar", True))],
          points=[G(("Baldi ada ", False), ("tangkai", True))]),
 ]
+
+# nama "ColourLite" pada baldi cat di latar → tools/blur_keys.py
+BLUR_KEYS=[
+ {12.45:(990,-40,90,60),12.6:(980,-10,100,60),12.8:(980,20,100,80),13.0:(990,45,90,80),13.3:(990,95,90,70),13.6:(990,120,90,75)},
+ {14.7:(990,130,90,75),15.0:(1000,195,80,75),15.2:(955,240,125,115),15.4:(915,370,190,100),15.5:(870,415,220,130),15.8:(735,915,200,95),16.2:(690,1042,158,80),16.6:(712,1138,150,70),17.0:(725,1238,150,70),17.1:(725,1258,150,70)},
+ {18.03:(890,850,175,80),18.1:(895,820,175,72),18.3:(925,758,170,66),18.5:(930,735,150,80),18.7:(960,700,120,80)},
+ {20.6:(1000,500,90,120),20.8:(990,590,100,80),21.2:(865,640,205,82),21.6:(820,668,215,72),22.0:(805,680,200,70),22.2:(792,755,190,70),22.4:(792,790,190,70)},
+ {24.4:(905,1452,180,80),25.6:(905,1490,215,95),26.4:(915,1605,205,100),26.7:(930,1660,150,90)},
+ {32.7:(1000,1580,110,110),33.2:(1000,1565,110,105),35.7:(990,1560,120,115),36.7:(980,1545,130,115),38.2:(1035,1535,60,80),38.5:(1035,1535,60,80)}]

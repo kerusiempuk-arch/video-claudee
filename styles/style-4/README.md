@@ -315,3 +315,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 ## Pelajaran (Tikar Kemping dua warna – `projects/tikar_kemping.py`)
 1. **Kain/tikar besar dibentang, kepala dekat atas frame**: semua teks diletak atas kain – `HOOK x=40, y≈900`, `LABEL_Y≈1170`, `HEAD_Y≈1290`, `CAPTION_Y≈1510`, dengan `SHADE = True` dan `CTA_DARK = True`. Semak snapshot.
 2. **Harga disebut sebelum "Berminat…"**: mulakan CTA pada ayat harga (kicker "HARGA BERBALOI"), butang muncul sebelum "Berminat…" supaya kelihatan ≥ 2 s.
+
+## Pelajaran (Mop + baldi berputar – `projects/mop_putar.py`)
+1. **Mop / alat lantai, kebanyakan shot lantai + baldi tanpa muka**: `HEAD_Y≈165`, `HOOK x=40, y≈60`, `CAPTION_Y≈1720` (bawah baldi) + `CAPTION_PILL = True`, `CTA_DARK = True`; tiada tajuk semasa muka di atas frame. CTA diambil dari jauh: `photo_y≈100` (kanan atas), `CTA y≈1230`. Cover B: frame baldi tinggi dalam skrin, teks di bawahnya `y≈1290`.
+2. **Kepala di bucu atas dalam mana-mana shot + tajuk di atas**: jangan guna `SHADE` (jalur gelap menutup muka) – guna `TXT_SHADOW` pekat.
+3. **Label jenama lain, kamera laju/zoom atau label separuh terlindung**: `tools/blur_keys.py` + `BLUR_KEYS` dalam config projek (kotak kunci dijejak optical flow dua arah). Semak juga frame SEBELUM kunci pertama.
