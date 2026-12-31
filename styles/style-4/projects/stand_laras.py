@@ -1,4 +1,4 @@
-# Stand laras (roda) mesin basuh / peti sejuk (Drive 1GIynXFoP_2XaavfPPw-ZzxJeEgHVR8ET)
+# Stand laras (roda) mesin basuh / peti sejuk (Drive 1GIynXFoP_2XaavfPPw-ZzxJeEgHVR8ET) — siap, final dihantar
 # Produk serupa pernah diedit (video lain): style-2 stand_peti.py & stand_roller.py, style-3 stand_peti.py
 # RAW = raw_m.mp4 (bunyi selepas "beg kuning" disenyapkan):
 #   ffmpeg -i raw.mp4 -c:v copy -af "volume=0:enable='gte(t,33.80)'" -c:a aac -b:a 192k raw_m.mp4
