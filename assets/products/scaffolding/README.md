@@ -7,6 +7,7 @@ Dalam IMAGES projek: `src="assets/products/scaffolding/p5.jpg"`. Pilih 2–3 yan
 - p4 – kegunaan (cat, cermin, stok, lampu); p4t – jubin cat dinding sahaja, segi empat
 - p5 – cara lipat/buka (6 langkah)
 - p6 – hero + versi berlipat
+- p6_produk – p6 tanpa teks/orang (produk + versi berlipat), untuk PHOTO Style 4
 - p7 – laras ketinggian, 4 aras
 - p8 – ringan, senang bawa & simpan
 - p9 – getah tepi, dawai keluli, pemegang nilon
