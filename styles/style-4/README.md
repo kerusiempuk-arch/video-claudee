@@ -316,6 +316,11 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Kain/tikar besar dibentang, kepala dekat atas frame**: semua teks diletak atas kain – `HOOK x=40, y≈900`, `LABEL_Y≈1170`, `HEAD_Y≈1290`, `CAPTION_Y≈1510`, dengan `SHADE = True` dan `CTA_DARK = True`. Semak snapshot.
 2. **Harga disebut sebelum "Berminat…"**: mulakan CTA pada ayat harga (kicker "HARGA BERBALOI"), butang muncul sebelum "Berminat…" supaya kelihatan ≥ 2 s.
 
+## Pelajaran (Paip Sinki Berkembar – `projects/paip_sinki_berkembar.py`)
+1. **Botol/bekas hijau berjenama di latar + kamera banyak bergerak**: `tools/blur_green.py raw.mp4 raw_b.mp4` (cari ikut warna, tanpa jejak; tangan dan penutup botol kekal tajam). Jangan guna kalau produk sendiri hijau. Semak pada saiz penuh, termasuk tub kecil di sebelah botol.
+2. **Demo sinki/paip (muka kiri atas, paip di tengah, close-up air)**: semua teks di bawah – `HEAD_Y≈1400`, `LABEL_Y≈1290`, `CAPTION_Y≈1580`, `SHADE = True`, `HOOK x=430, y=36`, CTA `y≈1200`, `photo_y≈330`.
+3. **Muka gelap depan jubin putih**: `tools/prep_bright.sh … --soft` (kecerahan penuh jadikan dinding pudar).
+
 ## Pelajaran (T-shirt microfiber – `projects/baju_microfiber.py`)
 1. **Baju dibentang depan dinding kuning cerah** (hijau lime tak nampak pada dinding): semua teks atas kain – `HOOK x=40, y≈960`, `LABEL_Y≈1225`, `HEAD_Y≈1330`, `CAPTION_Y≈1530`, cover `y≈1290`, dengan `SHADE = True` dan `CTA_DARK = True`.
 2. **Dinding kosong di kanan kepala semasa CTA**: `photo_y≈330`, `CTA y≈1200` – gambar produk di dinding, muka dan baju tak tertutup.
@@ -365,6 +370,12 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Duduk di meja, produk dipegang di dada, bahagian depan meja kosong**: semua teks atas meja – `HEAD_Y≈1620`, `LABEL_Y≈1530`, `CAPTION_Y≈1760`; kad hook di dinding kosong kanan atas `HOOK x=530, y=80`; CTA `y≈1385`, `photo_y≈330`. Bungkusan cerah di belakang tajuk → `TXT_SHADOW` lebih gelap.
 2. **Nama produk panjang (3 baris) pada cover**: `y≈1200` + `points=[]` supaya teks tak terkeluar di bawah.
 3. **"Aa" tersembunyi** selepas nama produk / sebelum "Kalau…": semak bunyi ASAL walaupun transkrip tak tunjuk. Kalau yang tinggal hanya "ni" tergantung (~0.2 s), buang sekali dan mula pada "Khas untuk…". Lepas potong, anjak semua masa teks dan semak semula hujung kumpulan kapsyen.
+
+## Pelajaran (Set Penyapu – `projects/penyapu_set.py`)
+1. **Alat bertangkai panjang, kamera banyak bergerak**: `HEAD_Y≈700` (dada), `CAPTION_Y≈1640` + `CAPTION_PILL = True`, `HOOK x=40, y≈14` tamat (~2.7 s) sebelum kepala naik ke kad, CTA `y≈1190` + `photo_y≈780` (70 menutup muka), cover `y≈730` dengan `points=[]`.
+2. **Gambar produk kelabu/gelap**: ambil frame produk atas lantai cerah, bukan depan almari gelap yang berselerak.
+3. **Produk dilipat di paras tajuk**: tiada tajuk, hanya pil label "boleh lipat" + kapsyen.
+4. **Kabur jenama semasa kamera laju** (`blur_label.py`): frame rujukan pegun, templat = objek sebelah label (tombol dapur, penutup baldi, hujung hos), `--fix` bila label masuk/keluar frame, dan semak semula selepas setiap potongan – label boleh muncul balik.
 
 ## Pelajaran (Mop + baldi berputar – `projects/mop_putar.py`)
 1. **Mop / alat lantai, kebanyakan shot lantai + baldi tanpa muka**: `HEAD_Y≈165`, `HOOK x=40, y≈60`, `CAPTION_Y≈1720` (bawah baldi) + `CAPTION_PILL = True`, `CTA_DARK = True`; tiada tajuk semasa muka di atas frame. CTA diambil dari jauh: `photo_y≈100` (kanan atas), `CTA y≈1230`. Cover B: frame baldi tinggi dalam skrin, teks di bawahnya `y≈1290`.

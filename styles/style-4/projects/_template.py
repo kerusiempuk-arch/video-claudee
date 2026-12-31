@@ -176,10 +176,17 @@ LABEL_Y = 46          # pil mono kiri atas
 # mop/alat lantai, kebanyakan shot tiada muka → HEAD_Y≈165, HOOK x=40 y≈60, CAPTION_Y≈1720 + CAPTION_PILL, CTA y≈1230 photo_y≈100 (mop_putar.py)
 # kepala di bucu atas dalam mana-mana shot + tajuk di atas → JANGAN guna SHADE (muka gelap), guna TXT_SHADOW
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
+# alat bertangkai panjang (penyapu/mop) + kamera banyak bergerak → HEAD_Y≈700, CAPTION_Y≈1640 + CAPTION_PILL, HOOK x=40 y≈14 (tamat ~2.7 s), CTA y≈1190 photo_y≈780, cover y≈730 points=[] (penyapu_set.py)
+# produk dilipat/dibuka di paras tajuk → tiada HEADLINES, pil label "boleh lipat" + kapsyen sahaja
+# PHOTO produk kelabu/gelap → frame atas lantai cerah, bukan depan almari gelap
+# blur_label.py + kamera laju → frame rujukan pegun, templat = objek sebelah label, semak semula selepas SETIAP potongan
 # duduk, produk di riba, ada ruang atas kepala → HEAD_Y≈165, CAPTION_Y≈1690 (bawah produk)
 # duduk di luar rumah, banyak langit atas kepala → HEAD_Y≈165, HOOK x=40 y≈60, CAPTION_Y≈1510 (atas seluar gelap), CTA y≈1250 photo_y≈400 (gambar di langit)
 # "apa jadi lepas guna" → PANEL tajuk = hasil ("Dia akan melekat."), item = langkah ikut urutan (jangan ulang hasil)
 # senarai perisa/warna → satu HEADLINES ✓ setiap item, TIADA kapsyen semasa senarai (ulang tajuk + kena produk)
+# demo sinki/paip: muka kiri atas, paip di tengah → HEAD_Y≈1400, LABEL_Y≈1290, CAPTION_Y≈1580, SHADE = True, HOOK x=430 y=36, CTA y≈1200 photo_y≈330 (paip_sinki_berkembar.py)
+# botol hijau berjenama di latar + kamera bergerak → tools/blur_green.py; muka gelap depan jubin putih → tools/prep_bright.sh --soft
+
 # berdiri, kepala dekat atas, produk besar di pinggang, dada kosong → HEAD_Y≈640, LABEL_Y≈730, CAPTION_Y≈1700, HOOK x=24 y=40, CTA y≈1270; cover y≈440–520 points=[] (stand_peti.py)
 # muka turun semasa CTA → photo_y≈80, photo_right=30, photo_w=310, photo_h=235 (bucu kanan atas)
 # jenama kecil pada permukaan licin gelap (pintu peti sejuk) → tools/blur_logo_flat.py dahulu
