@@ -315,3 +315,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 ## Pelajaran (Tikar Kemping dua warna – `projects/tikar_kemping.py`)
 1. **Kain/tikar besar dibentang, kepala dekat atas frame**: semua teks diletak atas kain – `HOOK x=40, y≈900`, `LABEL_Y≈1170`, `HEAD_Y≈1290`, `CAPTION_Y≈1510`, dengan `SHADE = True` dan `CTA_DARK = True`. Semak snapshot.
 2. **Harga disebut sebelum "Berminat…"**: mulakan CTA pada ayat harga (kicker "HARGA BERBALOI"), butang muncul sebelum "Berminat…" supaya kelihatan ≥ 2 s.
+
+## Pelajaran (T-shirt microfiber – `projects/baju_microfiber.py`)
+1. **Baju dibentang depan dinding kuning cerah** (hijau lime tak nampak pada dinding): semua teks atas kain – `HOOK x=40, y≈960`, `LABEL_Y≈1225`, `HEAD_Y≈1330`, `CAPTION_Y≈1530`, cover `y≈1290`, dengan `SHADE = True` dan `CTA_DARK = True`.
+2. **Dinding kosong di kanan kepala semasa CTA**: `photo_y≈330`, `CTA y≈1200` – gambar produk di dinding, muka dan baju tak tertutup.
+3. **"Apa lagi? Sementara stok masih ada, dapatkan di beg kuning"**: CTA mula pada "Apa lagi?" (kicker "STOK MASIH ADA"), butang ~1 s kemudian supaya kelihatan ≥ 2 s.
