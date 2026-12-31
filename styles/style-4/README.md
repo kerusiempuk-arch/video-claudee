@@ -342,3 +342,10 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 1. **Kerusi besar dibuka di depan badan**, kepala di kanan atas, dinding kiri atas kosong: kad hook di dinding `HOOK x=40, y=40`; label, tajuk dan kapsyen atas kain kerusi (`LABEL_Y≈1170`, `HEAD_Y≈1290`, `CAPTION_Y≈1510`) dengan `SHADE` + `CTA_DARK = True`. Close-up kaki → pil label + kapsyen sahaja.
 2. **Kamera menggelap sendiri di tengah video**: `tools/brighten_ramp.sh` – cari julat gelap (YAVG setiap 0.25 s), kemudian cerahkan julat itu sahaja dengan peralihan lembut.
 3. **Kotak berjenama berwarna terang di latar + kamera laju**: `tools/blur_color.py` – kabur ikut warna dalam `--area`, tanpa jejakan. Produk dan tangan mesti di luar kawasan itu atau berlainan warna.
+
+## Pelajaran (Puzzle Matematik – `projects/puzzle_matematik.py`)
+1. **Tangan + produk sahaja, produk di atas/tengah frame**: semua teks di bawah produk (`HEAD_Y≈1400`, `LABEL_Y≈1310`, `CAPTION_Y≈1580`, `HOOK x=40, y≈1230`, `SHADE` + `CTA_DARK = True`), cover `y≈1170`.
+2. **Footage gelap + kebiruan**: cerahkan dan betulkan warna dalam salinan `raw_b.mp4` sebelum build (arahan di atas config projek), `BRIGHTEN = None`.
+3. **"Aa" pendek melekat sebelum perkataan** ("aa bagi", "aa dengan", "aa boleh") tak muncul dalam transkrip → semak spektrogram ASAL di setiap awal ayat.
+4. **Senarai operasi matematik**: satu panel dengan simbol (Tambah +, Tolak −, Darab ×, Bahagi ÷, Sama dengan =).
+5. **CTA tanpa muka**: gambar produk di bucu kanan atas (`photo_y≈130`, `CTA y≈1190`).

@@ -29,6 +29,7 @@ REMOVE = [
     # "haa" rapat dengan "jadinya" → tinggal bunyi "nah" kalau potong awal: tamatkan REMOVE di celah kecil sebelum "j" (banding "jadinya" lain dalam spektrogram)
     # plat kereta hanya nampak semasa berjalan → buang bahagian itu, tak perlu kaburkan
     # "okay, nah" antara setiap ayat → letusan "k" ~0.1 s + blok vokal ~0.2 s: buang dari senyap sebelum "okay" hingga lekuk selepas "nah" (jangan buang "ya-KIN")
+    # "aa" pendek sebelum perkataan ("aa bagi", "aa boleh") tak muncul dalam transkrip → semak spektrogram ASAL di SETIAP awal ayat
     # (mula, tamat),  # "aa" / "okay" / ayat ulang (simpan ayat pembuka/lengkap)
 ]
 # MIN_SILENCE = 0.6  # potongan auto memotong suku kata ("ba-sah", "da-patkan") → naikkan + buang jeda manual dalam REMOVE
@@ -137,6 +138,9 @@ LABEL_Y = 46          # pil mono kiri atas
 # "Berminat…" dekat hujung video → CTA mula pada pujian terakhir, button_at sebelum "Berminat…" (butang ≥ 2 s)
 # baju biru kehijauan cerah, kepala di atas, pek di pinggang → HEAD_Y≈720 (tajuk putih, ✓ sahaja hijau), LABEL_Y≈800, HOOK x=40 y≈745, CAPTION_Y≈1700, CAPTION_PILL + CTA_DARK (koyok_halia.py)
 # tempat tampal disebut berturut-turut → satu PANEL "bila lenguh": "Cuba tampal." (Kat bahu / Lenguh betis / Sakit tapak kaki / Sebelum tidur)
+# tangan + produk sahaja, produk di atas/tengah frame → HEAD_Y≈1400, LABEL_Y≈1310, CAPTION_Y≈1580, HOOK x=40 y≈1230, SHADE + CTA_DARK = True, CTA y≈1190 photo_y≈130, cover y≈1170 (puzzle_matematik.py)
+# footage gelap + kebiruan → raw_b.mp4 (curves + colorbalance, arahan: puzzle_matematik.py), BRIGHTEN = None
+# senarai operasi matematik → satu PANEL dengan simbol ("Tambah  +", "Tolak  −", …)
 # CAPTION_PILL = True   # produk cerah/pucat (kapsyen susah dibaca) → kapsyen dalam pil gelap
 # stiker putih + batu/simen cerah → CAPTION_PILL = True + CTA_DARK = True
 # stiker masih dalam kertas putih → PHOTO = gambar listing yang dah dipasang (assets/products/…), potong logo penjual lain
