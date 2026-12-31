@@ -169,6 +169,12 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **Squatting speaker, face on the right (chin down to y ~890 at the CTA), product across the bottom** → `CAPTION_Y = 940`, `HOOK y=60`, `CARD_Y = 1450`, CTA `title_y=200, card_y=1460`, stickers on the left (x 50/80, y 260/340/420). Maroon shirt + grey product → yellow `CAPTION_ACCENT`; kitchen → `SFX_WHOOSH = "drop"`.
 - **Cover in that position** → A = frame from the closing CTA line (eyes at the camera, whole product low in the frame) with `text_up=0` (110 covers the mouth); B = close-up of the detail in the upper/middle frame → `text_up=-540`.
 
+## Saved lessons: scaffolding indoors, face low in the hook then high, big product (`projects/scaffolding_v2.py`)
+- **Face low during the hook (chin ~y 940), later rising to the top edge of the frame** → `CAPTION_Y = 980`, `PUNCH_Y = 0.15`, `HOOK y=100`, `CARD_Y = 1450`. Maroon shirt + grey wall → yellow `CAPTION_ACCENT`. The speaker changes side: check every sticker's still, put it on the free side (right x 580–700, left x 50/80 when the face is on the right).
+- **CTA over a grey wall, face reaching the top at the end** (`title_y=230` hits the face) → white title between captions and card: `title_y=1250, title_color=(255, 255, 255), card_y=1480`.
+- **Opening line "tengok aku angkat satu tangan saja"** (showing how easily the product lifts) → kicker "angkat satu", title "tangan", 2 options = product name + "Satu tangan saja"; `HOOK end` right after "saja". Don't write "ringan" unless it is said.
+- **Cover, big/tall product**: speaker beside it looking at the camera → `text_up=-420` (text below the top beam); product close-up without a face → `text_up=-60` (text near the middle, below the beam).
+
 ## Environment notes
 - Network: `drive.google.com`, `drive.usercontent.google.com`, `huggingface.co`, `us.aws.cdn.hf.co`, `raw.githubusercontent.com` (RNNoise model) — cloud environment **"video-claudee"** has the Drive/HF hosts; its setup script installs hyperframes + whisper.cpp. **If the session runs in "Default"** (Drive download fails with `CONNECT tunnel failed, 403` / `drive.usercontent.google.com` refused): call `get_environment`, then `switch_environment` to "video-claudee" (`network_only`) and retry. HuggingFace `429 Too Many Requests` on the Whisper model → wait ~60 s and retry.
 - Whisper download: use `HF_HUB_DISABLE_XET=1` (the tool sets it). Pass numpy audio to faster-whisper (new PyAV breaks file paths).
