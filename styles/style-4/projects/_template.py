@@ -21,6 +21,7 @@ REMOVE = [
     # "okay" rapat dengan perkataan seterusnya ("okay, harga") → semak klip pendek + RMS 0.02 s dulu
     # Whisper boleh letak "okay" lewat (~0.6 s) → REMOVE memotong awal perkataan seterusnya ("an-ti"); cari letusan bunyi sebenar dengan RMS 0.04 s
     # "haa" rapat dengan "sapu" → cari mula bunyi "s" (3.5–7 kHz, 0.02 s) dalam ASAL, tamatkan REMOVE tepat sebelumnya
+    # "haa" rapat dengan "jadinya" → tinggal bunyi "nah" kalau potong awal: tamatkan REMOVE di celah kecil sebelum "j" (banding "jadinya" lain dalam spektrogram)
     # plat kereta hanya nampak semasa berjalan → buang bahagian itu, tak perlu kaburkan
     # (mula, tamat),  # "aa" / "okay" / ayat ulang (simpan ayat pembuka/lengkap)
 ]
@@ -43,6 +44,7 @@ PUNCH_Y = 0.25        # tiada muka (tangan + produk) → 0.5
 END = 0.0
 HEAD_Y = 105          # tajuk atas (di atas kepala; naikkan/turunkan ikut snapshot)
 LABEL_Y = 46          # pil mono kiri atas
+# bumbung/siling kosong atas kepala → HEAD_Y≈150, HOOK x=40 y≈60, kapsyen kekal 1380 (tali_ampaian3.py)
 # kepala di atas frame + tajuk di dada (HEAD_Y≈640) → LABEL_Y≈730 (pil di bawah tajuk, tak kena rambut/muka)
 # ada ruang atas kepala (tajuk bertindih pil label pada 80/105) → HEAD_Y≈165
 # mencangkung, ada sedikit ruang atas kepala + kepala di kanan → HEAD_Y≈80, LABEL_Y≈160 (pil DI BAWAH tajuk, kiri), HOOK x=20 y≈110, CAPTION_Y≈1640
@@ -70,6 +72,7 @@ LABEL_Y = 46          # pil mono kiri atas
 # produk dipegang di tengah semasa CTA → CTA y≈1230, photo_y≈560
 # berdiri di luar rumah (seluruh badan), produk di paras perut → HEAD_Y≈520, HOOK x=40 y≈1010
 # kepala rendah dalam satu shot (tajuk kena dagu) → mula tajuk + label pada potongan shot berikutnya
+# kapsyen atas kain bercorak → semua perkataan putih (False)
 # kapsyen atas rumput/ranting → kata kunci putih (False), bukan hijau
 # mencangkung, kepala di bucu atas (shot lebar + punch-in) → HEAD_Y≈800 (hook kanan atas OK kalau tak tutup muka)
 # duduk atas produk, kepala di atas frame → HEAD_Y≈640, HOOK x=40 y≈880 (y 1150 kena kapsyen 1380)
@@ -79,6 +82,9 @@ LABEL_Y = 46          # pil mono kiri atas
 # berdiri di KIRI, langit kosong di kanan → HOOK x≈530 y≈80 (kanan atas, tajuk pendek)
 # berdiri di KANAN, produk besar di kiri → HOOK x=40 y≈470, HEAD_Y≈560 (bawah dagu)
 # kain/tikar besar dibentang (dada–kaki tertutup), kepala dekat atas → teks atas kain: HOOK x=40 y≈900, LABEL_Y≈1170, HEAD_Y≈1290, CAPTION_Y≈1510, SHADE + CTA_DARK = True
+# baju dibentang depan dinding kuning (dada–lutut) → teks atas kain: HOOK x=40 y≈960, LABEL_Y≈1225, HEAD_Y≈1330, CAPTION_Y≈1530, cover y≈1290, SHADE + CTA_DARK = True (baju_microfiber.py)
+# dinding kosong di kanan kepala semasa CTA → photo_y≈330, CTA y≈1200 (gambar di dinding, muka + produk nampak)
+# "Apa lagi? Sementara stok masih ada…" → CTA mula pada "Apa lagi?", kicker "STOK MASIH ADA", button_at ~1 s kemudian (butang ≥ 2 s)
 # "harga … berbaloi" sebelum "Berminat…" → CTA mula pada ayat harga, kicker "HARGA BERBALOI", button_at sebelum "Berminat…" (butang ≥ 2 s)
 # babak akhir diambil dari jauh → CTA photo_y≈1130 (paras pinggang, tak kena dagu)
 # berdiri, kepala dekat atas, pek kecil dihulur ke kanan (dada/pinggang) → HEAD_Y≈1445, LABEL_Y≈1335, CAPTION_Y≈1610, HOOK x=40 y≈1190; CTA y≈1200, photo_y≈520
@@ -150,6 +156,7 @@ HEADLINES = [  # (mula, tamat, [("teks", hijau?)]) – satu baris, ≤ ~16 huruf
 ]
 PANELS = [  # panel navy skrin penuh + senarai 01/02/03 + gambar produk + PiP
     # beberapa pujian pendek berturut-turut → satu panel: tajuk = pujian pertama ("Sangat harum."), 3 item dari ayat lain (jangan ulang tajuk)
+    # sebab + hasil ("dalam lubang, jadinya cepat kering") → tajuk = hasil, 3 item = sebab; mula panel di sempadan kapsyen
     # dict(start=, end=, label="spesifikasi", title=("Panas", "5 jam"), items=[(masa, "01", "teks"), ...]),
 ]
 # SFX_QUIET = [(mula, tamat)]   # ayat penting (cth. "sangat sesuai") → tiada whoosh/pop menutup suara
