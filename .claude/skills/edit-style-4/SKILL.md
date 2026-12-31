@@ -162,6 +162,9 @@ Then fill (all overlay times = CUT times):
 - Long trousers / tall product in the 500×380 photo card → show the WHOLE product with white padding left and right (ffmpeg `pad` to 500:380); cropped at the knee it looks like shorts.
 - Short "aa" glued to the next word ("aa warna", "aa tak macam"; Whisper hides it inside the word) → spectrogram of the ORIGINAL: "aa" is a flat vowel block, the word starts where the bands begin to move; end the `REMOVE` there and re-transcribe. A short burst right before k/t can be a syllable ("a-ku") → keep it.
 - Always render draft and final with `tools/render.sh`, never plain `render` (1 worker, 10+ min for 27 s). If the session branch lacks the tool it is behind `main` → merge `origin/main` before starting.
+- Sitting on the floor, head top-left, long product lying on the floor (y ~1230–1800), dark trousers → `HEAD_Y≈720` (chest), `CAPTION_Y≈1080` (over the trousers, above the product), `HOOK x=560, y≈60` (top-right wall, short title), label pills only in close-ups without a face, CTA `y≈1230` + `photo_y≈330` (right of the head). Example `projects/stand_roller.py`.
+- Bright tiled floor or hands behind the captions → `CAPTION_PILL = True` + `CTA_DARK = True` from the first draft.
+- Side remark that adds nothing ("Kalau tak nak,") → remove it when the sentences before and after still connect ("…rumah aku. Kita nak guna untuk letak mesin basuh pun boleh").
 - A sentence repeated with a different ending ("Dia ada dua jenis. Dia lepe, dekatlah." / "…dia leper dan dia bunga.") → keep the complete take.
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf

@@ -315,3 +315,8 @@ Rujukan: video Steam Knee Warmer (Drive `1TBZwfiknzWRRfQmFnm40-vJ-w6VbTzDS`). Co
 ## Pelajaran (Tikar Kemping dua warna – `projects/tikar_kemping.py`)
 1. **Kain/tikar besar dibentang, kepala dekat atas frame**: semua teks diletak atas kain – `HOOK x=40, y≈900`, `LABEL_Y≈1170`, `HEAD_Y≈1290`, `CAPTION_Y≈1510`, dengan `SHADE = True` dan `CTA_DARK = True`. Semak snapshot.
 2. **Harga disebut sebelum "Berminat…"**: mulakan CTA pada ayat harga (kicker "HARGA BERBALOI"), butang muncul sebelum "Berminat…" supaya kelihatan ≥ 2 s.
+
+## Pelajaran (Stand Roller – `projects/stand_roller.py`)
+1. **Duduk di lantai, kepala di kiri atas, produk panjang atas lantai** (~1230–1800): tajuk di dada `HEAD_Y≈720`, kapsyen atas seluar gelap `CAPTION_Y≈1080`, kad hook kanan atas `HOOK x=560, y≈60` (tajuk pendek), pil label hanya semasa close-up tanpa muka, CTA `y≈1230` + `photo_y≈330` (kanan kepala).
+2. **Lantai cerah atau tangan di belakang kapsyen**: `CAPTION_PILL = True` + `CTA_DARK = True` dari draf pertama.
+3. **Ayat sampingan ("Kalau tak nak,")**: buang kalau ayat sebelum dan selepasnya masih bersambung.

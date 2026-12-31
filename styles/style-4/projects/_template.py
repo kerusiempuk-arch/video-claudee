@@ -6,6 +6,7 @@ REMOVE = [
     # arahan kepada jurukamera di awal ("dekat… fokus") → buang, mula pada ayat produk pertama
     # bunyi angin luar rumah → jeda senyap tak dikesan auto: buang jeda secara manual di sini
     # bunyi barang berlaga antara ayat ("BUNYI PENDEK?", tiada perkataan dalam transkrip ASAL) → buang di sini
+    # ayat sampingan ("Kalau tak nak,") → buang kalau ayat sebelum & selepas masih bersambung
     # CTA diulang beberapa kali → simpan ambilan TERAKHIR yang terus ke "dapatkan di beg kuning"
     # hujung perkataan sebelum potongan terpotong ("ban…") → semak RMS, mula REMOVE selepas hujung sebenar perkataan
     # "aa" bersambung terus dengan "letak" → tamatkan REMOVE di tengah bunyi (mula "l" dalam spektrogram) supaya "le-" tak hilang
@@ -111,6 +112,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # produk disapu pada kereta (muka hanya awal/akhir) → HEAD_Y 165, CAPTION_Y 1480, SHADE = True, HOOK x=40 y≈770
 # duduk, kepala dekat atas, produk dikipas di dada, seluar gelap → HEAD_Y≈1465, LABEL_Y≈1375 (pil atas tajuk), CAPTION_Y≈1650, HOOK x=40 y≈1290, cover y≈1290 (pelekat_lipas_semut.py)
 # langkah penggunaan disebut berturut-turut → satu PANEL "cara guna": tajuk = langkah utama, 01/02/03 = langkah + hasil
+# duduk di lantai, produk panjang atas lantai (~1230–1800), seluar gelap → HEAD_Y≈720, CAPTION_Y≈1080, HOOK x=560 y≈60, CTA y≈1230 photo_y≈330, LABELS close-up sahaja (stand_roller.py)
+# lantai cerah / tangan di belakang kapsyen → CAPTION_PILL = True + CTA_DARK = True dari draf pertama
 # CAPTION_PILL = True   # produk cerah/pucat (kapsyen susah dibaca) → kapsyen dalam pil gelap
 # stiker putih + batu/simen cerah → CAPTION_PILL = True + CTA_DARK = True
 # stiker masih dalam kertas putih → PHOTO = gambar listing yang dah dipasang (assets/products/…), potong logo penjual lain
