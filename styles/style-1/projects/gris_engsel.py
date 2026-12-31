@@ -77,8 +77,8 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
 COVERS = [  # at = masa video ASAL
-    dict(at=41.3, name="Minyak Gris", points=["Pintu lancar", "Cegah karat", "Senang guna"], text_up=-380),
-    dict(at=24.0, name="Minyak Gris", points=["Engsel pintu", "Tak berbunyi", "Cegah karat"], text_up=300),
+    dict(at=1.0, name="Minyak Gris", points=["Pintu lancar", "Cegah karat", "Senang guna"], text_up=60),
+    dict(at=7.6, name="Minyak Gris", points=["Engsel pintu", "Tak berbunyi", "Cegah karat"], text_up=480),
 ]
 CTA = dict(title="lancar", title_at=28.26, title_y=1290, title_color=(255, 255, 255), card_at=29.10, card_y=1460,
            card_label="Minyak Gris", name="Minyak Gris", tags="lancar · cegah karat",
