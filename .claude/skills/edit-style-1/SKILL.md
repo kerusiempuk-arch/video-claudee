@@ -111,6 +111,12 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **Hand rubbing on metal right after a word** (Whisper stretches the word, `[PANJANG]`) → find the end of the last syllable on a spectrogram (`showspectrumpic`), then `REMOVE` from just after it to just before the next word's burst.
 - **Cover B, close-up of the product in the hand (upper/middle of the frame)** → pick a frame with the whole product visible and `text_up=-540` (text below the product).
 
+## Saved lessons: seated outdoors, face low, packets in both hands (`projects/pewangi_poket_v3.py`)
+- **Seated speaker, face low in the frame (chin down to y ~1010) with products held on both sides (y 560–1220)** → `CAPTION_Y = 1280` (captions below the products), `CARD_Y = 1450`, CTA `title_y=235, card_y=1460` (sky above the head). Head rises near the title at the end of the hook → `HOOK y=60`.
+- **Product photos in that position** → bottom-right over the trousers, below the captions, only after the hook card is gone: square photo x 620, y 1410, width 370; landscape x 540, y 1430, width 440.
+- **Bright sky, face slightly dark (YAVG ~120, auto does nothing)** → light touch only: `BRIGHTEN = {"exposure": 0.1, "shadows": 0.3, "blacks": 0.05}`.
+- **Cover, seated speaker with the packets in both hands** → `text_up=-240` when they are held at chest level, `text_up=-560` when held at belly level.
+
 ## Environment notes
 - Network: `drive.google.com`, `drive.usercontent.google.com`, `huggingface.co`, `us.aws.cdn.hf.co`, `raw.githubusercontent.com` (RNNoise model) — cloud environment **"video-claudee"** has the Drive/HF hosts; its setup script installs hyperframes + whisper.cpp. **If the session runs in "Default"** (Drive download fails with `CONNECT tunnel failed, 403` / `drive.usercontent.google.com` refused): call `get_environment`, then `switch_environment` to "video-claudee" (`network_only`) and retry. HuggingFace `429 Too Many Requests` on the Whisper model → wait ~60 s and retry.
 - Whisper download: use `HF_HUB_DISABLE_XET=1` (the tool sets it). Pass numpy audio to faster-whisper (new PyAV breaks file paths).
