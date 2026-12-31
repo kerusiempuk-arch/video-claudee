@@ -218,3 +218,9 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - **Tajuk CTA atas produk/seluar gelap** → putih, antara tangan dan kad: `title_y=1270, title_color=(255, 255, 255), card_y=1460`. Tajuk hook atas seluar gelap → `title_color` putih juga.
 - **Ayat pembuka senaraikan tempat letak produk** → 3 pilihan hook = 3 tempat itu ("Bawah dapur / Belakang almari / Bawah katil"), kicker + tajuk = nama produk.
 - **Cover orang mencangkung pegang produk di dada/perut** → `text_up=-560` (teks di bawah produk).
+
+## Produk panjang dipegang di dada, muka tinggi (`projects/wiper_nakamichi.py`)
+- Tajuk hook di bawah produk: `HOOK y=1180`, `CARD_Y = 1460`, `CAPTION_Y = 800` (y=100 menutup mata).
+- **Ayat pembuka "kita tengok dalam sebelum aku tukar"** → 2 pilihan hook = langkah itu ("Tengok dalam / Tukar wiper"), kicker = jenis produk, tajuk = jenama.
+- **CTA, produk panjang di kiri dan kanan badan** → tajuk di dada antara dua produk: `title_y=930, card_y=1460`; `title_at` selepas produk diangkat ke tepi, kad ~0.5 s kemudian.
+- **Cover** → `text_up=-600` (teks bawah produk); close-up logo di separuh bawah gambar → `text_up=520` (teks atas produk).

@@ -76,6 +76,19 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **Opening line lists places to put the product** ("letak bawah dapur, ke belakang almari, ke bawah katil") → 3 hook options = 3 of those places ("Bawah dapur / Belakang almari / Bawah katil"), kicker + title = product name ("pelekat" / "tikus"), `HOOK end` at the end of the list; the summary said after it ("laluan tikus") → a "… ✓" sticker before section 1.
 - **Cover, squatting speaker holding the product at chest/belly** → `text_up=-560` (text below the product, over the legs).
 
+## Saved lessons: tool demo with silent action (`projects/sabit.py`)
+- **Demo video (chopping, pruning, hammering) where the action happens in silence** → the automatic pause cut deletes the action. Set `SILENCE_DB = -200` (switches the automatic cut off) and list every cut by hand in `REMOVE` (fillers, pauses), keeping ~0.6–0.8 s around each swing; add `EXTRA_SFX = [(t, "whoosh", 0.5), …]` just before each hit (cut times). Read the hit times off a spectrogram + frames every 0.25 s. "Sekali potong saja" said once per cut = demo, not a repeat → keep, with a "sekali potong ✓" sticker each time.
+- **Footage ends right after "kuning"** (< ~0.4 s left, so build.py's 0.4 s fade would eat "-ning") → pad the raw first: `ffmpeg -i raw.mp4 -vf tpad=stop_mode=clone:stop_duration=0.5 -af apad=pad_dur=0.5 -c:v libx264 -crf 14 -c:a aac -b:a 256k raw_pad.mp4`, use it as RAW, `SRC_END` = end of "kuning" + ~0.5 s, `TAIL = 0`. The padding is digital silence, so it also needs `SILENCE_DB = -200` (with -90 it is cut again) or `TAIL = 0.45`.
+- **Standing speaker far away, face high, dark trousers during the hook** → `HOOK y=1200, title_color=(255, 255, 255)`, `CARD_Y = 1450`, and a **short kicker** (≤ ~10 letters, "cuba guna") so it stays on the trousers; a long one is unreadable over grass.
+- **CTA title half over a dark background, half over a light shirt** → white: `title_y=840, title_color=(255, 255, 255), card_y=1460`.
+- **Cover, long product held diagonally across the belly** (−560 touches the handle) → `text_up=-640`.
+
+## Saved lessons: long thin product held at the chest, face high (`projects/wiper_nakamichi.py`)
+- **Face high in the frame during the hook and the product held at chest level** (title at `y=100` covers the eyes) → title below the product: `HOOK y=1180`, `CARD_Y = 1460`, `CAPTION_Y = 800`.
+- **Opening line "kita tengok dalam sebelum aku tukar"** → 2 hook options = those steps ("Tengok dalam / Tukar wiper"), kicker = product type, title = brand.
+- **Long products held upright on the left and right of the body at the CTA** → title on the shirt between them: `title_y=930, card_y=1460`; `title_at` only once the product has moved to the side (on the product name, not on "berminat"), card ~0.5 s later.
+- **Cover, long product held on both sides** → `text_up=-600` (text below the product); **logo close-up in the lower half** → `text_up=520` (text above the product).
+
 ## Environment notes
 - Network: `drive.google.com`, `drive.usercontent.google.com`, `huggingface.co`, `us.aws.cdn.hf.co`, `raw.githubusercontent.com` (RNNoise model) — cloud environment **"video-claudee"** has the Drive/HF hosts; its setup script installs hyperframes + whisper.cpp. **If the session runs in "Default"** (Drive download fails with `CONNECT tunnel failed, 403` / `drive.usercontent.google.com` refused): call `get_environment`, then `switch_environment` to "video-claudee" (`network_only`) and retry. HuggingFace `429 Too Many Requests` on the Whisper model → wait ~60 s and retry.
 - Whisper download: use `HF_HUB_DISABLE_XET=1` (the tool sets it). Pass numpy audio to faster-whisper (new PyAV breaks file paths).
