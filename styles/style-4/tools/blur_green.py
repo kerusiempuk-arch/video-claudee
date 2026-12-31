@@ -18,11 +18,12 @@ while len(b:=p.stdout.read(W*H*3))==W*H*3:
     g=cv2.inRange(h,(40,165,30),(85,255,255)); g[330:]=0; g=cv2.morphologyEx(g,cv2.MORPH_OPEN,E(3))
     n,l,st,ce=cv2.connectedComponentsWithStats(g); m=np.zeros_like(g)
     for k in range(1,n):
-        # penutup botol (hijau, tiada tulisan) = komponen kecil di atas komponen yang jauh lebih besar -> biar
-        cap=any(st[j,4]>2.5*st[k,4] and 15<ce[j][1]-ce[k][1]<90 and abs(ce[j][0]-ce[k][0])<30 for j in range(1,n))
-        if st[k,4]>45 and not cap:
-            m[l==k]=255; x,y,w,h_=st[k,:4]
-            if h_<1.3*w and w<60: m[y:min(330,y+int(h_*1.9)),x:x+w]=255   # tub pendek: label selalunya di BAWAH bahagian hijau
+        # penutup botol (hijau, tiada tulisan) = komponen dengan hijau lain di bawahnya -> biar
+        cap=sum(st[j,4] for j in range(1,n) if 12<ce[j][1]-ce[k][1]<140 and abs(ce[j][0]-ce[k][0])<30)>.8*st[k,4]
+        x,y,w,h_,ar=st[k]; strip=w>2.2*h_   # jalur lebar nipis = tepi tub; label di bawahnya
+        if ar<=45 or cap or (ar<100 and not strip and w>.9*h_): continue   # serpihan kecil / penutup botol
+        m[l==k]=255
+        if strip: m[y:min(330,y+int(w*.9)),x:x+w]=255
     if m.any():
         m=cv2.dilate(cv2.morphologyEx(cv2.copyMakeBorder(m,20,20,20,20,cv2.BORDER_CONSTANT),cv2.MORPH_CLOSE,E(17))[20:-20,20:-20],E(9))
         # penuhkan setiap bekas (hull) + ruang tepi supaya huruf putih/gelap/oren pada label turut tertutup
