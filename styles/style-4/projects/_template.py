@@ -168,6 +168,8 @@ LABEL_Y = 46          # pil mono kiri atas
 # produk di pinggang sampai bawah frame + muka di atas → pil LABELS di dada (LABEL_Y≈1010), tiada kapsyen pada ayat pendek itu
 # close-up produk penuh frame, tiada muka → tajuk atas sahaja (HEAD_Y≈165), tiada kapsyen; tamat sebelum muka masuk
 # paip boleh bengkuk dipegang di dada/pinggang semasa CTA → CTA y≈1325, photo_y≈790
+# berdiri, stand/bingkai besar di pinggang, dada kosong → HEAD_Y≈850, CAPTION_Y≈1690 + CAPTION_PILL + CTA_DARK; stand diangkat ke dada → tiada tajuk, pil label + kapsyen (stand_laras.py)
+# dinding kosong atas kepala ~2 s pertama sahaja → HOOK x=40 y=60 end≈2.05, kegunaan pertama terus jadi tajuk ✓
 # CAPTION_Y = 1380    # kapsyen (paras produk/pinggang); CAPTION_Y_PANEL = 1730 semasa panel
 # duduk, produk di riba, ada ruang atas kepala → HEAD_Y≈165, CAPTION_Y≈1690 (bawah produk)
 # duduk di luar rumah, banyak langit atas kepala → HEAD_Y≈165, HOOK x=40 y≈60, CAPTION_Y≈1510 (atas seluar gelap), CTA y≈1250 photo_y≈400 (gambar di langit)
@@ -203,6 +205,7 @@ COVERS = [  # at = masa ASAL; A = pandang kamera + produk penuh, B = sudut lain/
     # botol kecil di paras pinggang (y ~1310) → y≈740 (teks bawah dagu, botol nampak)
     # produk dipegang di pinggang → y≈1180 (teks turun, seluruh produk nampak)
     # produk nipis di pinggang → points=[] + y≈940–1010 (teks atas produk, produk nampak penuh)
+    # produk besar (stand/bingkai) → points=[]; produk di dada → y≈1455 (teks di bawahnya); produk di pinggang → y≈600 (teks di dada)
     # dict(at=, label="…", kicker="…", name=[G(("Nama", False)), G(("Produk", True))], points=[...]),
 ]
 # BLUR_SHIRT = dict(...)   # owner minta kabur tulisan baju → tools/blur_shirt.py (contoh: projects/set_tap.py)

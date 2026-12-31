@@ -204,6 +204,9 @@ Then fill (all overlay times = CUT times):
 - Short "aa" (~0.15–0.25 s) before the first word of a phrase ("aa bagi", "aa dengan", "aa boleh") never shows in the transcript → look at a zoomed spectrogram (~1.5 s) of the ORIGINAL at EVERY phrase start: flat vowel block, then a small gap/closure, then the word. End the `REMOVE` in that gap and re-transcribe the cut clip. A long "a" that belongs to the word ("a-da") stays.
 - Maths operations / symbols listed → ONE panel ("Operasi **asas.**", label "ada juga") with the symbol after each word ("Tambah  +", "Tolak  −", "Darab  ×", "Bahagi  ÷", "Sama dengan  ="; 5 fit).
 - A sentence repeated with a different ending ("Dia ada dua jenis. Dia lepe, dekatlah." / "…dia leper dan dia bunga.") → keep the complete take.
+- Standing, big open frame/stand held at the waist (chest free, chin moves ~480–790) → `HEAD_Y≈850` (chest), `CAPTION_Y≈1690` with `CAPTION_PILL = True` (pale floor + metal bars), `CTA_DARK = True`. When the stand is lifted to the chest → end the headline just before it and use a label pill ("tapak kekal") + captions only, so the product isn't covered. Example `projects/stand_laras.py`.
+- Empty wall above the head only for the first ~2 s (head rises after that) → `HOOK x=40, y=60, end≈2.05` (short title), ended before the head reaches the card; the first uses then go straight into ✓ headlines ("Mesin basuh ✓", "Peti sejuk ✓"). Same example.
+- Cover for a big product (stand/frame) → `points=[]`; product held up at the chest → text below it `y≈1455`; product at the waist → text on the chest `y≈600` (below the chin), so almost the whole product shows. Same example.
 ```bash
 python3 -I styles/style-4/build.py $W/raw.mp4 <project> $W/hf
 cd $W/hf && $HF check            # 0 errors; small-text (mono label) + contrast warnings on footage are accepted
