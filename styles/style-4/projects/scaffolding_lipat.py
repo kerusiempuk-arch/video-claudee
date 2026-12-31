@@ -1,4 +1,5 @@
 # Scaffolding / staging lipat (Drive 1-JkeOSO95KigkZXdCg1NuYwsGBlIXmgn)
+# DILULUSKAN & dirender akhir (hantar.mp4 + cover.png + cover2.png)
 # Skrip kabur: scaffolding_lipat_assets/ (blur_brand.py → lid.py → apply.py, dijalankan dalam folder yang ada raw.mp4)
 # Label baldi cat + logo seluar dikaburkan setiap frame (raw_blur.mp4), kemudian cerahkan lembut (curves 0.1/0.125 0.3/0.35 0.6/0.63, saturation 1.08) → raw_b.mp4 = RAW build & cover
 REMOVE = [
