@@ -218,3 +218,9 @@ Bunyi sintetik (`sfx.py`, fail `.wav` dalam `sfx/`), bebas hak cipta, volume di 
 - **Tajuk CTA atas produk/seluar gelap** → putih, antara tangan dan kad: `title_y=1270, title_color=(255, 255, 255), card_y=1460`. Tajuk hook atas seluar gelap → `title_color` putih juga.
 - **Ayat pembuka senaraikan tempat letak produk** → 3 pilihan hook = 3 tempat itu ("Bawah dapur / Belakang almari / Bawah katil"), kicker + tajuk = nama produk.
 - **Cover orang mencangkung pegang produk di dada/perut** → `text_up=-560` (teks di bawah produk).
+
+## Pelajaran video drain sink double bowl v2 (`projects/sink_double_bowl_v2.py`)
+- **Kamera terjunam ke lantai masa ayat pembuka** → ganti gambar segmen itu sahaja (≤ ~2 s) dengan bahagian lain yang nampak muka + produk penuh; suara kekal. Arahan ffmpeg di atas config; bina guna `raw_m.mp4`, cover guna `raw.mp4`.
+- **Berdiri, muka tinggi, baju gelap kosong** → `CAPTION_Y = 900`, `HOOK y=660` + `title_color` putih, `CTA title_y=660` putih, `card_y=1460`; muka dan produk tak tertutup.
+- **Drain sink** → hook "Ada filter / Anti odour / Anti bau", 4 kelebihan (injap one way · nampak & mudah dicuci · jarak boleh adjust · fleksibel & tahan), bunyi `"drop"`; guna hanya isi yang disebut.
+- **Cover, berdiri pegang paip panjang di pinggang** → `text_up=-560` (bawah produk).

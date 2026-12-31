@@ -1,5 +1,6 @@
 # <Nama produk> (Drive <ID>) — salin fail ni, isi ikut video. Contoh lengkap: styles/style-1/projects/boxer.py. Bina: python3 -I styles/style-1/build.py <raw.mp4> <fail ini> <work_dir>
 # ---------- potongan (build.py) – masa ikut video ASAL
+# Kamera terjunam ke lantai masa ayat pembuka -> ganti gambar segmen itu sahaja (suara kekal), arahan ffmpeg dalam sink_double_bowl_v2.py
 REMOVE = [
     # (mula, tamat),  # "aaa" / "okay" / ulangan pertama / ayat tak habis — jangan makan bunyi AWAL perkataan selepasnya ("Pe-" dalam "Penutupnya") atau hujung perkataan sebelumnya
 ]
@@ -9,7 +10,7 @@ PUNCH_Y = 0.25        # punch-in fokus ke atas (muka); tiada muka (tangan + prod
 
 # ---------- overlay (build.py) – masa ikut video SELEPAS dipotong
 END = 0.0             # tempoh selepas potongan (build.py --plan)
-CAPTION_Y = 680       # muka rendah di awal (dagu ~1080) + kemudian dekat kamera -> 1120 (jaring_tingkap); baju bercorak di dada tapi kosong di perut -> 900 (+ CTA title_y=740); atas, paras dada (pilihan user); kena muka -> 700–760 (duduk: 760; berdiri + kerap tunduk lihat produk: 740; berdiri rapat ke kamera: 890); muka rendah dalam frame / duduk atas produk (kerusi) -> 900; duduk bersila di lantai jauh dari kamera (tikar) -> 800 + PUNCH_Y 0.12; mencangkung, muka kanan atas -> 760 + HOOK y=1185 & CARD_Y 1450 (pelekat_tikus)
+CAPTION_Y = 680       # berdiri + muka tinggi + baju gelap kosong -> 900 + HOOK y=660 & CTA title_y=660, dua-dua title_color putih (sink_double_bowl_v2); muka rendah di awal (dagu ~1080) + kemudian dekat kamera -> 1120 (jaring_tingkap); baju bercorak di dada tapi kosong di perut -> 900 (+ CTA title_y=740); atas, paras dada (pilihan user); kena muka -> 700–760 (duduk: 760; berdiri + kerap tunduk lihat produk: 740; berdiri rapat ke kamera: 890); muka rendah dalam frame / duduk atas produk (kerusi) -> 900; duduk bersila di lantai jauh dari kamera (tikar) -> 800 + PUNCH_Y 0.12; mencangkung, muka kanan atas -> 760 + HOOK y=1185 & CARD_Y 1450 (pelekat_tikus)
 CARD_Y = 1420       # kad hook rendah supaya produk tak tertutup
 ZOOM = 0.04
 # CAPTION_ACCENT = (255, 212, 59, 255)   # paksa warna; default auto: baju/latar biru, baju ungu/merah → kuning; latar KELABU (pintu kereta, logam) tak dikesan auto → paksa kuning; kapsyen atas produk hitam -> paksa kuning ni; kain/produk hijau → guna baris ni; produk ungu/biru di tangan / baju kelabu-biru / kelabu + latar hijau -> paksa kuning ; produk ada zip/pam biru -> paksa kuning
