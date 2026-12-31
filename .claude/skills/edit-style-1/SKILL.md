@@ -104,6 +104,13 @@ ffmpeg -v error -i $W/raw.mp4 -vf "fps=1,scale=240:-1,tile=8x4" $W/sheet.jpg   #
 - **Speaker moves from the right to the left of the frame between two stickers** → first sticker on the left (x 60), ending before he moves; the next ones on the right (x 660–740).
 - **Cover B, product held at belly height with free shirt above it** → `text_up=110` (text on the chest, above the product, below the chin).
 
+## Saved lessons: spare part, face only in the first 2 s, then hands + product close-up (`projects/drum_housing.py`)
+- **Face only in the first ~2 s (chin ~y 700, rising), then hands + product close-ups over dark trousers** → `CAPTION_Y = 760`, `PUNCH_Y = 0.4`, `HOOK y=1235, title_color=(255, 255, 255)` with `CARD_Y = 1450` (white title below the product; at 1185 the kicker lands on the product), CTA `title_y=230, card_y=1460`.
+- **Turquoise / blue-green shirt** → force yellow `CAPTION_ACCENT = (255, 212, 59, 255)`.
+- **Spare part / repair product** → hook title = the problem ("rosak"), kicker "<mesin> dah", options = product + the machine it is for; then problem stickers as they are said ("pergi kedai nak repair", "tak boleh buka ✗"), a sticker "ini jawapan dia ✓" on "ini jawapan dia" (not a BIG_WORD: it covers the close-up product), then the kelebihan sections.
+- **Hand rubbing on metal right after a word** (Whisper stretches the word, `[PANJANG]`) → find the end of the last syllable on a spectrogram (`showspectrumpic`), then `REMOVE` from just after it to just before the next word's burst.
+- **Cover B, close-up of the product in the hand (upper/middle of the frame)** → pick a frame with the whole product visible and `text_up=-540` (text below the product).
+
 ## Environment notes
 - Network: `drive.google.com`, `drive.usercontent.google.com`, `huggingface.co`, `us.aws.cdn.hf.co`, `raw.githubusercontent.com` (RNNoise model) — cloud environment **"video-claudee"** has the Drive/HF hosts; its setup script installs hyperframes + whisper.cpp. **If the session runs in "Default"** (Drive download fails with `CONNECT tunnel failed, 403` / `drive.usercontent.google.com` refused): call `get_environment`, then `switch_environment` to "video-claudee" (`network_only`) and retry. HuggingFace `429 Too Many Requests` on the Whisper model → wait ~60 s and retry.
 - Whisper download: use `HF_HUB_DISABLE_XET=1` (the tool sets it). Pass numpy audio to faster-whisper (new PyAV breaks file paths).
