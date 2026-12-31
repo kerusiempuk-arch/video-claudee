@@ -58,8 +58,8 @@ CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
 COVERS = [
-    dict(at=12.5, name="Botol Air Tyeso", points=["Tekan, terbuka", "1500 ml", "Pelbagai warna"], text_up=-560),
-    dict(at=1.0, name="Botol Air Tyeso", points=["Tekan saja", "Terbuka sendiri", "Cukup seharian"], text_up=-560),
+    dict(at=22.5, name="Botol Air Tyeso", lines=["Botol Air", "Tyeso"], points=["Tekan, terbuka", "1500 ml", "Pelbagai warna"], text_up=-560),
+    dict(at=0.55, name="Botol Air Tyeso", lines=["Botol Air", "Tyeso"], points=["Tekan saja", "Terbuka sendiri", "Cukup seharian"], text_up=-640),
 ]
 CTA = dict(title="cukup", title_at=16.98, title_y=200, card_at=17.72, card_y=1460,
            card_label="Botol Air Tyeso", name="Botol Air Tyeso", tags="tekan buka · 1500 ml · banyak warna",
