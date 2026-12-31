@@ -64,7 +64,10 @@ STICKERS = [
 CIRCLES = []
 PHOTOS = []
 BIG_WORDS = []
-COVERS = []
+COVERS = [  # at = masa video ASAL
+    dict(at=28.2, name="Scaffolding", points=["Boleh laras", "Stabil", "Boleh lipat"], text_up=-420),
+    dict(at=3.1, name="Scaffolding", points=["Angkat satu tangan", "Ada lock", "Ada penyokong"], text_up=-60),
+]
 CTA = dict(title="stabil", title_at=21.02, title_y=1250, title_color=(255, 255, 255), card_at=21.15, card_y=1480,
            card_label="Scaffolding", name="Scaffolding", tags="boleh laras · stabil · boleh lipat",
            button="Tekan beg kuning ↓", button_color=(255, 200, 40, 255), button_text_color=(22, 22, 26, 255))
