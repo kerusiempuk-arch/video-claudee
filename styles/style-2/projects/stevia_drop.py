@@ -63,3 +63,4 @@ RAIL = dict(side="right", start=2.30, end=22.42, steps=[(2.30, "Cara guna"), (6.
             (12.15, "Sesuai"), (15.50, "300 gelas"), (20.92, "Perisa")])
 CTA = dict(start=22.42, button_at=23.95, button="Tekan *beg kuning*",
            items=["Titis sahaja", "Sangat manis", "Pelbagai perisa", "Harga sangat murah"])
+# Cover: tools/cover/make_cover.py raw.mp4 35.2 --style 2 --kicker "titis · manis" --title "Stevia *drop*" --pills "Titis sahaja,Sangat manis,Pelbagai perisa" --y 1350
