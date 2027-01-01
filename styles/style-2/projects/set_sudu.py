@@ -35,7 +35,7 @@ CAPTIONS = [
     (5.59, [("kita", 4.31, ""), ("tengok", 4.53, ""), ("kat", 4.81, ""), ("dalam dia", 4.97, "box")]),
     (6.44, [("bagi", 5.61, ""), ("garfu", 5.89, "box")]),
     (7.44, [("bagi", 6.59, ""), ("sudu", 6.91, "box")]),
-    (9.07, [("dan", 7.51, ""), ("bagi", 7.67, ""), ("sepasang", 8.01, ""), ("chopstick", 8.59, "box")]),
+    (9.07, [("dah", 7.51, ""), ("bagi", 7.67, ""), ("sepasang", 8.01, ""), ("chopstick", 8.59, "box")]),
     (10.38, [("Kita", 9.13, ""), ("tutup", 9.33, "box"), ("macam", 9.77, ""), ("ni", 10.11, "")]),
     (11.33, [("lagi", 10.43, ""), ("kemas", 10.71, "serif")]),
     (12.45, [("letak", 11.47, ""), ("dalam", 11.63, ""), ("beg", 12.01, "box"), ("ke", 12.27, "")]),
@@ -66,3 +66,4 @@ RAIL = dict(start=2.65, end=21.02, hide=[(9.07, 10.43)], label_x=[620, 124, 124,
             steps=[(2.65, "Bekal"), (4.28, "Satu set"), (9.07, "Kemas"), (12.45, "Murah"), (16.67, "Warna")])
 CTA = dict(start=21.02, button_at=21.36, button="Tekan *beg kuning*",
            items=["Garfu, sudu & chopstick", "Hijau, putih, pink, biru", "Harga sangat murah"])
+# Cover: t=2.6, --y 850, 2 pil (muka + semua bekas nampak): make_cover.py --style 2 --kicker "garfu · sudu · chopstick" --title "Set *sudu*" --pills "Bekal anak,Pelbagai warna"
