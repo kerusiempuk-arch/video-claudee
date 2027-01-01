@@ -55,6 +55,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   demo sapu dekat kamera + IMAGES: CAPTION_Y = 1325, naik ke 655 masa gambar keluar: [(0, 1325), (6.99, 655), (9.44, 1325)] (contoh minyak_gris_brush.py)
 #   duduk di meja, orang di kiri, muka rendah masa mula lepas tu naik, produk kecil di dua tangan: [(0, 800), (1.90, 770), (<muka naik>, 655)] + HOOK x=300, y=930 + RAIL side="right" + CAPTION_Y_CTA = "below" (contoh puzzle_matematik.py)
 #   kiub / mainan kecil, kamera dekat sekejap: [(0, 720), (2.40, 655), (<dekat>, 1260), (<jauh semula>, 655)] + HOOK y=1375 + RAIL side="right" (contoh kiub_rubik_sisi.py)
+#   paip fleksibel, kamera naik turun: [(0, 760), (<dekat kepala paip>, 1325), (<dada semula>, 760), (<tunjuk pemegang>, 1000)] + HOOK x=560, y=960 + CAPTION_Y_CTA = "below" (contoh paip_singki_fleksibel.py)
 #   lampu menyala depan dada: naikkan caption ke 592 masa lampu hidup (bawah label rail, atas lampu), lepas tu 655 (contoh lampu_meja_lipat.py)
 #   gelas dipegang bawah dagu sekejap (goncang/tunjuk air): [(0, 655), (<gelas naik>, 900), (<gelas turun>, 655)] + RAIL side="right" (contoh stevia_drop.py)
 #   muka masa mula & akhir, tangan sahaja di tengah: [(0, 700), (<close-up>, 1325), (<muka semula>, 655)], 635 masa gambar + HOOK x=44, y=330 + RAIL side="right" (contoh sarung_telefon_kalis_air.py)
@@ -93,6 +94,8 @@ CARDS = [
     # Kad banding tengah video, tanpa nombor; biar >= 1.3 s selepas new_at:
     # dict(kind="vs", start=, end=, kicker="TEKO LAMA · TYESO", old="Tumpah", new="Tak tumpah", new_at=<t>),
     # Drain sink satu bowl (contoh projects/drain_sink_single.py): MATERIAL → LARAS (icon star) → PENUTUP → DARI LUAR "Tak akan *masuk*"; CTA mula pada "nak pasang pun senang"
+    # Paip singki fleksibel (contoh projects/paip_singki_fleksibel.py): PUSING → BATANG → ALIRAN AIR → PEMEGANG (icon star); CTA mula pada "bersinar"
+    # dict(kind="check", start=, end=, kicker="03 · ALIRAN AIR", title="Pusing *saja*", items=[("Pusing saja", <t>), ("Lubang tengah", <t>), ("Keseluruhan lubang", <t>)]),
     # Mainan / kiub rubik (contoh projects/kiub_rubik_sisi.py): SETIAP SISI → MAINAN → CARA MAIN; CTA mula pada "Harga pun sangat murah"
     # dict(kind="check", start=, end=, kicker="01 · SETIAP SISI", title="Satu *colour*", items=[("Setiap sisi", <t>), ("Satu colour", <t>)]),
     # dict(kind="icon", start=, end=, kicker="03 · CARA MAIN", title="Pusing *sahaja*", icon="wind"),
