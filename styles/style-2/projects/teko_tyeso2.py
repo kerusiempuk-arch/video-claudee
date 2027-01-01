@@ -57,3 +57,4 @@ RAIL = dict(start=4.14, end=20.46, steps=[
     hide=[(5.90, 7.50)])   # muka lalu di kiri masa tunjuk teko lama
 CTA = dict(start=20.48, button_at=21.62, button="Tekan *beg kuning*",
            items=["Terbalik, tak tumpah", "Tekan picu, baru air keluar", "Ada pelbagai warna"])
+# Cover: python3 -I tools/cover/make_cover.py <raw.mp4> 24.4 <cover.png> --style 2 --kicker "Terbalik · tak tumpah" --title "Teko *Tyeso*" --pills "Tekan picu,Pelbagai warna" --y 1480 --bright 0.06
