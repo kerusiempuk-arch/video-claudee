@@ -5,18 +5,18 @@ REMOVE = [
     (2.75, 3.66),    # "okey, haa" selepas "tak besar sangat"
     (5.00, 5.79),    # "okey" selepas "selesa dipakai"
     (16.25, 16.535), # "okey" melekat depan "sekarang"
-    (19.05, 20.23),  # "haa" + kamera bergerak ke baldi
+    (19.05, 20.45),  # "haa" + kamera bergerak ke baldi
     (22.60, 24.225), # senyap + "haa"
-    (30.10, 31.04),  # "okey" sebelum "yang geng-geng"
+    (30.10, 31.27),  # "okey, haa" sebelum "yang geng-geng"
     (36.45, 37.28),  # "okey, haa" sebelum "tak ada masalah"
 ]
 SRC_END = 42.25
 TAIL = 1.2
 BRIGHTEN = {"exposure": 0.2, "shadows": 0.25, "blacks": 0.08}  # dinding terang (YAVG 119) tapi muka gelap
 
-END = 33.94
+END = 33.49
 CAPTION_Y = 655
-CAPTION_YS = [(0, 655), (24.06, 765), (29.69, 655)]  # label rail "Sesuai" separas caption – turunkan sekejap
+CAPTION_YS = [(0, 655), (23.78, 765), (29.24, 655)]  # label rail "Sesuai" separas caption – turunkan sekejap
 CAPTIONS = [
     (1.42, [("Headlamp", 0.15, ""), ("waterproof.", 0.75, "box")]),
     (2.56, [("Saiz", 1.45, ""), ("tak besar", 1.70, "box"), ("sangat,", 2.20, "")]),
@@ -31,21 +31,21 @@ CAPTIONS = [
     (13.04, [("terjatuh", 11.99, ""), ("dalam", 12.40, ""), ("sungai,", 12.62, "box")]),
     (13.76, [("tak ada", 13.06, ""), ("masalah.", 13.35, "")]),
     (14.97, [("Sekarang", 13.78, ""), ("kita", 14.48, ""), ("tengok", 14.66, "")]),
-    (16.14, [("cahaya", 14.98, "box"), ("dalam", 15.40, ""), ("air.", 15.70, "")]),
-    (17.02, [("Tengok", 16.16, ""), ("ni,", 16.55, "")]),
-    (18.42, [("aku", 17.04, ""), ("rendam", 17.20, "box"), ("dalam", 17.60, ""), ("air.", 17.95, "")]),
-    (19.62, [("Tengok,", 18.44, ""), ("terang.", 18.94, "serif")]),
-    (20.75, [("Ni", 19.64, ""), ("mod", 19.85, ""), ("pertama,", 20.10, "box")]),
-    (22.18, [("mod kedua", 20.77, "box"), ("dia", 21.18, ""), ("malap", 21.36, ""), ("sikit,", 21.66, "")]),
-    (24.06, [("mod ketiga", 22.20, "box"), ("dia", 23.10, ""), ("berkelip-kelip.", 23.28, "serif")]),
-    (25.08, [("Yang", 24.08, ""), ("geng-geng", 24.50, "")]),
-    (26.04, [("kaki pancing,", 25.10, "box")]),
-    (27.46, [("yang", 26.06, ""), ("jungle trekking,", 26.30, "box")]),
-    (28.98, [("naik gunung,", 27.48, ""), ("panjat gunung", 27.95, "box"), ("tu,", 28.65, "")]),
-    (29.68, [("tak ada", 29.01, ""), ("masalah.", 29.30, "")]),
-    (31.10, [("Sangat sesuai", 29.70, "serif"), ("lampu", 30.50, ""), ("ni.", 30.80, "")]),
-    (32.12, [("Dia", 31.12, ""), ("sangat", 31.28, ""), ("lasak.", 31.55, "box")]),
-    (33.94, [("Berminat,", 32.14, ""), ("dapatkan", 32.58, ""), ("di", 32.80, ""), ("beg kuning.", 32.92, "serif")]),
+    (16.00, [("cahaya", 14.98, "box"), ("dalam", 15.40, ""), ("air.", 15.70, "")]),
+    (16.80, [("Tengok", 16.02, ""), ("ni,", 16.33, "")]),
+    (18.20, [("aku", 16.82, ""), ("rendam", 16.98, "box"), ("dalam", 17.38, ""), ("air.", 17.73, "")]),
+    (19.40, [("Tengok,", 18.22, ""), ("terang.", 18.72, "serif")]),
+    (20.53, [("Ni", 19.42, ""), ("mod", 19.63, ""), ("pertama,", 19.88, "box")]),
+    (21.96, [("mod kedua", 20.55, "box"), ("dia", 20.96, ""), ("malap", 21.14, ""), ("sikit,", 21.44, "")]),
+    (23.78, [("mod ketiga", 21.98, "box"), ("dia", 22.88, ""), ("berkelip-kelip.", 23.06, "serif")]),
+    (24.63, [("Yang", 23.80, ""), ("geng-geng", 24.05, "")]),
+    (25.59, [("kaki pancing,", 24.65, "box")]),
+    (27.01, [("yang", 25.61, ""), ("jungle trekking,", 25.85, "box")]),
+    (28.53, [("naik gunung,", 27.03, ""), ("panjat gunung", 27.50, "box"), ("tu,", 28.20, "")]),
+    (29.23, [("tak ada", 28.56, ""), ("masalah.", 28.85, "")]),
+    (30.65, [("Sangat sesuai", 29.25, "serif"), ("lampu", 30.05, ""), ("ni.", 30.35, "")]),
+    (31.67, [("Dia", 30.67, ""), ("sangat", 30.83, ""), ("lasak.", 31.10, "box")]),
+    (33.49, [("Berminat,", 31.69, ""), ("dapatkan", 32.13, ""), ("di", 32.35, ""), ("beg kuning.", 32.47, "serif")]),
 ]
 HOOK = dict(start=0.15, end=2.5, text="review **headlamp waterproof**", x=350, y=860)
 
@@ -57,16 +57,16 @@ CARDS = [
     dict(kind="icon", start=6.50, end=8.71, kicker="03 · WARNA", title="Biru *berceloreng*", icon="star"),
     dict(kind="check", start=8.71, end=13.78, kicker="04 · KALIS AIR", title="Tak ada *masalah*",
          items=[("Waterproof, kalis air", 9.63), ("Hujan ribut", 11.20), ("Terjatuh dalam sungai", 12.00)]),
-    dict(kind="check", start=13.78, end=19.64, kicker="05 · UJIAN", title="Cahaya *dalam air*",
-         items=[("Rendam dalam air", 17.20), ("Tetap terang", 18.94)]),
-    dict(kind="check", start=19.64, end=24.08, kicker="06 · MOD", title="Ada *3 mod*",
-         items=[("Mod 1 – terang", 20.10), ("Mod 2 – malap sikit", 21.36), ("Mod 3 – berkelip-kelip", 23.28)]),
-    dict(kind="check", start=24.08, end=29.70, kicker="07 · SESUAI", title="Sangat *sesuai*",
-         items=[("Kaki pancing", 25.10), ("Jungle trekking", 26.30), ("Naik & panjat gunung", 27.60)]),
+    dict(kind="check", start=13.78, end=19.42, kicker="05 · UJIAN", title="Cahaya *dalam air*",
+         items=[("Rendam dalam air", 16.98), ("Tetap terang", 18.72)]),
+    dict(kind="check", start=19.42, end=23.78, kicker="06 · MOD", title="Ada *3 mod*",
+         items=[("Mod 1 – terang", 19.88), ("Mod 2 – malap sikit", 21.14), ("Mod 3 – berkelip-kelip", 23.06)]),
+    dict(kind="check", start=23.78, end=29.25, kicker="07 · SESUAI", title="Sangat *sesuai*",
+         items=[("Kaki pancing", 24.65), ("Jungle trekking", 25.85), ("Naik & panjat gunung", 27.15)]),
 ]
-RAIL = dict(start=1.45, end=29.70,
+RAIL = dict(start=1.45, end=29.25,
             steps=[(1.45, "Selesa"), (4.04, "Laras"), (6.50, "Warna"), (8.71, "Kalis air"),
-                   (13.78, "Dalam air"), (19.64, "3 mod"), (24.08, "Sesuai")])
+                   (13.78, "Dalam air"), (19.42, "3 mod"), (23.78, "Sesuai")])
 # CTA mula pada "Sangat sesuai lampu ni" – klip habis terus selepas "beg kuning"
-CTA = dict(start=29.70, button_at=31.74, button="Tekan *beg kuning*",
+CTA = dict(start=29.25, button_at=31.29, button="Tekan *beg kuning*",
            items=["Waterproof, kalis air", "Boleh dongak & tunduk", "Ada 3 mod cahaya", "Sangat lasak"])
