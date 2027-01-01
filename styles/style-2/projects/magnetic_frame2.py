@@ -1,5 +1,6 @@
 # Frame magnetik A3 (video kedua, lakaran + gambar beramai-ramai) (Drive 1s70HOMkiiB0aXhnQMu4F0LWSn7xw1WeP)
 # Produk sama: styles/style-2/projects/magnetic_frame.py
+# Cover: make_cover.py raw.mp4 24.4 --style 2 --kicker "lukisan · poster · gambar" --title "Frame *magnetic*" --pills "Bermagnet,Warna gold,Senang pasang" --y 1450
 REMOVE = [
     (0.0, 0.08),     # bunyi klik mula
     (1.25, 1.88),    # "aa" sebelum "ini warna gold"
