@@ -2,7 +2,7 @@
 # --- potongan (build.py), masa ikut video ASAL
 REMOVE = [
     (0.00, 0.70),    # "aa" sebelum "sakit bahu"
-    (7.50, 8.15),    # "okey, aa" sebelum "ini pelekat"
+    (7.53, 8.18),    # "okey, aa" sebelum "ini pelekat"
     (10.08, 10.45),  # "okey" antara "halia" dan "herba"
     (11.12, 11.86),  # "okey, aa" sebelum "dia rasa"
     (14.24, 14.54),  # "aa" sebelum "kalau"
