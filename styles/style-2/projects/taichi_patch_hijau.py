@@ -62,3 +62,5 @@ RAIL = dict(start=3.34, end=21.45,
             label_x=[124, 124, 740, 124, 124], hide=[(10.7, 11.76), (15.0, 16.03)])  # muka lalu di kiri
 CTA = dict(start=21.45, button_at=23.57, button="Tekan *beg kuning*",
            items=["Pelekat herba", "Tampal sebelum tidur", "Guna berulang kali"])
+# Cover: python3 -I tools/cover/make_cover.py work/new/raw.mp4 12.0 work/new/cover.png --style 2 \
+#   --kicker "pelekat herba" --title "Tai Chi *Wellness Patch*" --pills "Tampal sebelum tidur,Guna berulang kali" --y 1390
