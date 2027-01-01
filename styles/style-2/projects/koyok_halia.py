@@ -52,3 +52,5 @@ RAIL = dict(start=0.30, end=14.34, label_x=[600, 600, 600, 124, 124],
             steps=[(0.30, "Sesuai"), (4.04, "Tampal"), (6.62, "Herba"), (9.10, "Rasa"), (11.46, "Angin")])
 CTA = dict(start=14.34, button_at=16.28, button="Tekan *beg kuning*",
            items=["Pelekat halia herba", "Sangat selesa", "Sangat membantu"])
+# Cover: python3 -I tools/cover/make_cover.py work/koyok_halia/raw.mp4 0.6 work/koyok_halia/cover.png --style 2 \
+#   --kicker "halia · herba" --title "Pelekat *halia*" --pills "Lenguh badan,Tampal saja" --y 640
