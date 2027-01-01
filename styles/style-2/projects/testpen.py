@@ -56,3 +56,5 @@ CARDS = [
 RAIL = dict(start=2.82, end=18.50, steps=[(2.82, "Letak di luar"), (8.38, "Dawai"), (11.38, "Banding"), (16.33, "Voltage")])
 CTA = dict(start=18.55, button_at=19.25, button="Tekan *beg kuning*",
            items=["Tak sentuh dawai", "Dapat kesan voltage", "Lebih selamat"])
+# Cover: python3 -I tools/cover/make_cover.py $W/raw.mp4 26.8 $W/cover.png --style 2 --kicker "tak sentuh dawai · dah menyala" \
+#   --title "Test *pen*" --pills "Kesan voltage,Lebih selamat" --y 1200
