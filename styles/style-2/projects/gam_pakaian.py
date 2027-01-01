@@ -69,3 +69,5 @@ RAIL = dict(start=2.39, end=29.53, side="right", hide=[(8.50, 11.66)],  # label 
             steps=[(2.39, "Lekat"), (8.60, "Kuat"), (11.46, "Sesuai"), (18.80, "Guna"), (25.26, "Tutup")])
 CTA = dict(start=29.57, button_at=30.64, button="Tekan *beg kuning*",
            items=["Gam untuk pakaian", "Sangat kuat", "Picit saja"])
+# Cover: python3 -I tools/cover/make_cover.py work/gam_pakaian/raw.mp4 9.52 work/gam_pakaian/cover.png --style 2 --kicker "Lencana · Nama · Bendera" \
+#   --title "Gam *pakaian*" --pills "Sangat kuat,Untuk pakaian,Picit saja" --y 1370
