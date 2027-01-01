@@ -18,7 +18,7 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 #   Muka gelap di sebahagian video, purata ok (YAVG ~105–115) + produk PUTIH: {"exposure": 0.12, "shadows": 0.25, "blacks": 0.05} (contoh powerbank_gojodoq.py, magnetic_frame2.py)
 #   Sebahagian video sahaja gelap (purata okey), produk bukan putih: {"exposure": 0.2, "shadows": 0.25, "blacks": 0.08} (contoh storage_bag.py)
 #   Purata cerah tapi muka gelap beberapa saat (kamera auto): nilai sama {"exposure": 0.2, "shadows": 0.25, "blacks": 0.08} (contoh koyok_halia.py)
-#   Dinding terang tapi muka gelap (YAVG ~119): nilai sama (contoh headlamp_waterproof.py)
+#   Dinding terang tapi muka gelap (YAVG ~119): nilai sama (contoh headlamp_waterproof.py); baju biru dibentang, dinding terang (YAVG ~120): sama (contoh baju_microfiber_biru.py)
 #   Dinding terang (YAVG ~140) tapi muka gelap: {"exposure": 0.35, "shadows": 0.45, "blacks": 0.1}; 0.55 buat produk lutsinar pudar (contoh fail_butang.py)
 # VOICE_BOOST = [(15.22, 16.06, 10)]  # masa ASAL: kuatkan perkataan yang disebut perlahan (dB) – contoh projects/wire_rope.py
 #   TAK berkesan pada ~3 s terakhir klip: "beg kuning" tenggelam dalam angin → kuatkan dahulu pada salinan raw (raw_fix.mp4, arahan ffmpeg dalam projects/bola_sepak.py)
@@ -42,6 +42,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   berdiri, bongkok sekejap tunjuk pinggang: [(0, 655), (<bongkok>, 890), (<tegak>, 655)] (contoh taichi_patch_padang.py)
 #   duduk, produk dikipas atas paha, kamera naik turun + close-up bekas dibuka: ikut dagu tiap kumpulan, ~460 masa close-up + HOOK y=1010 + CAPTION_Y_CTA="below" (contoh set_sudu.py)
 #   tikar / kain besar dibentang: HOOK y=1250 + RAIL side="right" + CAPTION_Y_CTA="below" (contoh tikar_camping_sungai.py)
+#   baju dibentang, orang beralih kiri -> kanan: [(0, 545), (4.49, 590), (<dah di kanan>, 740), (<muka naik>, 655)] + RAIL mula lepas orang di kanan + label_x langkah akhir 600 (contoh baju_microfiber_biru.py)
 #   berdiri + bongkok + duduk dalam satu klip: satu entri tiap kumpulan caption + RAIL side="right" + hide (contoh toilet_portable.py)
 #   berdiri pegang pek kecil paras pinggang, kamera naik turun: ~80 px bawah dagu tiap kumpulan + RAIL side="right" + HOOK y=1310 (contoh perfume_poket.py)
 #   berdiri, pek + patch di dua tangan paras pinggang, kamera naik turun: ~720, turun 775–850 bila dagu rendah + HOOK y=1430 + label_x/hide (contoh taichi_patch_hijau.py)
@@ -111,6 +112,9 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="02 · PILIHAN", title="Colour & *saiz*", items=[("Colour sangat banyak", <t>), ("Pelbagai saiz", <t>)]),
     # dict(kind="check", start=, end=, kicker="03 · SELESA", title="Sangat *selesa*", items=[("Selesa dipakai", <t>), ("Menyerap peluh", <t>)]),
     # dict(kind="check", start=, end=, kicker="04 · DESIGN", title="Sangat *menarik*", items=[("Design menarik", <t>), ("Sempoi saja", <t>)]),
+    # Baju microfiber (contoh projects/baju_microfiber_biru.py): SEKARANG "Laku *keras*" (tanpa nombor) → SESUAI → KAT RUMAH → KAIN "Kain *sejuk*" → SELESA (icon heart); CTA mula pada "Harga memang sangat berbaloi"
+    # dict(kind="check", start=, end=, kicker="SEKARANG", title="Laku *keras*", items=[("Tengah top", <t>), ("Tengah laku keras", <t>)]),
+    # dict(kind="check", start=, end=, kicker="03 · KAIN", title="Kain *sejuk*", items=[("Sejuk sahaja", <t>), ("Lembut", <t>), ("Senang", <t>)]),
     # Beg simpanan / storage bag (contoh projects/storage_bag.py): DAPAT SEKALI → SIMPAN → ZIP → BUKA → TEBAL → BALIK KAMPUNG; CTA mula pada "siap ada tangkai"
     # dict(kind="check", start=, end=, kicker="DAPAT SEKALI", title="3 pieces *besar*", items=[("Storage bag", <t>), ("3 pieces", <t>), ("Sangat besar", <t>)]),
     # dict(kind="check", start=, end=, kicker="05 · BALIK KAMPUNG", title="Lebih *senang*", items=[("Pakaian anak-anak", <t>), ("Banyak-banyak", <t>), ("Lebih senang", <t>)]),
