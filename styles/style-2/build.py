@@ -36,7 +36,7 @@ AUDIO_END = C.get("AUDIO_END")  # masa ASAL: suara dibisukan selepas ni (bunyi l
 CAPTION_Y = C.get("CAPTION_Y", 655)
 CAPTION_Y_CTA = C.get("CAPTION_Y_CTA")  # caption semasa CTA (cth 655) bila CAPTION_Y rendah (870) – elak tindih senarai CTA (top 760); "below" = bawah butang kuning (tak tutup muka); None = sama
 CAPTION_YS = C.get("CAPTION_YS", [])  # [(mula, y), ...] paras caption ikut kepala bila kamera naik turun (masa SELEPAS potong)
-CARD_TOP = C.get("CARD_TOP", 1500)
+CARD_TOP = C.get("CARD_TOP", 1500)  # satu kad sahaja: dict(..., top=790) = naik ke dada bila produk dipegang rendah (puzzle_matematik2.py)
 DENOISE = C.get("DENOISE", True)
 VOICE_BOOST = C.get("VOICE_BOOST", [])  # masa ASAL: [(mula, tamat, dB), ...] kuatkan perkataan yang disebut perlahan
 DARK_Y = C.get("DARK_Y", 105)
@@ -226,7 +226,7 @@ def card_vs(cid, k):
           f'    tl.fromTo("#{cid}-n", {{ opacity: 0, scale: 0.7 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }}, {f2(na)});\n')
     SFX.append((s + 0.4, "click", 0.35))
     SFX.append((s + na, "sparkle", 0.3))
-    return card_frame(cid, 0, CARD_TOP + 30, 250, inner, css, js, s, e)
+    return card_frame(cid, 0, k.get("top", CARD_TOP + 30), 250, inner, css, js, s, e)
 
 
 def card_icon(cid, k):
@@ -240,7 +240,7 @@ def card_icon(cid, k):
     .ico svg { width: 96px; height: 96px; }"""
     js = f'    tl.fromTo("#{cid}-i", {{ opacity: 0, scale: 0.5 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }}, 0.4);\n'
     SFX.append((s + 0.4, "pop", 0.35))
-    return card_frame(cid, 0, CARD_TOP + 30, 250, inner, css, js, s, e)
+    return card_frame(cid, 0, k.get("top", CARD_TOP + 30), 250, inner, css, js, s, e)
 
 
 def card_check(cid, k):
@@ -261,7 +261,7 @@ def card_check(cid, k):
         js += f'    tl.fromTo("#{cid}-k{j}", {{ opacity: 0, scale: 0.3 }}, {{ opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)" }}, {f2(at - s)});\n'
         SFX.append((at, "click", 0.4))
     h = 150 + 60 * len(k["items"])
-    return card_frame(cid, 0, CARD_TOP + 250 - h + 30, h, inner, css, js, s, e)
+    return card_frame(cid, 0, k.get("top", CARD_TOP + 250 - h + 30), h, inner, css, js, s, e)
 
 
 def card_chips(cid, k):
@@ -288,7 +288,7 @@ def card_chips(cid, k):
         js += f'    tl.fromTo([{ids}], {{ opacity: 0, scale: 0.3 }}, {{ opacity: 1, scale: 1, duration: 0.25, stagger: 0.09, ease: "back.out(2.5)" }}, {f2(at - s)});\n'
         SFX.append((at, "pop", 0.3))
     h = 150 + (66 if chips else 0) + (66 if dots else 0)
-    return card_frame(cid, 0, CARD_TOP + 250 - h + 30, h, inner, css, js, s, e)
+    return card_frame(cid, 0, k.get("top", CARD_TOP + 250 - h + 30), h, inner, css, js, s, e)
 
 
 def build_image(cid, im, fname):
