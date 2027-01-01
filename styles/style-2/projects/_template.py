@@ -36,6 +36,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   gambar produk (IMAGES) keluar masa caption rendah: tambah (<mula gambar>, 635) supaya caption atas gambar, lepas tu turun balik (contoh fuel_cleaner2.py)
 #   duduk bersila, bentang boxer paras pinggang: ikut dagu tiap kumpulan caption + HOOK y=1500 + RAIL side="right" + CAPTION_Y_CTA="below" (contoh boxer_corak.py)
 #   berdiri, bongkok sekejap tunjuk pinggang: [(0, 655), (<bongkok>, 890), (<tegak>, 655)] (contoh taichi_patch_padang.py)
+#   duduk, produk dikipas atas paha, kamera naik turun + close-up bekas dibuka: ikut dagu tiap kumpulan, ~460 masa close-up + HOOK y=1010 + CAPTION_Y_CTA="below" (contoh set_sudu.py)
 #   tikar / kain besar dibentang: HOOK y=1250 + RAIL side="right" + CAPTION_Y_CTA="below" (contoh tikar_camping_sungai.py)
 #   berdiri + bongkok + duduk dalam satu klip: satu entri tiap kumpulan caption + RAIL side="right" + hide (contoh toilet_portable.py)
 #   berdiri pegang pek kecil paras pinggang, kamera naik turun: ~80 px bawah dagu tiap kumpulan + RAIL side="right" + HOOK y=1310 (contoh perfume_poket.py)
@@ -118,6 +119,7 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="MASALAH", title="Pening *kepala*?", items=[("Pening kepala", <t>), ("Sakit kepala", <t>), ("Stres", <t>)]),
     # dict(kind="check", start=, end=, kicker="01 · CARA GUNA", title="Kita *sapu saja*", items=[("Sapu saja", <t>), ("Sakit kepala, sapu kat sini", <t>)]),
     # dict(kind="check", start=, end=, kicker="02 · RESPON", title="Sangat *positif*", items=[("Isteri aku", <t>), ("Kawan-kawan", <t>), ("Saudara mara", <t>)]),
+    # Set sudu / bekal (contoh projects/set_sudu.py): BEKAL ANAK (icon heart) → DAPAT SEKALI "Lengkap *satu set*" → SIMPAN "Lagi *kemas*" → HARGA (icon tag) → WARNA "Pelbagai *warna*"; CTA mula hujung "warna biru"
     # Power bank (contoh projects/powerbank_gojodoq.py): KUASA → WARNA → SELAMAT → JENIS → DESIGN – hanya apa yang disebut
     # dict(kind="icon", start=, end=, kicker="01 · KUASA", title="10,000 *mAh*", icon="bolt"),
     # dict(kind="check", start=, end=, kicker="02 · WARNA", title="Ada *4 warna*", items=[("Putih", <t>), ("Pink", <t>), ("Purple", <t>), ("Hitam", <t>)]),
