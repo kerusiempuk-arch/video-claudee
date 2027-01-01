@@ -1,4 +1,7 @@
 # Bola sepak (Drive 12vvAJAQmKKh7MBbdBspLwoRhT4SRdXhQ)
+# RAW = raw_fix.mp4: "dapatkan di beg kuning" tenggelam dalam angin; VOICE_BOOST tak terkena pada ~3 s terakhir klip (bingkai akhir loudnorm),
+# jadi dikuatkan dahulu: ffmpeg -i raw.mp4 -c:v copy -af "aresample=48000,asetnsamples=n=240,highpass=f=200:enable='between(t,16.08,17.7)',
+#   volume=18dB:enable='between(t,16.10,16.62)',volume=14dB:enable='between(t,16.62,17.7)'" -c:a aac -b:a 192k raw_fix.mp4
 # Berdiri luar rumah, bola (belum dipam) paras pinggang, dagu ~500–600 px
 REMOVE = [
     (2.53, 2.83),    # "aa" sebelum "belum pam"
@@ -11,7 +14,6 @@ REMOVE = [
 SRC_END = 17.63       # klip asal habis terus selepas "beg kuning"
 TAIL = 1.2
 AUDIO_END = 17.20     # selepas "kuning" (habis ~17.05) tinggal bunyi angin sahaja
-VOICE_BOOST = [(16.12, 17.20, 6)]  # "dapatkan di beg kuning" lebih perlahan (angin)
 BRIGHTEN = {"exposure": 0.12, "shadows": 0.25, "blacks": 0.05}  # muka teduh, purata ~110, bola putih
 
 # --- overlay, masa ikut video SELEPAS dipotong
