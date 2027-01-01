@@ -50,6 +50,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   label rail terakhir separas caption (dada kosong): [(0, 655), (<langkah akhir>, 765), (<mula CTA>, 655)] (contoh headlamp_waterproof.py)
 #   duduk di meja, balang kecil paras dada: CAPTION_Y = 1330 + CAPTION_Y_CTA = "below" + HOOK x=500, y=1090 (contoh balm_kasturi.py)
 #   produk dekat di atas meja, tiada muka: [(0, 655), (<mula close-up>, 1325)] + CAPTION_Y_CTA = "below" + HOOK x=480, y=440 (contoh teko_tyeso.py)
+#   kamera beralih antara dua produk + muka: satu entri tiap syot, dada 800/740 bila muka nampak, 1325 bila produk dekat + RAIL hide + CAPTION_Y_CTA = "below" (contoh teko_tyeso2.py)
 #   demo sapu dekat kamera + IMAGES: CAPTION_Y = 1325, naik ke 655 masa gambar keluar: [(0, 1325), (6.99, 655), (9.44, 1325)] (contoh minyak_gris_brush.py)
 #   duduk di meja, orang di kiri, muka rendah masa mula lepas tu naik, produk kecil di dua tangan: [(0, 800), (1.90, 770), (<muka naik>, 655)] + HOOK x=300, y=930 + RAIL side="right" + CAPTION_Y_CTA = "below" (contoh puzzle_matematik.py)
 #   kiub / mainan kecil, kamera dekat sekejap: [(0, 720), (2.40, 655), (<dekat>, 1260), (<jauh semula>, 655)] + HOOK y=1375 + RAIL side="right" (contoh kiub_rubik_sisi.py)
@@ -86,6 +87,7 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="01 · WARNA", title="Pelbagai *warna*", items=[("Warna gold", <t>), ("Warna hitam", <t>), ("Pelbagai warna", <t>)]),
     # dict(kind="check", start=, end=, kicker="04 · MAGNET", title="Senang *pasang*", items=[("Bermagnet", <t>), ("Kat tepi", <t>), ("Nak pasang pun senang", <t>)]),
     # Teko / jag banding dengan yang lama (contoh projects/teko_tyeso.py): TUKAR TEKO → WARNA → TERBALIK → banding → PICU → DESAIN
+    # Lama lawan baru sepanjang video (contoh projects/teko_tyeso2.py): TUKAR TEKO (vs) → JENAMA → BILA TERBALIK (vs) → PICU → TEKO LAMA · TYESO (vs) → DESIGN → PEMEGANG; cover --y 1480
     # Kad banding tengah video, tanpa nombor; biar >= 1.3 s selepas new_at:
     # dict(kind="vs", start=, end=, kicker="TEKO LAMA · TYESO", old="Tumpah", new="Tak tumpah", new_at=<t>),
     # Drain sink satu bowl (contoh projects/drain_sink_single.py): MATERIAL → LARAS (icon star) → PENUTUP → DARI LUAR "Tak akan *masuk*"; CTA mula pada "nak pasang pun senang"
