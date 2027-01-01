@@ -44,12 +44,13 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   demo sapu dekat kamera + IMAGES: CAPTION_Y = 1325, naik ke 655 masa gambar keluar: [(0, 1325), (6.99, 655), (9.44, 1325)] (contoh minyak_gris_brush.py)
 #   duduk di meja, orang di kiri, muka rendah masa mula lepas tu naik, produk kecil di dua tangan: [(0, 800), (1.90, 770), (<muka naik>, 655)] + HOOK x=300, y=930 + RAIL side="right" + CAPTION_Y_CTA = "below" (contoh puzzle_matematik.py)
 #   kiub / mainan kecil, kamera dekat sekejap: [(0, 720), (2.40, 655), (<dekat>, 1260), (<jauh semula>, 655)] + HOOK y=1375 + RAIL side="right" (contoh kiub_rubik_sisi.py)
+#   lampu menyala depan dada: naikkan caption ke 592 masa lampu hidup (bawah label rail, atas lampu), lepas tu 655 (contoh lampu_meja_lipat.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
 CAPTIONS = [  # (tamat_kumpulan, [(perkataan, mula, gaya)]) — gaya "" / "box" (kotak putih) / "serif" (serif italik). Max ~4 perkataan
     # (1.64, [("Zaman", 0.03, ""), ("sekarang", 0.26, "")]),
 ]
-HOOK = dict(start=0.15, end=3.0, text="review **<produk>**", x=350, y=860)  # produk paras dada → y=1250 (bawah produk, kain_lap_buluh.py); beg besar paras pinggang & orang di kiri → x=600, y=440 (dinding kosong kanan kepala) + RAIL side="right" (beg_backpack.py)
+HOOK = dict(start=0.15, end=3.0, text="review **<produk>**", x=350, y=860)  # produk paras dada → y=1250 (bawah produk, kain_lap_buluh.py); beg besar paras pinggang & orang di kiri → x=600, y=440 (dinding kosong kanan kepala) + RAIL side="right" (beg_backpack.py); orang di kanan, dinding kosong di kiri → x=44, y=330, tamat sebelum rail (lampu_meja_lipat.py)
 CARDS = [
     # Pembuka situasi (contoh projects/beg_guni.py): kelebihan 01 sebagai "check" yang tanda apa yang dibawa
     # dict(kind="check", start=, end=, kicker="01 · BALIK KAMPUNG", title="Bawa *banyak*", items=[("Barang banyak", <t>), ("Pakaian banyak", <t>)]),
@@ -164,6 +165,8 @@ CARDS = [
     # Tikar camping (contoh projects/tikar_camping_sungai.py): BUKA → SAIZ → KEMAS → WATERPROOF "Dia *tak basah*" → SESUAI → SANTAI "Semua *boleh*"; CTA mula pada "Harga memang sangat murah"
     # Portable toilet (contoh projects/toilet_portable.py): CARA GUNA → SESUAI "Untuk *siapa*" → BALDI → TANPA BALDI → KUAT; CTA mula pada "ada tempat tisu"
     # Mainan belajar / puzzle nombor (contoh projects/puzzle_matematik.py): SESUAI "Mengenal *nombor*" → NOMBOR "Nombor *asas*" → OPERASI "Belajar *kira*" → WARNA (icon star) → ANAK BELAJAR "Sambil *bermain*" (icon heart, tanpa nombor) → CTA pada "Berminat"
+    # Lampu meja lipat (contoh projects/lampu_meja_lipat.py): BELAJAR → LARAS → SIMPAN → SENTUH (ikon) → CAHAYA → "Dia *padam*" (ikon, tanpa nombor) → SESUAI
+    # dict(kind="check", start=, end=, kicker="05 · CAHAYA", title="Pilihan *cahaya*", items=[("Warna putih", <t>), ("Warna kuning", <t>), ("Kuning campur putih", <t>)]),
     # Tahap disebut satu-satu (contoh projects/soldering_iron.py): satu kad, tanda tiap warna + tahap bila disebut
     # dict(kind="check", start=, end=, kicker="03 · 3 TAHAP", title="Tahap *kepanasan*", items=[("Hijau – low", <t>), ("Biru – medium", <t>), ("Merah – high", <t>)]),
     # Isi set > 3 barang (contoh projects/soldering_iron.py): pecah dua kad, "SATU SET" (barang) lepas tu "SIMPAN" (manual, kotak, tersusun)
