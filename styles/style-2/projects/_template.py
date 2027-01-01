@@ -14,6 +14,7 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 #   Produk PUTIH dalam video gelap: {"exposure": 0.28, "shadows": 0.25, "blacks": 0.08} – auto 0.4 buat produk pudar (contoh penapis_lubang_air.py)
 #   Muka gelap di sebahagian video, purata ok (YAVG ~105–115) + produk PUTIH: {"exposure": 0.12, "shadows": 0.25, "blacks": 0.05} (contoh powerbank_gojodoq.py, magnetic_frame2.py)
 #   Sebahagian video sahaja gelap (purata okey), produk bukan putih: {"exposure": 0.2, "shadows": 0.25, "blacks": 0.08} (contoh storage_bag.py)
+#   Dinding terang tapi muka gelap (YAVG ~119): nilai sama (contoh headlamp_waterproof.py)
 # VOICE_BOOST = [(15.22, 16.06, 10)]  # masa ASAL: kuatkan perkataan yang disebut perlahan (dB) – contoh projects/wire_rope.py
 #   Pembuka aksi (jag tumbang, contoh projects/jag_tyeso.py): dB negatif membisukan hentakan + "ah", aksi kekal:
 #   VOICE_BOOST = [(0.0, 1.60, -80)] + EXTRA_SFX = [(<masa hentakan, selepas potong>, "pop", 0.5)]
@@ -38,6 +39,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   berdiri pegang pek kecil paras pinggang, kamera naik turun: ~80 px bawah dagu tiap kumpulan + RAIL side="right" + HOOK y=1310 (contoh perfume_poket.py)
 #   berdiri, pek + patch di dua tangan paras pinggang, kamera naik turun: ~720, turun 775–850 bila dagu rendah + HOOK y=1430 + label_x/hide (contoh taichi_patch_hijau.py)
 #   duduk bersila, produk paras dada masa mula: [(0, 1080), (<produk turun>, 655)] + HOOK y=1360 + RAIL side="right" (contoh powerbank_gojodoq.py)
+#   label rail terakhir separas caption (dada kosong): [(0, 655), (<langkah akhir>, 765), (<mula CTA>, 655)] (contoh headlamp_waterproof.py)
 #   produk dekat di atas meja, tiada muka: [(0, 655), (<mula close-up>, 1325)] + CAPTION_Y_CTA = "below" + HOOK x=480, y=440 (contoh teko_tyeso.py)
 #   demo sapu dekat kamera + IMAGES: CAPTION_Y = 1325, naik ke 655 masa gambar keluar: [(0, 1325), (6.99, 655), (9.44, 1325)] (contoh minyak_gris_brush.py)
 #   duduk di meja, orang di kiri, muka rendah masa mula lepas tu naik, produk kecil di dua tangan: [(0, 800), (1.90, 770), (<muka naik>, 655)] + HOOK x=300, y=930 + RAIL side="right" + CAPTION_Y_CTA = "below" (contoh puzzle_matematik.py)
@@ -125,6 +127,9 @@ CARDS = [
     # Patch herba untuk lelaki penat (contoh projects/taichi_patch_hijau.py): LELAKI → SESUAI → CARA GUNA → JIMAT → HERBA (icon star "Macam bau *herba*")
     # dict(kind="check", start=, end=, kicker="02 · SESUAI", title="Kerja *berat*?", items=[("Buat kerja berat", <t>), ("Memandu jauh-jauh", <t>), ("Rasa badan lemah", <t>)]),
     # dict(kind="check", start=, end=, kicker="03 · CARA GUNA", title="Sebelum *tidur*", items=[("Tampal belah belakang", <t>), ("Sebelum tidur", <t>), ("Bangun tidur, baru buka", <t>)]),
+    # Headlamp waterproof (contoh projects/headlamp_waterproof.py): SAIZ → LARAS → WARNA → KALIS AIR → UJIAN → MOD → SESUAI; CTA mula pada "Sangat sesuai lampu ni"
+    # dict(kind="check", start=, end=, kicker="05 · UJIAN", title="Cahaya *dalam air*", items=[("Rendam dalam air", <t>), ("Tetap terang", <t>)]),
+    # dict(kind="check", start=, end=, kicker="06 · MOD", title="Ada *3 mod*", items=[("Mod 1 – terang", <t>), ("Mod 2 – malap sikit", <t>), ("Mod 3 – berkelip-kelip", <t>)]),
     # Patch herba (contoh projects/taichi_patch_padang.py) – hanya bila disebut:
     # dict(kind="check", start=, end=, kicker="01 · HERBA", title="Pelekat *herba*", items=[("Pelekat herba", <t>), ("Bau pun herba", <t>)]),
     # dict(kind="check", start=, end=, kicker="07 · LELAKI", title="Rasa *lemah*?", items=[("Terutama kaum lelaki", <t>), ("Yang dah rasa lemah", <t>)]),
