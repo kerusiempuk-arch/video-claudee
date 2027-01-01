@@ -12,7 +12,7 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 # PUNCH = 1.07        # punch-in pada segmen selang-seli (origin atas, kepala tak terpotong)
 # BRIGHTEN = "auto"   # video gelap (YAVG < 105) dicerahkan auto; atau {"exposure": 0.4, "shadows": 0.25, "blacks": 0.08}; None = matikan
 #   Produk PUTIH dalam video gelap: {"exposure": 0.28, "shadows": 0.25, "blacks": 0.08} – auto 0.4 buat produk pudar (contoh penapis_lubang_air.py)
-#   Muka gelap di sebahagian video, purata ok (YAVG ~105–115) + produk PUTIH: {"exposure": 0.12, "shadows": 0.25, "blacks": 0.05} (contoh powerbank_gojodoq.py)
+#   Muka gelap di sebahagian video, purata ok (YAVG ~105–115) + produk PUTIH: {"exposure": 0.12, "shadows": 0.25, "blacks": 0.05} (contoh powerbank_gojodoq.py, magnetic_frame2.py)
 #   Sebahagian video sahaja gelap (purata okey), produk bukan putih: {"exposure": 0.2, "shadows": 0.25, "blacks": 0.08} (contoh storage_bag.py)
 # VOICE_BOOST = [(15.22, 16.06, 10)]  # masa ASAL: kuatkan perkataan yang disebut perlahan (dB) – contoh projects/wire_rope.py
 #   Pembuka aksi (jag tumbang, contoh projects/jag_tyeso.py): dB negatif membisukan hentakan + "ah", aksi kekal:
@@ -64,6 +64,9 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="01 · LETAK", title="Macam-macam *boleh*", items=[("Gambar", <t>), ("Lukisan", <t>), ("Poster", <t>)]),
     # dict(kind="check", start=, end=, kicker="04 · CARA GUNA", title="Buka & *tutup*", items=[("Buka", <t>), ("Masukkan gambar", <t>), ("Tutup sahaja", <t>)]),
     # dict(kind="check", start=, end=, kicker="05 · TUKAR ISI", title="Bila-bila *masa*", items=[("Tukar isi dalam", <t>), ("Bila-bila masa", <t>), ("Senang", <t>)]),
+    # Frame, warna disebut (contoh projects/magnetic_frame2.py): WARNA → LETAK → MENARIK (icon star) → MAGNET; CTA mula pada "Harga memang sangat murah"
+    # dict(kind="check", start=, end=, kicker="01 · WARNA", title="Pelbagai *warna*", items=[("Warna gold", <t>), ("Warna hitam", <t>), ("Pelbagai warna", <t>)]),
+    # dict(kind="check", start=, end=, kicker="04 · MAGNET", title="Senang *pasang*", items=[("Bermagnet", <t>), ("Kat tepi", <t>), ("Nak pasang pun senang", <t>)]),
     # Teko / jag banding dengan yang lama (contoh projects/teko_tyeso.py): TUKAR TEKO → WARNA → TERBALIK → banding → PICU → DESAIN
     # Kad banding tengah video, tanpa nombor; biar >= 1.3 s selepas new_at:
     # dict(kind="vs", start=, end=, kicker="TEKO LAMA · TYESO", old="Tumpah", new="Tak tumpah", new_at=<t>),
@@ -155,7 +158,7 @@ CARDS = [
 ]
 # side="right" bila orang di kiri frame (label kiri kena muka) – contoh drain_double_bowl.py
 # label_x=[600, 124, ...] x tiap label bila kepala bertukar sisi antara langkah (600 = kanan kepala, 124 = biasa) – contoh drain_double_bowl2.py
-# hide=[(<mula>, <tamat>)] sorok label sekejap bila muka lalu di kiri (garis + titik kekal)
+# hide=[(<mula>, <tamat>)] sorok label sekejap bila muka lalu di kiri (garis + titik kekal) – label_x + hide sekali: contoh magnetic_frame2.py
 RAIL = dict(start=0, end=0, steps=[])   # steps=[(bila, "Label"), ...] — label langkah sebelah kepala
 CTA = dict(start=0, button_at=0,   # button_at dihadkan auto ke END - 2.2 s; video habis terus selepas "beg kuning" → mula CTA lebih awal (contoh detergent_diy.py); ayat penutup pendek → mula CTA di tengah ayat sebelumnya (pelekat_bismillah.py)
            button="Tekan *beg kuning*", items=["...", "..."])
