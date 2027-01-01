@@ -48,3 +48,4 @@ CARDS = [
 RAIL = dict(start=1.25, end=11.88, side="right", steps=[(1.25, "Sisi"), (4.23, "Mainan"), (10.06, "Cara main")])
 CTA = dict(start=11.88, button_at=13.17, button="Tekan *beg kuning*",   # mula pada "Harga pun sangat murah"
            items=["Setiap sisi satu colour", "Mainan kreativiti", "Harga sangat murah"])
+# Cover: t=24.2, --y 560, 2 pil (muka + kiub nampak): make_cover.py --style 2 --kicker "pusing · satu colour" --title "Kiub *rubik*" --pills "Setiap sisi,Kreativiti"
