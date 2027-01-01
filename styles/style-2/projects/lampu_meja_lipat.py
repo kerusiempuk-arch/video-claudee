@@ -53,3 +53,4 @@ CARDS = [
 RAIL = dict(start=2.80, end=29.36, steps=[(2.80, "Belajar"), (6.19, "Lipat"), (9.45, "Simpan"), (14.76, "Sentuh"), (18.02, "Cahaya"), (25.62, "Sesuai")])
 CTA = dict(start=29.36, button_at=30.60, button="Tekan *beg kuning*",
            items=["Boleh lipat", "Sentuh sahaja", "Putih, kuning, campur"])
+# COVER: t=38.2, --y 560, 2 pil, --kicker "putih · kuning · campur" --title "Lampu meja *lipat*" --pills "Boleh lipat,Sentuh sahaja"
