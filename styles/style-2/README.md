@@ -34,6 +34,7 @@ Gambar frame draf → preview video draf → render akhir selepas diluluskan.
 - `sfx/` — sound effect (pustaka terbina HyperFrames).
 - `scripts/download-drive.sh` — muat turun dari Google Drive.
 - `scripts/find-fillers.sh`, `scripts/energy.py` — cari "aaa/okay", jeda dan titik potong.
+- `scripts/aa-split.py` — cari titik "aa" yang melekat bertukar jadi perkataan ("aa walaupun").
 - `scripts/blur-plate.py` — kaburkan plate nombor kenderaan (kecil, di latar) ikut gerakan kamera, sebelum `build.py`; guna output sebagai RAW untuk build & cover (contoh `projects/detergent_diy.py`).
 - `scripts/track-plate.py` — kaburkan plat kecil bila kamera banyak bergerak / orang lalu di depan: jejak templat (`--auto`), kedudukan manual (`--keys`), kotak tetap (`--fixed`); semak helaian crop tiap julat (contoh `projects/toilet_portable.py`).
 - `assets/products/toyo_4t_fuel_cleaner/` — 8 gambar listing TOYO-G 4T Fuel System Cleaner untuk `IMAGES` (contoh `projects/fuel_cleaner2.py`).

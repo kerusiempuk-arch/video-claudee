@@ -167,6 +167,10 @@ CARDS = [
     # Mainan belajar / puzzle nombor (contoh projects/puzzle_matematik.py): SESUAI "Mengenal *nombor*" → NOMBOR "Nombor *asas*" → OPERASI "Belajar *kira*" → WARNA (icon star) → ANAK BELAJAR "Sambil *bermain*" (icon heart, tanpa nombor) → CTA pada "Berminat"
     # Lampu meja lipat (contoh projects/lampu_meja_lipat.py): BELAJAR → LARAS → SIMPAN → SENTUH (ikon) → CAHAYA → "Dia *padam*" (ikon, tanpa nombor) → SESUAI
     # dict(kind="check", start=, end=, kicker="05 · CAHAYA", title="Pilihan *cahaya*", items=[("Warna putih", <t>), ("Warna kuning", <t>), ("Kuning campur putih", <t>)]),
+    # Test pen / demo soket (contoh projects/testpen.py): LETAK DI LUAR → DAWAI → banding (vs) → VOLTAGE; CTA mula pada "lebih selamat"; CAPTION_Y = 1325 + HOOK x=350, y=1225 + CAPTION_Y_CTA = "below"
+    # dict(kind="check", start=, end=, kicker="01 · LETAK DI LUAR", title="Dah *menyala*", items=[("Letak kat luar sahaja", <t>), ("Dah menyala", <t>), ("Yang ni pun sama", <t>)]),
+    # dict(kind="vs", start=, end=, kicker="TEST PEN BIASA · YANG INI", old="Kena sentuh", new="Tak sentuh", new_at=<t>),
+    # dict(kind="check", start=, end=, kicker="03 · VOLTAGE", title="Dapat *kesan*", items=[("Kesan voltage", <t>), ("Tak sentuh dawai", <t>)]),
     # Tahap disebut satu-satu (contoh projects/soldering_iron.py): satu kad, tanda tiap warna + tahap bila disebut
     # dict(kind="check", start=, end=, kicker="03 · 3 TAHAP", title="Tahap *kepanasan*", items=[("Hijau – low", <t>), ("Biru – medium", <t>), ("Merah – high", <t>)]),
     # Isi set > 3 barang (contoh projects/soldering_iron.py): pecah dua kad, "SATU SET" (barang) lepas tu "SIMPAN" (manual, kotak, tersusun)
