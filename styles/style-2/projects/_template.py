@@ -3,6 +3,7 @@
 
 # --- potongan (build.py), masa ikut video ASAL. Senyap > 0.3 s dipotong automatik (PAD 0.15 → jeda tinggal ~0.3 s).
 REMOVE = [
+    # Bunyi lepas perkataan mungkin suku kata akhir ("bu-tang") – banding klip sebelum/selepas bunyi tu dulu (contoh fail_butang.py)
     # (mula, tamat),  # "aaa" / "emm" / "okay" / ulangan pertama / gagap / ayat tak habis
 ]
 SRC_END = 99.0        # potong selepas ni (orang keluar frame / kamera jatuh). Biar ~0.6 s selepas perkataan terakhir
@@ -15,6 +16,7 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 #   Muka gelap di sebahagian video, purata ok (YAVG ~105–115) + produk PUTIH: {"exposure": 0.12, "shadows": 0.25, "blacks": 0.05} (contoh powerbank_gojodoq.py, magnetic_frame2.py)
 #   Sebahagian video sahaja gelap (purata okey), produk bukan putih: {"exposure": 0.2, "shadows": 0.25, "blacks": 0.08} (contoh storage_bag.py)
 #   Dinding terang tapi muka gelap (YAVG ~119): nilai sama (contoh headlamp_waterproof.py)
+#   Dinding terang (YAVG ~140) tapi muka gelap: {"exposure": 0.35, "shadows": 0.45, "blacks": 0.1}; 0.55 buat produk lutsinar pudar (contoh fail_butang.py)
 # VOICE_BOOST = [(15.22, 16.06, 10)]  # masa ASAL: kuatkan perkataan yang disebut perlahan (dB) – contoh projects/wire_rope.py
 #   Pembuka aksi (jag tumbang, contoh projects/jag_tyeso.py): dB negatif membisukan hentakan + "ah", aksi kekal:
 #   VOICE_BOOST = [(0.0, 1.60, -80)] + EXTRA_SFX = [(<masa hentakan, selepas potong>, "pop", 0.5)]
@@ -83,6 +85,7 @@ CARDS = [
     # Minyak gris / pelincir (contoh projects/minyak_gris_brush.py): BUNYI → CARA GUNA → PENYELESAIAN (vs) → TAHAN → JIMAT; CTA mula pada "beli ni"
     # dict(kind="check", start=, end=, kicker="01 · BUNYI", title="Hilangkan *bunyi*", items=[("Pada pintu", <t>), ("Pada bonet", <t>), ("Mana-mana tempat", <t>)]),
     # dict(kind="vs", start=, end=, kicker="03 · PENYELESAIAN", old="Ada bunyi", new="Minyak gris", new_at=<t>),
+    # Fail berbutang (contoh projects/fail_butang.py): BUTANG → SESUAI (sekolah, tuisyen) → WARNA; CTA mula pada "Harga sangat murah"
     # Jag / botol dengan picu (contoh projects/jag_tyeso.py): terbalik tak tumpah → tekan picu baru keluar
     # dict(kind="check", start=, end=, kicker="01 · TERBALIK", title="Air *tak keluar*", items=[("Jag terbalik", <t>), ("Air tak keluar", <t>)]),
     # dict(kind="check", start=, end=, kicker="02 · PICU", title="Tekan, *baru keluar*", items=[("Nak tuang", <t>), ("Tekan picu", <t>), ("Air keluar", <t>)]),
