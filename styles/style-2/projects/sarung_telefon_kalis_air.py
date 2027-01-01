@@ -1,5 +1,6 @@
 # Sarung telefon kalis air (Drive 1nZVH8krlxYhX29I_d8ttIvIgvsDcKSFl) — produk sama pernah (video lain): style-2 beg_telefon.py, style-3 beg_telefon.py, style-4 beg_telefon.py / sarung_waterproof.py / sarung_telefon_hujan.py
 # Bina: python3 -I styles/style-2/build.py <raw.mp4> <fail ini> <work_dir>
+# Cover: python3 -I tools/cover/make_cover.py <raw> 29.4 cover.png --style 2 --kicker "hujan ribut · tak basah" --title "Sarung *telefon*" --pills "Kalis air,Lutsinar,Touchscreen" --y 1380 --bright 0.14
 
 # --- potongan, masa ikut video ASAL
 REMOVE = [
