@@ -66,3 +66,5 @@ CARDS = [
 RAIL = dict(start=0.83, end=25.79, steps=[(0.83, "Sesuai"), (6.03, "Laras"), (10.87, "Terang"), (17.68, "Mod"), (23.23, "Kuasa")])
 CTA = dict(start=25.79, button_at=29.02, button="Tekan *beg kuning*",
            items=["Sangat terang", "Dongak & tunduk", "Beberapa mod cahaya", "Design sangat menarik"])
+# Cover: python3 -I tools/cover/make_cover.py work/new/raw.mp4 3.0 work/new/headlamp_cover.png --style 2 --kicker "outdoor · memancing · cycling" \
+#   --title "Headlamp *terang*" --pills "Sangat terang,Dongak & tunduk,Mod cahaya" --y 1340   # berdiri, lampu di pinggang → kad bawah tangan
