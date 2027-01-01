@@ -52,3 +52,4 @@ CARDS = [
 RAIL = dict(start=0.2, end=13.65, steps=[(0.2, "Pusing"), (3.42, "Solid"), (6.40, "Aliran air"), (11.18, "Krom")])
 CTA = dict(start=13.65, button_at=14.22, button="Tekan *beg kuning*",
            items=["Pusing macam mana pun", "Batang memang solid", "Dua cara air keluar", "Pemegang krom bersinar"])
+# Cover: make_cover.py raw.mp4 20.88 --style 2 --kicker "dapur · pusing macam mana pun" --title "Paip *singki*" --pills "Batang solid,Warna krom" --y 585 --bright 0.12
