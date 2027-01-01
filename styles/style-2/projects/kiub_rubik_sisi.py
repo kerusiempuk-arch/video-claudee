@@ -18,14 +18,15 @@ BRIGHTEN = {"exposure": 0.2, "shadows": 0.25, "blacks": 0.08}   # purata okey (1
 # --- overlay, masa ikut video SELEPAS dipotong
 END = 16.07
 CAPTION_Y = 655
-CAPTION_YS = [(0, 720), (2.40, 655), (3.40, 1260), (5.72, 695), (8.00, 655)]   # 3.4–5.1 kamera dekat pada kiub
+CAPTION_YS = [(0, 720), (2.40, 655), (3.40, 1260), (5.00, 655), (5.72, 695), (8.00, 655)]   # 3.4–5.1 kamera dekat pada kiub
 
 CAPTIONS = [
     (1.10, [("Pusing", 0.07, "box"), ("sahaja", 0.49, "serif")]),
     (2.40, [("untuk", 1.28, ""), ("nak", 1.52, ""), ("dapatkan", 1.76, "")]),
     (3.42, [("setiap", 2.43, ""), ("sisi", 2.77, "box"), ("ni", 3.12, "")]),
     (4.22, [("satu", 3.51, "box"), ("colour", 3.78, "box")]),
-    (5.68, [("Ini", 4.32, ""), ("mainan", 4.55, ""), ("kiub", 5.05, "box"), ("rubik", 5.25, "box")]),
+    (4.98, [("Ini", 4.32, ""), ("mainan", 4.55, "")]),
+    (5.68, [("kiub", 5.05, "box"), ("rubik", 5.25, "box")]),
     (7.36, [("sesuai", 5.80, "serif"), ("untuk", 6.69, "")]),
     (8.76, [("yang", 7.41, ""), ("berminat", 8.14, ""), ("dengan", 8.62, "")]),
     (10.04, [("mainan", 8.84, ""), ("kreativiti", 9.28, "box")]),
