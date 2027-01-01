@@ -110,6 +110,9 @@ CARDS = [
     # Cawan / mug berpenutup (contoh projects/cawan_berpenutup.py): TAHAN → PILIHAN → MATERIAL → PEMEGANG → PANAS SEJUK → PENTING
     # dict(kind="check", start=, end=, kicker="01 · TAHAN", title="Panas & *sejuk*", items=[("Tak tumpah", <t>), ("Tahan panas", <t>), ("Tahan sejuk", <t>)]),
     # dict(kind="check", start=, end=, kicker="03 · MATERIAL", title="Stainless *steel*", items=[("Dalam stainless steel", <t>), ("Luar ada salutan", <t>), ("Tangan tak terasa sangat", <t>)]),
+    # Cawan / mug ada sukatan (contoh projects/cawan_cherry_sukatan.py): DESIGN → PANAS SEJUK → PENUTUP → MATERIAL → SUKATAN; cover tangan sahaja + malap: --y 1400 --bright 0.13
+    # dict(kind="check", start=, end=, kicker="03 · PENUTUP", title="Tak *tumpah*", items=[("Terbalik tak tumpah", <t>), ("Ada penutup", <t>)]),
+    # dict(kind="check", start=, end=, kicker="05 · SUKATAN", title="Siap ada *bacaan*", items=[("Ada sukatan", <t>), ("Bacaan kat dalam", <t>)]),
     # Power bank (contoh projects/powerbank_gojodoq.py): KUASA → WARNA → SELAMAT → JENIS → DESIGN – hanya apa yang disebut
     # dict(kind="icon", start=, end=, kicker="01 · KUASA", title="10,000 *mAh*", icon="bolt"),
     # dict(kind="check", start=, end=, kicker="02 · WARNA", title="Ada *4 warna*", items=[("Putih", <t>), ("Pink", <t>), ("Purple", <t>), ("Hitam", <t>)]),
