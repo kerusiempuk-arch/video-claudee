@@ -12,6 +12,7 @@ TAIL = 1.2
 # --- overlay, masa ikut video SELEPAS dipotong
 END = 18.86
 CAPTION_Y = 655
+CAPTION_YS = [(0, 655), (1.14, 700), (2.90, 655), (9.97, 705), (12.72, 655)]  # kepala rendah: turun bawah dagu
 BRIGHTEN = {"exposure": 0.2, "shadows": 0.25, "blacks": 0.08}  # saat 3.7–8.7 gelap, purata okey
 CARD_TOP = 850       # produk di tangan paras pinggang (~1200-1700 px) – kad di dada supaya alat yang ditunjuk nampak
 
