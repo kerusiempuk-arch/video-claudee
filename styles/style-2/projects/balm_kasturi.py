@@ -54,5 +54,5 @@ RAIL = dict(start=1.79, end=22.52, hide=[(5.00, 8.35), (19.30, 22.52)],  # label
                                           (9.78, "Respon"), (17.90, "Murah")])
 CTA = dict(start=22.54, button_at=25.20, button="Tekan *beg kuning*",
            items=["Sapu saja", "Respon sangat positif", "Harga sangat murah"])
-# Cover: python3 -I tools/cover/make_cover.py work/balm_kasturi/raw.mp4 1.0 work/balm_kasturi/cover.png --style 2 --kicker "sapu saja" \
-#   --title "Balm Bidara *Kasturi Kijang*" --pills "Sapu saja,Respon positif,Harga murah" --y 1330
+# Cover: python3 -I tools/cover/make_cover.py work/balm_kasturi/raw.mp4 1.0 work/balm_kasturi/cover.png --style 2 --kicker "Balm Bidara" \
+#   --title "Kasturi *Kijang*" --pills "Sapu saja,Respon positif,Harga murah" --y 1350
