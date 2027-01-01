@@ -48,3 +48,4 @@ RAIL = dict(start=1.50, end=17.20, side="right",
             steps=[(1.50, "Nombor"), (4.80, "Operasi"), (9.18, "Warna"), (10.72, "Anak-anak"), (14.95, "Menarik")])
 CTA = dict(start=17.20, button_at=19.10, button="Tekan *beg kuning*",
            items=["Nombor 0 sampai 9", "Tambah, tolak, darab, bahagi", "Berwarna-warni & cantik"])
+# Cover: t=22.2, --y 700, 2 pil (kad di dada, muka + 3 puzzle nampak): make_cover.py --style 2 --kicker "nombor 0–9 · operasi asas" --title "Puzzle *matematik*" --pills "Belajar sambil bermain,Berwarna-warni"
