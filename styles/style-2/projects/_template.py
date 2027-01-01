@@ -56,6 +56,8 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   gelas dipegang bawah dagu sekejap (goncang/tunjuk air): [(0, 655), (<gelas naik>, 900), (<gelas turun>, 655)] + RAIL side="right" (contoh stevia_drop.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
+#   Alat kecil dipegang rendah (~1200–1700 px) & ditunjuk satu-satu: CARD_TOP = 850 (kad di dada, alat tak tertutup) + RAIL side="right" + HOOK x=270, y=860 (contoh gadget_serbaguna.py)
+
 CAPTIONS = [  # (tamat_kumpulan, [(perkataan, mula, gaya)]) — gaya "" / "box" (kotak putih) / "serif" (serif italik). Max ~4 perkataan
     # (1.64, [("Zaman", 0.03, ""), ("sekarang", 0.26, "")]),
 ]
@@ -191,6 +193,7 @@ CARDS = [
     # Puzzle matematik, mula terus dengan nombor (contoh projects/puzzle_matematik2.py): NOMBOR → OPERASI → WARNA (icon star) → SESUAI "Untuk *anak-anak*" → MENARIK "Belajar sambil *bermain*" (icon heart); CTA mula pada "Berwarna-warni sangat cantik"
     # Pewangi poket 6 perisa (contoh projects/perfume_poket.py): LETAK → KETAHANAN (ikon) → PERISA (3) → LAGI PERISA (3) "Ada *6 semua*" → MUDAH "Senang *dibawa*"
     # Set mata gerudi (contoh projects/set_mata_gerudi.py): SESUAI "Dua *kegunaan*" → MAGNET → LASAK (icon) → KES "Lebih *kemas*" → NAMPAK "Lebih *eksklusif*" (icon, tanpa nombor) → CTA
+    # Gadget serba guna / multi-tool (contoh projects/gadget_serbaguna.py): SKRUDRIVER "Bunga & *leper*" → SPANAR "Boleh *laras*" → SIMPAN "Motor & *beg*" → KECEMASAN "Boleh *guna*" (icon shield); CTA mula pada "Sangat bermanfaat"
     # Tikar camping (contoh projects/tikar_camping_sungai.py): BUKA → SAIZ → KEMAS → WATERPROOF "Dia *tak basah*" → SESUAI → SANTAI "Semua *boleh*"; CTA mula pada "Harga memang sangat murah"
     # Portable toilet (contoh projects/toilet_portable.py): CARA GUNA → SESUAI "Untuk *siapa*" → BALDI → TANPA BALDI → KUAT; CTA mula pada "ada tempat tisu"
     # Mainan belajar / puzzle nombor (contoh projects/puzzle_matematik.py): SESUAI "Mengenal *nombor*" → NOMBOR "Nombor *asas*" → OPERASI "Belajar *kira*" → WARNA (icon star) → ANAK BELAJAR "Sambil *bermain*" (icon heart, tanpa nombor) → CTA pada "Berminat"
