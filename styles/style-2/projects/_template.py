@@ -15,6 +15,7 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 #   Produk PUTIH dalam video gelap: {"exposure": 0.28, "shadows": 0.25, "blacks": 0.08} – auto 0.4 buat produk pudar (contoh penapis_lubang_air.py)
 #   Muka gelap di sebahagian video, purata ok (YAVG ~105–115) + produk PUTIH: {"exposure": 0.12, "shadows": 0.25, "blacks": 0.05} (contoh powerbank_gojodoq.py, magnetic_frame2.py)
 #   Sebahagian video sahaja gelap (purata okey), produk bukan putih: {"exposure": 0.2, "shadows": 0.25, "blacks": 0.08} (contoh storage_bag.py)
+#   Purata cerah tapi muka gelap beberapa saat (kamera auto): nilai sama {"exposure": 0.2, "shadows": 0.25, "blacks": 0.08} (contoh koyok_halia.py)
 #   Dinding terang tapi muka gelap (YAVG ~119): nilai sama (contoh headlamp_waterproof.py)
 #   Dinding terang (YAVG ~140) tapi muka gelap: {"exposure": 0.35, "shadows": 0.45, "blacks": 0.1}; 0.55 buat produk lutsinar pudar (contoh fail_butang.py)
 # VOICE_BOOST = [(15.22, 16.06, 10)]  # masa ASAL: kuatkan perkataan yang disebut perlahan (dB) – contoh projects/wire_rope.py
@@ -128,6 +129,8 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="05 · DESIGN", title="Sangat *menarik*", items=[("Sangat senang", <t>), ("Design menarik", <t>)]),
     # Patch / koyok (contoh projects/taichi_patch_5pack.py): DAPAT 1 PACK → 01 CARA PAKAI → 02 BUKA → 03 WAKTU → 04 JIMAT → 05 SESUAI
     # dict(kind="check", start=, end=, kicker="01 · CARA PAKAI", title="Tampal *di mana*", items=[("Pinggang, kat belakang", <t>), ("Bawah pusat, belah depan", <t>)]),
+    # Koyok halia (contoh projects/koyok_halia.py): SESUAI → TAMPAL → HERBA → RASA (icon wind) → ANGIN; CTA mula pada "Sangat selesa"
+    # dict(kind="check", start=, end=, kicker="01 · SESUAI", title="Badan *lenguh*?", items=[("Sakit bahu", <t>), ("Sakit betis", <t>), ("Lenguh-lenguh badan", <t>)]),
     # Tukar mod dengan sekali tekan / jenis pasang (contoh projects/paip_berkembar.py)
     # dict(kind="check", start=, end=, kicker="04 · TUKAR ALIRAN", title="Tekan *sahaja*", items=[("Air lubang tengah", <t>), ("Tekan", <t>), ("Air keseluruhan lubang", <t>)]),
     # dict(kind="check", start=, end=, kicker="05 · PILIHAN", title="Dinding & *tegak*", items=[("Jenis dinding", <t>), ("Jenis tegak", <t>)]),
@@ -197,7 +200,7 @@ CARDS = [
     #      chips=[...], chips_at=, colors=["#hex", ...], colors_at=),   # JANGAN reka saiz/warna – sahkan dengan user
 ]
 # side="right" bila orang di kiri frame (label kiri kena muka) – contoh drain_double_bowl.py
-# label_x=[600, 124, ...] x tiap label bila kepala bertukar sisi antara langkah (600 = kanan kepala, 124 = biasa) – contoh drain_double_bowl2.py
+# label_x=[600, 124, ...] x tiap label bila kepala bertukar sisi antara langkah (600 = kanan kepala, 124 = biasa) – contoh drain_double_bowl2.py; muka kiri → kanan: [600, 600, 600, 124, 124] (koyok_halia.py)
 # kepala rapat dengan label pada satu langkah: label satu perkataan ("Laras") + label_x 96 untuk langkah tu – contoh drain_sink_single.py
 # hide=[(<mula>, <tamat>)] sorok label sekejap bila muka lalu di kiri (garis + titik kekal) – label_x + hide sekali: contoh magnetic_frame2.py
 RAIL = dict(start=0, end=0, steps=[])   # steps=[(bila, "Label"), ...] — label langkah sebelah kepala
