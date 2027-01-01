@@ -43,6 +43,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   produk dekat di atas meja, tiada muka: [(0, 655), (<mula close-up>, 1325)] + CAPTION_Y_CTA = "below" + HOOK x=480, y=440 (contoh teko_tyeso.py)
 #   demo sapu dekat kamera + IMAGES: CAPTION_Y = 1325, naik ke 655 masa gambar keluar: [(0, 1325), (6.99, 655), (9.44, 1325)] (contoh minyak_gris_brush.py)
 #   duduk di meja, orang di kiri, muka rendah masa mula lepas tu naik, produk kecil di dua tangan: [(0, 800), (1.90, 770), (<muka naik>, 655)] + HOOK x=300, y=930 + RAIL side="right" + CAPTION_Y_CTA = "below" (contoh puzzle_matematik.py)
+#   kiub / mainan kecil, kamera dekat sekejap: [(0, 720), (2.40, 655), (<dekat>, 1260), (<jauh semula>, 655)] + HOOK y=1375 + RAIL side="right" (contoh kiub_rubik_sisi.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
 CAPTIONS = [  # (tamat_kumpulan, [(perkataan, mula, gaya)]) — gaya "" / "box" (kotak putih) / "serif" (serif italik). Max ~4 perkataan
@@ -75,6 +76,9 @@ CARDS = [
     # Kad banding tengah video, tanpa nombor; biar >= 1.3 s selepas new_at:
     # dict(kind="vs", start=, end=, kicker="TEKO LAMA · TYESO", old="Tumpah", new="Tak tumpah", new_at=<t>),
     # Drain sink satu bowl (contoh projects/drain_sink_single.py): MATERIAL → LARAS (icon star) → PENUTUP → DARI LUAR "Tak akan *masuk*"; CTA mula pada "nak pasang pun senang"
+    # Mainan / kiub rubik (contoh projects/kiub_rubik_sisi.py): SETIAP SISI → MAINAN → CARA MAIN; CTA mula pada "Harga pun sangat murah"
+    # dict(kind="check", start=, end=, kicker="01 · SETIAP SISI", title="Satu *colour*", items=[("Setiap sisi", <t>), ("Satu colour", <t>)]),
+    # dict(kind="icon", start=, end=, kicker="03 · CARA MAIN", title="Pusing *sahaja*", icon="wind"),
     # Minyak gris / pelincir (contoh projects/minyak_gris_brush.py): BUNYI → CARA GUNA → PENYELESAIAN (vs) → TAHAN → JIMAT; CTA mula pada "beli ni"
     # dict(kind="check", start=, end=, kicker="01 · BUNYI", title="Hilangkan *bunyi*", items=[("Pada pintu", <t>), ("Pada bonet", <t>), ("Mana-mana tempat", <t>)]),
     # dict(kind="vs", start=, end=, kicker="03 · PENYELESAIAN", old="Ada bunyi", new="Minyak gris", new_at=<t>),
