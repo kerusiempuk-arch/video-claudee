@@ -1,4 +1,5 @@
 # Gadget serba guna / multi-tool lipat (Drive 1EaIOKEQzVaaUYxlfpeikUqNtXvJh7sDz)
+# Cover: make_cover.py t=14.9 --y 760 (kad di dada), pil "Allen key,Mata soket,Spanar laras"
 REMOVE = [
     (0.00, 0.50),    # senyap sebelum perkataan pertama
     (3.36, 4.13),    # "okey, aa"
