@@ -1,6 +1,8 @@
 # <Nama produk> (Drive <ID>) — salin fail ni, isi ikut video. Contoh lengkap: styles/style-2/projects/boxer.py
 # Bina: python3 -I styles/style-2/build.py <raw.mp4> <fail ini> <work_dir>   (--plan / --cut-audio <wav>)
 
+# Nama / cop sekolah / alamat / tulisan tangan pada barang yang dipegang → kaburkan dulu: scripts/blur-doc.py → raw_blur.mp4 (contoh fail_butang_blur.json)
+
 # --- potongan (build.py), masa ikut video ASAL. Senyap > 0.3 s dipotong automatik (PAD 0.15 → jeda tinggal ~0.3 s).
 REMOVE = [
     # Bunyi lepas perkataan mungkin suku kata akhir ("bu-tang") – banding klip sebelum/selepas bunyi tu dulu (contoh fail_butang.py)
@@ -15,9 +17,11 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 #   Produk PUTIH dalam video gelap: {"exposure": 0.28, "shadows": 0.25, "blacks": 0.08} – auto 0.4 buat produk pudar (contoh penapis_lubang_air.py)
 #   Muka gelap di sebahagian video, purata ok (YAVG ~105–115) + produk PUTIH: {"exposure": 0.12, "shadows": 0.25, "blacks": 0.05} (contoh powerbank_gojodoq.py, magnetic_frame2.py)
 #   Sebahagian video sahaja gelap (purata okey), produk bukan putih: {"exposure": 0.2, "shadows": 0.25, "blacks": 0.08} (contoh storage_bag.py)
-#   Dinding terang tapi muka gelap (YAVG ~119): nilai sama (contoh headlamp_waterproof.py)
+#   Purata cerah tapi muka gelap beberapa saat (kamera auto): nilai sama {"exposure": 0.2, "shadows": 0.25, "blacks": 0.08} (contoh koyok_halia.py)
+#   Dinding terang tapi muka gelap (YAVG ~119): nilai sama (contoh headlamp_waterproof.py); baju biru dibentang, dinding terang (YAVG ~120): sama (contoh baju_microfiber_biru.py)
 #   Dinding terang (YAVG ~140) tapi muka gelap: {"exposure": 0.35, "shadows": 0.45, "blacks": 0.1}; 0.55 buat produk lutsinar pudar (contoh fail_butang.py)
 # VOICE_BOOST = [(15.22, 16.06, 10)]  # masa ASAL: kuatkan perkataan yang disebut perlahan (dB) – contoh projects/wire_rope.py
+#   TAK berkesan pada ~3 s terakhir klip: "beg kuning" tenggelam dalam angin → kuatkan dahulu pada salinan raw (raw_fix.mp4, arahan ffmpeg dalam projects/bola_sepak.py)
 #   Pembuka aksi (jag tumbang, contoh projects/jag_tyeso.py): dB negatif membisukan hentakan + "ah", aksi kekal:
 #   VOICE_BOOST = [(0.0, 1.60, -80)] + EXTRA_SFX = [(<masa hentakan, selepas potong>, "pop", 0.5)]
 # Mod TANPA SUARA (unboxing / tangan sahaja, suara tak jelas – contoh projects/trimmer_kemei.py): potong ikut gambar guna REMOVE,
@@ -38,6 +42,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   berdiri, bongkok sekejap tunjuk pinggang: [(0, 655), (<bongkok>, 890), (<tegak>, 655)] (contoh taichi_patch_padang.py)
 #   duduk, produk dikipas atas paha, kamera naik turun + close-up bekas dibuka: ikut dagu tiap kumpulan, ~460 masa close-up + HOOK y=1010 + CAPTION_Y_CTA="below" (contoh set_sudu.py)
 #   tikar / kain besar dibentang: HOOK y=1250 + RAIL side="right" + CAPTION_Y_CTA="below" (contoh tikar_camping_sungai.py)
+#   baju dibentang, orang beralih kiri -> kanan: [(0, 545), (4.49, 590), (<dah di kanan>, 740), (<muka naik>, 655)] + RAIL mula lepas orang di kanan + label_x langkah akhir 600 (contoh baju_microfiber_biru.py)
 #   berdiri + bongkok + duduk dalam satu klip: satu entri tiap kumpulan caption + RAIL side="right" + hide (contoh toilet_portable.py)
 #   berdiri pegang pek kecil paras pinggang, kamera naik turun: ~80 px bawah dagu tiap kumpulan + RAIL side="right" + HOOK y=1310 (contoh perfume_poket.py)
 #   berdiri, pek + patch di dua tangan paras pinggang, kamera naik turun: ~720, turun 775–850 bila dagu rendah + HOOK y=1430 + label_x/hide (contoh taichi_patch_hijau.py)
@@ -46,11 +51,17 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   label rail terakhir separas caption (dada kosong): [(0, 655), (<langkah akhir>, 765), (<mula CTA>, 655)] (contoh headlamp_waterproof.py)
 #   duduk di meja, balang kecil paras dada: CAPTION_Y = 1330 + CAPTION_Y_CTA = "below" + HOOK x=500, y=1090 (contoh balm_kasturi.py)
 #   produk dekat di atas meja, tiada muka: [(0, 655), (<mula close-up>, 1325)] + CAPTION_Y_CTA = "below" + HOOK x=480, y=440 (contoh teko_tyeso.py)
+#   kamera beralih antara dua produk + muka: satu entri tiap syot, dada 800/740 bila muka nampak, 1325 bila produk dekat + RAIL hide + CAPTION_Y_CTA = "below" (contoh teko_tyeso2.py)
 #   demo sapu dekat kamera + IMAGES: CAPTION_Y = 1325, naik ke 655 masa gambar keluar: [(0, 1325), (6.99, 655), (9.44, 1325)] (contoh minyak_gris_brush.py)
 #   duduk di meja, orang di kiri, muka rendah masa mula lepas tu naik, produk kecil di dua tangan: [(0, 800), (1.90, 770), (<muka naik>, 655)] + HOOK x=300, y=930 + RAIL side="right" + CAPTION_Y_CTA = "below" (contoh puzzle_matematik.py)
 #   kiub / mainan kecil, kamera dekat sekejap: [(0, 720), (2.40, 655), (<dekat>, 1260), (<jauh semula>, 655)] + HOOK y=1375 + RAIL side="right" (contoh kiub_rubik_sisi.py)
+#   paip fleksibel, kamera naik turun: [(0, 760), (<dekat kepala paip>, 1325), (<dada semula>, 760), (<tunjuk pemegang>, 1000)] + HOOK x=560, y=960 + CAPTION_Y_CTA = "below" (contoh paip_singki_fleksibel.py)
 #   lampu menyala depan dada: naikkan caption ke 592 masa lampu hidup (bawah label rail, atas lampu), lepas tu 655 (contoh lampu_meja_lipat.py)
+#   gelas dipegang bawah dagu sekejap (goncang/tunjuk air): [(0, 655), (<gelas naik>, 900), (<gelas turun>, 655)] + RAIL side="right" (contoh stevia_drop.py)
+#   muka masa mula & akhir, tangan sahaja di tengah: [(0, 700), (<close-up>, 1325), (<muka semula>, 655)], 635 masa gambar + HOOK x=44, y=330 + RAIL side="right" (contoh sarung_telefon_kalis_air.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
+
+#   Alat kecil dipegang rendah (~1200–1700 px) & ditunjuk satu-satu: CARD_TOP = 850 (kad di dada, alat tak tertutup) + RAIL side="right" + HOOK x=270, y=860 (contoh gadget_serbaguna.py)
 
 CAPTIONS = [  # (tamat_kumpulan, [(perkataan, mula, gaya)]) — gaya "" / "box" (kotak putih) / "serif" (serif italik). Max ~4 perkataan
     # (1.64, [("Zaman", 0.03, ""), ("sekarang", 0.26, "")]),
@@ -79,9 +90,12 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="01 · WARNA", title="Pelbagai *warna*", items=[("Warna gold", <t>), ("Warna hitam", <t>), ("Pelbagai warna", <t>)]),
     # dict(kind="check", start=, end=, kicker="04 · MAGNET", title="Senang *pasang*", items=[("Bermagnet", <t>), ("Kat tepi", <t>), ("Nak pasang pun senang", <t>)]),
     # Teko / jag banding dengan yang lama (contoh projects/teko_tyeso.py): TUKAR TEKO → WARNA → TERBALIK → banding → PICU → DESAIN
+    # Lama lawan baru sepanjang video (contoh projects/teko_tyeso2.py): TUKAR TEKO (vs) → JENAMA → BILA TERBALIK (vs) → PICU → TEKO LAMA · TYESO (vs) → DESIGN → PEMEGANG; cover --y 1480
     # Kad banding tengah video, tanpa nombor; biar >= 1.3 s selepas new_at:
     # dict(kind="vs", start=, end=, kicker="TEKO LAMA · TYESO", old="Tumpah", new="Tak tumpah", new_at=<t>),
     # Drain sink satu bowl (contoh projects/drain_sink_single.py): MATERIAL → LARAS (icon star) → PENUTUP → DARI LUAR "Tak akan *masuk*"; CTA mula pada "nak pasang pun senang"
+    # Paip singki fleksibel (contoh projects/paip_singki_fleksibel.py): PUSING → BATANG → ALIRAN AIR → PEMEGANG (icon star); CTA mula pada "bersinar"
+    # dict(kind="check", start=, end=, kicker="03 · ALIRAN AIR", title="Pusing *saja*", items=[("Pusing saja", <t>), ("Lubang tengah", <t>), ("Keseluruhan lubang", <t>)]),
     # Mainan / kiub rubik (contoh projects/kiub_rubik_sisi.py): SETIAP SISI → MAINAN → CARA MAIN; CTA mula pada "Harga pun sangat murah"
     # dict(kind="check", start=, end=, kicker="01 · SETIAP SISI", title="Satu *colour*", items=[("Setiap sisi", <t>), ("Satu colour", <t>)]),
     # dict(kind="icon", start=, end=, kicker="03 · CARA MAIN", title="Pusing *sahaja*", icon="wind"),
@@ -101,6 +115,9 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="02 · PILIHAN", title="Colour & *saiz*", items=[("Colour sangat banyak", <t>), ("Pelbagai saiz", <t>)]),
     # dict(kind="check", start=, end=, kicker="03 · SELESA", title="Sangat *selesa*", items=[("Selesa dipakai", <t>), ("Menyerap peluh", <t>)]),
     # dict(kind="check", start=, end=, kicker="04 · DESIGN", title="Sangat *menarik*", items=[("Design menarik", <t>), ("Sempoi saja", <t>)]),
+    # Baju microfiber (contoh projects/baju_microfiber_biru.py): SEKARANG "Laku *keras*" (tanpa nombor) → SESUAI → KAT RUMAH → KAIN "Kain *sejuk*" → SELESA (icon heart); CTA mula pada "Harga memang sangat berbaloi"
+    # dict(kind="check", start=, end=, kicker="SEKARANG", title="Laku *keras*", items=[("Tengah top", <t>), ("Tengah laku keras", <t>)]),
+    # dict(kind="check", start=, end=, kicker="03 · KAIN", title="Kain *sejuk*", items=[("Sejuk sahaja", <t>), ("Lembut", <t>), ("Senang", <t>)]),
     # Beg simpanan / storage bag (contoh projects/storage_bag.py): DAPAT SEKALI → SIMPAN → ZIP → BUKA → TEBAL → BALIK KAMPUNG; CTA mula pada "siap ada tangkai"
     # dict(kind="check", start=, end=, kicker="DAPAT SEKALI", title="3 pieces *besar*", items=[("Storage bag", <t>), ("3 pieces", <t>), ("Sangat besar", <t>)]),
     # dict(kind="check", start=, end=, kicker="05 · BALIK KAMPUNG", title="Lebih *senang*", items=[("Pakaian anak-anak", <t>), ("Banyak-banyak", <t>), ("Lebih senang", <t>)]),
@@ -126,8 +143,14 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="03 · SELAMAT", title="Lebih *selamat*", items=[("Tak panas", <t>), ("Cas telefon lebih selamat", <t>)]),
     # dict(kind="check", start=, end=, kicker="04 · JENIS", title="Ada *dua jenis*", items=[("Type-C", <t>), ("iOS", <t>)]),
     # dict(kind="check", start=, end=, kicker="05 · DESIGN", title="Sangat *menarik*", items=[("Sangat senang", <t>), ("Design menarik", <t>)]),
+    # Minuman / pemanis titis (contoh projects/stevia_drop.py): CARA GUNA → GONCANG → RASA (icon) → SESUAI → SATU BOTOL → PILIHAN (icon); CTA mula pada "Harga"
+    # dict(kind="check", start=, end=, kicker="01 · CARA GUNA", title="Kita *titis sahaja*", items=[("Titis sahaja", <t>), ("Dalam air", <t>)]),
+    # dict(kind="check", start=, end=, kicker="02 · GONCANG", title="Goncang *dulu*", items=[("Goncang-goncang dulu", <t>), ("Sebati dengan air", <t>)]),
+    # dict(kind="check", start=, end=, kicker="05 · SATU BOTOL", title="Sampai *300 gelas*", items=[("Satu botol", <t>), ("300 gelas lebih kurang", <t>)]),
     # Patch / koyok (contoh projects/taichi_patch_5pack.py): DAPAT 1 PACK → 01 CARA PAKAI → 02 BUKA → 03 WAKTU → 04 JIMAT → 05 SESUAI
     # dict(kind="check", start=, end=, kicker="01 · CARA PAKAI", title="Tampal *di mana*", items=[("Pinggang, kat belakang", <t>), ("Bawah pusat, belah depan", <t>)]),
+    # Koyok halia (contoh projects/koyok_halia.py): SESUAI → TAMPAL → HERBA → RASA (icon wind) → ANGIN; CTA mula pada "Sangat selesa"
+    # dict(kind="check", start=, end=, kicker="01 · SESUAI", title="Badan *lenguh*?", items=[("Sakit bahu", <t>), ("Sakit betis", <t>), ("Lenguh-lenguh badan", <t>)]),
     # Tukar mod dengan sekali tekan / jenis pasang (contoh projects/paip_berkembar.py)
     # dict(kind="check", start=, end=, kicker="04 · TUKAR ALIRAN", title="Tekan *sahaja*", items=[("Air lubang tengah", <t>), ("Tekan", <t>), ("Air keseluruhan lubang", <t>)]),
     # dict(kind="check", start=, end=, kicker="05 · PILIHAN", title="Dinding & *tegak*", items=[("Jenis dinding", <t>), ("Jenis tegak", <t>)]),
@@ -177,8 +200,12 @@ CARDS = [
     # Beg telefon kalis air (contoh projects/beg_telefon.py): TALI → HUJAN → LOCK → KERJA → JERNIH; CTA mula pada "tak ada masalah"
     # dict(kind="check", start=, end=, kicker="02 · HUJAN", title="Tak *basah*", items=[("Hujan", <t>), ("Naik motor", <t>), ("Telefon lebih selamat", <t>)]),
     # dict(kind="check", start=, end=, kicker="05 · JERNIH", title="Boleh *touchscreen*", items=[("Warna jernih", <t>), ("Touchscreen tak ada masalah", <t>)]),
+    # Produk dipegang rendah (y ~1100-1640, kad bawah menutupnya): tambah top=790 pada kad itu = naik ke dada, bawah caption 655; HOOK x=180, y=1400 (contoh projects/puzzle_matematik2.py)
+    # Puzzle matematik, mula terus dengan nombor (contoh projects/puzzle_matematik2.py): NOMBOR → OPERASI → WARNA (icon star) → SESUAI "Untuk *anak-anak*" → MENARIK "Belajar sambil *bermain*" (icon heart); CTA mula pada "Berwarna-warni sangat cantik"
+    # Bola / barang sukan (contoh projects/bola_sepak.py): BARU DAPAT "Belum *pam lagi*" → 01 UNTUK ANAK "Main *sama-sama*" → 02 CORAK (icon star); CTA mula di tengah ayat harga
     # Pewangi poket 6 perisa (contoh projects/perfume_poket.py): LETAK → KETAHANAN (ikon) → PERISA (3) → LAGI PERISA (3) "Ada *6 semua*" → MUDAH "Senang *dibawa*"
     # Set mata gerudi (contoh projects/set_mata_gerudi.py): SESUAI "Dua *kegunaan*" → MAGNET → LASAK (icon) → KES "Lebih *kemas*" → NAMPAK "Lebih *eksklusif*" (icon, tanpa nombor) → CTA
+    # Gadget serba guna / multi-tool (contoh projects/gadget_serbaguna.py): SKRUDRIVER "Bunga & *leper*" → SPANAR "Boleh *laras*" → SIMPAN "Motor & *beg*" → KECEMASAN "Boleh *guna*" (icon shield); CTA mula pada "Sangat bermanfaat"
     # Tikar camping (contoh projects/tikar_camping_sungai.py): BUKA → SAIZ → KEMAS → WATERPROOF "Dia *tak basah*" → SESUAI → SANTAI "Semua *boleh*"; CTA mula pada "Harga memang sangat murah"
     # Portable toilet (contoh projects/toilet_portable.py): CARA GUNA → SESUAI "Untuk *siapa*" → BALDI → TANPA BALDI → KUAT; CTA mula pada "ada tempat tisu"
     # Mainan belajar / puzzle nombor (contoh projects/puzzle_matematik.py): SESUAI "Mengenal *nombor*" → NOMBOR "Nombor *asas*" → OPERASI "Belajar *kira*" → WARNA (icon star) → ANAK BELAJAR "Sambil *bermain*" (icon heart, tanpa nombor) → CTA pada "Berminat"
@@ -197,7 +224,7 @@ CARDS = [
     #      chips=[...], chips_at=, colors=["#hex", ...], colors_at=),   # JANGAN reka saiz/warna – sahkan dengan user
 ]
 # side="right" bila orang di kiri frame (label kiri kena muka) – contoh drain_double_bowl.py
-# label_x=[600, 124, ...] x tiap label bila kepala bertukar sisi antara langkah (600 = kanan kepala, 124 = biasa) – contoh drain_double_bowl2.py
+# label_x=[600, 124, ...] x tiap label bila kepala bertukar sisi antara langkah (600 = kanan kepala, 124 = biasa) – contoh drain_double_bowl2.py; muka kiri → kanan: [600, 600, 600, 124, 124] (koyok_halia.py)
 # kepala rapat dengan label pada satu langkah: label satu perkataan ("Laras") + label_x 96 untuk langkah tu – contoh drain_sink_single.py
 # hide=[(<mula>, <tamat>)] sorok label sekejap bila muka lalu di kiri (garis + titik kekal) – label_x + hide sekali: contoh magnetic_frame2.py
 RAIL = dict(start=0, end=0, steps=[])   # steps=[(bila, "Label"), ...] — label langkah sebelah kepala
