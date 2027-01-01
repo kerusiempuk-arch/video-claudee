@@ -21,6 +21,7 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 #   Dinding terang tapi muka gelap (YAVG ~119): nilai sama (contoh headlamp_waterproof.py)
 #   Dinding terang (YAVG ~140) tapi muka gelap: {"exposure": 0.35, "shadows": 0.45, "blacks": 0.1}; 0.55 buat produk lutsinar pudar (contoh fail_butang.py)
 # VOICE_BOOST = [(15.22, 16.06, 10)]  # masa ASAL: kuatkan perkataan yang disebut perlahan (dB) – contoh projects/wire_rope.py
+#   TAK berkesan pada ~3 s terakhir klip: "beg kuning" tenggelam dalam angin → kuatkan dahulu pada salinan raw (raw_fix.mp4, arahan ffmpeg dalam projects/bola_sepak.py)
 #   Pembuka aksi (jag tumbang, contoh projects/jag_tyeso.py): dB negatif membisukan hentakan + "ah", aksi kekal:
 #   VOICE_BOOST = [(0.0, 1.60, -80)] + EXTRA_SFX = [(<masa hentakan, selepas potong>, "pop", 0.5)]
 # Mod TANPA SUARA (unboxing / tangan sahaja, suara tak jelas – contoh projects/trimmer_kemei.py): potong ikut gambar guna REMOVE,
@@ -191,6 +192,7 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="05 · JERNIH", title="Boleh *touchscreen*", items=[("Warna jernih", <t>), ("Touchscreen tak ada masalah", <t>)]),
     # Produk dipegang rendah (y ~1100-1640, kad bawah menutupnya): tambah top=790 pada kad itu = naik ke dada, bawah caption 655; HOOK x=180, y=1400 (contoh projects/puzzle_matematik2.py)
     # Puzzle matematik, mula terus dengan nombor (contoh projects/puzzle_matematik2.py): NOMBOR → OPERASI → WARNA (icon star) → SESUAI "Untuk *anak-anak*" → MENARIK "Belajar sambil *bermain*" (icon heart); CTA mula pada "Berwarna-warni sangat cantik"
+    # Bola / barang sukan (contoh projects/bola_sepak.py): BARU DAPAT "Belum *pam lagi*" → 01 UNTUK ANAK "Main *sama-sama*" → 02 CORAK (icon star); CTA mula di tengah ayat harga
     # Pewangi poket 6 perisa (contoh projects/perfume_poket.py): LETAK → KETAHANAN (ikon) → PERISA (3) → LAGI PERISA (3) "Ada *6 semua*" → MUDAH "Senang *dibawa*"
     # Set mata gerudi (contoh projects/set_mata_gerudi.py): SESUAI "Dua *kegunaan*" → MAGNET → LASAK (icon) → KES "Lebih *kemas*" → NAMPAK "Lebih *eksklusif*" (icon, tanpa nombor) → CTA
     # Gadget serba guna / multi-tool (contoh projects/gadget_serbaguna.py): SKRUDRIVER "Bunga & *leper*" → SPANAR "Boleh *laras*" → SIMPAN "Motor & *beg*" → KECEMASAN "Boleh *guna*" (icon shield); CTA mula pada "Sangat bermanfaat"
