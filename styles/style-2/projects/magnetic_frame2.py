@@ -48,7 +48,7 @@ CARDS = [
     dict(kind="check", start=13.72, end=17.33, kicker="04 · MAGNET", title="Senang *pasang*",
          items=[("Bermagnet", 14.25), ("Kat tepi", 15.23), ("Nak pasang pun senang", 16.25)]),
 ]
-RAIL = dict(start=1.28, end=17.33, label_x=[640, 124, 600, 124],   # langkah 1 & 3: muka di kiri
+RAIL = dict(start=1.28, end=17.33, hide=[(5.77, 7.3)], label_x=[640, 124, 600, 124],   # langkah 1 & 3: muka di kiri
             steps=[(1.28, "Warna"), (5.77, "Letak"), (12.24, "Menarik"), (13.72, "Bermagnet")])
 CTA = dict(start=17.33, button_at=19.96, button="Tekan *beg kuning*",
            items=["Pelbagai warna", "Bermagnet", "Senang dipasang", "Harga sangat murah"])
