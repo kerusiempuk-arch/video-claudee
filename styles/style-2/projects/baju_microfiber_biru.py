@@ -1,5 +1,6 @@
 # Baju microfiber biru (Drive 1JE1hI2hdkrWc06G2qdSXyn6docv-5lJm)
 # Bina: python3 -I styles/style-2/build.py <raw.mp4> <fail ini> <work_dir>   (--plan / --cut-audio <wav>)
+# Cover: t=21.4, --style 2 --y 1300 --bright 0.1, 3 pil (muka, kolar + tag nampak)
 REMOVE = [
     (0.00, 0.34),    # "aa" sebelum "barang"
     (1.95, 2.205),   # "aa" sebelum "tengah laku keras"
