@@ -1,5 +1,6 @@
 # Puzzle matematik (Drive 1yXpldQ58FvYxLjW48DhyN8hCUMLSNK92)
 # Bina: python3 -I styles/style-2/build.py work/v1/raw.mp4 styles/style-2/projects/puzzle_matematik.py work/v1/hf
+# Cover: python3 -I tools/cover/make_cover.py <raw> 21.84 cover.png --style 2 --kicker "nombor · operasi asas" --title "Puzzle *matematik*" --pills "Nombor 0–9,Warna-warni" --y 735
 
 REMOVE = [
     (0.00, 0.28),    # bunyi klik awal
