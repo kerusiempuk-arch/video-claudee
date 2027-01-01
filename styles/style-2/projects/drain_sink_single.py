@@ -1,5 +1,6 @@
 # Drain sink stainless steel, satu bowl (Drive 1hSUr0O8vVZMq8CvSmcb7bZUQEMJ4Om5X)
 # Bina: python3 -I styles/style-2/build.py <raw> <fail ini> <hf>
+# Cover: python3 -I tools/cover/make_cover.py <raw> 12.9 cover.png --style 2 --kicker "stainless steel · boleh laras" --title "Drain *sink*" --pills "Anti-odour,Anti-serangga" --y 1470
 REMOVE = [
     (5.50, 5.72),    # "aa" melekat depan "dia boleh laras"
     (6.85, 7.72),    # "aa" sebelum "ada penutup"
