@@ -1,6 +1,8 @@
 # <Nama produk> (Drive <ID>) — salin fail ni, isi ikut video. Contoh lengkap: styles/style-2/projects/boxer.py
 # Bina: python3 -I styles/style-2/build.py <raw.mp4> <fail ini> <work_dir>   (--plan / --cut-audio <wav>)
 
+# Nama / cop sekolah / alamat / tulisan tangan pada barang yang dipegang → kaburkan dulu: scripts/blur-doc.py → raw_blur.mp4 (contoh fail_butang_blur.json)
+
 # --- potongan (build.py), masa ikut video ASAL. Senyap > 0.3 s dipotong automatik (PAD 0.15 → jeda tinggal ~0.3 s).
 REMOVE = [
     # Bunyi lepas perkataan mungkin suku kata akhir ("bu-tang") – banding klip sebelum/selepas bunyi tu dulu (contoh fail_butang.py)
