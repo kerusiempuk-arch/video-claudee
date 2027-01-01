@@ -70,3 +70,5 @@ RAIL = dict(start=1.45, end=29.25,
 # CTA mula pada "Sangat sesuai lampu ni" – klip habis terus selepas "beg kuning"
 CTA = dict(start=29.25, button_at=31.29, button="Tekan *beg kuning*",
            items=["Waterproof, kalis air", "Boleh dongak & tunduk", "Ada 3 mod cahaya", "Sangat lasak"])
+# Cover: python3 -I tools/cover/make_cover.py <raw.mp4> 13.0 <cover.png> --style 2 --kicker "kalis air · 3 mod cahaya" \
+#   --title "Headlamp *waterproof*" --pills "Tahan dalam air,Dongak & tunduk" --y 640
