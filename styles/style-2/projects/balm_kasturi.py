@@ -4,16 +4,14 @@ REMOVE = [
     (2.33, 2.535),    # "aa" melekat depan "masalah"
     (7.57, 7.84),     # "okey" sebelum "cara guna"
     (9.50, 10.05),    # "aa … a" sebelum "kalau sakit kepala"
-    (11.47, 11.85),   # "okey" sebelum "kalau period"
-    (14.12, 14.32),   # "aa" sebelum "terutama"
+    (11.47, 17.65),   # "okey" + ayat "period tak teratur… sangat membantu" (dakwaan kesihatan – owner: buang)
     (22.80, 26.64),   # "aa memang… aa sangat… okey aa" (cakap terputus), sambung "memang respon"
     (31.05, 32.24),   # "okey" + "hah" sebelum "sakit kepala"
 ]
-VOICE_BOOST = [(14.32, 14.52, 9)]  # "teru-" disebut perlahan
 SRC_END = 42.0
 TAIL = 1.2
 AUDIO_END = 41.40
-END = 33.10
+END = 27.50
 CAPTION_Y = 1330      # duduk di meja, balang dipegang paras dada -> kapsyen bawah produk
 CAPTION_Y_CTA = "below"
 
@@ -25,24 +23,19 @@ CAPTIONS = [
     (6.59, [("cuba", 5.59, "box"), ("benda", 6.12, ""), ("ni.", 6.39, "")]),
     (8.23, [("Cara guna,", 6.63, ""), ("kita", 7.25, ""), ("sapu", 7.47, "box"), ("saja.", 7.85, "serif")]),
     (9.68, [("Kalau", 8.27, ""), ("sakit kepala,", 8.47, "serif"), ("sapu", 8.97, "box"), ("kat sini.", 9.21, "")]),
-    (10.96, [("Kalau", 9.71, ""), ("period", 9.96, ""), ("tak", 10.28, ""), ("teratur,", 10.45, "serif")]),
-    (11.94, [("cuba", 10.99, ""), ("sapu", 11.29, "box"), ("kat", 11.49, ""), ("perut.", 11.65, "")]),
-    (12.96, [("Terutama", 11.96, ""), ("sekali", 12.46, "")]),
-    (14.07, [("kaum", 12.99, ""), ("perempuan tu,", 13.24, "serif")]),
-    (15.36, [("sangat", 14.12, ""), ("membantu.", 14.52, "box")]),
-    (16.86, [("Benda ni", 15.41, ""), ("aku", 15.97, ""), ("dah bagi.", 16.22, "box")]),
-    (17.96, [("Aku", 16.90, ""), ("pada", 17.15, ""), ("isteri aku,", 17.42, "serif")]),
-    (19.46, [("kepada", 18.00, ""), ("kawan-kawan,", 18.57, "box")]),
-    (20.28, [("saudara", 19.52, ""), ("mara.", 19.90, "")]),
-    (21.50, [("Memang", 20.32, ""), ("respon", 21.00, "")]),
-    (23.46, [("memang", 21.54, ""), ("sangat", 21.95, ""), ("positif.", 22.40, "box")]),
-    (24.72, [("Harga", 23.53, ""), ("sangat", 23.85, ""), ("murah.", 24.20, "box")]),
-    (25.96, [("Sakit kepala,", 24.77, "serif"), ("drive", 25.17, ""), ("kereta,", 25.55, "")]),
-    (26.86, [("apa", 26.00, ""), ("semua,", 26.30, "")]),
-    (28.14, [("pakai", 26.90, "box"), ("macam", 27.25, ""), ("ni.", 27.60, "")]),
-    (29.20, [("Berminat", 28.17, ""), ("dengan", 28.70, "")]),
-    (31.40, [("Kasturi", 29.25, ""), ("Bidara", 30.14, "box"), ("Kijang ni,", 30.52, "")]),
-    (33.10, [("dapatkan", 31.44, ""), ("di", 31.78, ""), ("beg kuning.", 31.88, "serif")]),
+    (11.26, [("Benda ni", 9.81, ""), ("aku", 10.37, ""), ("dah bagi.", 10.62, "box")]),
+    (12.36, [("Aku", 11.30, ""), ("pada", 11.55, ""), ("isteri aku,", 11.82, "serif")]),
+    (13.86, [("kepada", 12.40, ""), ("kawan-kawan,", 12.97, "box")]),
+    (14.68, [("saudara", 13.92, ""), ("mara.", 14.30, "")]),
+    (15.90, [("Memang", 14.72, ""), ("respon", 15.40, "")]),
+    (17.86, [("memang", 15.94, ""), ("sangat", 16.35, ""), ("positif.", 16.80, "box")]),
+    (19.12, [("Harga", 17.93, ""), ("sangat", 18.25, ""), ("murah.", 18.60, "box")]),
+    (20.36, [("Sakit kepala,", 19.17, "serif"), ("drive", 19.57, ""), ("kereta,", 19.95, "")]),
+    (21.26, [("apa", 20.40, ""), ("semua,", 20.70, "")]),
+    (22.54, [("pakai", 21.30, "box"), ("macam", 21.65, ""), ("ni.", 22.00, "")]),
+    (23.60, [("Berminat", 22.57, ""), ("dengan", 23.10, "")]),
+    (25.80, [("Kasturi", 23.65, ""), ("Bidara", 24.54, "box"), ("Kijang ni,", 24.92, "")]),
+    (27.50, [("dapatkan", 25.84, ""), ("di", 26.18, ""), ("beg kuning.", 26.28, "serif")]),
 ]
 HOOK = dict(start=0.15, end=1.74, text="review **Balm Bidara**", x=500, y=1090)  # dada, kanan produk
 
@@ -51,15 +44,15 @@ CARDS = [
          items=[("Pening kepala", 2.75), ("Sakit kepala", 3.75), ("Stres", 4.54)]),
     dict(kind="check", start=6.59, end=9.65, kicker="01 · CARA GUNA", title="Kita *sapu saja*",
          items=[("Sapu saja", 7.47), ("Sakit kepala, sapu kat sini", 8.97)]),
-    dict(kind="check", start=9.68, end=15.33, kicker="02 · PERUT", title="Kaum *perempuan*",
-         items=[("Sapu kat perut", 11.29), ("Terutama kaum perempuan", 12.99), ("Sangat membantu", 14.52)]),
-    dict(kind="check", start=15.38, end=23.46, kicker="03 · RESPON", title="Sangat *positif*",
-         items=[("Isteri aku", 17.42), ("Kawan-kawan", 18.57), ("Saudara mara", 19.52)]),
-    dict(kind="check", start=23.50, end=28.12, kicker="04 · MURAH", title="Harga *sangat murah*",
-         items=[("Harga sangat murah", 24.20), ("Sakit kepala", 24.77), ("Drive kereta", 25.17)]),
+    dict(kind="check", start=9.78, end=17.86, kicker="02 · RESPON", title="Sangat *positif*",
+         items=[("Isteri aku", 11.82), ("Kawan-kawan", 12.97), ("Saudara mara", 13.92)]),
+    dict(kind="check", start=17.90, end=22.52, kicker="03 · MURAH", title="Harga *sangat murah*",
+         items=[("Harga sangat murah", 18.60), ("Sakit kepala", 19.17), ("Drive kereta", 19.57)]),
 ]
-RAIL = dict(start=1.79, end=28.12, hide=[(5.00, 8.35), (13.60, 15.35), (24.90, 28.12)],  # label kena muka/tangan
-            steps=[(1.79, "Masalah"), (6.59, "Cara guna"), (9.68, "Perut"),
-                                          (15.38, "Respon"), (23.50, "Murah")])
-CTA = dict(start=28.14, button_at=30.80, button="Tekan *beg kuning*",
+RAIL = dict(start=1.79, end=22.52, hide=[(5.00, 8.35), (19.30, 22.52)],  # label kena muka/tangan
+            steps=[(1.79, "Masalah"), (6.59, "Cara guna"),
+                                          (9.78, "Respon"), (17.90, "Murah")])
+CTA = dict(start=22.54, button_at=25.20, button="Tekan *beg kuning*",
            items=["Sapu saja", "Respon sangat positif", "Harga sangat murah"])
+# Cover: python3 -I tools/cover/make_cover.py work/balm_kasturi/raw.mp4 1.0 work/balm_kasturi/cover.png --style 2 --kicker "sapu saja" \
+#   --title "Balm Bidara *Kasturi Kijang*" --pills "Sapu saja,Respon positif,Harga murah" --y 1330
