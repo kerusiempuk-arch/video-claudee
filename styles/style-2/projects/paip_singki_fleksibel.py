@@ -8,13 +8,14 @@ REMOVE = [
     (8.66, 9.42),    # "okey" sebelum "ini kita pusing"
     (14.22, 15.92),  # "okey, aa" sebelum "bahagian pemegang"
     (17.24, 17.57),  # "aa" bersambung dengan "warna"
+    (19.58, 19.715), # "(o)key" melekat di depan "berminat" (spektrogram)
 ]
 SRC_END = 21.64
 TAIL = 1.2
 BRIGHTEN = {"exposure": 0.2, "shadows": 0.25, "blacks": 0.08}  # YAVG 106 (auto tak buat apa-apa) tapi muka gelap
 
 # --- overlay, masa ikut video SELEPAS dipotong
-END = 16.56
+END = 16.42
 CAPTION_Y = 760
 CAPTION_YS = [(0, 760), (4.60, 1325), (10.00, 760), (11.18, 1000)]  # kamera naik turun: dada → bawah kepala paip → dada → antara kepala paip & pemegang
 CAPTION_Y_CTA = "below"
@@ -35,8 +36,8 @@ CAPTIONS = [
     (12.42, [("Bahagian", 11.25, ""), ("pemegang", 11.64, "box"), ("dia,", 12.00, "")]),
     (13.62, [("warna", 12.49, ""), ("krom", 12.84, "box"), ("macam", 13.02, ""), ("ni,", 13.28, "")]),
     (14.42, [("bersinar.", 13.72, "serif")]),
-    (14.80, [("Berminat?", 14.50, "")]),
-    (16.56, [("Dapatkan", 14.85, ""), ("di", 15.27, ""), ("beg kuning.", 15.39, "serif")]),
+    (14.92, [("Berminat?", 14.50, "")]),
+    (16.42, [("Dapatkan", 14.97, ""), ("di", 15.35, ""), ("beg kuning.", 15.44, "serif")]),
 ]
 HOOK = dict(start=0.15, end=3.0, text="review **paip singki**", x=560, y=960)
 CARDS = [
@@ -49,5 +50,5 @@ CARDS = [
     dict(kind="icon", start=11.18, end=13.65, kicker="04 · PEMEGANG", title="Warna *krom*", icon="star"),
 ]
 RAIL = dict(start=0.2, end=13.65, steps=[(0.2, "Pusing"), (3.42, "Solid"), (6.40, "Aliran air"), (11.18, "Krom")])
-CTA = dict(start=13.65, button_at=14.36, button="Tekan *beg kuning*",
+CTA = dict(start=13.65, button_at=14.22, button="Tekan *beg kuning*",
            items=["Pusing macam mana pun", "Batang memang solid", "Dua cara air keluar", "Pemegang krom bersinar"])
