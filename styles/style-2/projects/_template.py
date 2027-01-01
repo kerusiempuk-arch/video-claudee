@@ -40,6 +40,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   berdiri + bongkok + duduk dalam satu klip: satu entri tiap kumpulan caption + RAIL side="right" + hide (contoh toilet_portable.py)
 #   berdiri pegang pek kecil paras pinggang, kamera naik turun: ~80 px bawah dagu tiap kumpulan + RAIL side="right" + HOOK y=1310 (contoh perfume_poket.py)
 #   berdiri, pek + patch di dua tangan paras pinggang, kamera naik turun: ~720, turun 775–850 bila dagu rendah + HOOK y=1430 + label_x/hide (contoh taichi_patch_hijau.py)
+#   berdiri, beg telefon tergantung di leher, kamera naik turun: ~80 px bawah dagu tiap kumpulan + HOOK x=655, y=440 + RAIL side="right" + CAPTION_Y_CTA="below" (contoh beg_telefon.py)
 #   duduk bersila, produk paras dada masa mula: [(0, 1080), (<produk turun>, 655)] + HOOK y=1360 + RAIL side="right" (contoh powerbank_gojodoq.py)
 #   label rail terakhir separas caption (dada kosong): [(0, 655), (<langkah akhir>, 765), (<mula CTA>, 655)] (contoh headlamp_waterproof.py)
 #   produk dekat di atas meja, tiada muka: [(0, 655), (<mula close-up>, 1325)] + CAPTION_Y_CTA = "below" + HOOK x=480, y=440 (contoh teko_tyeso.py)
@@ -163,6 +164,9 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="02 · KEDAP", title="Kedap *udara*", items=[("Letak gula", <t>), ("Semut tak masuk", <t>)]),
     # dict(kind="check", start=, end=, kicker="03 · KEREPIK", title="Tak *masuk angin*", items=[("Letak kerepik", <t>), ("Tak masuk angin", <t>)]),
     # dict(kind="check", start=, end=, kicker="04 · JERNIH", title="Nampak *belah dalam*", items=[("Warna jernih", <t>), ("Senang tengok dalam", <t>)]),
+    # Beg telefon kalis air (contoh projects/beg_telefon.py): TALI → HUJAN → LOCK → KERJA → JERNIH; CTA mula pada "tak ada masalah"
+    # dict(kind="check", start=, end=, kicker="02 · HUJAN", title="Tak *basah*", items=[("Hujan", <t>), ("Naik motor", <t>), ("Telefon lebih selamat", <t>)]),
+    # dict(kind="check", start=, end=, kicker="05 · JERNIH", title="Boleh *touchscreen*", items=[("Warna jernih", <t>), ("Touchscreen tak ada masalah", <t>)]),
     # Pewangi poket 6 perisa (contoh projects/perfume_poket.py): LETAK → KETAHANAN (ikon) → PERISA (3) → LAGI PERISA (3) "Ada *6 semua*" → MUDAH "Senang *dibawa*"
     # Set mata gerudi (contoh projects/set_mata_gerudi.py): SESUAI "Dua *kegunaan*" → MAGNET → LASAK (icon) → KES "Lebih *kemas*" → NAMPAK "Lebih *eksklusif*" (icon, tanpa nombor) → CTA
     # Tikar camping (contoh projects/tikar_camping_sungai.py): BUKA → SAIZ → KEMAS → WATERPROOF "Dia *tak basah*" → SESUAI → SANTAI "Semua *boleh*"; CTA mula pada "Harga memang sangat murah"
