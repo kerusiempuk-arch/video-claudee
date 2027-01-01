@@ -1,5 +1,6 @@
 # Beg telefon kalis air (Drive 1yXy8ms4rkacIzDj1QkC8RZrUcCPiOVgB) — produk sama pernah (video lain): style-3 beg_telefon.py, style-4 beg_telefon.py / sarung_waterproof.py / sarung_telefon_hujan.py
 # Bina: python3 -I styles/style-2/build.py <raw.mp4> <fail ini> <work_dir>
+# Cover: python3 -I tools/cover/make_cover.py <raw> 8.05 cover.png --style 2 --kicker "hujan · tak basah" --title "Beg *telefon*" --pills "Siap tali,Warna jernih,Touchscreen" --y 1450
 
 # --- potongan, masa ikut video ASAL
 REMOVE = [
