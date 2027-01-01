@@ -1,4 +1,5 @@
 # Hos mesin basuh 2 meter (Drive 1nzYhN-k9meLpOZrtrlZdsBJzVnRRqBif)
+# Cover: make_cover.py t=29.2 --y 1400 (3 cip) --kicker "sambung · terus ke lubang air"
 REMOVE = [
     (0.00, 0.28),    # senyap di permulaan
     (18.20, 18.74),  # "aa" sebelum "dia siap bagi"
