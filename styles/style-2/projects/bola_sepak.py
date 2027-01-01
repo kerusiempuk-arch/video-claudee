@@ -2,6 +2,7 @@
 # RAW = raw_fix.mp4: "dapatkan di beg kuning" tenggelam dalam angin; VOICE_BOOST tak terkena pada ~3 s terakhir klip (bingkai akhir loudnorm),
 # jadi dikuatkan dahulu: ffmpeg -i raw.mp4 -c:v copy -af "aresample=48000,asetnsamples=n=240,highpass=f=200:enable='between(t,16.08,17.7)',
 #   volume=18dB:enable='between(t,16.10,16.62)',volume=14dB:enable='between(t,16.62,17.7)'" -c:a aac -b:a 192k raw_fix.mp4
+# Cover: make_cover.py raw.mp4 16.0 --style 2 --kicker "UNTUK ANAK · BERIADAH" --title "Bola *sepak*" --pills "Corak menarik,Main sama-sama,Harga berbaloi" --y 1350
 # Berdiri luar rumah, bola (belum dipam) paras pinggang, dagu ~500–600 px
 REMOVE = [
     (2.53, 2.83),    # "aa" sebelum "belum pam"
