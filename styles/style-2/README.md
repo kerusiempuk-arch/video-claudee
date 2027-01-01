@@ -43,6 +43,7 @@ Gambar frame draf → preview video draf → render akhir selepas diluluskan.
 - **Perkataan disebut perlahan** → `VOICE_BOOST = [(mula, tamat, dB)]` (masa asal) dalam projek; suara dikuatkan selepas loudnorm + limiter (contoh `projects/wire_rope.py`).
 - **Cover**: produk dipegang di paras dada (gulungan kecil, cth. wire rope) → alih kotak cover ke paras kaki dengan `--y 1250` supaya tak tutup produk Sama untuk botol kecil dipegang di tangan dengan muka pandang kamera (cth. Pet Chews).
 - **Kad masalah → tanda**: penutur sebut masalah lepas tu tanda-tandanya sebelum kenalkan produk → `01 · ATASI` + `02 · TANDA` (kad check), contoh `projects/pet_chews.py`.
+- **Mainan belajar / puzzle nombor**: `01 · SESUAI` → `02 · NOMBOR` → `03 · OPERASI` → `04 · WARNA` → `ANAK BELAJAR` (tanpa nombor) → CTA, contoh `projects/puzzle_matematik.py`.
 - **Perkataan pendek terputus** (cth "Nampak," antara dua jeda): PAD 0.15 (default) + `VOICE_BOOST` pada suku kata yang perlahan ("-pak", contoh `projects/kain_lap_buluh.py`).
 - **Demo tanpa suara** (bilas bawah paip, bunyi air sahaja): kekalkan ~2.5 s sebagai b-roll, buang selebihnya dalam `REMOVE` (contoh `projects/kain_lap_buluh.py`).
 - **Sebutan tak jelas**: kelantangan sama dengan ayat lain tapi sebutan kabur → buang seluruh ayat (semua take), jangan `VOICE_BOOST`.
