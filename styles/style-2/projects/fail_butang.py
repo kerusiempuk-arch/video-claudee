@@ -45,3 +45,4 @@ RAIL = dict(start=1.51, end=12.95, steps=[(1.51, "Butang"), (4.57, "Sekolah"), (
 CTA = dict(start=12.95, button_at=15.08, button="Tekan *beg kuning*",
            items=["Pelbagai warna", "Harga sangat murah", "Waterproof"])
 # Cover: t=0.67, --y 590, 2 pil (kad di dada, muka + dua-dua fail nampak): make_cover.py --style 2 --kicker "sekolah · tuisyen" --title "Fail *berbutang*" --pills "Pelbagai warna,Waterproof" --bright 0.12
+# Kabur nama anak / cop sekolah pada buku (owner: "kaburkan"): salin fail_butang_blur/ ke work/new/blur, jalankan track.py → render.py → raw_blur.mp4; guna raw_blur.mp4 sebagai RAW untuk build.py & cover.
