@@ -1,5 +1,6 @@
 # Cawan berpenutup CHERRY, ada sukatan (Drive 1CoXqKaOv3Mu2qjXOTRVEK5GZ5GCw0-58) – video lain utk produk sama: cawan_berpenutup.py
 # Bina: python3 -I styles/style-2/build.py <raw.mp4> styles/style-2/projects/cawan_cherry_sukatan.py <work_dir>
+# Cover: make_cover.py raw 27.3 --style 2 --y 1400 --bright 0.13 (2 pil)
 REMOVE = [
     (0.0, 0.82),      # bunyi klik + senyap depan "cawan"
     (2.66, 3.08),     # "aa" selepas "sekali"
