@@ -74,6 +74,7 @@ CARDS = [
     # Teko / jag banding dengan yang lama (contoh projects/teko_tyeso.py): TUKAR TEKO → WARNA → TERBALIK → banding → PICU → DESAIN
     # Kad banding tengah video, tanpa nombor; biar >= 1.3 s selepas new_at:
     # dict(kind="vs", start=, end=, kicker="TEKO LAMA · TYESO", old="Tumpah", new="Tak tumpah", new_at=<t>),
+    # Drain sink satu bowl (contoh projects/drain_sink_single.py): MATERIAL → LARAS (icon star) → PENUTUP → DARI LUAR "Tak akan *masuk*"; CTA mula pada "nak pasang pun senang"
     # Minyak gris / pelincir (contoh projects/minyak_gris_brush.py): BUNYI → CARA GUNA → PENYELESAIAN (vs) → TAHAN → JIMAT; CTA mula pada "beli ni"
     # dict(kind="check", start=, end=, kicker="01 · BUNYI", title="Hilangkan *bunyi*", items=[("Pada pintu", <t>), ("Pada bonet", <t>), ("Mana-mana tempat", <t>)]),
     # dict(kind="vs", start=, end=, kicker="03 · PENYELESAIAN", old="Ada bunyi", new="Minyak gris", new_at=<t>),
@@ -169,6 +170,7 @@ CARDS = [
 ]
 # side="right" bila orang di kiri frame (label kiri kena muka) – contoh drain_double_bowl.py
 # label_x=[600, 124, ...] x tiap label bila kepala bertukar sisi antara langkah (600 = kanan kepala, 124 = biasa) – contoh drain_double_bowl2.py
+# kepala rapat dengan label pada satu langkah: label satu perkataan ("Laras") + label_x 96 untuk langkah tu – contoh drain_sink_single.py
 # hide=[(<mula>, <tamat>)] sorok label sekejap bila muka lalu di kiri (garis + titik kekal) – label_x + hide sekali: contoh magnetic_frame2.py
 RAIL = dict(start=0, end=0, steps=[])   # steps=[(bila, "Label"), ...] — label langkah sebelah kepala
 CTA = dict(start=0, button_at=0,   # button_at dihadkan auto ke END - 2.2 s; video habis terus selepas "beg kuning" → mula CTA lebih awal (contoh detergent_diy.py); ayat penutup pendek → mula CTA di tengah ayat sebelumnya (pelekat_bismillah.py)
