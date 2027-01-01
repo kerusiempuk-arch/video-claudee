@@ -32,12 +32,11 @@ CAPTIONS = [
     (21.10, [("di", 20.35, ""), ("beg", 20.50, "box"), ("kuning", 20.72, "box")]),
 ]
 HOOK = dict(start=0.15, end=3.0, text="review **puzzle matematik**", x=180, y=1400)  # bawah produk; dada untuk kad 01/02
-# Kad 01 & 02 dinaikkan ke dada (top 790) sebab puzzle dipegang rendah (y ~1100-1640) pada 1.5-9.2 s. Lepas build.py jalankan:
-#   sed -i -E 's/(class="clip cw"[^>]*style="top:)[0-9]+px/\1790px/' <work_dir>/compositions/card1.html <work_dir>/compositions/card2.html
+# Kad 01 & 02: top=790 (dada, bawah caption) sebab puzzle dipegang rendah (y ~1100-1640) pada 1.5-9.2 s
 CARDS = [
-    dict(kind="check", start=1.50, end=4.80, kicker="01 · NOMBOR", title="Nombor *asas*",
+    dict(kind="check", start=1.50, end=4.80, top=790, kicker="01 · NOMBOR", title="Nombor *asas*",
          items=[("Nombor asas", 2.09), ("0 sampai 9", 3.12)]),
-    dict(kind="check", start=4.80, end=9.18, kicker="02 · OPERASI", title="Operasi *asas*",
+    dict(kind="check", start=4.80, end=9.18, top=790, kicker="02 · OPERASI", title="Operasi *asas*",
          items=[("Tambah & tolak", 6.44), ("Darab & bahagi", 7.13), ("Sama dengan", 8.51)]),
     dict(kind="icon", start=9.18, end=10.72, kicker="03 · WARNA", title="Berwarna-*warni*", icon="star"),
     dict(kind="check", start=10.72, end=14.95, kicker="04 · SESUAI", title="Untuk *anak-anak*",

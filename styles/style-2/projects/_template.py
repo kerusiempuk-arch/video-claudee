@@ -182,6 +182,8 @@ CARDS = [
     # Beg telefon kalis air (contoh projects/beg_telefon.py): TALI → HUJAN → LOCK → KERJA → JERNIH; CTA mula pada "tak ada masalah"
     # dict(kind="check", start=, end=, kicker="02 · HUJAN", title="Tak *basah*", items=[("Hujan", <t>), ("Naik motor", <t>), ("Telefon lebih selamat", <t>)]),
     # dict(kind="check", start=, end=, kicker="05 · JERNIH", title="Boleh *touchscreen*", items=[("Warna jernih", <t>), ("Touchscreen tak ada masalah", <t>)]),
+    # Produk dipegang rendah (y ~1100-1640, kad bawah menutupnya): tambah top=790 pada kad itu = naik ke dada, bawah caption 655; HOOK x=180, y=1400 (contoh projects/puzzle_matematik2.py)
+    # Puzzle matematik, mula terus dengan nombor (contoh projects/puzzle_matematik2.py): NOMBOR → OPERASI → WARNA (icon star) → SESUAI "Untuk *anak-anak*" → MENARIK "Belajar sambil *bermain*" (icon heart); CTA mula pada "Berwarna-warni sangat cantik"
     # Pewangi poket 6 perisa (contoh projects/perfume_poket.py): LETAK → KETAHANAN (ikon) → PERISA (3) → LAGI PERISA (3) "Ada *6 semua*" → MUDAH "Senang *dibawa*"
     # Set mata gerudi (contoh projects/set_mata_gerudi.py): SESUAI "Dua *kegunaan*" → MAGNET → LASAK (icon) → KES "Lebih *kemas*" → NAMPAK "Lebih *eksklusif*" (icon, tanpa nombor) → CTA
     # Tikar camping (contoh projects/tikar_camping_sungai.py): BUKA → SAIZ → KEMAS → WATERPROOF "Dia *tak basah*" → SESUAI → SANTAI "Semua *boleh*"; CTA mula pada "Harga memang sangat murah"
