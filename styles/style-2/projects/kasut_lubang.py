@@ -56,3 +56,4 @@ RAIL = dict(start=1.95, end=16.26, side="right",
             steps=[(1.95, "Lubang"), (5.22, "Udara"), (9.03, "Anti-slip"), (14.76, "Kain")])
 CTA = dict(start=16.26, button_at=18.06, button="Tekan *beg kuning*",
            items=["Pakai lebih selesa", "Tapak anti-slip", "Harga sangat berbaloi"])
+# Cover: t=18.4, --y 1490, 3 pil (kad bawah kasut, muka + dua kasut nampak): make_cover.py --style 2 --kicker "anti-slip · lebih selesa" --title "Kasut *berlubang*" --pills "Lebih selesa,Anti-slip,Harga berbaloi"
