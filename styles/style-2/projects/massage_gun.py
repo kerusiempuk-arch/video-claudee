@@ -34,7 +34,8 @@ CAPTIONS = [
     (9.00, [("untuk", 6.86, ""), ("kegunaan", 7.24, ""), ("persendirian.", 7.85, "box")]),
     (10.10, [("Balik", 9.12, ""), ("kerja", 9.46, "")]),
     (10.88, [("penat-penat,", 10.19, "box")]),
-    (12.72, [("sambil santai-santai", 10.93, ""), ("melayan anak,", 11.77, "")]),
+    (11.72, [("sambil", 10.93, ""), ("santai-santai", 11.25, "")]),
+    (12.72, [("melayan anak,", 11.77, "")]),
     (13.68, [("tengok", 12.79, ""), ("TV,", 13.13, "")]),
     (15.40, [("sambil", 13.80, ""), ("rehat,", 14.16, ""), ("sambil", 14.56, ""), ("baring,", 14.91, "")]),
     (16.84, [("boleh", 15.50, ""), ("buat", 15.86, ""), ("sendiri.", 16.10, "serif")]),
@@ -69,7 +70,7 @@ CARDS = [
     dict(kind="check", start=23.35, end=30.05, kicker="06 · KEPALA", title="Ada *4 jenis*",
          items=[("Bulat besar & tombol", 26.35), ("Bulat banyak-banyak", 28.92), ("Bercabang", 29.60)]),
 ]
-RAIL = dict(start=1.65, end=30.05, label_x=[96, 96, 740, 690, 124, 96],
+RAIL = dict(start=1.65, end=30.05, hide=[(4.25, 5.10)], label_x=[96, 96, 740, 690, 124, 96],
             steps=[(1.65, "Lenguh"), (5.10, "Sendiri"), (9.05, "Santai"), (16.90, "Kuasa"), (19.55, "Indicator"), (23.35, "4 kepala")])
 CTA = dict(start=30.08, button_at=30.60, button="Tekan *beg kuning*",
            items=["Bahu, lengan & betis", "Lagi tekan, lagi kuat", "Ada 4 jenis kepala"])
