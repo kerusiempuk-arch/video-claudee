@@ -47,3 +47,4 @@ IMAGES = [  # gambar listing owner
 RAIL = dict(side="right", start=2.17, end=13.70, steps=[(2.17, "Harga"), (3.99, "Kos"), (7.94, "Sesuai")])
 CTA = dict(start=15.10, button_at=16.15, button="Tekan *beg kuning*",
            items=["Harga tak masuk akal", "Sekolah, jalan, kerja", "Pelbagai warna"])
+# Cover: python3 -I tools/cover/make_cover.py work/v1/raw.mp4 13.3 work/v1/cover_stokin.png --style 2 --kicker "Sekolah · Jalan-jalan · Kerja" --title "Stokin *murah*" --pills "Harga tak masuk akal,Pelbagai warna" --y 1420 --bright 0.06
