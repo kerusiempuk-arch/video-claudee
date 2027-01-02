@@ -4,16 +4,16 @@ REMOVE = [
     (5.62, 6.67),    # "okey, aa" sebelum "penyelesaian"
     (9.46, 10.47),   # "okey" + "aa" melekat depan "beli"
     (13.95, 14.24),  # "okey" sebelum "tengok cara"
-    (15.14, 16.20),  # bunyi drill + "aa" sebelum "tengok dia"
     (18.06, 19.06),  # "okey" sebelum "harga"
 ]
 SRC_END = 22.72      # klip habis
 TAIL = 1.2
+VOICE_BOOST = [(15.16, 15.86, 6), (15.87, 16.20, -80)]  # bisu "aa" sahaja; drill berpusing 15.2–15.86 dikekalkan (owner: tunjukkan proses berpusing)
 
 # --- overlay, masa ikut video SELEPAS dipotong
-END = 17.65
+END = 18.71
 CAPTION_Y = 655
-CAPTION_YS = [(0, 690), (2.20, 635), (3.74, 690), (4.96, 600), (6.86, 560), (7.54, 655), (8.65, 635), (10.07, 590), (11.23, 1050), (14.01, 600)]  # bawah dagu; 1050 = bawah bateri drill (kamera rendah, label rail separas dada)
+CAPTION_YS = [(0, 690), (2.20, 635), (3.74, 690), (4.96, 600), (6.86, 560), (7.54, 655), (8.65, 635), (10.07, 590), (11.23, 1050), (15.07, 600)]  # bawah dagu; 1050 = bawah bateri drill (kamera rendah, label rail separas dada)
 CAPTION_Y_CTA = "below"
 
 CAPTIONS = [
@@ -28,12 +28,12 @@ CAPTIONS = [
     (9.77, [("sambung", 8.67, ""), ("kepada", 9.09, ""), ("drill", 9.41, "serif")]),
     (10.07, [("ataupun", 9.79, "")]),
     (11.23, [("sambung", 10.09, ""), ("kepada", 10.43, ""), ("cordless.", 10.73, "serif")]),
-    (12.13, [("Tengok", 11.25, ""), ("cara", 11.55, ""), ("nak", 11.73, ""), ("buat.", 11.89, "")]),
-    (12.77, [("Tengok,", 12.15, ""), ("dia", 12.41, ""), ("akan", 12.59, "")]),
-    (13.99, [("berpusing", 12.79, "box"), ("dengan", 13.27, ""), ("sendiri.", 13.53, "serif")]),
-    (15.39, [("Harga", 14.01, ""), ("pun", 14.39, ""), ("sangat", 14.65, ""), ("murah.", 14.93, "serif")]),
-    (16.37, [("Berminat,", 15.71, ""), ("dapatkan", 16.09, "")]),
-    (17.65, [("di", 16.39, ""), ("beg kuning.", 16.51, "serif")]),
+    (12.50, [("Tengok", 11.25, ""), ("cara", 11.55, ""), ("nak", 11.73, ""), ("buat.", 11.89, "")]),
+    (13.83, [("Tengok,", 13.21, ""), ("dia", 13.47, ""), ("akan", 13.65, "")]),
+    (15.05, [("berpusing", 13.85, "box"), ("dengan", 14.33, ""), ("sendiri.", 14.59, "serif")]),
+    (16.45, [("Harga", 15.07, ""), ("pun", 15.45, ""), ("sangat", 15.71, ""), ("murah.", 15.99, "serif")]),
+    (17.43, [("Berminat,", 16.77, ""), ("dapatkan", 17.15, "")]),
+    (18.71, [("di", 17.45, ""), ("beg kuning.", 17.57, "serif")]),
 ]
 HOOK = dict(start=0.15, end=1.70, text="review **clog remover**", x=44, y=330)
 CARDS = [
@@ -42,10 +42,10 @@ CARDS = [
     dict(kind="icon", start=4.98, end=7.53, kicker="01 · PENYELESAIAN", title="Cara *murah*", icon="tag"),
     dict(kind="check", start=7.57, end=11.23, kicker="02 · SAMBUNG", title="Drill & *cordless*",
          items=[("Sambung kepada drill", 9.41), ("Sambung kepada cordless", 10.73)]),
-    dict(kind="icon", start=11.25, end=13.99, kicker="03 · CARA BUAT", title="Berpusing *sendiri*", icon="wind"),
+    dict(kind="icon", start=11.25, end=15.05, kicker="03 · CARA BUAT", title="Berpusing *sendiri*", icon="wind"),
 ]
-RAIL = dict(start=4.98, end=13.99, steps=[(4.98, "Cara murah"), (7.57, "Sambung"), (11.25, "Berpusing")])
-CTA = dict(start=14.01, button_at=15.43, button="Tekan *beg kuning*",
+RAIL = dict(start=4.98, end=15.05, steps=[(4.98, "Cara murah"), (7.57, "Sambung"), (11.25, "Berpusing")])
+CTA = dict(start=15.07, button_at=16.49, button="Tekan *beg kuning*",
            items=["Sambung drill atau cordless", "Berpusing dengan sendiri", "Harga sangat murah"])
 IMAGES = [  # gambar listing sedia ada (assets/products/clog_remover)
     dict(src="assets/products/clog_remover/p3_tersumbat.jpg", start=2.20, end=3.74),
