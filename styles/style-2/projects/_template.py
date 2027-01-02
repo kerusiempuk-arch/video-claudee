@@ -78,6 +78,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   mula berdiri, bongkok, lepas tu mencangkung: satu entri tiap kumpulan ~80 px bawah dagu + HOOK y=1330 + RAIL side="right" + CAPTION_Y_CTA="below" (contoh hos_mesin_basuh_2m.py)
 #   duduk, kasut di dua tangan paras pinggang, kamera naik turun + close-up tapak: ~80 px bawah dagu tiap kumpulan, 535 masa close-up + HOOK x=270, y=1060 + RAIL side="right" + CAPTION_Y_CTA = "below" (contoh kasut_lubang.py)
 #   berdiri, sebelah kasut di setiap tangan, kamera mendekat & naik turun: ikut bawah dagu tiap kumpulan (480–885) + HOOK y=1310 + RAIL kiri + CAPTION_Y_CTA = "below" (contoh kasut_sneaker.py)
+#   orang di kanan, berdiri → bongkok → duduk, tandas di bawah skrin + baldi dekat kamera: satu entri tiap pergerakan (540–1325) + HOOK x=250, y=1400 + CAPTION_Y_CTA = "below" (contoh toilet_portable2.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
 #   Alat kecil dipegang rendah (~1200–1700 px) & ditunjuk satu-satu: CARD_TOP = 850 (kad di dada, alat tak tertutup) + RAIL side="right" + HOOK x=270, y=860 (contoh gadget_serbaguna.py)
@@ -116,6 +117,7 @@ CARDS = [
     # Paip singki fleksibel (contoh projects/paip_singki_fleksibel.py): PUSING → BATANG → ALIRAN AIR → PEMEGANG (icon star); CTA mula pada "bersinar"
     # dict(kind="check", start=, end=, kicker="03 · ALIRAN AIR", title="Pusing *saja*", items=[("Pusing saja", <t>), ("Lubang tengah", <t>), ("Keseluruhan lubang", <t>)]),
     # Clog remover + drill (contoh projects/clog_remover2.py): MASALAH "Kerap *tersumbat*" → PENYELESAIAN (icon tag) → SAMBUNG "Drill & *cordless*" → CARA BUAT "Berpusing *sendiri*" (icon wind); CTA mula pada "Harga pun sangat murah"
+    # Portable toilet versi 2 (contoh projects/toilet_portable2.py): CARA GUNA → SESUAI → BALDI → CUCI (icon star) → TANPA BALDI → SIAP ADA (Anti-slip / Tempat tisu / Tempat letak tangan); CTA mula pada "ada tempat sandar"
     # Mainan / kiub rubik (contoh projects/kiub_rubik_sisi.py): SETIAP SISI → MAINAN → CARA MAIN; CTA mula pada "Harga pun sangat murah"
     # dict(kind="check", start=, end=, kicker="01 · SETIAP SISI", title="Satu *colour*", items=[("Setiap sisi", <t>), ("Satu colour", <t>)]),
     # dict(kind="icon", start=, end=, kicker="03 · CARA MAIN", title="Pusing *sahaja*", icon="wind"),

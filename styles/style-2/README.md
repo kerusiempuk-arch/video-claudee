@@ -34,6 +34,7 @@ Gambar frame draf → preview video draf → render akhir selepas diluluskan.
 - `sfx/` — sound effect (pustaka terbina HyperFrames).
 - `scripts/download-drive.sh` — muat turun dari Google Drive.
 - `scripts/find-fillers.sh`, `scripts/energy.py` — cari "aaa/okay", jeda dan titik potong.
+- `scripts/transcribe-clips.sh` — transkripsi banyak klip pendek sekali gus (model dimuat sekali; 8 klip ~10 s), untuk semak setiap sambungan dengan cepat.
 - `scripts/aa-split.py` — cari titik "aa" yang melekat bertukar jadi perkataan ("aa walaupun").
 - `scripts/blur-plate.py` — kaburkan plate nombor kenderaan (kecil, di latar) ikut gerakan kamera, sebelum `build.py`; guna output sebagai RAW untuk build & cover (contoh `projects/detergent_diy.py`).
 - `scripts/track-plate.py` — kaburkan plat kecil bila kamera banyak bergerak / orang lalu di depan: jejak templat (`--auto`), kedudukan manual (`--keys`), kotak tetap (`--fixed`); semak helaian crop tiap julat (contoh `projects/toilet_portable.py`).
