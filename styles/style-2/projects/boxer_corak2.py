@@ -2,7 +2,7 @@
 # Bina: python3 -I styles/style-2/build.py <raw.mp4> <fail ini> <work_dir>   (--plan / --cut-audio <wav>)
 REMOVE = [
     (5.26, 7.22),    # "terutama sekali kaum laki" pertama – diulang lepas tu
-    (8.88, 10.40),   # "okey" + "haa" sebelum "kain"
+    (9.12, 10.28),   # "okey" + "haa" sebelum "kain" (8.96-9.12 = "-ki" dari "lelaki", kekal)
     (11.84, 15.30),  # "okey" + "pakaian ni pengaliran udara" pertama – diulang lepas tu
     (21.28, 22.16),  # "okey" selepas "tak ketat sangat"
 ]
@@ -10,7 +10,7 @@ SRC_END = 26.2
 TAIL = 1.2
 
 # --- overlay, masa ikut video SELEPAS dipotong
-END = 18.14
+END = 18.50
 CAPTION_Y = 655
 CAPTION_YS = [(0, 745), (5.28, 655)]   # dagu rendah masa mula
 CAPTION_Y_CTA = "below"
@@ -22,29 +22,29 @@ CAPTIONS = [
     (4.28, [("Kebanyakan", 3.12, ""), ("orang", 3.86, "")]),
     (5.28, [("pakai", 4.30, ""), ("boxer.", 4.68, "box")]),
     (6.34, [("Terutama", 5.31, ""), ("sekali", 5.82, "")]),
-    (6.94, [("kaum", 6.36, ""), ("lelaki.", 6.60, "serif")]),
-    (8.38, [("Kain", 6.96, ""), ("dia", 7.30, ""), ("sangat", 7.58, ""), ("lembut.", 7.88, "box")]),
-    (10.03, [("Bahagian", 8.42, ""), ("untuk", 8.98, ""), ("pakaian", 9.36, ""), ("ni,", 9.85, "")]),
-    (11.47, [("pengaliran", 10.05, "serif"), ("udara", 10.78, "")]),
-    (12.08, [("lebih", 11.49, ""), ("lancar,", 11.72, "box")]),
-    (12.97, [("lebih", 12.10, ""), ("sihat.", 12.40, "box")]),
-    (14.12, [("Dia", 13.00, ""), ("tak", 13.25, ""), ("ketat", 13.40, "serif"), ("sangat.", 13.72, "")]),
-    (15.37, [("Getah", 14.14, ""), ("dia", 14.50, ""), ("pun", 14.74, ""), ("selesa,", 14.93, "box")]),
-    (16.33, [("elastik.", 15.40, "serif")]),
-    (17.20, [("Berminat?", 16.35, ""), ("Dapatkan", 16.72, "")]),
-    (18.14, [("di", 17.22, ""), ("beg kuning.", 17.35, "serif")]),
+    (7.30, [("kaum", 6.36, ""), ("lelaki.", 6.60, "serif")]),
+    (8.74, [("Kain", 7.32, ""), ("dia", 7.66, ""), ("sangat", 7.94, ""), ("lembut.", 8.24, "box")]),
+    (10.39, [("Bahagian", 8.78, ""), ("untuk", 9.34, ""), ("pakaian", 9.72, ""), ("ni,", 10.21, "")]),
+    (11.83, [("pengaliran", 10.41, "serif"), ("udara", 11.14, "")]),
+    (12.44, [("lebih", 11.85, ""), ("lancar,", 12.08, "box")]),
+    (13.33, [("lebih", 12.46, ""), ("sihat.", 12.76, "box")]),
+    (14.48, [("Dia", 13.36, ""), ("tak", 13.61, ""), ("ketat", 13.76, "serif"), ("sangat.", 14.08, "")]),
+    (15.73, [("Getah", 14.50, ""), ("dia", 14.86, ""), ("pun", 15.10, ""), ("selesa,", 15.29, "box")]),
+    (16.69, [("elastik.", 15.76, "serif")]),
+    (17.56, [("Berminat?", 16.71, ""), ("Dapatkan", 17.08, "")]),
+    (18.50, [("di", 17.58, ""), ("beg kuning.", 17.71, "serif")]),
 ]
 
 HOOK = dict(start=0.15, end=2.95, text="review **boxer lelaki**", x=350, y=1500)   # bawah boxer
 
 CARDS = [
-    dict(kind="vs", start=3.0, end=6.88, kicker="ZAMAN SEKARANG", old="Spender", new="Boxer", new_at=4.68),
-    dict(kind="icon", start=6.88, end=8.36, kicker="01 · KAIN", title="Sangat *lembut*", icon="heart"),
-    dict(kind="check", start=8.36, end=12.95, kicker="02 · UDARA", title="Pengaliran *udara*",
-         items=[("Lebih lancar", 11.72), ("Lebih sihat", 12.40)]),
-    dict(kind="check", start=12.95, end=15.35, kicker="03 · SELESA", title="Tak *ketat*",
-         items=[("Tak ketat sangat", 13.40), ("Getah pun selesa", 14.93)]),
+    dict(kind="vs", start=3.0, end=7.24, kicker="ZAMAN SEKARANG", old="Spender", new="Boxer", new_at=4.68),
+    dict(kind="icon", start=7.24, end=8.72, kicker="01 · KAIN", title="Sangat *lembut*", icon="heart"),
+    dict(kind="check", start=8.72, end=13.31, kicker="02 · UDARA", title="Pengaliran *udara*",
+         items=[("Lebih lancar", 12.08), ("Lebih sihat", 12.76)]),
+    dict(kind="check", start=13.31, end=15.71, kicker="03 · SELESA", title="Tak *ketat*",
+         items=[("Tak ketat sangat", 13.76), ("Getah pun selesa", 15.29)]),
 ]
-RAIL = dict(start=6.88, end=15.35, label_x=[124, 690, 96], steps=[(6.88, "Kain"), (8.36, "Udara"), (12.95, "Selesa")])
-CTA = dict(start=15.35, button_at=15.75, button="Tekan *beg kuning*",
+RAIL = dict(start=7.24, end=15.71, label_x=[124, 690, 96], steps=[(7.24, "Kain"), (8.72, "Udara"), (13.31, "Selesa")])
+CTA = dict(start=15.71, button_at=16.11, button="Tekan *beg kuning*",
            items=["Kain sangat lembut", "Pengaliran udara lancar", "Tak ketat sangat", "Getah selesa, elastik"])
