@@ -73,6 +73,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   muka masa mula & akhir, tangan sahaja di tengah: [(0, 700), (<close-up>, 1325), (<muka semula>, 655)], 635 masa gambar + HOOK x=44, y=330 + RAIL side="right" (contoh sarung_telefon_kalis_air.py)
 #   sandal di dada → tapak ditunjuk di paha → close-up: [(0, 1380), (<tapak>, 655), (<close-up>, 440)] + kad tapak top=790 + HOOK x=305, y=1510 + CAPTION_Y_CTA = "below" (contoh sandal_lubang.py)
 #   berdiri sebelah kerusi besar, muka di kanan: tengah kerusi bawah logo [(0, 1070), (2.37, 880), (<close-up poket>, 1325)] + CAPTION_Y_CTA = "below" + HOOK x=130, y=330 (contoh kerusi_lipat_supertribe.py)
+#   pek besar dekat kamera, tangan sahaja, muka masa CTA: [(0, 1325), (<pek turun rendah>, 470), (<pek naik>, 1325)] + HOOK x=350, y=330 (atas pek) + CAPTION_Y_CTA = "below" (contoh koyok_halia2.py)
 #   label rail kena logo produk: RAIL hide=[(mula, tamat)] (contoh kerusi_lipat_supertribe.py)
 #   mula berdiri, bongkok, lepas tu mencangkung: satu entri tiap kumpulan ~80 px bawah dagu + HOOK y=1330 + RAIL side="right" + CAPTION_Y_CTA="below" (contoh hos_mesin_basuh_2m.py)
 #   duduk, kasut di dua tangan paras pinggang, kamera naik turun + close-up tapak: ~80 px bawah dagu tiap kumpulan, 535 masa close-up + HOOK x=270, y=1060 + RAIL side="right" + CAPTION_Y_CTA = "below" (contoh kasut_lubang.py)
