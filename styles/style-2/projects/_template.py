@@ -51,6 +51,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   duduk bersila, produk paras dada masa mula: [(0, 1080), (<produk turun>, 655)] + HOOK y=1360 + RAIL side="right" (contoh powerbank_gojodoq.py)
 #   label rail terakhir separas caption (dada kosong): [(0, 655), (<langkah akhir>, 765), (<mula CTA>, 655)] (contoh headlamp_waterproof.py)
 #   duduk di meja, produk di dua tangan paras dada: CAPTION_Y = 1330 + CAPTION_Y_CTA = "below" + HOOK x=390, y=1000 (antara dua produk) + RAIL side="right", label 1 perkataan + hide (contoh gam_pakaian.py)
+#   slipper dipakai di kaki, tiada muka: [(0, 1325), (<kaki rendah>, 655), (<tunjuk span>, 1325), (<tapak diangkat>, 470), (<berdiri>, 655), (<close-up>, 1325)] + HOOK x=350, y=1150 + CAPTION_Y_CTA = "below" (contoh slipper_clog.py)
 #   duduk di meja, balang kecil paras dada: CAPTION_Y = 1330 + CAPTION_Y_CTA = "below" + HOOK x=500, y=1090 (contoh balm_kasturi.py)
 #   produk dekat di atas meja, tiada muka: [(0, 655), (<mula close-up>, 1325)] + CAPTION_Y_CTA = "below" + HOOK x=480, y=440 (contoh teko_tyeso.py)
 #   kamera beralih antara dua produk + muka: satu entri tiap syot, dada 800/740 bila muka nampak, 1325 bila produk dekat + RAIL hide + CAPTION_Y_CTA = "below" (contoh teko_tyeso2.py)
@@ -140,6 +141,9 @@ CARDS = [
     # Cawan / mug ada sukatan (contoh projects/cawan_cherry_sukatan.py): DESIGN → PANAS SEJUK → PENUTUP → MATERIAL → SUKATAN; cover tangan sahaja + malap: --y 1400 --bright 0.13
     # dict(kind="check", start=, end=, kicker="03 · PENUTUP", title="Tak *tumpah*", items=[("Terbalik tak tumpah", <t>), ("Ada penutup", <t>)]),
     # dict(kind="check", start=, end=, kicker="05 · SUKATAN", title="Siap ada *bacaan*", items=[("Ada sukatan", <t>), ("Bacaan kat dalam", <t>)]),
+    # Slipper / clog (contoh projects/slipper_clog.py): SIAP ADA → TAPAK → BERLUBANG → BELAH DALAM; CTA mula pada "Berminat"
+    # dict(kind="check", start=, end=, kicker="01 · SIAP ADA", title="Tali & *span*", items=[("Tali belakang", <t>), ("Siap ada span lagi", <t>)]),
+    # dict(kind="check", start=, end=, kicker="03 · BERLUBANG", title="Udara lebih *lancar*", items=[("Siap ada lubang", <t>), ("Peredaran udara lancar", <t>)]),
     # Gam / pelekat pakaian (contoh projects/gam_pakaian.py): BUKA SEKOLAH → GAM → SESUAI → CARA GUNA → LEPAS GUNA; CTA mula pada "Berminat"
     # dict(kind="check", start=, end=, kicker="BUKA SEKOLAH", title="Nak *lekat* apa?", items=[("Nama", <t>), ("Lencana sekolah", <t>), ("Lencana bendera Malaysia", <t>)]),
     # dict(kind="check", start=, end=, kicker="03 · CARA GUNA", title="Picit *saja*", items=[("Buka", <t>), ("Muncung macam jarum", <t>), ("Picit saja, gam keluar", <t>)]),
