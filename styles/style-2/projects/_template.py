@@ -37,6 +37,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 # CAPTION_Y_CTA = "below"  # caption masa CTA di bawah butang kuning (tak tutup muka) – contoh drain_double_bowl2.py
 #   demo tangan sahaja, produk besar di tengah, muka hanya masa CTA: CAPTION_Y = 1325 + HOOK y=1225 + CAPTION_Y_CTA = "below" (contoh cawan_berpenutup.py)
 # CAPTION_YS = [(0, 655), (2.92, 930)]  # kamera naik turun: [(mula, y), ...] letak bawah dagu ikut masa (contoh drain_double_bowl2.py)
+#   berdiri, produk di kedua-dua tangan (kiri kanan), kamera naik turun: caption ~80 px bawah dagu tiap kumpulan + HOOK x=410, y=1230 (atas seluar) + RAIL side="right" (contoh stokin_sekolah.py)
 #   gambar produk (IMAGES) keluar masa caption rendah: tambah (<mula gambar>, 635) supaya caption atas gambar, lepas tu turun balik (contoh fuel_cleaner2.py)
 #   duduk bersila, bentang boxer paras pinggang: ikut dagu tiap kumpulan caption + HOOK y=1500 + RAIL side="right" + CAPTION_Y_CTA="below" (contoh boxer_corak.py)
 #   berdiri, bongkok sekejap tunjuk pinggang: [(0, 655), (<bongkok>, 890), (<tegak>, 655)] (contoh taichi_patch_padang.py)
