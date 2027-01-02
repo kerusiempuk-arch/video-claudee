@@ -56,3 +56,4 @@ CARDS = [
 RAIL = dict(start=2.53, end=15.64, steps=[(2.53, "Sesuai"), (6.28, "Polish"), (9.74, "Anti-slip"), (13.58, "Selamat")])
 CTA = dict(start=15.68, button_at=17.2, button="Tekan *beg kuning*",
            items=["Jalan-jalan & pergi kerja", "Tapak anti-slip", "Harga sangat berbaloi"])
+# Cover: make_cover.py raw.mp4 22.1 cover.png --style 2 --kicker "jalan · kerja · pejabat" --title "Kasut *lelaki*" --pills "Tapak anti-slip,Boleh polish" --y 580 --bright 0.06
