@@ -17,14 +17,14 @@ REMOVE = [
 ]
 SRC_END = 39.04
 BRIGHTEN = {"exposure": 0.12, "shadows": 0.25, "blacks": 0.05}  # muka gelap (backlit), baju cerah YAVG ~132
-END = 32.82
+END = 32.56
 
 # --- overlay (masa SELEPAS potong)
 CAPTION_Y = 720
 CAPTION_Y_CTA = "below"
 CAPTION_YS = [(0, 745), (1.55, 870), (2.85, 860), (4.20, 1000), (5.10, 690), (9.0, 620),
-              (10.90, 1320), (16.90, 740), (17.70, 1320), (19.55, 400), (23.35, 740), (25.90, 780),
-              (27.10, 730), (28.20, 680)]
+              (10.90, 1320), (16.90, 740), (17.70, 1320), (19.55, 400), (23.35, 740), (25.64, 780),
+              (26.84, 730), (27.94, 680)]
 CAPTIONS = [
     (1.42, [("Lenguh-lenguh", 0.05, ""), ("bahu,", 0.85, "box")]),
     (2.74, [("lenguh", 1.59, ""), ("lengan,", 2.05, "box")]),
@@ -46,17 +46,17 @@ CAPTIONS = [
     (21.42, [("untuk", 20.40, ""), ("level", 20.68, "box"), ("dia,", 21.10, "")]),
     (22.32, [("ada", 21.50, ""), ("indicator", 21.75, "")]),
     (23.28, [("untuk", 22.35, ""), ("bateri", 22.60, "box"), ("dia.", 23.00, "")]),
-    (25.38, [("Kepala dia", 23.44, ""), ("ada", 24.28, ""), ("4 jenis:", 24.50, "box")]),
-    (27.05, [("ini kepala", 25.44, ""), ("yang", 26.10, ""), ("bulat besar,", 26.30, "")]),
-    (28.15, [("ini yang", 27.16, ""), ("tombol,", 27.52, "")]),
-    (29.50, [("ini yang", 28.24, ""), ("bulat", 28.58, ""), ("banyak-banyak,", 28.92, "")]),
-    (30.04, [("ini yang", 29.58, "")]),
-    (30.95, [("bercabang.", 30.10, "")]),
-    (31.72, [("Berminat,", 31.04, "")]),
-    (32.82, [("dapatkan di", 31.74, ""), ("beg kuning.", 32.20, "serif")]),
+    (25.12, [("Kepala dia", 23.44, ""), ("ada", 24.02, ""), ("4 jenis:", 24.24, "box")]),
+    (26.79, [("ini kepala", 25.18, ""), ("yang", 25.84, ""), ("bulat besar,", 26.04, "")]),
+    (27.89, [("ini yang", 26.90, ""), ("tombol,", 27.26, "")]),
+    (29.24, [("ini yang", 27.98, ""), ("bulat", 28.32, ""), ("banyak-banyak,", 28.66, "")]),
+    (29.78, [("ini yang", 29.32, "")]),
+    (30.69, [("bercabang.", 29.84, "")]),
+    (31.46, [("Berminat,", 30.78, "")]),
+    (32.56, [("dapatkan di", 31.48, ""), ("beg kuning.", 31.94, "serif")]),
 ]
 
-HOOK = dict(start=0.12, end=1.62, text="review **massage gun**", x=330, y=890)
+HOOK = dict(start=0.12, end=1.48, text="review **massage gun**", x=330, y=890)
 
 CARDS = [
     dict(kind="check", start=1.50, end=3.20, kicker="01 · LENGUH", title="Badan *lenguh*?",
@@ -67,10 +67,10 @@ CARDS = [
     dict(kind="icon", start=16.90, end=19.45, kicker="04 · KUASA", title="Lagi tekan, *lagi kuat*", icon="bolt"),
     dict(kind="check", start=19.55, end=23.28, kicker="05 · INDICATOR", title="Level & *bateri*",
          items=[("Indicator level", 20.68), ("Indicator bateri", 22.60)]),
-    dict(kind="check", start=23.35, end=30.05, kicker="06 · KEPALA", title="Ada *4 jenis*",
-         items=[("Bulat besar & tombol", 26.35), ("Bulat banyak-banyak", 28.92), ("Bercabang", 29.60)]),
+    dict(kind="check", start=23.35, end=29.79, kicker="06 · KEPALA", title="Ada *4 jenis*",
+         items=[("Bulat besar & tombol", 26.09), ("Bulat banyak-banyak", 28.66), ("Bercabang", 29.34)]),
 ]
-RAIL = dict(start=1.65, end=30.05, hide=[(4.25, 5.10)], label_x=[96, 96, 740, 690, 124, 96],
+RAIL = dict(start=1.65, end=29.79, hide=[(4.25, 5.10)], label_x=[96, 96, 740, 690, 124, 96],
             steps=[(1.65, "Lenguh"), (5.10, "Sendiri"), (9.05, "Santai"), (16.90, "Kuasa"), (19.55, "Indicator"), (23.35, "4 kepala")])
-CTA = dict(start=30.08, button_at=30.60, button="Tekan *beg kuning*",
+CTA = dict(start=29.82, button_at=30.34, button="Tekan *beg kuning*",
            items=["Bahu, lengan & betis", "Lagi tekan, lagi kuat", "Ada 4 jenis kepala"])
