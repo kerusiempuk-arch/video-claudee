@@ -20,6 +20,7 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 #   Purata cerah tapi muka gelap beberapa saat (kamera auto): nilai sama {"exposure": 0.2, "shadows": 0.25, "blacks": 0.08} (contoh koyok_halia.py)
 #   Dinding terang tapi muka gelap (YAVG ~119): nilai sama (contoh headlamp_waterproof.py); baju biru dibentang, dinding terang (YAVG ~120): sama (contoh baju_microfiber_biru.py)
 #   Dinding terang (YAVG ~140) tapi muka gelap: {"exposure": 0.35, "shadows": 0.45, "blacks": 0.1}; 0.55 buat produk lutsinar pudar (contoh fail_butang.py)
+#   Muka gelap bawah matahari, baju & produk dah terang (YAVG ~127): {"exposure": 0.12, "shadows": 0.25, "blacks": 0.05} (contoh sandal_lubang.py)
 # VOICE_BOOST = [(15.22, 16.06, 10)]  # masa ASAL: kuatkan perkataan yang disebut perlahan (dB) – contoh projects/wire_rope.py
 #   TAK berkesan pada ~3 s terakhir klip: "beg kuning" tenggelam dalam angin → kuatkan dahulu pada salinan raw (raw_fix.mp4, arahan ffmpeg dalam projects/bola_sepak.py)
 #   Pembuka aksi (jag tumbang, contoh projects/jag_tyeso.py): dB negatif membisukan hentakan + "ah", aksi kekal:
@@ -60,6 +61,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   lampu menyala depan dada: naikkan caption ke 592 masa lampu hidup (bawah label rail, atas lampu), lepas tu 655 (contoh lampu_meja_lipat.py)
 #   gelas dipegang bawah dagu sekejap (goncang/tunjuk air): [(0, 655), (<gelas naik>, 900), (<gelas turun>, 655)] + RAIL side="right" (contoh stevia_drop.py)
 #   muka masa mula & akhir, tangan sahaja di tengah: [(0, 700), (<close-up>, 1325), (<muka semula>, 655)], 635 masa gambar + HOOK x=44, y=330 + RAIL side="right" (contoh sarung_telefon_kalis_air.py)
+#   sandal di dada → tapak ditunjuk di paha → close-up: [(0, 1380), (<tapak>, 655), (<close-up>, 440)] + kad tapak top=790 + HOOK x=305, y=1510 + CAPTION_Y_CTA = "below" (contoh sandal_lubang.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
 #   Alat kecil dipegang rendah (~1200–1700 px) & ditunjuk satu-satu: CARD_TOP = 850 (kad di dada, alat tak tertutup) + RAIL side="right" + HOOK x=270, y=860 (contoh gadget_serbaguna.py)
