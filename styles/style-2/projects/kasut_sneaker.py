@@ -10,13 +10,14 @@ REMOVE = [
     (15.92, 16.125),  # "okey" melekat pada "dia"
     (17.00, 20.30),   # "okey, pakai" (ulangan pertama) + senyap
     (26.95, 27.58),   # "okey"
+    (28.32, 29.14),   # "anti-grip" (owner minta buang)
 ]
 SRC_END = 35.2
 TAIL = 1.2
 
 # --- overlay, masa ikut video SELEPAS dipotong
-END = 25.67
-CAPTION_YS = [(0, 885), (1.00, 760), (2.38, 680), (4.09, 610), (4.68, 540), (7.85, 480), (10.60, 540), (11.60, 740), (14.80, 740), (16.72, 620), (18.15, 650), (19.74, 770), (22.58, 740)]
+END = 24.85
+CAPTION_YS = [(0, 885), (1.00, 760), (2.38, 680), (4.09, 610), (4.68, 540), (7.85, 480), (10.60, 540), (11.60, 740), (14.80, 740), (16.72, 620), (18.15, 650), (18.92, 770), (21.76, 740)]
 CAPTION_Y_CTA = "below"
 
 CAPTIONS = [
@@ -37,12 +38,12 @@ CAPTIONS = [
     (15.90, [("Span", 14.82, "box"), ("kat", 15.09, ""), ("dalam", 15.31, ""), ("ni,", 15.60, "")]),
     (16.72, [("kita", 15.93, ""), ("boleh", 16.10, ""), ("buka,", 16.44, "box")]),
     (18.15, [("sekiranya", 16.74, ""), ("kita", 17.33, ""), ("nak", 17.56, ""), ("cuci.", 17.79, "serif")]),
-    (19.74, [("Tapak", 18.20, ""), ("dia", 18.55, ""), ("anti-grip.", 18.99, "box")]),   # SAHKAN sebutan
-    (21.20, [("Jalan", 19.76, ""), ("permukaan", 20.07, ""), ("basah,", 20.82, "box")]),
-    (22.58, [("permukaan", 21.23, ""), ("licin,", 21.90, "box")]),
-    (23.77, [("kita", 22.60, ""), ("lebih", 22.80, ""), ("yakin.", 23.20, "serif")]),
-    (24.23, [("Berminat,", 23.79, "")]),
-    (25.67, [("dapatkan", 24.25, ""), ("di", 24.62, ""), ("beg kuning", 24.74, "serif")]),
+    (18.92, [("Tapak", 18.20, ""), ("dia,", 18.66, "")]),
+    (20.38, [("Jalan", 18.94, ""), ("permukaan", 19.25, ""), ("basah,", 20.00, "box")]),
+    (21.76, [("permukaan", 20.41, ""), ("licin,", 21.08, "box")]),
+    (22.95, [("kita", 21.78, ""), ("lebih", 21.98, ""), ("yakin.", 22.38, "serif")]),
+    (23.41, [("Berminat,", 22.97, "")]),
+    (24.85, [("dapatkan", 23.43, ""), ("di", 23.80, ""), ("beg kuning", 23.92, "serif")]),
 ]
 
 HOOK = dict(start=0.15, end=1.90, text="review **kasut sneaker**", x=350, y=1310)
@@ -57,9 +58,10 @@ CARDS = [
     dict(kind="icon", start=11.60, end=14.80, kicker="04 · SELESA", title="Lebih *selesa*", icon="heart"),
     dict(kind="check", start=14.80, end=18.18, kicker="05 · SPAN", title="Boleh *buka*",
          items=[("Span kat dalam", 15.09), ("Boleh buka & cuci", 16.44)]),
-    dict(kind="check", start=18.18, end=22.58, kicker="06 · TAPAK", title="Lebih *yakin*",
-         items=[("Permukaan basah", 20.07), ("Permukaan licin", 21.23)]),
+    dict(kind="check", start=18.18, end=21.76, kicker="06 · TAPAK", title="Lebih *yakin*",
+         items=[("Permukaan basah", 19.25), ("Permukaan licin", 20.41)]),
 ]
-RAIL = dict(start=1.92, end=22.58, steps=[(1.92, "Sesuai"), (5.47, "Sarung"), (7.85, "Getah"), (11.60, "Selesa"), (14.80, "Span"), (18.18, "Tapak")])
-CTA = dict(start=22.58, button_at=23.45, button="Tekan *beg kuning*",
+RAIL = dict(start=1.92, end=21.76, steps=[(1.92, "Sesuai"), (5.47, "Sarung"), (7.85, "Getah"), (11.60, "Selesa"), (14.80, "Span"), (18.18, "Tapak")])
+CTA = dict(start=21.76, button_at=22.63, button="Tekan *beg kuning*",
            items=["Lembut & fleksibel", "Span boleh buka & cuci", "Lebih selesa, lebih yakin"])
+# Cover: make_cover.py raw.mp4 34.4 cover.png --style 2 --kicker "lembut · selesa" --title "Kasut *sneaker*" --pills "Sarung sahaja,Span boleh buka" --y 640
