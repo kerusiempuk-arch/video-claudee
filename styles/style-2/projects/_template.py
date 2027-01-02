@@ -28,6 +28,8 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 #   TAK berkesan pada ~3 s terakhir klip: "beg kuning" tenggelam dalam angin → kuatkan dahulu pada salinan raw (raw_fix.mp4, arahan ffmpeg dalam projects/bola_sepak.py)
 #   Pembuka aksi (jag tumbang, contoh projects/jag_tyeso.py): dB negatif membisukan hentakan + "ah", aksi kekal:
 #   VOICE_BOOST = [(0.0, 1.60, -80)] + EXTRA_SFX = [(<masa hentakan, selepas potong>, "pop", 0.5)]
+#   Demo produk tanpa suara (drill berpusing, contoh projects/clog_remover2.py): JANGAN potong – bisukan "aa" sahaja, kuatkan sikit bunyi alat:
+#   VOICE_BOOST = [(15.16, 15.86, 6), (15.87, 16.20, -80)]
 # Mod TANPA SUARA (unboxing / tangan sahaja, suara tak jelas – contoh projects/trimmer_kemei.py): potong ikut gambar guna REMOVE,
 #   teks ikut apa yang NAMPAK sahaja; CAPTION_Y = 1325 + HOOK x=230, y=1225; kad MODEL → DESIGN → DAPAT SEKALI → AKSESORI → CTA
 #   MIN_SILENCE = 999    # jangan potong ikut senyap
@@ -65,6 +67,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   duduk di meja, orang di kiri, muka rendah masa mula lepas tu naik, produk kecil di dua tangan: [(0, 800), (1.90, 770), (<muka naik>, 655)] + HOOK x=300, y=930 + RAIL side="right" + CAPTION_Y_CTA = "below" (contoh puzzle_matematik.py)
 #   kiub / mainan kecil, kamera dekat sekejap: [(0, 720), (2.40, 655), (<dekat>, 1260), (<jauh semula>, 655)] + HOOK y=1375 + RAIL side="right" (contoh kiub_rubik_sisi.py)
 #   paip fleksibel, kamera naik turun: [(0, 760), (<dekat kepala paip>, 1325), (<dada semula>, 760), (<tunjuk pemegang>, 1000)] + HOOK x=560, y=960 + CAPTION_Y_CTA = "below" (contoh paip_singki_fleksibel.py)
+#   berdiri pegang drill paras pinggang, kamera naik turun: ikut dagu 560–690, turun 1050 (bawah bateri drill) masa drill berpusing + HOOK x=44, y=330 + CAPTION_Y_CTA = "below" (contoh clog_remover2.py)
 #   lampu menyala depan dada: naikkan caption ke 592 masa lampu hidup (bawah label rail, atas lampu), lepas tu 655 (contoh lampu_meja_lipat.py)
 #   gelas dipegang bawah dagu sekejap (goncang/tunjuk air): [(0, 655), (<gelas naik>, 900), (<gelas turun>, 655)] + RAIL side="right" (contoh stevia_drop.py)
 #   muka masa mula & akhir, tangan sahaja di tengah: [(0, 700), (<close-up>, 1325), (<muka semula>, 655)], 635 masa gambar + HOOK x=44, y=330 + RAIL side="right" (contoh sarung_telefon_kalis_air.py)
@@ -111,6 +114,7 @@ CARDS = [
     # Drain sink satu bowl (contoh projects/drain_sink_single.py): MATERIAL → LARAS (icon star) → PENUTUP → DARI LUAR "Tak akan *masuk*"; CTA mula pada "nak pasang pun senang"
     # Paip singki fleksibel (contoh projects/paip_singki_fleksibel.py): PUSING → BATANG → ALIRAN AIR → PEMEGANG (icon star); CTA mula pada "bersinar"
     # dict(kind="check", start=, end=, kicker="03 · ALIRAN AIR", title="Pusing *saja*", items=[("Pusing saja", <t>), ("Lubang tengah", <t>), ("Keseluruhan lubang", <t>)]),
+    # Clog remover + drill (contoh projects/clog_remover2.py): MASALAH "Kerap *tersumbat*" → PENYELESAIAN (icon tag) → SAMBUNG "Drill & *cordless*" → CARA BUAT "Berpusing *sendiri*" (icon wind); CTA mula pada "Harga pun sangat murah"
     # Mainan / kiub rubik (contoh projects/kiub_rubik_sisi.py): SETIAP SISI → MAINAN → CARA MAIN; CTA mula pada "Harga pun sangat murah"
     # dict(kind="check", start=, end=, kicker="01 · SETIAP SISI", title="Satu *colour*", items=[("Setiap sisi", <t>), ("Satu colour", <t>)]),
     # dict(kind="icon", start=, end=, kicker="03 · CARA MAIN", title="Pusing *sahaja*", icon="wind"),
