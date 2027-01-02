@@ -1,5 +1,6 @@
 # Sandal berlubang / clog kelabu (Drive 1q-IQfspALVvLMt0iXjZvB00A3Lqntqww)
 # Bina: python3 -I styles/style-2/build.py <raw.mp4> <fail ini> <work_dir>   (--plan / --cut-audio <wav>)
+# Cover: make_cover.py t=11.3 --y 1370 --bright 0.06 (bawah dua sandal), kicker "Tebal · Grip", title "Sandal *berlubang*", pil "Udara lancar,Tak licin,Selesa"
 REMOVE = [
     (0.80, 1.97),     # "okey, aa"
     (3.76, 4.16),     # "aa" melekat depan "ramai"
