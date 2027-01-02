@@ -24,7 +24,7 @@ CAPTION_Y = 720
 CAPTION_Y_CTA = "below"
 CAPTION_YS = [(0, 745), (1.55, 870), (2.85, 860), (4.20, 1000), (5.10, 690), (9.0, 620),
               (10.90, 1320), (16.90, 740), (17.70, 1320), (19.55, 400), (23.35, 740), (25.64, 780),
-              (26.84, 730), (27.94, 680)]
+              (26.84, 730), (27.94, 680), (29.30, 480)]
 CAPTIONS = [
     (1.42, [("Lenguh-lenguh", 0.05, ""), ("bahu,", 0.85, "box")]),
     (2.74, [("lenguh", 1.59, ""), ("lengan,", 2.05, "box")]),
@@ -68,7 +68,7 @@ CARDS = [
     dict(kind="check", start=19.55, end=23.28, kicker="05 · INDICATOR", title="Level & *bateri*",
          items=[("Indicator level", 20.68), ("Indicator bateri", 22.60)]),
     dict(kind="check", start=23.35, end=29.79, kicker="06 · KEPALA", title="Ada *4 jenis*",
-         items=[("Bulat besar & tombol", 26.09), ("Bulat banyak-banyak", 28.66), ("Bercabang", 29.34)]),
+         items=[("Bulat besar & tombol", 26.09), ("Bulat banyak-banyak", 28.66), ("Bercabang", 29.08)]),
 ]
 RAIL = dict(start=1.65, end=29.79, hide=[(4.25, 5.10)], label_x=[96, 96, 740, 690, 124, 96],
             steps=[(1.65, "Lenguh"), (5.10, "Sendiri"), (9.05, "Santai"), (16.90, "Kuasa"), (19.55, "Indicator"), (23.35, "4 kepala")])
