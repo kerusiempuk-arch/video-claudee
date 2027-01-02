@@ -4,7 +4,7 @@ REMOVE = [
     (3.68, 3.87),    # "aa" melekat depan "biasa"
     (6.28, 6.82),    # "aa" sebelum "tukar"
     (9.29, 9.60),    # "se-" gagap sebelum "seperti"
-    (11.17, 12.18),  # "okey, aa" melekat depan "nak pasang"
+    (11.17, 12.20),  # "okey, aa" melekat depan "nak pasang"
     (16.14, 16.36),  # "aa" sebelum "senang saja"
     (17.24, 17.84),  # "okey" sebelum "berminat"
 ]
@@ -12,7 +12,7 @@ SRC_END = 19.80
 TAIL = 1.2
 
 # --- overlay, masa ikut video SELEPAS dipotong
-END = 16.18
+END = 16.16
 CAPTION_Y = 655
 BRIGHTEN = {"exposure": 0.2, "shadows": 0.25, "blacks": 0.08}  # bilik gelap, baju cerah
 
@@ -31,7 +31,7 @@ CAPTIONS = [
     (13.36, [("seperti", 12.30, ""), ("yang", 12.65, ""), ("lama.", 12.90, "")]),
     (14.32, [("Senang", 13.40, "serif"), ("saja.", 13.85, "")]),
     (14.96, [("Berminat,", 14.36, ""), ("dapatkan", 14.64, "")]),
-    (16.18, [("di", 14.98, ""), ("beg kuning", 15.08, "serif")]),
+    (16.16, [("di", 14.98, ""), ("beg kuning", 15.08, "serif")]),
 ]
 HOOK = dict(start=0.15, end=2.05, text="review **kapasitor kipas**", x=300, y=790)
 CARDS = [
