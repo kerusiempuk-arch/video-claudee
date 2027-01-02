@@ -1,4 +1,5 @@
 # Toilet portable 2 (Drive 13LHfy45zugt8PS1gx8DNLWX2N2eEi6qO)
+# Cover: make_cover.py raw.mp4 28.3 cover.png --style 2 --kicker "ada baldi · tempat tisu" --title "Portable *toilet*" --pills "Anti-slip,Tempat sandar" --y 1480
 # Produk sama pernah: toilet_portable.py (Style 2), style-1 toilet.py / toilet_v2.py, style-3 potty.py / tandas.py, style-4 portable_toilet*.py
 REMOVE = [
     (0.0, 0.72),
