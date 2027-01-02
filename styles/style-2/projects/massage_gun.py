@@ -74,3 +74,4 @@ RAIL = dict(start=1.65, end=29.79, hide=[(4.25, 5.10)], label_x=[96, 96, 740, 69
             steps=[(1.65, "Lenguh"), (5.10, "Sendiri"), (9.05, "Santai"), (16.90, "Kuasa"), (19.55, "Indicator"), (23.35, "4 kepala")])
 CTA = dict(start=29.82, button_at=30.34, button="Tekan *beg kuning*",
            items=["Bahu, lengan & betis", "Lagi tekan, lagi kuat", "Ada 4 jenis kepala"])
+# Cover: make_cover.py <raw> 38.0 --style 2 --kicker "bahu · lengan · betis" --title "Massage *gun*" --pills "Lagi tekan lagi kuat,4 jenis kepala" --y 1340 --bright 0.1
