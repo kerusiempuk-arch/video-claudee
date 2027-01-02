@@ -62,6 +62,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   muka masa mula & akhir, tangan sahaja di tengah: [(0, 700), (<close-up>, 1325), (<muka semula>, 655)], 635 masa gambar + HOOK x=44, y=330 + RAIL side="right" (contoh sarung_telefon_kalis_air.py)
 #   berdiri sebelah kerusi besar, muka di kanan: tengah kerusi bawah logo [(0, 1070), (2.37, 880), (<close-up poket>, 1325)] + CAPTION_Y_CTA = "below" + HOOK x=130, y=330 (contoh kerusi_lipat_supertribe.py)
 #   label rail kena logo produk: RAIL hide=[(mula, tamat)] (contoh kerusi_lipat_supertribe.py)
+#   mula berdiri, bongkok, lepas tu mencangkung: satu entri tiap kumpulan ~80 px bawah dagu + HOOK y=1330 + RAIL side="right" + CAPTION_Y_CTA="below" (contoh hos_mesin_basuh_2m.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
 #   Alat kecil dipegang rendah (~1200–1700 px) & ditunjuk satu-satu: CARD_TOP = 850 (kad di dada, alat tak tertutup) + RAIL side="right" + HOOK x=270, y=860 (contoh gadget_serbaguna.py)
@@ -113,6 +114,9 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="02 · KERETA", title="Tampal di *kereta*", items=[("Dalam kereta", <t>), ("Pada cermin", <t>), ("Cermin belakang", <t>)]),
     # dict(kind="check", start=, end=, kicker="03 · SESUAI", title="Mana-mana *tempat*", items=[("Di rumah", <t>), ("Pada dinding", <t>), ("Mana-mana tempat", <t>)]),
     # dict(kind="icon", start=, end=, kicker="04 · PERINGATAN", title="Tanda *peringatan*", icon="heart"),
+    # Hos / alat ganti yang asal pendek (contoh projects/hos_mesin_basuh_2m.py): TUKAR HOS (vs) → MASALAH → SAMBUNG → PENGETAT → PILIHAN
+    # dict(kind="vs", start=, end=, kicker="TUKAR HOS", old="Yang asal", new="2 meter", new_at=<t>),
+    # dict(kind="check", start=, end=, kicker="MASALAH", title="Yang asal *pendek*", items=[("Sangat pendek", <t>), ("Tak sampai lubang air", <t>)]),
     # Baju / t-shirt (contoh projects/tshirt_biru.py): SESUAI → PILIHAN → SELESA → DESIGN; baju dibentang → CAPTION_Y = 545, HOOK y=1250, RAIL side="right"
     # dict(kind="check", start=, end=, kicker="01 · SESUAI", title="Sangat *sesuai*", items=[("Santai kat rumah", <t>), ("Jalan-jalan", <t>), ("Riadah", <t>)]),
     # dict(kind="check", start=, end=, kicker="02 · PILIHAN", title="Colour & *saiz*", items=[("Colour sangat banyak", <t>), ("Pelbagai saiz", <t>)]),
