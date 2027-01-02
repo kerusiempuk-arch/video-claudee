@@ -73,12 +73,15 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   muka masa mula & akhir, tangan sahaja di tengah: [(0, 700), (<close-up>, 1325), (<muka semula>, 655)], 635 masa gambar + HOOK x=44, y=330 + RAIL side="right" (contoh sarung_telefon_kalis_air.py)
 #   sandal di dada → tapak ditunjuk di paha → close-up: [(0, 1380), (<tapak>, 655), (<close-up>, 440)] + kad tapak top=790 + HOOK x=305, y=1510 + CAPTION_Y_CTA = "below" (contoh sandal_lubang.py)
 #   berdiri sebelah kerusi besar, muka di kanan: tengah kerusi bawah logo [(0, 1070), (2.37, 880), (<close-up poket>, 1325)] + CAPTION_Y_CTA = "below" + HOOK x=130, y=330 (contoh kerusi_lipat_supertribe.py)
+#   pek besar dekat kamera, tangan sahaja, muka masa CTA: [(0, 1325), (<pek turun rendah>, 470), (<pek naik>, 1325)] + HOOK x=350, y=330 (atas pek) + CAPTION_Y_CTA = "below" (contoh koyok_halia2.py)
 #   label rail kena logo produk: RAIL hide=[(mula, tamat)] (contoh kerusi_lipat_supertribe.py)
 #   mula berdiri, bongkok, lepas tu mencangkung: satu entri tiap kumpulan ~80 px bawah dagu + HOOK y=1330 + RAIL side="right" + CAPTION_Y_CTA="below" (contoh hos_mesin_basuh_2m.py)
 #   duduk, kasut di dua tangan paras pinggang, kamera naik turun + close-up tapak: ~80 px bawah dagu tiap kumpulan, 535 masa close-up + HOOK x=270, y=1060 + RAIL side="right" + CAPTION_Y_CTA = "below" (contoh kasut_lubang.py)
 #   berdiri, sebelah kasut di setiap tangan, kamera mendekat & naik turun: ikut bawah dagu tiap kumpulan (480–885) + HOOK y=1310 + RAIL kiri + CAPTION_Y_CTA = "below" (contoh kasut_sneaker.py)
+#   orang di kanan, berdiri → bongkok → duduk, tandas di bawah skrin + baldi dekat kamera: satu entri tiap pergerakan (540–1325) + HOOK x=250, y=1400 + CAPTION_Y_CTA = "below" (contoh toilet_portable2.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
+#   Berdiri, sebelah kasut di setiap tangan dipegang rendah (~1200–1700 px): CARD_TOP = 880 (kad di dada, kasut tak tertutup), kad 3 item top=925, kad tapak top=760, top=1500 hanya bila kasut diangkat + HOOK x=330, y=880 + CAPTION_Y_CTA = "below" (contoh kasut_slipon.py)
 #   Alat kecil dipegang rendah (~1200–1700 px) & ditunjuk satu-satu: CARD_TOP = 850 (kad di dada, alat tak tertutup) + RAIL side="right" + HOOK x=270, y=860 (contoh gadget_serbaguna.py)
 
 CAPTIONS = [  # (tamat_kumpulan, [(perkataan, mula, gaya)]) — gaya "" / "box" (kotak putih) / "serif" (serif italik). Max ~4 perkataan
@@ -115,6 +118,7 @@ CARDS = [
     # Paip singki fleksibel (contoh projects/paip_singki_fleksibel.py): PUSING → BATANG → ALIRAN AIR → PEMEGANG (icon star); CTA mula pada "bersinar"
     # dict(kind="check", start=, end=, kicker="03 · ALIRAN AIR", title="Pusing *saja*", items=[("Pusing saja", <t>), ("Lubang tengah", <t>), ("Keseluruhan lubang", <t>)]),
     # Clog remover + drill (contoh projects/clog_remover2.py): MASALAH "Kerap *tersumbat*" → PENYELESAIAN (icon tag) → SAMBUNG "Drill & *cordless*" → CARA BUAT "Berpusing *sendiri*" (icon wind); CTA mula pada "Harga pun sangat murah"
+    # Portable toilet versi 2 (contoh projects/toilet_portable2.py): CARA GUNA → SESUAI → BALDI → CUCI (icon star) → TANPA BALDI → SIAP ADA (Anti-slip / Tempat tisu / Tempat letak tangan); CTA mula pada "ada tempat sandar"
     # Mainan / kiub rubik (contoh projects/kiub_rubik_sisi.py): SETIAP SISI → MAINAN → CARA MAIN; CTA mula pada "Harga pun sangat murah"
     # dict(kind="check", start=, end=, kicker="01 · SETIAP SISI", title="Satu *colour*", items=[("Setiap sisi", <t>), ("Satu colour", <t>)]),
     # dict(kind="icon", start=, end=, kicker="03 · CARA MAIN", title="Pusing *sahaja*", icon="wind"),
@@ -129,6 +133,7 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="02 · KERETA", title="Tampal di *kereta*", items=[("Dalam kereta", <t>), ("Pada cermin", <t>), ("Cermin belakang", <t>)]),
     # dict(kind="check", start=, end=, kicker="03 · SESUAI", title="Mana-mana *tempat*", items=[("Di rumah", <t>), ("Pada dinding", <t>), ("Mana-mana tempat", <t>)]),
     # dict(kind="icon", start=, end=, kicker="04 · PERINGATAN", title="Tanda *peringatan*", icon="heart"),
+    # Kasut lelaki kerja / pejabat (contoh projects/kasut_slipon.py): SESUAI "Jalan & *kerja*" → KOTOR? "Polish *balik*" → TAPAK "Tapak *anti-slip*" → SELAMAT "Lebih *yakin*" (icon shield); CTA mula pada "Harga memang sangat berbaloi"
     # Hos / alat ganti yang asal pendek (contoh projects/hos_mesin_basuh_2m.py): TUKAR HOS (vs) → MASALAH → SAMBUNG → PENGETAT → PILIHAN
     # dict(kind="vs", start=, end=, kicker="TUKAR HOS", old="Yang asal", new="2 meter", new_at=<t>),
     # dict(kind="check", start=, end=, kicker="MASALAH", title="Yang asal *pendek*", items=[("Sangat pendek", <t>), ("Tak sampai lubang air", <t>)]),
