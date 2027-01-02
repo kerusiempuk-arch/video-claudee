@@ -5,6 +5,7 @@
 
 # --- potongan (build.py), masa ikut video ASAL. Senyap > 0.3 s dipotong automatik (PAD 0.15 → jeda tinggal ~0.3 s).
 REMOVE = [
+    # "okey" rapat lepas perkataan ("lelaki, okey"): "-ki" bersambung dengan "o-" – semak spektrogram, potong LEPAS suku kata akhir, tinggal ~0.15 s jeda (contoh boxer_corak2.py)
     # Bunyi lepas perkataan mungkin suku kata akhir ("bu-tang") – banding klip sebelum/selepas bunyi tu dulu (contoh fail_butang.py)
     # (mula, tamat),  # "aaa" / "emm" / "okay" / ulangan pertama / gagap / ayat tak habis
 ]
@@ -40,6 +41,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   berdiri, produk di kedua-dua tangan (kiri kanan), kamera naik turun: caption ~80 px bawah dagu tiap kumpulan + HOOK x=410, y=1230 (atas seluar) + RAIL side="right" (contoh stokin_sekolah.py)
 #   gambar produk (IMAGES) keluar masa caption rendah: tambah (<mula gambar>, 635) supaya caption atas gambar, lepas tu turun balik (contoh fuel_cleaner2.py)
 #   duduk bersila, bentang boxer paras pinggang: ikut dagu tiap kumpulan caption + HOOK y=1500 + RAIL side="right" + CAPTION_Y_CTA="below" (contoh boxer_corak.py)
+#   berdiri, boxer dipegang paras pinggang, kepala kanan <-> tengah: [(0, 745), (<dagu naik>, 655)] + HOOK y=1500 + label_x=[124, 690, 96] + CAPTION_Y_CTA="below" (contoh boxer_corak2.py)
 #   berdiri, bongkok sekejap tunjuk pinggang: [(0, 655), (<bongkok>, 890), (<tegak>, 655)] (contoh taichi_patch_padang.py)
 #   duduk, produk dikipas atas paha, kamera naik turun + close-up bekas dibuka: ikut dagu tiap kumpulan, ~460 masa close-up + HOOK y=1010 + CAPTION_Y_CTA="below" (contoh set_sudu.py)
 #   tikar / kain besar dibentang: HOOK y=1250 + RAIL side="right" + CAPTION_Y_CTA="below" (contoh tikar_camping_sungai.py)
@@ -203,6 +205,8 @@ CARDS = [
     #      "Ini yang lama… ini special" (tunjuk barang lama dulu): "SEBELUM NI", old "Paip gam" → new "Drain sink", new_at bila produk baru ditunjuk (drain_double_bowl2.py)
     #      old/new pendek (1–2 perkataan, cth "Nipis" → "Tebal") supaya tak jadi dua baris
     # Boxer bercorak (contoh projects/boxer_corak.py): GETAH PINGGANG (icon) → SELESA (check) → CORAK (vs "Boxer biasa" → "Corak lain") → KAIN (check)
+    # Boxer kain lembut (contoh projects/boxer_corak2.py): ZAMAN SEKARANG (vs "Spender" → "Boxer") → KAIN (icon heart) → UDARA (check) → SELESA (check); CTA mula pada "elastik"
+    # dict(kind="check", start=, end=, kicker="02 · UDARA", title="Pengaliran *udara*", items=[("Lebih lancar", <t>), ("Lebih sihat", <t>)]),
     # Masalah → tanda (contoh projects/pet_chews.py): 01 ATASI tanda tiap masalah, 02 TANDA tanda tiap simptom, lepas tu kad kelebihan
     # dict(kind="check", start=, end=, kicker="01 · ATASI", title="Cacing & *kutu*", items=[("Cacing", <t>), ("Kutu", <t>), ("Parasit", <t>)]),
     # dict(kind="check", start=, end=, kicker="02 · TANDA", title="Kucing *tak sihat*", items=[("Asyik garu-garu", <t>), ("Tak sihat", <t>), ("Tak bermaya", <t>)]),
