@@ -1,5 +1,6 @@
 # T-shirt microfiber QAYRAA biru muda (Drive 1yiGe1a5VLhxnRcXTjHACBc8G68iH1U-G)
 # Bina: python3 -I styles/style-2/build.py <raw.mp4> <fail ini> <work_dir>   (--plan / --cut-audio <wav>)
+# Cover: t=3.0, --style 2 --y 1450, 2 pil (muka, seluruh baju + tag QAYRAA nampak)
 REMOVE = [
     (0.00, 0.625),   # "haa" sebelum "tengok" (0.33-0.60)
     (4.90, 5.745),   # "okey, aa" selepas "Qayraa"
