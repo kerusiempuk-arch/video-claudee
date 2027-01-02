@@ -4,13 +4,13 @@ REMOVE = [
     (4.50, 4.955),    # "haa" sebelum "tengok"
     (5.42, 6.62),     # "haa", "haa" sebelum "siap ada tali"
     (8.08, 8.27),     # jeda + nafas (bunyi latar kuat, senyap tak dikesan automatik)
-    (8.97, 9.19),     # "haa" sebelum "siap ada span"
+    (8.97, 9.245),     # "haa" sebelum "siap ada span"
     (11.03, 11.33), (13.60, 13.72),  # jeda
     (15.85, 21.20),   # "okey, bahagian body dia, cover dia…" + cakap dengan jurukamera (ulangan pertama)
     (24.04, 24.24),   # jeda + nafas
     (27.15, 30.72),   # "okey, kita tengok tapak. okey" (ulangan pertama)
     (31.33, 32.03),   # "haa" sebelum "tapak"
-    (33.38, 33.60),   # "haa" sebelum "belah dalam"
+    (33.38, 33.70),   # "haa" sebelum "belah dalam"
     (34.50, 34.875),  # "aa" sebelum "dia bentuk"
     (38.25, 39.05),   # "okey" sebelum "tak berpeluh"
     (40.92, 41.17),   # jeda + nafas
@@ -20,9 +20,9 @@ REMOVE = [
 SRC_END = 47.60
 TAIL = 1.2
 AUDIO_END = 47.35
-END = 31.31
+END = 31.15
 CAPTION_Y = 1325
-CAPTION_YS = [(0, 1325), (4.10, 655), (6.80, 1325), (9.50, 470), (10.40, 655), (13.00, 1325)]  # elak slipper: kaki rendah → kapsyen atas seluar
+CAPTION_YS = [(0, 1325), (4.10, 655), (6.80, 1325), (9.45, 470), (10.35, 655), (12.95, 1325)]  # elak slipper: kaki rendah → kapsyen atas seluar
 CAPTION_Y_CTA = "below"
 
 CAPTIONS = [
@@ -33,42 +33,42 @@ CAPTIONS = [
     (5.00, [("Tengok,", 4.19, ""), ("siap", 4.65, ""), ("ada", 4.80, "")]),
     (6.20, [("tali", 5.05, "box"), ("belakang.", 5.33, "")]),
     (6.80, [("Span.", 6.28, "box")]),
-    (8.00, [("Siap", 6.83, ""), ("ada", 7.05, ""), ("span", 7.20, "box"), ("lagi.", 7.60, "")]),
-    (9.52, [("Tapak", 8.07, ""), ("anti-slip,", 8.85, "box")]),
-    (10.38, [("tak", 9.58, ""), ("licin.", 9.75, "serif")]),
-    (12.05, [("Jalan", 10.43, ""), ("permukaan", 11.02, ""), ("basah,", 11.70, "box")]),
-    (13.03, [("lebih", 12.10, ""), ("yakin.", 12.40, "serif")]),
-    (14.15, [("Bahagian", 13.08, ""), ("body", 13.40, "box"), ("dia", 13.65, ""), ("cover,", 13.85, "")]),
-    (14.48, [("tengok,", 14.20, "")]),
-    (15.95, [("siap", 14.50, ""), ("ada", 14.75, ""), ("lubang", 14.95, "box"), ("lagi.", 15.35, "")]),
-    (17.88, [("Jadinya,", 16.00, ""), ("peredaran", 16.68, ""), ("udara", 17.25, "box")]),
-    (18.85, [("lebih", 17.93, ""), ("lancar.", 18.15, "serif")]),
-    (19.75, [("Kita", 18.90, ""), ("tengok", 19.05, ""), ("tapak,", 19.43, "box")]),
-    (20.78, [("sebelah", 19.80, ""), ("tapak", 20.05, ""), ("kaki,", 20.25, "")]),
-    (21.63, [("belah", 20.82, ""), ("dalam.", 21.10, "box")]),
-    (23.20, [("Dia", 21.68, ""), ("bentuk", 21.80, ""), ("spiral", 22.05, "box"), ("macam ni.", 22.68, "")]),
-    (24.82, [("Kaki", 23.27, ""), ("sangat", 23.65, ""), ("selesa", 23.95, "serif"), ("pakai,", 24.35, "")]),
-    (25.82, [("tak", 24.85, ""), ("berpeluh,", 25.00, "box")]),
-    (27.00, [("design", 25.90, ""), ("terkini.", 26.30, "serif")]),
-    (28.42, [("Berminat", 27.05, ""), ("dengan", 27.50, ""), ("slipper", 27.85, "box")]),
-    (29.28, [("yang", 28.47, ""), ("tengah", 28.75, ""), ("trending", 29.00, "serif")]),
-    (29.92, [("sekarang ni,", 29.30, "")]),
-    (31.31, [("dapatkan", 30.00, ""), ("di", 30.33, ""), ("beg kuning.", 30.40, "serif")]),
+    (7.95, [("Siap", 6.78, ""), ("ada", 7.00, ""), ("span", 7.15, "box"), ("lagi.", 7.54, "")]),
+    (9.46, [("Tapak", 8.02, ""), ("anti-slip,", 8.79, "box")]),
+    (10.33, [("tak", 9.53, ""), ("licin.", 9.70, "serif")]),
+    (12.00, [("Jalan", 10.38, ""), ("permukaan", 10.96, ""), ("basah,", 11.64, "box")]),
+    (12.97, [("lebih", 12.04, ""), ("yakin.", 12.35, "serif")]),
+    (14.10, [("Bahagian", 13.03, ""), ("body", 13.35, "box"), ("dia", 13.60, ""), ("cover,", 13.79, "")]),
+    (14.43, [("tengok,", 14.14, "")]),
+    (15.89, [("siap", 14.45, ""), ("ada", 14.70, ""), ("lubang", 14.89, "box"), ("lagi.", 15.29, "")]),
+    (17.82, [("Jadinya,", 15.95, ""), ("peredaran", 16.62, ""), ("udara", 17.20, "box")]),
+    (18.80, [("lebih", 17.88, ""), ("lancar.", 18.09, "serif")]),
+    (19.70, [("Kita", 18.84, ""), ("tengok", 19.00, ""), ("tapak,", 19.38, "box")]),
+    (20.73, [("sebelah", 19.75, ""), ("tapak", 20.00, ""), ("kaki,", 20.20, "")]),
+    (21.47, [("belah", 20.66, ""), ("dalam.", 20.95, "box")]),
+    (23.04, [("Dia", 21.52, ""), ("bentuk", 21.64, ""), ("spiral", 21.89, "box"), ("macam ni.", 22.52, "")]),
+    (24.66, [("Kaki", 23.11, ""), ("sangat", 23.49, ""), ("selesa", 23.79, "serif"), ("pakai,", 24.20, "")]),
+    (25.66, [("tak", 24.70, ""), ("berpeluh,", 24.84, "box")]),
+    (26.84, [("design", 25.74, ""), ("terkini.", 26.14, "serif")]),
+    (28.27, [("Berminat", 26.89, ""), ("dengan", 27.34, ""), ("slipper", 27.70, "box")]),
+    (29.12, [("yang", 28.31, ""), ("tengah", 28.59, ""), ("trending", 28.84, "serif")]),
+    (29.77, [("sekarang ni,", 29.14, "")]),
+    (31.15, [("dapatkan", 29.84, ""), ("di", 30.17, ""), ("beg kuning.", 30.24, "serif")]),
 ]
 HOOK = dict(start=0.15, end=3.0, text="review **slipper clog**", x=350, y=1150)   # bawah kaki, atas kapsyen
 
 CARDS = [
-    dict(kind="check", start=4.15, end=8.00, kicker="01 · SIAP ADA", title="Tali & *span*",
-         items=[("Tali belakang", 5.05), ("Siap ada span lagi", 7.20)]),
-    dict(kind="check", start=8.04, end=13.00, kicker="02 · TAPAK", title="Tapak *anti-slip*",
-         items=[("Tak licin", 9.75), ("Jalan permukaan basah", 11.02), ("Lebih yakin", 12.10)]),
-    dict(kind="check", start=13.06, end=18.84, kicker="03 · BERLUBANG", title="Udara lebih *lancar*",
-         items=[("Siap ada lubang", 14.50), ("Peredaran udara lancar", 16.68)]),
-    dict(kind="check", start=18.90, end=27.00, kicker="04 · BELAH DALAM", title="Kaki *selesa*",
-         items=[("Tapak bentuk spiral", 21.80), ("Selesa dipakai", 23.65), ("Tak berpeluh", 24.85)]),
+    dict(kind="check", start=4.15, end=7.95, kicker="01 · SIAP ADA", title="Tali & *span*",
+         items=[("Tali belakang", 5.05), ("Siap ada span lagi", 7.15)]),
+    dict(kind="check", start=7.98, end=12.95, kicker="02 · TAPAK", title="Tapak *anti-slip*",
+         items=[("Tak licin", 9.70), ("Jalan permukaan basah", 10.96), ("Lebih yakin", 12.04)]),
+    dict(kind="check", start=13.01, end=18.79, kicker="03 · BERLUBANG", title="Udara lebih *lancar*",
+         items=[("Siap ada lubang", 14.45), ("Peredaran udara lancar", 16.62)]),
+    dict(kind="check", start=18.84, end=26.84, kicker="04 · BELAH DALAM", title="Kaki *selesa*",
+         items=[("Tapak bentuk spiral", 21.64), ("Selesa dipakai", 23.49), ("Tak berpeluh", 24.70)]),
 ]
-RAIL = dict(start=4.15, end=27.00, steps=[(4.15, "Siap ada"), (8.04, "Anti-slip"), (13.06, "Berlubang"), (18.90, "Selesa")])
-CTA = dict(start=27.02, button_at=28.45, button="Tekan *beg kuning*",
+RAIL = dict(start=4.15, end=26.84, steps=[(4.15, "Siap ada"), (7.98, "Anti-slip"), (13.01, "Berlubang"), (18.84, "Selesa")])
+CTA = dict(start=26.86, button_at=28.29, button="Tekan *beg kuning*",
            items=["Ada tali & span", "Tapak anti-slip", "Udara lebih lancar", "Selesa, tak berpeluh"])
 # Plat motosikal di latar dikaburkan dulu (RAW = raw_blur.mp4, build + cover):
 #   python3 -I styles/style-2/scripts/track-plate.py $W/raw.mp4 $W/raw_blur.mp4 --ref 8.5 --at 160,415 --box 84,56 --auto 0,5.5,427,559 --auto 6.5,8.5 --keys "26.93,25,40;26.97,45,111;27.0,65,197;27.033,85,284;27.1,132,447;27.17,168,590" \
