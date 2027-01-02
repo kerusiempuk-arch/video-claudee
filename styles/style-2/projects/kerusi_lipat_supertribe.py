@@ -1,5 +1,6 @@
 # Kerusi lipat Super Tribe coklat – picnic / memancing / camping (Drive 1wAed1_C2ix7n3savRTblrtPWDX-EbREY)
 # Bina: python3 -I styles/style-2/build.py work/v1wAed1/raw.mp4 styles/style-2/projects/kerusi_lipat_supertribe.py work/v1wAed1/hf
+# Cover: make_cover.py <raw> 5.0 cover.png --style 2 --kicker "picnic · camping · memancing" --title "Kerusi *lipat*" --pills "Ringan tapi kuat,Boleh laras,Ada poket" --y 1400
 REMOVE = [
     (8.03, 9.32),    # "okey, aa" sebelum "senang dilipat"
     (13.95, 15.70),  # "aa" + jeda sebelum "dia kuat"
