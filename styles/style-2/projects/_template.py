@@ -7,6 +7,7 @@
 REMOVE = [
     # "okey" rapat lepas perkataan ("lelaki, okey"): "-ki" bersambung dengan "o-" – semak spektrogram, potong LEPAS suku kata akhir, tinggal ~0.15 s jeda (contoh boxer_corak2.py)
     # Bunyi lepas perkataan mungkin suku kata akhir ("bu-tang") – banding klip sebelum/selepas bunyi tu dulu (contoh fail_butang.py)
+    # Ayat tak habis di awal ("kasut ni sap…") → buang terus dalam draf pertama (contoh kasut_sneaker.py)
     # (mula, tamat),  # "aaa" / "emm" / "okay" / ulangan pertama / gagap / ayat tak habis
 ]
 SRC_END = 99.0        # potong selepas ni (orang keluar frame / kamera jatuh). Biar ~0.6 s selepas perkataan terakhir
@@ -68,6 +69,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   label rail kena logo produk: RAIL hide=[(mula, tamat)] (contoh kerusi_lipat_supertribe.py)
 #   mula berdiri, bongkok, lepas tu mencangkung: satu entri tiap kumpulan ~80 px bawah dagu + HOOK y=1330 + RAIL side="right" + CAPTION_Y_CTA="below" (contoh hos_mesin_basuh_2m.py)
 #   duduk, kasut di dua tangan paras pinggang, kamera naik turun + close-up tapak: ~80 px bawah dagu tiap kumpulan, 535 masa close-up + HOOK x=270, y=1060 + RAIL side="right" + CAPTION_Y_CTA = "below" (contoh kasut_lubang.py)
+#   berdiri, sebelah kasut di setiap tangan, kamera mendekat & naik turun: ikut bawah dagu tiap kumpulan (480–885) + HOOK y=1310 + RAIL kiri + CAPTION_Y_CTA = "below" (contoh kasut_sneaker.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
 #   Alat kecil dipegang rendah (~1200–1700 px) & ditunjuk satu-satu: CARD_TOP = 850 (kad di dada, alat tak tertutup) + RAIL side="right" + HOOK x=270, y=860 (contoh gadget_serbaguna.py)
