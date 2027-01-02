@@ -22,6 +22,7 @@ TAIL = 1.2            # hujung tak dipotong senyap — masa baca CTA (1.2 supaya
 #   Purata cerah tapi muka gelap beberapa saat (kamera auto): nilai sama {"exposure": 0.2, "shadows": 0.25, "blacks": 0.08} (contoh koyok_halia.py)
 #   Dinding terang tapi muka gelap (YAVG ~119): nilai sama (contoh headlamp_waterproof.py); baju biru dibentang, dinding terang (YAVG ~120): sama (contoh baju_microfiber_biru.py)
 #   Dinding terang (YAVG ~140) tapi muka gelap: {"exposure": 0.35, "shadows": 0.45, "blacks": 0.1}; 0.55 buat produk lutsinar pudar (contoh fail_butang.py)
+#   Demo suluh dalam gelap: {"exposure": 0.15, "shadows": 0.25, "blacks": 0.05} supaya tompok cahaya tak pudar (contoh headlamp.py)
 # VOICE_BOOST = [(15.22, 16.06, 10)]  # masa ASAL: kuatkan perkataan yang disebut perlahan (dB) – contoh projects/wire_rope.py
 #   TAK berkesan pada ~3 s terakhir klip: "beg kuning" tenggelam dalam angin → kuatkan dahulu pada salinan raw (raw_fix.mp4, arahan ffmpeg dalam projects/bola_sepak.py)
 #   Pembuka aksi (jag tumbang, contoh projects/jag_tyeso.py): dB negatif membisukan hentakan + "ah", aksi kekal:
@@ -45,6 +46,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   berdiri, boxer dipegang paras pinggang, kepala kanan <-> tengah: [(0, 745), (<dagu naik>, 655)] + HOOK y=1500 + label_x=[124, 690, 96] + CAPTION_Y_CTA="below" (contoh boxer_corak2.py)
 #   berdiri, bongkok sekejap tunjuk pinggang: [(0, 655), (<bongkok>, 890), (<tegak>, 655)] (contoh taichi_patch_padang.py)
 #   duduk, produk dikipas atas paha, kamera naik turun + close-up bekas dibuka: ikut dagu tiap kumpulan, ~460 masa close-up + HOOK y=1010 + CAPTION_Y_CTA="below" (contoh set_sudu.py)
+#   demo suluh dalam gelap: y 950 (antara tompok cahaya dan lampu di tangan), CTA 645 (contoh headlamp.py)
 #   tikar / kain besar dibentang: HOOK y=1250 + RAIL side="right" + CAPTION_Y_CTA="below" (contoh tikar_camping_sungai.py)
 #   baju dibentang, orang beralih kiri -> kanan: [(0, 545), (4.49, 590), (<dah di kanan>, 740), (<muka naik>, 655)] + RAIL mula lepas orang di kanan + label_x langkah akhir 600 (contoh baju_microfiber_biru.py)
 #   berdiri + bongkok + duduk dalam satu klip: satu entri tiap kumpulan caption + RAIL side="right" + hide (contoh toilet_portable.py)
@@ -157,6 +159,9 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="01 · CARA GUNA", title="Kita *sapu saja*", items=[("Sapu saja", <t>), ("Sakit kepala, sapu kat sini", <t>)]),
     # dict(kind="check", start=, end=, kicker="02 · RESPON", title="Sangat *positif*", items=[("Isteri aku", <t>), ("Kawan-kawan", <t>), ("Saudara mara", <t>)]),
     # Set sudu / bekal (contoh projects/set_sudu.py): BEKAL ANAK (icon heart) → DAPAT SEKALI "Lengkap *satu set*" → SIMPAN "Lagi *kemas*" → HARGA (icon tag) → WARNA "Pelbagai *warna*"; CTA mula hujung "warna biru"
+    # Headlamp + demo suluh (contoh projects/headlamp.py): SESUAI → LARAS → TERANG → MOD → KUASA; CTA mula pada "Design pun sangat menarik"
+    # dict(kind="check", start=, end=, kicker="02 · LARAS", title="Dongak & *tunduk*", items=[("Letak pada kepala", <t>), ("Dongak ke atas", <t>), ("Tunduk ke bawah", <t>)]),
+    # dict(kind="check", start=, end=, kicker="04 · MOD", title="Mod *cahaya*", items=[("Berkelip-kelip", <t>), ("Mod kedua, malap sikit", <t>), ("Mod ketiga, lagi malap", <t>)]),
     # Power bank (contoh projects/powerbank_gojodoq.py): KUASA → WARNA → SELAMAT → JENIS → DESIGN – hanya apa yang disebut
     # dict(kind="icon", start=, end=, kicker="01 · KUASA", title="10,000 *mAh*", icon="bolt"),
     # dict(kind="check", start=, end=, kicker="02 · WARNA", title="Ada *4 warna*", items=[("Putih", <t>), ("Pink", <t>), ("Purple", <t>), ("Hitam", <t>)]),
