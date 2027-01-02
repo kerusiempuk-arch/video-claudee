@@ -81,6 +81,7 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   orang di kanan, berdiri → bongkok → duduk, tandas di bawah skrin + baldi dekat kamera: satu entri tiap pergerakan (540–1325) + HOOK x=250, y=1400 + CAPTION_Y_CTA = "below" (contoh toilet_portable2.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
+#   Berdiri, sebelah kasut di setiap tangan dipegang rendah (~1200–1700 px): CARD_TOP = 880 (kad di dada, kasut tak tertutup), kad 3 item top=925, kad tapak top=760, top=1500 hanya bila kasut diangkat + HOOK x=330, y=880 + CAPTION_Y_CTA = "below" (contoh kasut_slipon.py)
 #   Alat kecil dipegang rendah (~1200–1700 px) & ditunjuk satu-satu: CARD_TOP = 850 (kad di dada, alat tak tertutup) + RAIL side="right" + HOOK x=270, y=860 (contoh gadget_serbaguna.py)
 
 CAPTIONS = [  # (tamat_kumpulan, [(perkataan, mula, gaya)]) — gaya "" / "box" (kotak putih) / "serif" (serif italik). Max ~4 perkataan
@@ -132,6 +133,7 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="02 · KERETA", title="Tampal di *kereta*", items=[("Dalam kereta", <t>), ("Pada cermin", <t>), ("Cermin belakang", <t>)]),
     # dict(kind="check", start=, end=, kicker="03 · SESUAI", title="Mana-mana *tempat*", items=[("Di rumah", <t>), ("Pada dinding", <t>), ("Mana-mana tempat", <t>)]),
     # dict(kind="icon", start=, end=, kicker="04 · PERINGATAN", title="Tanda *peringatan*", icon="heart"),
+    # Kasut lelaki kerja / pejabat (contoh projects/kasut_slipon.py): SESUAI "Jalan & *kerja*" → KOTOR? "Polish *balik*" → TAPAK "Tapak *anti-slip*" → SELAMAT "Lebih *yakin*" (icon shield); CTA mula pada "Harga memang sangat berbaloi"
     # Hos / alat ganti yang asal pendek (contoh projects/hos_mesin_basuh_2m.py): TUKAR HOS (vs) → MASALAH → SAMBUNG → PENGETAT → PILIHAN
     # dict(kind="vs", start=, end=, kicker="TUKAR HOS", old="Yang asal", new="2 meter", new_at=<t>),
     # dict(kind="check", start=, end=, kicker="MASALAH", title="Yang asal *pendek*", items=[("Sangat pendek", <t>), ("Tak sampai lubang air", <t>)]),
