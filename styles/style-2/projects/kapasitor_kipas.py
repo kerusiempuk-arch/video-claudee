@@ -40,8 +40,10 @@ CARDS = [
     dict(kind="check", start=5.36, end=9.38, kicker="01 · TUKAR", title="Laju *balik*",
          items=[("Tukar kapasitor saja", 6.05), ("Laju balik", 7.24), ("Seperti yang asal", 8.70)]),
     dict(kind="check", start=9.40, end=12.28, kicker="02 · PASANG", title="Cara *pasang*",
-         items=[("Buka yang lama", 10.40), ("Sambung wayar", 11.60)]),
+         items=[("Tutup suis utama dulu", 9.90), ("Buka yang lama", 10.40), ("Sambung wayar", 11.60)]),
 ]
 RAIL = dict(side="right", start=5.36, end=12.28, steps=[(5.36, "Tukar"), (9.40, "Pasang")])
 CTA = dict(start=12.30, button_at=13.98, button="Tekan *beg kuning*",
            items=["Kipas laju balik", "Sambung seperti yang lama", "Senang saja"])
+# Cover: t=3.0 --y 640 --bright 0.12 (kad di dada, muka + dua-dua tangan nampak), 2 pil: --kicker "kipas siling · perlahan" --title "Kapasitor *kipas*" --pills "Laju balik,Senang pasang"
+# "Tutup suis utama dulu" tidak disebut – owner minta tambah (keselamatan)
