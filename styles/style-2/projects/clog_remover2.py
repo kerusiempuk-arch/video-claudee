@@ -1,4 +1,5 @@
 # Clog remover – sambung pada drill, berdiri luar rumah (Drive 1nE9yT00GHWDBjCoK74parUi0sq7d3Cwu)
+# Cover: make_cover.py t=2.5 --y 1250 --kicker "drain sink tersumbat" --title "Clog *remover*", pil "Guna drill,Cordless pun boleh,Harga murah"
 REMOVE = [
     (0.00, 0.66),    # senyap
     (5.62, 6.67),    # "okey, aa" sebelum "penyelesaian"
