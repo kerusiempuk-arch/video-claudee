@@ -60,6 +60,8 @@ CAPTION_Y = 655       # dada, bawah dagu; max ~650 supaya tak bertindih senarai 
 #   lampu menyala depan dada: naikkan caption ke 592 masa lampu hidup (bawah label rail, atas lampu), lepas tu 655 (contoh lampu_meja_lipat.py)
 #   gelas dipegang bawah dagu sekejap (goncang/tunjuk air): [(0, 655), (<gelas naik>, 900), (<gelas turun>, 655)] + RAIL side="right" (contoh stevia_drop.py)
 #   muka masa mula & akhir, tangan sahaja di tengah: [(0, 700), (<close-up>, 1325), (<muka semula>, 655)], 635 masa gambar + HOOK x=44, y=330 + RAIL side="right" (contoh sarung_telefon_kalis_air.py)
+#   berdiri sebelah kerusi besar, muka di kanan: tengah kerusi bawah logo [(0, 1070), (2.37, 880), (<close-up poket>, 1325)] + CAPTION_Y_CTA = "below" + HOOK x=130, y=330 (contoh kerusi_lipat_supertribe.py)
+#   label rail kena logo produk: RAIL hide=[(mula, tamat)] (contoh kerusi_lipat_supertribe.py)
 # CARD_TOP = 1500     # jalur kad di bawah (default 1500, rendah sikit supaya tak tutup produk yang dipegang paras pinggang; video lama guna 1360; JANGAN > 1500 – 1600 masuk kawasan UI TikTok)
 
 #   Alat kecil dipegang rendah (~1200–1700 px) & ditunjuk satu-satu: CARD_TOP = 850 (kad di dada, alat tak tertutup) + RAIL side="right" + HOOK x=270, y=860 (contoh gadget_serbaguna.py)
@@ -151,6 +153,9 @@ CARDS = [
     # dict(kind="check", start=, end=, kicker="01 · CARA GUNA", title="Kita *titis sahaja*", items=[("Titis sahaja", <t>), ("Dalam air", <t>)]),
     # dict(kind="check", start=, end=, kicker="02 · GONCANG", title="Goncang *dulu*", items=[("Goncang-goncang dulu", <t>), ("Sebati dengan air", <t>)]),
     # dict(kind="check", start=, end=, kicker="05 · SATU BOTOL", title="Sampai *300 gelas*", items=[("Satu botol", <t>), ("300 gelas lebih kurang", <t>)]),
+    # Kerusi lipat (contoh projects/kerusi_lipat_supertribe.py): KEGUNAAN → LEPAK → LIPAT → TAHAN → KAKI → POKET; CTA mula pada "Keseluruhan ada span"
+    # dict(kind="check", start=, end=, kicker="04 · TAHAN", title="Ringan tapi *kuat*", items=[("Ringan saja", <t>), ("Dia kuat", <t>)]),
+    # dict(kind="check", start=, end=, kicker="05 · KAKI", title="Boleh *laras*", items=[("Kanan dan kiri", <t>), ("Ikut ketinggian", <t>), ("Ikut kesesuaian", <t>)]),
     # Patch / koyok (contoh projects/taichi_patch_5pack.py): DAPAT 1 PACK → 01 CARA PAKAI → 02 BUKA → 03 WAKTU → 04 JIMAT → 05 SESUAI
     # dict(kind="check", start=, end=, kicker="01 · CARA PAKAI", title="Tampal *di mana*", items=[("Pinggang, kat belakang", <t>), ("Bawah pusat, belah depan", <t>)]),
     # Koyok halia (contoh projects/koyok_halia.py): SESUAI → TAMPAL → HERBA → RASA (icon wind) → ANGIN; CTA mula pada "Sangat selesa"
